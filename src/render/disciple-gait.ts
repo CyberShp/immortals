@@ -5,6 +5,8 @@ export const STRIDE_HEIGHT_RATIO = 0.7;
 export const strideLength = (height = 96 * DISCIPLE_SCALE) =>
   STRIDE_HEIGHT_RATIO * height;
 export const WALK_CYCLE_FRAMES = 2;
+// v4's eight-frame walk covers 40 world pixels: fps = 8 * speed / 40.
+export const V4_WALK_STRIDE = 40;
 export const MIN_WALK_SPEED = 0.5;
 export function advanceGait(
   cycles: number,
@@ -12,10 +14,10 @@ export function advanceGait(
   dt: number,
   canMove: boolean,
   height = 96 * DISCIPLE_SCALE,
+  stride = strideLength(height),
 ) {
   const speed = dt > 0 ? Math.max(0, distance) / dt : 0;
-  const advance =
-    speed >= MIN_WALK_SPEED ? Math.max(0, distance) / strideLength(height) : 0;
+  const advance = speed >= MIN_WALK_SPEED ? Math.max(0, distance) / stride : 0;
   const next = cycles + advance,
     moving = canMove && speed >= MIN_WALK_SPEED;
   return {

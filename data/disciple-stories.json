@@ -1,0 +1,1014 @@
+[
+  {
+    "id": "EV_HRB_01",
+    "title": "背阴的药架",
+    "hint": "苏小禾拦住钱多多",
+    "text": "钱多多把药架推到背阴处。苏小禾捏着湿叶：这样会闷坏的。",
+    "options": [
+      {
+        "label": "照小禾说的翻晒",
+        "effectKey": "EV_HRB_01:0",
+        "result": "小禾一片片翻叶，多多嘴上嘀咕，还是搭了把手。",
+        "default": true
+      },
+      {
+        "label": "先试多多的省力法",
+        "effectKey": "EV_HRB_01:1",
+        "result": "多多支起通风缝，小禾留了一把叶，说明日再验。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_HRB_02",
+    "title": "一把湿叶",
+    "hint": "药架下留着一把湿叶",
+    "text": "",
+    "options": [
+      {
+        "label": "两人各管半架",
+        "effectKey": "EV_HRB_02:0",
+        "result": "一人翻叶，一人留通风缝，谁也没再把整架推给对方。",
+        "default": true
+      },
+      {
+        "label": "让多多独自收尾",
+        "effectKey": "EV_HRB_02:1",
+        "result": "多多接过干布，没再辩解；小禾临走又看了一眼。",
+        "default": false
+      }
+    ],
+    "branchKey": "route",
+    "branches": {
+      "care": {
+        "text": "叶子晒匀了，钱多多却揉着胳膊。苏小禾把最后一架推到两人中间。"
+      },
+      "shortcut": {
+        "text": "背阴处仍有湿叶。钱多多收起扇子，苏小禾递来一块干布。"
+      }
+    }
+  },
+  {
+    "id": "EV_HRB_03",
+    "title": "架脚的小记",
+    "hint": "药架脚边多了一行字",
+    "text": "",
+    "options": [
+      {
+        "label": "照这办法试下去",
+        "effectKey": "EV_HRB_03:0",
+        "result": "两人把架脚那行字留了下来。",
+        "default": true
+      },
+      {
+        "label": "请小禾说声辛苦",
+        "effectKey": "EV_HRB_03:1",
+        "result": "小禾说辛苦了。多多摇着扇子，终于没说这活儿轻松。",
+        "default": false
+      }
+    ],
+    "branchKey": "repair",
+    "branches": {
+      "share": {
+        "text": "药架脚写着：先通风，再翻面。钱多多添了个小扇子，苏小禾没擦。"
+      },
+      "alone": {
+        "text": "钱多多把翻晒次序写在架脚。苏小禾站在旁边，想说什么。",
+        "options": [
+          {
+            "label": "照这办法试下去",
+            "effectKey": "EV_HRB_03:alone:0",
+            "result": "多多说下回仍照着做，小禾把那句道谢咽了回去。",
+            "default": true
+          },
+          {
+            "label": "请小禾说声辛苦",
+            "effectKey": "EV_HRB_03:alone:1",
+            "result": "小禾说辛苦了。多多摇着扇子，终于没说这活儿轻松。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_RHY_01",
+    "title": "数错的拍子",
+    "hint": "陆青崖嫌白芷慢半拍",
+    "text": "陆青崖吐纳越数越快，白芷敲着空酒壶，偏慢了半拍。",
+    "options": [
+      {
+        "label": "请青崖跟她慢一遍",
+        "effectKey": "EV_RHY_01:0",
+        "result": "青崖忍着没抢拍，听见自己换气时那一下急促。",
+        "default": true
+      },
+      {
+        "label": "请白芷跟他快一遍",
+        "effectKey": "EV_RHY_01:1",
+        "result": "白芷跟完一遍，放下空壶：快我会，喘不过气也是真的。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_RHY_02",
+    "title": "听见换气",
+    "hint": "两人数到了同一个停顿",
+    "text": "",
+    "options": [
+      {
+        "label": "各数一段，轮流领拍",
+        "effectKey": "EV_RHY_02:0",
+        "result": "这回没人抢着领完整段，停顿处终于接上了。",
+        "default": true
+      },
+      {
+        "label": "各按自己的步子练",
+        "effectKey": "EV_RHY_02:1",
+        "result": "一个数得清脆，一个敲得疏朗，两个停顿仍没接上。",
+        "default": false
+      }
+    ],
+    "branchKey": "pace",
+    "branches": {
+      "slow": {
+        "text": "陆青崖在急处停住。白芷没笑，只轻轻补了一拍。"
+      },
+      "fast": {
+        "text": "白芷敲壶的手停了。陆青崖数出下一拍，又自己咽了回去。"
+      }
+    }
+  },
+  {
+    "id": "EV_RHY_03",
+    "title": "留下一拍",
+    "hint": "陆青崖留出了半拍",
+    "text": "",
+    "options": [
+      {
+        "label": "不打断，听他们数完",
+        "effectKey": "EV_RHY_03:0",
+        "result": "壶声停时，最后一口气也落稳了。",
+        "default": true
+      },
+      {
+        "label": "请青崖先听她一遍",
+        "effectKey": "EV_RHY_03:1",
+        "result": "青崖把快字咽回去，白芷只敲了一遍，他听完了。",
+        "default": false
+      }
+    ],
+    "branchKey": "answer",
+    "branches": {
+      "listen": {
+        "text": "白芷拎着空壶经过，陆青崖这回特意留出了半拍。"
+      },
+      "apart": {
+        "text": "陆青崖又听见敲壶声，数到急处，还是朝白芷看了一眼。",
+        "options": [
+          {
+            "label": "不打断，听他们数完",
+            "effectKey": "EV_RHY_03:apart:0",
+            "result": "青崖数完了自己的，白芷拎起空壶走了。",
+            "default": true
+          },
+          {
+            "label": "请青崖先听她一遍",
+            "effectKey": "EV_RHY_03:apart:1",
+            "result": "青崖把快字咽回去，白芷只敲了一遍，他听完了。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_ART_GS_01",
+    "title": "石声未歇",
+    "hint": "{A}还想再试一遍",
+    "text": "{A}合上《金石开脉篇》，指节还在轻颤：再试一次，也许能更顺。",
+    "options": [
+      {
+        "label": "收势，先把气放平",
+        "effectKey": "EV_ART_GS_01:0",
+        "result": "{A}收了势，没追那一步，把急意按回呼吸里。",
+        "default": true
+      },
+      {
+        "label": "再理一遍滞处",
+        "effectKey": "EV_ART_GS_01:1",
+        "result": "{A}理清了那处滞气，额角见汗，今晚该早些歇了。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_ART_QM_01",
+    "title": "一盏温水",
+    "hint": "{A}把温水递了出去",
+    "text": "{A}刚收好《青木养元诀》，见门边有人疲惫，把自己的温水递了过去。",
+    "options": [
+      {
+        "label": "先顾自己，再添一盏",
+        "effectKey": "EV_ART_QM_01:0",
+        "result": "{A}把水留给自己，也记下稍后再添一盏。",
+        "default": true
+      },
+      {
+        "label": "留下听对方说完",
+        "effectKey": "EV_ART_QM_01:1",
+        "result": "{A}听完才起身，心里松了，身上却更乏了。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_ART_XY_01",
+    "title": "云间那一步",
+    "hint": "{A}在快慢之间犹豫",
+    "text": "{A}合起《闲云吐纳法》，见同门仍在用功，刚放松的肩又绷了起来。",
+    "options": [
+      {
+        "label": "照自己的呼吸来",
+        "effectKey": "EV_ART_XY_01:0",
+        "result": "{A}把目光收回，今晚不拿别人的快慢量自己。",
+        "default": true
+      },
+      {
+        "label": "给明日定个小目标",
+        "effectKey": "EV_ART_XY_01:1",
+        "result": "{A}记下一个小目标，仍有些在意，却不再盲目追赶。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_INK_01",
+    "title": "未干的一页",
+    "hint": "沈墨把扇子挪开了",
+    "text": "钱多多把蒲扇搁在未干的书页上。沈墨没出声，只把扇子挪到一旁。",
+    "options": [
+      {
+        "label": "让沈墨继续抄完这页",
+        "effectKey": "EV_INK_01:0",
+        "result": "沈墨把那页重新誊平。多多倒是没再把扇子搁回去。",
+        "default": true
+      },
+      {
+        "label": "先让多多歇一会儿",
+        "effectKey": "EV_INK_01:1",
+        "result": "沈墨把墨盖上。多多靠着墙，到底没打出鼾来。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_INK_02",
+    "title": "墨干以后",
+    "hint": "墨干以后他还在",
+    "text": "",
+    "options": [
+      {
+        "label": "请沈墨慢慢讲半页",
+        "effectKey": "EV_INK_02:0",
+        "result": "沈墨只讲了半页，话不多，多多倒听完了。",
+        "default": true
+      },
+      {
+        "label": "各自安静待着",
+        "effectKey": "EV_INK_02:1",
+        "result": "两人没再说话。室里只有墨干时极轻的一声。",
+        "default": false
+      }
+    ],
+    "branches": {
+      "copy": {
+        "text": "那页已经干了。钱多多蹲在旁边，想问这字难不难。"
+      },
+      "rest": {
+        "text": "沈墨重新研了墨。钱多多把扇子收回袖里，还是没走。"
+      }
+    },
+    "branchKey": "ink"
+  },
+  {
+    "id": "EV_INK_03",
+    "title": "书角的折痕",
+    "hint": "书角被折了一道",
+    "text": "",
+    "options": [
+      {
+        "label": "把折痕留着",
+        "effectKey": "EV_INK_03:0",
+        "result": "那道折痕还在。多多后来没再把扇子往书上搁。",
+        "default": true
+      },
+      {
+        "label": "请沈墨再读一遍",
+        "effectKey": "EV_INK_03:1",
+        "result": "沈墨又读了一遍，声音仍很低。多多这次没打岔。",
+        "default": false
+      }
+    ],
+    "branches": {
+      "tell": {
+        "text": "沈墨把讲过的那半页收好，书角被折了一道浅痕。"
+      },
+      "quiet": {
+        "text": "沈墨把新抄的一页夹进书里。书角多了一道他自己折的痕。",
+        "options": [
+          {
+            "label": "把折痕留着",
+            "effectKey": "EV_INK_03:quiet:0",
+            "result": "沈墨自己记得那道痕。多多过后只在门外看了一眼。",
+            "default": true
+          },
+          {
+            "label": "请沈墨再读一遍",
+            "effectKey": "EV_INK_03:quiet:1",
+            "result": "沈墨又读了一遍，声音仍很低。多多这次没打岔。",
+            "default": false
+          }
+        ]
+      }
+    },
+    "branchKey": "page"
+  },
+  {
+    "id": "EV_THD_01",
+    "title": "松动的门槛",
+    "hint": "林守拙按住了门槛",
+    "text": "主殿门槛松了一角。陆青崖想一脚踩实，林守拙已经蹲下去，按住了那条缝。",
+    "options": [
+      {
+        "label": "让守拙慢慢垫稳",
+        "effectKey": "EV_THD_01:0",
+        "result": "林守拙垫了一块旧石。青崖站在旁边，到底没去踩。",
+        "default": true
+      },
+      {
+        "label": "让青崖先把缝隙踩实",
+        "effectKey": "EV_THD_01:1",
+        "result": "青崖把那角踩回去。林守拙摇摇头，还是蹲下来检查。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_THD_02",
+    "title": "再垫一次",
+    "hint": "旧石还要再垫一次",
+    "text": "",
+    "options": [
+      {
+        "label": "两人一起再垫一次",
+        "effectKey": "EV_THD_02:0",
+        "result": "一老一少把石块垫平。门槛这回没再晃。",
+        "default": true
+      },
+      {
+        "label": "让青崖独自收尾",
+        "effectKey": "EV_THD_02:1",
+        "result": "青崖把石块塞紧。林守拙只在一旁看，没再伸手。",
+        "default": false
+      }
+    ],
+    "branches": {
+      "steady": {
+        "text": "旧石垫住了。陆青崖还是觉得慢，林守拙让他伸手试一试松不松。"
+      },
+      "stamp": {
+        "text": "那角是踩回去了，人一走又微微活动。林守拙把旧石递到青崖手里。"
+      }
+    },
+    "branchKey": "fix"
+  },
+  {
+    "id": "EV_THD_03",
+    "title": "门槛上的灰",
+    "hint": "门槛上还留着灰",
+    "text": "",
+    "options": [
+      {
+        "label": "这就够了，先用着",
+        "effectKey": "EV_THD_03:0",
+        "result": "林守拙说一句稳就好。青崖这回没反驳。",
+        "default": true
+      },
+      {
+        "label": "请青崖把这慢工夫记下",
+        "effectKey": "EV_THD_03:1",
+        "result": "青崖把垫石的次序记住了。林守拙这才站起来。",
+        "default": false
+      }
+    ],
+    "branches": {
+      "together": {
+        "text": "门槛稳了。林守拙把鞋底的灰掸掉，陆青崖也蹲下来看了看缝。"
+      },
+      "alone": {
+        "text": "青崖拍了拍手。林守拙用袖口抹去门槛上的灰，没说话。",
+        "options": [
+          {
+            "label": "这就够了，先用着",
+            "effectKey": "EV_THD_03:alone:0",
+            "result": "青崖说下次自己来。林守拙应了一声，没把后半句说完。",
+            "default": true
+          },
+          {
+            "label": "请青崖把这慢工夫记下",
+            "effectKey": "EV_THD_03:alone:1",
+            "result": "青崖把垫石的次序记住了。林守拙这才站起来。",
+            "default": false
+          }
+        ]
+      }
+    },
+    "branchKey": "hands"
+  },
+  {
+    "id": "EV_ECH_DM_01",
+    "title": "廊下的温水壶",
+    "hint": "廊下水壶还温着",
+    "text": "居舍廊下搁着一把还温的水壶，盖子没扣严，像是有人刚忙完。",
+    "options": [
+      {
+        "label": "把盖子扣严，挪到荫处",
+        "effectKey": "EV_ECH_DM_01:0",
+        "result": "{A}把盖子扣严，又把壶挪进廊下阴影里。",
+        "default": true
+      },
+      {
+        "label": "先不管，等人自己来取",
+        "effectKey": "EV_ECH_DM_01:1",
+        "result": "{A}看了一眼，没动那壶。过了一会儿，水汽散了。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_ECH_GD_01",
+    "title": "田埂上的浇水筒",
+    "hint": "田埂上水筒还潮",
+    "text": "药圃田埂上倒扣着一只浇水筒，泥土还是潮的，像是刚刚收工。",
+    "options": [
+      {
+        "label": "把水筒搁回架上",
+        "effectKey": "EV_ECH_GD_01:0",
+        "result": "{A}把水筒搁回架上，田埂上仍留着半圈湿印。",
+        "default": true
+      },
+      {
+        "label": "让它在田埂再晾一晾",
+        "effectKey": "EV_ECH_GD_01:1",
+        "result": "水筒仍在田埂上。风过后，湿印浅了一点。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_ECH_MD_01",
+    "title": "蒲团偏了一角",
+    "hint": "蒲团偏了一角",
+    "text": "静修室里一只蒲团偏了角，旁边的垫布叠得不整齐，像是有人坐过。",
+    "options": [
+      {
+        "label": "把蒲团和垫布摆正",
+        "effectKey": "EV_ECH_MD_01:0",
+        "result": "{A}把蒲团摆正。室里安静下来，像是还留着余温。",
+        "default": true
+      },
+      {
+        "label": "先别动，留着这点不齐",
+        "effectKey": "EV_ECH_MD_01:1",
+        "result": "蒲团仍偏着。后来进来的人看了一眼，也没去挪。",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "EV_LST_01",
+    "title": "清单交给谁",
+    "hint": "钱多多摊开借物单",
+    "text": "",
+    "options": [
+      {
+        "label": "这回仍各自处理",
+        "effectKey": "EV_LST_01:0",
+        "result": "清单各留一份。两人没约下一回，也没欠下新差事。",
+        "default": true
+      },
+      {
+        "label": "约好口头复述，一起核对",
+        "effectKey": "EV_LST_01:tell:1",
+        "result": "多多先说，小禾逐项听。两人约好，稍后按这份清单收尾。",
+        "default": false
+      }
+    ],
+    "branchKey": "page",
+    "branches": {
+      "tell": {
+        "text": "钱多多想照沈墨讲半页的办法，向苏小禾复述借物清单。",
+        "options": [
+          {
+            "label": "这回仍各自处理",
+            "effectKey": "EV_LST_01:0",
+            "result": "清单各留一份。两人没约下一回，也没欠下新差事。",
+            "default": true
+          },
+          {
+            "label": "约好口头复述，一起核对（后续履约：钱多多精力-2、苏小禾精力-3、钱多多道心+4；中止：钱多多道心-2、苏小禾心境-2）",
+            "effectKey": "EV_LST_01:tell:1",
+            "result": "多多先说，小禾逐项听。两人约好，稍后按这份清单收尾。",
+            "default": false
+          }
+        ]
+      },
+      "quiet": {
+        "text": "钱多多记起沈墨的安静，想先列清单，再与苏小禾核对。",
+        "options": [
+          {
+            "label": "这回仍各自处理",
+            "effectKey": "EV_LST_01:0",
+            "result": "清单各留一份。两人没约下一回，也没欠下新差事。",
+            "default": true
+          },
+          {
+            "label": "约好先列清单，各自核对（后续履约：钱多多精力-3、苏小禾精力-2、苏小禾道心+4；中止：钱多多道心-2、苏小禾心境-2）",
+            "effectKey": "EV_LST_01:quiet:1",
+            "result": "多多把清单列齐。小禾接过一半，约好稍后各来对数。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_LST_02",
+    "title": "对上这一项",
+    "hint": "借物单还差最后一项",
+    "text": "",
+    "options": [
+      {
+        "label": "照约定把这一项核完",
+        "effectKey": "EV_LST_02:oral:0",
+        "result": "多多没跳过最后一项。小禾听完，把清单合上了。",
+        "default": true
+      },
+      {
+        "label": "到此为止，余下各管各的",
+        "effectKey": "EV_LST_02:oral:1",
+        "result": "小禾把清单收回。多多没再往下说，这回交接就停在这里。",
+        "default": false
+      }
+    ],
+    "branchKey": "plan",
+    "branches": {
+      "oral": {
+        "text": "清单还差一项。钱多多等着复述，苏小禾已经把手边的事放下。",
+        "options": [
+          {
+            "label": "照约定把这一项核完",
+            "effectKey": "EV_LST_02:oral:0",
+            "result": "多多没跳过最后一项。小禾听完，把清单合上了。",
+            "default": true
+          },
+          {
+            "label": "到此为止，余下各管各的",
+            "effectKey": "EV_LST_02:oral:1",
+            "result": "小禾把清单收回。多多没再往下说，这回交接就停在这里。",
+            "default": false
+          }
+        ]
+      },
+      "written": {
+        "text": "两张清单各差一项。钱多多拿着笔，苏小禾等他对数。",
+        "options": [
+          {
+            "label": "照约定把这一项核完",
+            "effectKey": "EV_LST_02:written:0",
+            "result": "两张清单终于对上。小禾留着那张有多多字迹的纸。",
+            "default": true
+          },
+          {
+            "label": "到此为止，余下各管各的",
+            "effectKey": "EV_LST_02:written:1",
+            "result": "多多搁下笔。小禾把两张纸分开，余下各自去核。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_REV_01",
+    "title": "一个疑处",
+    "hint": "陆青崖问到收功以后",
+    "text": "",
+    "options": [
+      {
+        "label": "先不约这一次复盘",
+        "effectKey": "EV_REV_01:0",
+        "result": "沈墨没应下新约。青崖把疑问留在自己这里。",
+        "default": true
+      },
+      {
+        "label": "只约一个疑处，由青崖追问（后续照约：沈墨精力-3、陆青崖道心-2、沈墨心境+4；换分工：沈墨精力-5、陆青崖精力-1、陆青崖道心+4）",
+        "effectKey": "EV_REV_01:bounded:1",
+        "result": "沈墨只应一个疑处。青崖想了想，把最想问的那句留下。",
+        "default": false
+      }
+    ],
+    "branchKey": "source",
+    "branches": {
+      "金石开脉篇:0": {
+        "text": "沈墨上回收势没再追。陆青崖这次想问清那处疑点。",
+        "options": [
+          {
+            "label": "先不约这一次复盘",
+            "effectKey": "EV_REV_01:0",
+            "result": "沈墨没应下新约。青崖把疑问留在自己这里。",
+            "default": true
+          },
+          {
+            "label": "只约一个疑处，由青崖追问（后续照约：沈墨精力-3、陆青崖道心-2、沈墨心境+4；换分工：沈墨精力-5、陆青崖精力-1、陆青崖道心+4）",
+            "effectKey": "EV_REV_01:bounded:1",
+            "result": "沈墨只应一个疑处。青崖想了想，把最想问的那句留下。",
+            "default": false
+          }
+        ]
+      },
+      "金石开脉篇:1": {
+        "text": "沈墨上回理过滞处。陆青崖想请他从头说一遍。",
+        "options": [
+          {
+            "label": "先不约这一次复盘",
+            "effectKey": "EV_REV_01:0",
+            "result": "沈墨没应下新约。青崖把疑问留在自己这里。",
+            "default": true
+          },
+          {
+            "label": "约好从头拆解，由青崖记疑（后续照约：沈墨精力-4、陆青崖精力-2、陆青崖道心+5；换分工：沈墨精力-1、陆青崖道心-4、沈墨心境+3）",
+            "effectKey": "EV_REV_01:extended:1",
+            "result": "沈墨答应从头梳理。青崖接下记疑的活，没有催他。",
+            "default": false
+          }
+        ]
+      },
+      "青木养元诀:0": {
+        "text": "沈墨上回先顾自己。陆青崖这次想问清那处疑点。",
+        "options": [
+          {
+            "label": "先不约这一次复盘",
+            "effectKey": "EV_REV_01:0",
+            "result": "沈墨没应下新约。青崖把疑问留在自己这里。",
+            "default": true
+          },
+          {
+            "label": "只约一个疑处，由青崖追问（后续照约：沈墨精力-3、陆青崖道心-2、沈墨心境+4；换分工：沈墨精力-5、陆青崖精力-1、陆青崖道心+4）",
+            "effectKey": "EV_REV_01:bounded:1",
+            "result": "沈墨只应一个疑处。青崖想了想，把最想问的那句留下。",
+            "default": false
+          }
+        ]
+      },
+      "青木养元诀:1": {
+        "text": "沈墨上回留下听完。陆青崖想请他从头说一遍。",
+        "options": [
+          {
+            "label": "先不约这一次复盘",
+            "effectKey": "EV_REV_01:0",
+            "result": "沈墨没应下新约。青崖把疑问留在自己这里。",
+            "default": true
+          },
+          {
+            "label": "约好从头拆解，由青崖记疑（后续照约：沈墨精力-4、陆青崖精力-2、陆青崖道心+5；换分工：沈墨精力-1、陆青崖道心-4、沈墨心境+3）",
+            "effectKey": "EV_REV_01:extended:1",
+            "result": "沈墨答应从头梳理。青崖接下记疑的活，没有催他。",
+            "default": false
+          }
+        ]
+      },
+      "闲云吐纳法:0": {
+        "text": "沈墨上回照自己的呼吸来。陆青崖这次想问清那处疑点。",
+        "options": [
+          {
+            "label": "先不约这一次复盘",
+            "effectKey": "EV_REV_01:0",
+            "result": "沈墨没应下新约。青崖把疑问留在自己这里。",
+            "default": true
+          },
+          {
+            "label": "只约一个疑处，由青崖追问（后续照约：沈墨精力-3、陆青崖道心-2、沈墨心境+4；换分工：沈墨精力-5、陆青崖精力-1、陆青崖道心+4）",
+            "effectKey": "EV_REV_01:bounded:1",
+            "result": "沈墨只应一个疑处。青崖想了想，把最想问的那句留下。",
+            "default": false
+          }
+        ]
+      },
+      "闲云吐纳法:1": {
+        "text": "沈墨上回定过小目标。陆青崖想请他从头说一遍。",
+        "options": [
+          {
+            "label": "先不约这一次复盘",
+            "effectKey": "EV_REV_01:0",
+            "result": "沈墨没应下新约。青崖把疑问留在自己这里。",
+            "default": true
+          },
+          {
+            "label": "约好从头拆解，由青崖记疑（后续照约：沈墨精力-4、陆青崖精力-2、陆青崖道心+5；换分工：沈墨精力-1、陆青崖道心-4、沈墨心境+3）",
+            "effectKey": "EV_REV_01:extended:1",
+            "result": "沈墨答应从头梳理。青崖接下记疑的活，没有催他。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_REV_02",
+    "title": "说到这里",
+    "hint": "两人停在同一个疑处",
+    "text": "",
+    "options": [
+      {
+        "label": "守住一个疑处，就到这里",
+        "effectKey": "EV_REV_02:question:0",
+        "result": "青崖把下一句忍住。沈墨收住话头，这次没有说到疲乏。",
+        "default": true
+      },
+      {
+        "label": "改由沈墨展开，青崖只记疑",
+        "effectKey": "EV_REV_02:question:1",
+        "result": "沈墨多说了一段。青崖不再追着问，把听懂的地方记住。",
+        "default": false
+      }
+    ],
+    "branchKey": "plan",
+    "branches": {
+      "question": {
+        "text": "陆青崖问完一个疑处，又想往下问。沈墨看着他，等他定。",
+        "options": [
+          {
+            "label": "守住一个疑处，就到这里",
+            "effectKey": "EV_REV_02:question:0",
+            "result": "青崖把下一句忍住。沈墨收住话头，这次没有说到疲乏。",
+            "default": true
+          },
+          {
+            "label": "改由沈墨展开，青崖只记疑",
+            "effectKey": "EV_REV_02:question:1",
+            "result": "沈墨多说了一段。青崖不再追着问，把听懂的地方记住。",
+            "default": false
+          }
+        ]
+      },
+      "outline": {
+        "text": "沈墨把来龙去脉说完。陆青崖手里的疑问，还没有理出先后。",
+        "options": [
+          {
+            "label": "照约梳理完，由青崖收尾",
+            "effectKey": "EV_REV_02:outline:0",
+            "result": "青崖把疑问分出先后。沈墨等他记完，才起身离开。",
+            "default": true
+          },
+          {
+            "label": "改成只留一问，其余暂放",
+            "effectKey": "EV_REV_02:outline:1",
+            "result": "青崖划去几行，只留一个疑处。沈墨点点头，没有硬讲完。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_WTN_01",
+    "title": "口信还差一句",
+    "hint": "白芷还差一句口信",
+    "text": "",
+    "options": [
+      {
+        "label": "这回不必专程开口",
+        "effectKey": "EV_WTN_01:0",
+        "result": "口信先搁着。两人没约下一回，也没欠下新差事。",
+        "default": true
+      },
+      {
+        "label": "先等小禾把话说完，再传口信",
+        "effectKey": "EV_WTN_01:listen:1",
+        "result": "白芷把话咽回去。小禾说完手头那句，才抬起头来。",
+        "default": false
+      }
+    ],
+    "branchKey": "answer",
+    "branches": {
+      "listen": {
+        "text": "白芷记得要留下停顿，想等苏小禾把手里的话说完。",
+        "options": [
+          {
+            "label": "这回不必专程开口",
+            "effectKey": "EV_WTN_01:0",
+            "result": "口信先搁着。两人没约下一回，也没欠下新差事。",
+            "default": true
+          },
+          {
+            "label": "先等小禾把话说完，再传口信（后续履约：白芷精力-3、苏小禾精力-2、白芷道心+4；换分工：白芷道心-2、苏小禾心境-2）",
+            "effectKey": "EV_WTN_01:listen:1",
+            "result": "白芷把话咽回去。小禾说完手头那句，才抬起头来。",
+            "default": false
+          }
+        ]
+      },
+      "apart": {
+        "text": "白芷想按自己的步子先开口。苏小禾还差一句没说完。",
+        "options": [
+          {
+            "label": "这回不必专程开口",
+            "effectKey": "EV_WTN_01:0",
+            "result": "口信先搁着。两人没约下一回，也没欠下新差事。",
+            "default": true
+          },
+          {
+            "label": "先把口信说了，稍后再对（后续履约：白芷精力-2、苏小禾精力-3、苏小禾道心+4；换分工：白芷精力-1、苏小禾道心-4、白芷心境+3）",
+            "effectKey": "EV_WTN_01:apart:1",
+            "result": "白芷先把口信说完。小禾点点头，把后半句留到稍后。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_WTN_02",
+    "title": "后一句还没对上",
+    "hint": "口信还差最后一句",
+    "text": "",
+    "options": [
+      {
+        "label": "再等她把后一句对齐",
+        "effectKey": "EV_WTN_02:wait:0",
+        "result": "小禾把后一句说清。白芷这才把口信交出去。",
+        "default": true
+      },
+      {
+        "label": "不再等，先把口信放下就走",
+        "effectKey": "EV_WTN_02:wait:1",
+        "result": "白芷把口信放下。小禾没再往下说，这回就停在这里。",
+        "default": false
+      }
+    ],
+    "branchKey": "plan",
+    "branches": {
+      "wait": {
+        "text": "口信还在。苏小禾抬起头，白芷仍站在原处等。",
+        "options": [
+          {
+            "label": "再等她把后一句对齐",
+            "effectKey": "EV_WTN_02:wait:0",
+            "result": "小禾把后一句说清。白芷这才把口信交出去。",
+            "default": true
+          },
+          {
+            "label": "不再等，先把口信放下就走",
+            "effectKey": "EV_WTN_02:wait:1",
+            "result": "白芷把口信放下。小禾没再往下说，这回就停在这里。",
+            "default": false
+          }
+        ]
+      },
+      "speak": {
+        "text": "口信说了一半。白芷停住，苏小禾还没对上后一句。",
+        "options": [
+          {
+            "label": "照先说的约定把后一句对上",
+            "effectKey": "EV_WTN_02:speak:0",
+            "result": "两人把后一句对上。小禾把听清的那句记下了。",
+            "default": true
+          },
+          {
+            "label": "改成等她说完再对",
+            "effectKey": "EV_WTN_02:speak:1",
+            "result": "白芷把后半句咽回去。小禾说完，两人才把口信对上。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_LOG_01",
+    "title": "今日份例还没写完",
+    "hint": "交班条还空着一行",
+    "text": "",
+    "options": [
+      {
+        "label": "这回不必专写这一行",
+        "effectKey": "EV_LOG_01:0",
+        "result": "交班条仍空着一行。两人没约下一回，也没欠下新差事。",
+        "default": true
+      },
+      {
+        "label": "约定各写一半，稍后对齐",
+        "effectKey": "EV_LOG_01:share:1",
+        "result": "两人各写一半。条上还空着要对齐的一行。",
+        "default": false
+      }
+    ],
+    "branchKey": "repair",
+    "branches": {
+      "share": {
+        "text": "苏小禾想起两人分开做事的办法，想把今日份例也分成两行。",
+        "options": [
+          {
+            "label": "这回不必专写这一行",
+            "effectKey": "EV_LOG_01:0",
+            "result": "交班条仍空着一行。两人没约下一回，也没欠下新差事。",
+            "default": true
+          },
+          {
+            "label": "约定各写一半，稍后对齐（后续履约：苏小禾精力-3、钱多多精力-2、苏小禾道心+4；中止：苏小禾道心-2、钱多多心境-2）",
+            "effectKey": "EV_LOG_01:share:1",
+            "result": "两人各写一半。条上还空着要对齐的一行。",
+            "default": false
+          }
+        ]
+      },
+      "alone": {
+        "text": "苏小禾想起多多独自收尾，把交班条推过去，自己先不写。",
+        "options": [
+          {
+            "label": "这回不必专写这一行",
+            "effectKey": "EV_LOG_01:0",
+            "result": "交班条仍空着一行。两人没约下一回，也没欠下新差事。",
+            "default": true
+          },
+          {
+            "label": "约定多多先写完，小禾稍后对数（后续履约：钱多多精力-3、苏小禾精力-2、钱多多道心+4；中止：苏小禾道心-2、钱多多心境-2）",
+            "effectKey": "EV_LOG_01:alone:1",
+            "result": "多多先写下半段。小禾看了一眼，约好稍后对数。",
+            "default": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "EV_LOG_02",
+    "title": "还差一行要对齐",
+    "hint": "交班条还差最后一行",
+    "text": "",
+    "options": [
+      {
+        "label": "照约定把这一行对齐",
+        "effectKey": "EV_LOG_02:split:0",
+        "result": "两人把最后一行对齐。小禾把条子合上了。",
+        "default": true
+      },
+      {
+        "label": "到此为止，余下各记各的",
+        "effectKey": "EV_LOG_02:split:1",
+        "result": "小禾把条子收回。多多没再往下写，这回就停在这里。",
+        "default": false
+      }
+    ],
+    "branchKey": "plan",
+    "branches": {
+      "split": {
+        "text": "交班条还差一行。两人都停笔，等着对齐。",
+        "options": [
+          {
+            "label": "照约定把这一行对齐",
+            "effectKey": "EV_LOG_02:split:0",
+            "result": "两人把最后一行对齐。小禾把条子合上了。",
+            "default": true
+          },
+          {
+            "label": "到此为止，余下各记各的",
+            "effectKey": "EV_LOG_02:split:1",
+            "result": "小禾把条子收回。多多没再往下写，这回就停在这里。",
+            "default": false
+          }
+        ]
+      },
+      "solo": {
+        "text": "多多写完的半段还在。苏小禾等着对数。",
+        "options": [
+          {
+            "label": "照约定把这一行对齐",
+            "effectKey": "EV_LOG_02:solo:0",
+            "result": "多多把最后一行补上。小禾核过，把条子收下了。",
+            "default": true
+          },
+          {
+            "label": "到此为止，余下各记各的",
+            "effectKey": "EV_LOG_02:solo:1",
+            "result": "多多搁下笔。小禾把未对齐的一行留着，余下各自去记。",
+            "default": false
+          }
+        ]
+      }
+    }
+  }
+]

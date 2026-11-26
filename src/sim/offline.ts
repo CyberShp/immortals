@@ -1,4 +1,5 @@
 import { CONFIG as C } from './config';
+import { resolveDiscipleStory } from './disciple-stories';
 import { makeRng, offlineSeed } from './rng';
 import { advance, relationTier, type World } from './world';
 export interface OfflineTime {
@@ -76,6 +77,22 @@ export function applyOffline(
     clockRollback: time.clamped === 'negative',
   };
   if (!rounds) return summary;
+  // Settle at most the card present on departure, before new original events
+  // can acquire its actors. Conflicted/away actors still defer, never transfer.
+  const story = w.discipleStories?.pending;
+  if (story && !w.cultivation?.guestEvent && !w.cultivation?.followup)
+    resolveDiscipleStory(
+      w,
+      story.id,
+      Math.max(
+        0,
+        story.options.findIndex((o) => o.default),
+      ),
+      {
+        offline: true,
+        onHint: (text) => summary.hints.push(text),
+      },
+    );
   const overflow = w.events.filter((e) => e.chain).slice(C.offlineQueueLimit);
   if (overflow.length) {
     w.flags.deferredEvents = JSON.stringify(overflow);

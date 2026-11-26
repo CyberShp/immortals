@@ -20,6 +20,14 @@ import {
   type EventDefinition,
   type EventOption,
 } from './schema';
+import {
+  biasCultivationChoice,
+  consumeBreakthroughBonus,
+  cultivationStateSchema,
+  tickGuestLine,
+  tickSeasonCultivation,
+} from './cultivation';
+import { discipleStoriesSchema, tickDiscipleStories } from './disciple-stories';
 const nat = z.number().int().nonnegative();
 export const eventSchema = z.object({
   id: z.string(),
@@ -48,6 +56,8 @@ export const worldSchema = z
     logs: z.array(z.string()).max(C.logLimit),
     rng: z.object({ seed: nat, state: nat, calls: nat }),
     flags: z.record(z.string(), z.union([z.boolean(), z.number(), z.string()])),
+    cultivation: cultivationStateSchema.optional(),
+    discipleStories: discipleStoriesSchema.optional(),
   })
   .superRefine((w, ctx) => {
     const issue = (path: (string | number)[], message: string) =>
@@ -585,7 +595,8 @@ function breakthrough(
       C.rootChance[d.root.grade] +
       bonus(d, 'breakthrough') +
       (d.needs.mood >= C.goodMood ? C.moodBonus : 0) +
-      extra,
+      extra +
+      consumeBreakthroughBonus(d),
   );
   if (random(w.rng) < chance) {
     d.realm.xp = Math.max(0, d.realm.xp - C.xpThreshold[d.realm.layer - 1]);
@@ -971,6 +982,13 @@ function choose(w: World, d: Disciple) {
     return;
   }
   if (d.state.stepsLeft > 0) return;
+  if (biasCultivationChoice(w, d) && w.cultivation?.active?.policy === '精修') {
+    d.state.behavior = '修炼';
+    d.state.location = bld(w, 'B_MEDIT')?.level ? '静修室' : '空地';
+    d.state.stepsLeft =
+      C.durationMin + Math.floor(random(w.rng) * C.durationRange);
+    return;
+  }
   const available = jobs(w, d);
   const scores: { behavior: Disciple['state']['behavior']; score: number }[] = [
     {
@@ -1279,6 +1297,9 @@ export function step(w: World, ctx: StepContext = {}): World {
     }
   }
   schedule(w, ctx);
+  tickGuestLine(w, ctx);
+  tickSeasonCultivation(w, ctx);
+  tickDiscipleStories(w, ctx);
   if (ctx.offline)
     for (const e of [...w.events])
       if (!e.chain) {

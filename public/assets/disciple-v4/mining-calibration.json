@@ -1,0 +1,66 @@
+[
+  {
+    "file": "disciple-v4/male/mine_front/mine_front_01.png",
+    "sourceCell": [0, 0, 444, 444],
+    "scale": 0.12921348314606743,
+    "sourceFoot": [189.7859648475002, 409],
+    "placement": [8, 5],
+    "targetFoot": [32, 58]
+  },
+  {
+    "file": "disciple-v4/male/mine_front/mine_front_02.png",
+    "sourceCell": [444, 0, 443, 444],
+    "scale": 0.12921348314606743,
+    "sourceFoot": [187.2514455438584, 409],
+    "placement": [8, 5],
+    "targetFoot": [32, 58]
+  },
+  {
+    "file": "disciple-v4/male/mine_front/mine_front_03.png",
+    "sourceCell": [887, 0, 444, 444],
+    "scale": 0.12921348314606743,
+    "sourceFoot": [180.20960846485445, 409],
+    "placement": [9, 5],
+    "targetFoot": [32, 58]
+  },
+  {
+    "file": "disciple-v4/male/mine_front/mine_front_04.png",
+    "sourceCell": [1331, 0, 443, 444],
+    "scale": 0.12921348314606743,
+    "sourceFoot": [182.46498683055313, 409],
+    "placement": [9, 5],
+    "targetFoot": [32, 58]
+  },
+  {
+    "file": "disciple-v4/female/mine_front/mine_front_01.png",
+    "sourceCell": [0, 444, 444, 443],
+    "scale": 0.1295774647887324,
+    "sourceFoot": [189.27801772283863, 409],
+    "placement": [7, 5],
+    "targetFoot": [32, 58]
+  },
+  {
+    "file": "disciple-v4/female/mine_front/mine_front_02.png",
+    "sourceCell": [444, 444, 443, 443],
+    "scale": 0.1295774647887324,
+    "sourceFoot": [187.97467373500766, 409],
+    "placement": [8, 5],
+    "targetFoot": [32, 58]
+  },
+  {
+    "file": "disciple-v4/female/mine_front/mine_front_03.png",
+    "sourceCell": [887, 444, 444, 443],
+    "scale": 0.1295774647887324,
+    "sourceFoot": [180.53777852236556, 409],
+    "placement": [8, 5],
+    "targetFoot": [32, 58]
+  },
+  {
+    "file": "disciple-v4/female/mine_front/mine_front_04.png",
+    "sourceCell": [1331, 444, 443, 443],
+    "scale": 0.1295774647887324,
+    "sourceFoot": [182.69753500017632, 409],
+    "placement": [8, 5],
+    "targetFoot": [32, 58]
+  }
+]

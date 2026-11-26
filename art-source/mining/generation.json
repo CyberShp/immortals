@@ -1,0 +1,10 @@
+{
+  "method": "built-in image_gen",
+  "prompt": "Create a production-ready transparent sprite sheet for the attached existing Chinese xianxia game characters. Reference image 1 is the male disciple and reference image 2 is the female disciple; preserve their clothing silhouette, cool pale teal robe palette, dark teal outline, black hair/topknot, small head proportions, orthographic three-quarter elevated game view and restrained painted pixel sprite style. Female has a visible pink-gold waist sash and short streamer; male has teal waist trim. Generate ONE sheet, exactly four equally sized columns and two equally sized rows, ideally 1024 x 512 px. Each cell is 256x256. TOP ROW male, BOTTOM ROW female. In each row show four consecutive MINING key poses: (1) ready, both hands holding a wooden-shaft iron pickaxe diagonally in front; (2) wind-up with pickaxe clearly raised overhead, shoulders turned; (3) committed downward strike to the lower right with bent knees and bent torso, pickaxe head near ground to the right; (4) follow-through recovering the pickaxe upward near waist. Both characters face southeast, screen right. These must be four distinctly drawn anatomical poses, not rotation of a static person. Standing head-to-foot height 184 px in each 256 cell, consistent scale in all poses, head about 1/6 body; crouched head lowers naturally. Feet planted with contact midpoint precisely at local x128,y232 in every cell; shoes end at y232. Keep the entire pickaxe within each cell including overhead wind-up. Transparent RGBA background, no shadows, no floor, no rocks, no sparks, no text, no labels, no borders, no grid lines. Leave transparent space between silhouettes. Match the attached sprites closely enough to mix in the same game scene. Output a clean separated eight-sprite animation atlas, not a concept-art poster.",
+  "references": [
+    "public/assets/disciple-v4/male/stand_front/stand_front_01.png",
+    "public/assets/disciple-v4/female/stand_front/stand_front_01.png"
+  ],
+  "output": "mining-v1.png",
+  "exportCommand": "node scripts/import-mining-sprites.mjs art-source/mining/mining-v1.png"
+}

@@ -2,8 +2,10 @@ import { nearestWalkable } from '../src/render/world';
 import { expect, it } from 'vitest';
 import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import {
   worldMap,
@@ -124,10 +126,81 @@ it('original body widths are retained and only allowed world geometry changes', 
     createHash('sha256').update(design).digest('hex'),
   );
   expect(
-    execFileSync('git', ['diff', 'HEAD', '--', 'src/sim/'], {
+    execFileSync('git', ['diff', 'HEAD', '--name-only', '--', 'src/sim/'], {
       encoding: 'utf8',
-    }),
-  ).toBe('');
+    })
+      .trim()
+      .split('\n')
+      .filter(Boolean)
+      .every((file) =>
+        ['src/sim/world.ts', 'src/sim/offline.ts'].includes(file),
+      ),
+  ).toBe(true);
+  const simUntracked = execFileSync(
+    'git',
+    ['ls-files', '--others', '--exclude-standard', '--', 'src/sim/'],
+    { encoding: 'utf8' },
+  )
+    .trim()
+    .split('\n')
+    .filter(Boolean);
+  expect(simUntracked).toEqual([
+    'src/sim/cultivation.ts',
+    'src/sim/disciple-stories.ts',
+  ]);
+  expect(existsSync('src/sim/sect.ts')).toBe(false);
+  expect(existsSync('src/sim/sect-plan.ts')).toBe(false);
+  expect(existsSync('src/sim/sect-lineage.ts')).toBe(false);
+});
+
+const midgameSources = [
+  'src/sim/sect.ts',
+  'src/sim/sect-plan.ts',
+  'src/sim/sect-lineage.ts',
+  'src/display/sect-lineage.ts',
+  'tests/cultivation.test.ts',
+  'tests/cultivation-save.test.ts',
+  'tests/cultivation-continuity.test.ts',
+  'tests/sect-progression.test.ts',
+  'tests/sect-midgame.test.ts',
+  'tests/sect-generations.test.ts',
+];
+const midgameHook =
+  /from ['"][^'"]*(?:\/sect-plan|\/sect-lineage|\/sect)['"]|startSectPlan|retireSectMentor|refreshCultivationAfterOffline|sectProgress|sectNextAction|cultivationFollowups|接引、接班|交棒归隐|两季宗务/;
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+
+it('playable tree has no parked midgame sect plan, recruitment or succession hooks', () => {
+  for (const file of midgameSources) expect(existsSync(file), file).toBe(false);
+  const balance = JSON.parse(readFileSync('data/balance.json', 'utf8'));
+  expect(balance.cultivation.policies['精修'].pill).toBeTypeOf('number');
+  expect(balance.cultivation.policies['温养'].pill).toBeTypeOf('number');
+  const main = readFileSync('src/app/main.ts', 'utf8');
+  expect(main).toContain('aria-label="营造手札"');
+  expect(main).toContain('const goals = journey(world)');
+  expect(main).toContain('id="cultivation-open"');
+  expect(main).not.toContain('sectProgress');
+  expect(main).not.toContain('startSectPlan');
+  expect(main).not.toContain('#cultivation-panel');
+  const css = readFileSync('src/style.css', 'utf8');
+  expect(css).toContain('#journey-open');
+  expect(css).toContain('#cultivation-open');
+  expect(css).not.toContain('#cultivation-panel');
+  const journey = readFileSync('src/display/journey.ts', 'utf8');
+  expect(journey).toContain('export function journey');
+  expect(journey).not.toContain('sectNextAction');
+  expect(journey).not.toContain('cultivationFollowups');
+  const hits: string[] = [];
+  for (const file of [...walk('src'), 'README.md', 'data/balance.json']) {
+    if (!/\.(ts|css|md|json)$/.test(file) && file !== 'README.md') continue;
+    const text = readFileSync(file, 'utf8');
+    if (midgameHook.test(text)) hits.push(file);
+  }
+  expect(hits).toEqual([]);
 });
 
 it('gate has two solid wings and a 22px foot-center passage after 16px (0.6 scale) clearance on each side across both approaches', () => {

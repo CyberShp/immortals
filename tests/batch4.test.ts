@@ -144,7 +144,7 @@ describe('v1.5 游戏网格与岗位选择', () => {
     expect(w.worldMap.bridges.map((i) => i.id)).toEqual(['east', 'south']);
     expect(w.worldMap.bridges.every((b) => b.width > 45.92)).toBe(true);
   });
-  it('spots_v2 坐标原样保留，吸附仅限2px且显式报告，坏点不抛模块异常', () => {
+  it('当前岗位坐标与表现层一致，吸附仅限2px且显式报告，坏点不抛模块异常', () => {
     for (const spot of [...s.satelliteSpots, ...s.stages]) {
       const adapted = w.worldMap.spots.find((p) => p.id === spot.id)!;
       expect(adapted.point).toEqual(spot.point);
@@ -159,8 +159,12 @@ describe('v1.5 游戏网格与岗位选择', () => {
     });
     const p = v.uv(30.262, 7.761);
     expect(v.v4Nearest(p, 'valid')).toEqual(p);
+    // The old point-center edge is now >2px inside the finite body's forbidden band.
     const edge = v.uv(47.8, -5.7);
-    const invalid: [number, number] = [edge[0], edge[1] - 0.5];
+    expect(
+      v.v4Nearest([edge[0], edge[1] - 0.5], 'point-only-edge'),
+    ).toBeUndefined();
+    const invalid: [number, number] = [4005.4, 1528.9];
     expect(v.v4Walkable(invalid)).toBe(false);
     {
       const result = v.v4Nearest(invalid, 'edge');

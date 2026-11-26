@@ -1,3 +1,6 @@
+import gardenFence from './v4-garden-fence.json';
+import { v4SatelliteBodies, v4SpotOverrides } from './v4-satellite-bodies';
+import railBodies from './v4-rail-bodies.json';
 /** Lore v1.5 presentation adapter. Never imported by simulation. */
 import layout from './world-v4-layout-v15.json';
 import fg from './world-v4-foreground.json';
@@ -8,6 +11,15 @@ import covers from './world-v4-placement/south_gate_end_cover_v2_placement.json'
 import platforms from './world-v4-placement/placement.json';
 import rawSpots from './spots-v2.json';
 import type { CoolWorld } from './cool-world';
+import {
+  V4_BUILDING_BODY_UV,
+  V4_FURNACE_BODY_LOCAL,
+  V4_BRAZIER,
+  enclosingCircle,
+  convexHull,
+  inflateForFootprint,
+  V4_FOOT_CORNERS,
+} from './v4-body-geometry';
 export { layout as v4Layout, assets as v4Assets };
 export const v4ForegroundBounds = new Map(
   fg.objects.map((f) => [
@@ -85,16 +97,111 @@ export function contains(p: P, ps: P[]) {
 }
 const c = layout.collision_px,
   wa = layout.walk_areas_v14;
+export const v4BodyPolygons = [
+  ...Object.entries(V4_BUILDING_BODY_UV).map(([id, r]) => ({
+    id,
+    polygon: rect(r),
+  })),
+  {
+    id: 'furnace_body',
+    polygon: V4_FURNACE_BODY_LOCAL.map(([x, y]): P => [x + 3580, y + 1203]),
+  },
+  {
+    id: 'furnace_brazier_base',
+    polygon: convexHull([
+      ...enclosingCircle(
+        wa.east.blocked_uv.furnace_circle.center as P,
+        wa.east.blocked_uv.furnace_circle.r,
+      ),
+      ...enclosingCircle(V4_BRAZIER.center, V4_BRAZIER.radius),
+    ]).map(([u, v]) => uv(u, v)),
+  },
+];
+export const v4Brazier = { ...V4_BRAZIER, point: uv(...V4_BRAZIER.center) };
+// The standing radius is measured in full projected cells, not UV-axis pixels.
+export const v4StandingRadius = 0.13 * V4.cellWidth;
+export const v4PersonalSpacing = 0.3 * V4.cellWidth;
+const axisU = uv(1, 0),
+  axisV = uv(0, 1),
+  origin = uv(0, 0);
+const ux = axisU[0] - origin[0],
+  uy = axisU[1] - origin[1];
+const vx = axisV[0] - origin[0],
+  vy = axisV[1] - origin[1];
+const uvNormalWidth = Math.abs(ux * vy - uy * vx) / Math.hypot(ux, uy);
+const bridgeInset = v4StandingRadius / uvNormalWidth;
+export const v4BridgeClearance = (['east', 'south', 'gate'] as const).map(
+  (id) => {
+    const source =
+      id === 'gate' ? layout.gate_passage_uv : wa[id].walk_uv.bridge;
+    const full = [...source];
+    // Include the 0.4-cell landing joint. Only lateral edges are inset; endpoints
+    // touch the landing exactly, preserving continuous bridge/platform navigation.
+    if (id === 'east') full[1] = layout.walk_joints_v15.east_joint_uv[1];
+    if (id === 'south') full[3] = layout.walk_joints_v15.south_joint_uv[3];
+    if (id === 'gate') full[3] = wa.south.walk_uv.bridge[2];
+    const lateral = id === 'east' ? 2 : 0;
+    const walk = [...full];
+    walk[lateral] += bridgeInset;
+    walk[lateral + 1] -= bridgeInset;
+    return {
+      id,
+      full,
+      walk,
+      lateral,
+      radius: v4StandingRadius,
+      polygon: rect(walk),
+    };
+  },
+);
+/** Signed distance to the nearest side of each bridge/gate, in world pixels. */
+export function v4BridgeEdgeDistance(p: P) {
+  const q = toUV(p);
+  return v4BridgeClearance.flatMap(({ id, full, lateral }) => {
+    const along = lateral === 0 ? 2 : 0;
+    if (
+      q[along / 2] < full[along] - 1e-8 ||
+      q[along / 2] > full[along + 1] + 1e-8
+    )
+      return [];
+    const side = q[lateral / 2];
+    if (side < full[lateral] - 1e-8 || side > full[lateral + 1] + 1e-8)
+      return [];
+    return [
+      {
+        id,
+        distance:
+          Math.min(side - full[lateral], full[lateral + 1] - side) *
+          uvNormalWidth,
+      },
+    ];
+  });
+}
+const bridgeSideBlocks = v4BridgeClearance.flatMap(
+  ({ id, full, walk, lateral }) => {
+    const low = [...full],
+      high = [...full];
+    low[lateral + 1] = walk[lateral];
+    high[lateral] = walk[lateral + 1];
+    return [
+      { id: `${id}_edge_low`, polygon: rect(low) },
+      { id: `${id}_edge_high`, polygon: rect(high) },
+    ];
+  },
+);
 export const v4Blocked = Object.entries(c.blocked)
   .filter(([id]) => !id.startsWith('dorm_') || id === 'dorm_yard')
+  .filter(([id]) => !(id in V4_BUILDING_BODY_UV))
   .map(([id, b]) => ({ id, polygon: poly(b.poly_px) }));
-v4Blocked.push({
-  id: 'room_walls',
-  polygon: rect(wa.east.blocked_uv.room_walls),
-});
+v4Blocked.push(
+  ...v4BodyPolygons,
+  ...v4SatelliteBodies,
+  ...bridgeSideBlocks,
+  ...railBodies.map((r) => ({ id: r.id, polygon: r.polygon as P[] })),
+);
 // Exact UV rectangles avoid the 0.1 px rounded gate boundary invading the guaranteed passage.
 for (const b of v4Blocked)
-  if (b.id.startsWith('gate'))
+  if (b.id.startsWith('gate') && b.id in c.blocked)
     b.polygon = rect(c.blocked[b.id as keyof typeof c.blocked].uv_rect);
 const corridors: P[][] = [
   poly(c.pad_px),
@@ -143,7 +250,7 @@ const roadContains = (p: P) => {
   });
 };
 /** Exact capsule boundary cuts keep lineClear from skipping the newly closed road corners. */
-export function v4RoadCuts(from: P, to: P): number[] {
+function pointRoadCuts(from: P, to: P): number[] {
   const a = toUV(from),
     b = toUV(to),
     dx = b[0] - a[0],
@@ -185,6 +292,11 @@ export const v4Ground: P[][] = [
   ...corridors,
 ];
 // Landing connectors: only bridge-width strip across the 0.4-cell inset gap, within delivered platform top.
+export function v4RoadCuts(from: P, to: P): number[] {
+  return [[0, 0], ...V4_FOOT_CORNERS].flatMap(([x, y]) =>
+    pointRoadCuts([from[0] + x, from[1] + y], [to[0] + x, to[1] + y]),
+  );
+}
 v4Ground.push(
   rect(layout.walk_joints_v15.east_joint_uv),
   rect(layout.walk_joints_v15.south_joint_uv),
@@ -194,28 +306,98 @@ export const v4Circles = Object.entries(c.trees_px).map(([id, t]) => ({
   center: offset(t.center),
   radius: t.radius_px,
 }));
+// Solid bases that are present in foreground art but absent from the original layout.
+export const v4PropBodies = fg.objects
+  .filter(
+    (f) =>
+      f.filename.startsWith('array_lamp_') || f.filename === 'gate_pine.png',
+  )
+  .map((f) => {
+    const [x, y] = offset(f.root_or_contact_point!);
+    return {
+      id: f.filename.replace('.png', '') + '_base',
+      polygon: enclosingCircle(
+        [x, y],
+        f.filename === 'gate_pine.png' ? 16 : 12,
+      ).map(([px, py]): P => [px, y + (py - y) * 0.6]),
+    };
+  });
+v4Blocked.push(...v4PropBodies);
+// Garden gate and narrow tending aisle; the remaining beds and fence stay solid.
+export const v4GardenAisles = [
+  rect([34.9, 35.5, 5.4, 7.05]),
+  rect([33.55, 35.5, 5.4, 5.9]),
+];
+export const v4GardenWork = [uv(33.85, 5.65), uv(34.55, 5.65)];
 const furnace = wa.east.blocked_uv.furnace_circle;
+export const v4ClearanceBlocks = v4Blocked.map((b) => ({
+  ...b,
+  polygon: inflateForFootprint(b.polygon),
+}));
+const blockBounds = v4ClearanceBlocks.map(({ polygon }) => [
+  Math.min(...polygon.map((p) => p[0])) - 0.12,
+  Math.min(...polygon.map((p) => p[1])) - 0.12,
+  Math.max(...polygon.map((p) => p[0])) + 0.12,
+  Math.max(...polygon.map((p) => p[1])) + 0.12,
+]);
 export function v4Walkable(p: P) {
-  if (p[0] < 0 || p[1] < 0 || p[0] >= V4.width || p[1] >= V4.height)
+  if (p[0] < 8 || p[1] < 4 || p[0] >= V4.width - 8 || p[1] >= V4.height - 4)
     return false;
   if (
-    !v4Ground.some((g) => !corridors.slice(3).includes(g) && contains(p, g)) &&
-    !roadContains(p)
+    ![[0, 0], ...V4_FOOT_CORNERS].every(([x, y]) => {
+      const q: P = [p[0] + x, p[1] + y];
+      return (
+        v4Ground.some(
+          (g) => !corridors.slice(3).includes(g) && contains(q, g),
+        ) || roadContains(q)
+      );
+    })
   )
     return false;
-  const passage = contains(p, rect(layout.gate_passage_uv));
+  const bodyInside = (test: (q: P) => boolean) =>
+    [[0, 0], ...V4_FOOT_CORNERS].every(([x, y]) => test([p[0] + x, p[1] + y]));
+  const passage = bodyInside((q) => contains(q, rect(layout.gate_passage_uv)));
   if (
-    v4Blocked.some(
-      (b) =>
+    v4ClearanceBlocks.some(
+      (b, i) =>
+        p[0] >= blockBounds[i][0] &&
+        p[1] >= blockBounds[i][1] &&
+        p[0] <= blockBounds[i][2] &&
+        p[1] <= blockBounds[i][3] &&
         contains(p, b.polygon) &&
-        !(passage && b.id.startsWith('gate_pier')) &&
-        !(b.id === 'east_grove' && carveContains(p)),
+        !(
+          b.id.startsWith('gate_pier') &&
+          (passage ||
+            bodyInside(
+              (q) =>
+                !contains(q, v4Blocked[i].polygon) ||
+                contains(q, rect(layout.gate_passage_uv)),
+            ))
+        ) &&
+        !(
+          b.id === 'east_grove' &&
+          bodyInside(
+            (q) => !contains(q, v4Blocked[i].polygon) || carveContains(q),
+          )
+        ) &&
+        !(
+          b.id === 'herb' &&
+          bodyInside(
+            (q) =>
+              !contains(q, v4Blocked[i].polygon) ||
+              v4GardenAisles.some((a) => contains(q, a)),
+          )
+        ),
     )
   )
     return false;
   if (
     v4Circles.some(
-      (t) => Math.hypot(p[0] - t.center[0], p[1] - t.center[1]) <= t.radius,
+      (t) =>
+        Math.hypot(
+          Math.max(0, Math.abs(p[0] - t.center[0]) - 8),
+          Math.max(0, Math.abs(p[1] - t.center[1]) - 4),
+        ) <= t.radius,
     )
   )
     return false;
@@ -231,9 +413,22 @@ const circlePoly = (center: P, rx: number, ry = rx): P[] =>
     center[1] + ry * Math.sin((i * Math.PI) / 32),
   ]);
 export const v4Navigation = [
-  ...v4Ground,
-  ...v4Blocked.map((b) => b.polygon),
-  ...v4Circles.map((c) => circlePoly(c.center, c.radius)),
+  ...[
+    ...v4GardenAisles,
+    ...v4Ground,
+    ...v4Blocked
+      .filter(
+        (b) =>
+          ['herb', 'east_grove'].includes(b.id) || b.id.startsWith('gate_pier'),
+      )
+      .map((b) => b.polygon),
+  ].flatMap((poly) =>
+    [[0, 0], ...V4_FOOT_CORNERS].map(([dx, dy]) =>
+      poly.map(([x, y]): P => [x - dx, y - dy]),
+    ),
+  ),
+  ...v4ClearanceBlocks.map((b) => b.polygon),
+  ...v4Circles.map((c) => inflateForFootprint(circlePoly(c.center, c.radius))),
   Array.from({ length: 96 }, (_, i) =>
     uv(
       furnace.center[0] + furnace.r * Math.cos((i * Math.PI) / 48),
@@ -292,13 +487,17 @@ export const v4FadeContains = (p: P) =>
 // Presentation overrides pending Lore synchronisation; authoritative layout is untouched.
 export const v4Queue = (
   [
-    [31.152825894187462, 0.04096808994287571],
-    [31.31807714700169, 1.942649016498077],
-    [30.537100551571193, 1.9335552373200375],
-    [31.164298756265325, 2.427012821517131],
+    [31.9448, 2.356],
+    [31.3565, 2.2943],
+    [31.7295, 3.006],
+    [31.8016, 3.5914],
   ] as P[]
 ).map((p) => uv(...p));
-export const v4Spawn = uv(...(layout.spawn_main_uv.uv as P));
+export const v4Spawn = v4Nearest(
+  uv(...(layout.spawn_main_uv.uv as P)),
+  'spawn-body',
+  16,
+)!;
 export const v4ArenaSeats = Object.entries(layout.b8_seats_uv).map(
   ([id, value]) => {
     const p = value as P;
@@ -316,6 +515,12 @@ export const v4ArenaSeats = Object.entries(layout.b8_seats_uv).map(
     };
   },
 );
+// Batch 4 decision 21 / Batch 5 F: shift the work position off the furnace's
+// painted left handle. Keep the source layout and spot documents unmodified.
+export const v4AlchemyAnchor = {
+  stand: [v4Brazier.point[0] - 35, v4Brazier.point[1] - 4] as P,
+  label: uv(51.11, -6.85),
+};
 export function adaptV4(base: CoolWorld): CoolWorld {
   const names: Record<string, string> = {
     B_HALL: 'hall',
@@ -336,7 +541,7 @@ export function adaptV4(base: CoolWorld): CoolWorld {
   const slots = base.slots.map((s) => {
     const entrance =
       s.id === 'B_ALCHEMY'
-        ? uv(...(layout.b_alchemy_anchor.stand_uv as P))
+        ? v4AlchemyAnchor.stand
         : (v4Nearest(
             offset(
               c.door_points_px[names[s.id] as keyof typeof c.door_points_px],
@@ -359,10 +564,7 @@ export function adaptV4(base: CoolWorld): CoolWorld {
       ...s,
       entrance,
       front: entrance,
-      label:
-        s.id === 'B_ALCHEMY'
-          ? uv(...(layout.b_alchemy_anchor.label_anchor_uv as P))
-          : entrance,
+      label: s.id === 'B_ALCHEMY' ? v4AlchemyAnchor.label : entrance,
       footprint,
       rect: [
         Math.min(...footprint.polygon.map((p) => p[0])),
@@ -388,7 +590,9 @@ export function adaptV4(base: CoolWorld): CoolWorld {
       : [];
   });
   for (const s of [...rawSpots.spots, ...rawSpots.stages]) {
-    const original = uv(...(s.uv as P)),
+    const original =
+        v4SpotOverrides[s.id] ??
+        (s.id === 'E_ALCH_FRONT' ? v4AlchemyAnchor.stand : uv(...(s.uv as P))),
       p = v4Nearest(original, s.id);
     if (p)
       spots.push({
@@ -515,6 +719,26 @@ export const v4Layers = (() => {
         -1040,
       ),
     );
+  // The accepted 21px charcoal stove occupies the same foot point as its body
+  // collider; keep the prop visible rather than reserving an invisible obstacle.
+  layers.push({
+    file: 'world-v4/props/brazier-light.png',
+    x: v4Brazier.point[0],
+    y: v4Brazier.point[1],
+    z: v4Brazier.point[1],
+  });
+  layers.push({
+    file: 'world-v4/props/cliff-pine-crown.png',
+    x: 1717,
+    y: 1528,
+    z: 1655,
+  });
+  layers.push({
+    file: gardenFence.file,
+    x: gardenFence.x,
+    y: gardenFence.y,
+    z: gardenFence.y + gardenFence.height,
+  });
   return layers.sort((a, b) => a.z - b.z || a.file.localeCompare(b.file));
 })();
 
@@ -532,8 +756,18 @@ export function v4SegmentBlocked(a: P, b: P) {
       );
     return Math.hypot(p[0] + dx * t - c[0], p[1] + dy * t - c[1]) <= r;
   };
+  const swept = convexHull(
+    [a, b].flatMap(([x, y]) =>
+      V4_FOOT_CORNERS.map(([dx, dy]): P => [x + dx, y + dy]),
+    ),
+  );
   return (
-    v4Circles.some((c) => hit(a, b, c.center, c.radius)) ||
-    hit(toUV(a), toUV(b), furnace.center as P, furnace.r)
+    v4Circles.some(
+      (c) =>
+        contains(c.center, swept) ||
+        swept.some((p, i) =>
+          hit(p, swept[(i + 1) % swept.length], c.center, c.radius),
+        ),
+    ) || hit(toUV(a), toUV(b), furnace.center as P, furnace.r)
   );
 }

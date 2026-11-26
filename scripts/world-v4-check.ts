@@ -11,16 +11,20 @@ const reachable = (p: [number, number]) => w.findPath(origin, p).length >= 2;
 check('world size', w.worldMap.width === 4997 && w.worldMap.height === 2320);
 let sampled = 0;
 const bad: unknown[] = [];
-for (let i = 0; i <= 10; i++)
+for (let i = 0; i <= 4; i++)
   for (let j = 0; j <= 45; j++) {
-    const p = uv(29.762 + i / 10, 7.761 + ((12.2 - 7.761) * j) / 45);
+    const p = uv(30.1 + i * 0.08, 7.761 + ((12.2 - 7.761) * j) / 45);
     sampled++;
     if (!w.walkable(p) || !w.lineClear(p, uv(30.262, 7.761))) bad.push(p);
   }
-check('gate passage grid walkable and connected', bad.length === 0, {
+check('gate safe centre grid walkable and connected', bad.length === 0, {
   sampled,
   bad,
 });
+check(
+  'gate side clearance excludes parapet feet',
+  [29.762, 30.762].every((u) => !w.walkable(uv(u, 8.5))),
+);
 for (const [name, p] of [
   ['east landing', uv(47.8, -4.3)],
   ['south landing', uv(30.262, 12.8)],
@@ -149,7 +153,7 @@ check(
   ].every(reachable),
 );
 check(
-  'spots_v2 preserve coordinates and island; no required spot relocation',
+  'current presentation spots share coordinates and island without silent relocation',
   [...spots.satelliteSpots, ...spots.stages].every((s) => {
     const actual = w.worldMap.spots.find((p) => p.id === s.id);
     return (

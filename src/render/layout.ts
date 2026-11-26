@@ -37,16 +37,58 @@ export function behaviorPose(behavior: string, moving = false, elapsed = 0) {
     )[behavior] ?? 'walk-pass'
   );
 }
-// Root-element ring is the meditation/work cushion; walking, standing and
+// Legacy root-element ring is the meditation/work cushion; walking, standing and
 // talking frames show only a contact shadow. Shadow matches the building
 // ellipse shadows (0x3b2a1a, flatness 0.18, centre ~3px down) and leans
 // right-down like the baked/bridge shadows (+x,+y). Sizes scale with height.
+type ContactShadow = {
+  width: number;
+  x: number;
+  y: number;
+  flatness: number;
+  color: number;
+  opacity?: number;
+};
+type GroundMarks = {
+  ring: boolean;
+  shadow?: ContactShadow;
+  ringStyle?: {
+    outline: boolean;
+    alpha: number;
+    radiusX: number;
+    radiusY: number;
+    lineWidth: number;
+  };
+};
 export function discipleGroundMarks(
   pose: string,
   height: number,
   compact: boolean,
-) {
+  v4 = false,
+): GroundMarks {
   if (compact) return { ring: true, shadow: undefined };
+  if (v4)
+    return {
+      ring: true,
+      // A contact shadow is centred on the foot anchor, not displaced like a
+      // cast shadow. The 46px actor uses a 12 × 5.71px grey-blue ellipse.
+      shadow: {
+        width: 12,
+        x: 0,
+        y: 0,
+        flatness: 1 / 2.1,
+        color: 0x384547,
+        opacity: 0.38,
+      },
+      // Keep root identity legible without a filled disc under the feet.
+      ringStyle: {
+        outline: true,
+        alpha: 0.18,
+        radiusX: 10,
+        radiusY: 10 / 2.1,
+        lineWidth: 0.75,
+      },
+    };
   return {
     ring: pose === 'meditate' || pose === 'work',
     shadow: {

@@ -50,13 +50,17 @@ describe('world v4 presentation', () => {
         .every((l) => l.z > -1000 && l.z < 2320),
     ).toBe(true);
   });
-  it('walkable gate corridor including both edges; piers and drums blocked', () => {
-    for (let u = 0; u <= 10; u++)
+  it('keeps the gate centre open while feet clear both parapet edges', () => {
+    for (let u = 0; u <= 2; u++)
       for (let j = 0; j <= 45; j++)
         expect(
-          v4Walkable(uv(29.762 + u / 10, 7.761 + (j * (12.2 - 7.761)) / 45)),
+          v4Walkable(uv(30.18 + u * 0.08, 7.761 + (j * (12.2 - 7.761)) / 45)),
         ).toBe(true);
     for (const p of [
+      [30.1, 8.5], // Center-only clearance is insufficient for a 16 by 8 foot body.
+      [30.42, 8.5],
+      [29.762, 8.5],
+      [30.762, 8.5],
       [29, 8.5],
       [31, 8.5],
       [29.427, 9.44],

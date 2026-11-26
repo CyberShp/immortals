@@ -1,3 +1,6 @@
+import gardenFence from './v4-garden-fence.json';
+import railDepth from './v4-rail-depth.json';
+import { v4ActionEntries, v4ActionFrame } from './v4-actions';
 import {
   SpotPlanner,
   bridgeTransfer,
@@ -14,20 +17,21 @@ import { outdoorHall, outdoorSeats } from './v4-outdoor';
 import encodedV4 from './world-v4-encoded.json';
 import {
   v4ForegroundBounds,
+  v4Walkable,
   v4Active,
   v4Assets,
   v4Layers,
-  V4,
   uv,
   v4Route,
   v4Fade,
   v4FadeContains,
-  v4Spawn,
   v4AdaptationReports,
   v4Island,
+  v4BodyPolygons,
+  v4BridgeClearance,
 } from './world-v4';
 import { horizontalFacing, spriteFlip } from './disciple-facing';
-import { advanceGait, strideLength } from './disciple-gait';
+import { advanceGait, strideLength, V4_WALK_STRIDE } from './disciple-gait';
 import { buildingSortY, pedestalGeometry } from './pedestal';
 import platform from '../../scripts/platform-geometry.json';
 import { groundedLayer, insideGroundedBody } from './grounded-layers';
@@ -55,6 +59,7 @@ import {
   Container,
   Graphics,
   Matrix,
+  Rectangle,
   Sprite,
   Text,
   Texture,
@@ -71,7 +76,11 @@ import {
   roofFadeBuildings,
   type RoofTween,
 } from './roof-fade';
-import { DISCIPLE_HEIGHT } from './world-scale';
+import {
+  DISCIPLE_HEIGHT,
+  V4_DISCIPLE_HEIGHT,
+  discipleRenderHeight,
+} from './world-scale';
 import {
   coolMotionMs,
   gatherSpeedFactor,
@@ -168,6 +177,7 @@ import {
   WALK_SPEED,
   routeSpeed,
   findPath,
+  lineClear,
   pathLength,
   alongPath,
   discipleDestinations,
@@ -184,17 +194,26 @@ function plotFoot(id: string): Point {
 const sortY = (id: string, baseY: number) =>
   coolWorld ? baseY : buildingSortY(id, baseY);
 // Layered translucent ellipses give a soft edge without a raster art generator.
-function groundShadow(width: number, y = 3, color = 0x3b2a1a) {
+function groundShadow(
+  width: number,
+  y = 3,
+  color = 0x3b2a1a,
+  flatness = 0.18,
+  opacity?: number,
+) {
   const g = new Graphics();
+  // Four nested layers retain a soft edge; their centre composites to opacity.
+  const contactLayerAlpha =
+    opacity === undefined ? undefined : 1 - (1 - opacity) ** 0.25;
   for (const [size, alpha] of [
     [1, 0.06],
     [0.88, 0.08],
     [0.72, 0.09],
     [0.54, 0.08],
   ])
-    g.ellipse(0, y, (width * size) / 2, (width * 0.18 * size) / 2).fill({
+    g.ellipse(0, y, (width * size) / 2, (width * flatness * size) / 2).fill({
       color,
-      alpha,
+      alpha: contactLayerAlpha ?? alpha,
     });
   return g;
 }
@@ -208,6 +227,9 @@ type Motion = {
   toY: number;
   start: number;
   facing: number;
+  facingBack?: boolean;
+  turnX?: number;
+  turnY?: number;
   row: number;
   path: Point[];
   duration: number;
@@ -223,6 +245,9 @@ type Motion = {
   lastPaint?: number;
   pendingDistance?: number;
   cycles?: number;
+  actionKey?: string;
+  actionStarted?: number;
+  cueUntil?: number;
   /** roofFade：同一建筑内的室内站位序号（仅表现层）。 */
   indoorIndex?: number;
   /** roofFade 调试：把该弟子当作进入此建筑。 */
@@ -584,9 +609,10 @@ export async function createMap(
   const requestedHeight = Number(
     new URLSearchParams(location.search).get('discipleHeight'),
   );
-  const height = requestedHeight
-    ? Math.min(96, Math.max(16, requestedHeight))
-    : 96 * DISCIPLE_SCALE * (v4Active ? V4.actorScale : 1);
+  const height = discipleRenderHeight(v4Active, requestedHeight);
+  const bodyHeight = v4Active ? V4_DISCIPLE_HEIGHT : height;
+  const gaitStride = v4Active ? V4_WALK_STRIDE : strideLength(height);
+  let groundingStats: Record<string, unknown>[] = [];
   const textures = new Map<string, Texture>();
   const entries = new Map(manifest.files.map((f) => [f.file, f]));
   let warned = false;
@@ -638,14 +664,17 @@ export async function createMap(
   // ?cool=1：弟子 D1/D2 帧（batch2：192×192，脚底锚点 96,186；槽表见 cool-frames.json）；
   // 遮挡掩码按新帧轮廓重算（08 增补 R3），旧帧仍加载供名牌宽度与回退。
   const coolDiscipleEntries = cool
-    ? coolAllFrameFiles().map((file) => ({
-        file,
-        size: [...COOL_FRAME_SIZE],
-        anchor: { x: COOL_FRAME_ANCHOR[0], y: COOL_FRAME_ANCHOR[1] },
-      }))
+    ? coolAllFrameFiles()
+        .filter((file) => !v4Active || !/^cool\/frames\/[mf]-/.test(file))
+        .map((file) => ({
+          file,
+          size: [...COOL_FRAME_SIZE],
+          anchor: { x: COOL_FRAME_ANCHOR[0], y: COOL_FRAME_ANCHOR[1] },
+        }))
     : [];
   // 08 增补 R2/R5：P7 椅、P8 蒲团、P9 讲道位道具（锚点见 cool-frames.json props）。
   if (cool) coolDiscipleEntries.push(...coolPropEntries());
+  if (v4Active) coolDiscipleEntries.push(...v4ActionEntries);
   // ?cool=1：B5–B9 建筑立绘（cool-buildings.json，左上角锚点）。
   if (cool && !v4Active)
     coolDiscipleEntries.push(
@@ -833,6 +862,7 @@ export async function createMap(
       !file.includes('-map@') &&
       !file.includes('-96@') &&
       !file.startsWith('cool/frames/') &&
+      !file.startsWith('disciple-v4/') &&
       file !== gateArt.file
     )
       continue;
@@ -934,6 +964,13 @@ export async function createMap(
     );
   const visibilityCache = new Map<string, ReturnType<typeof visibilityOrder>>();
   const motions = new Map<string, Motion>();
+  const checkedV4Paths = new WeakSet<Point[]>();
+  const collisionStops: {
+    id: string;
+    from: Point;
+    target: Point;
+    reason: string;
+  }[] = [];
   const expeditionAway = new Set<string>();
   let frame = 0;
   let frameWindow: Window | null = null;
@@ -1015,6 +1052,7 @@ export async function createMap(
     g.addChild(note);
     return g;
   }
+  const railTextures = new Map<string, Texture[]>();
   function art(file: string, scale: number) {
     const texture = textures.get(file),
       entry = entries.get(file);
@@ -1159,9 +1197,10 @@ export async function createMap(
       text: Text;
     }[] = [];
 
+    groundingStats = [];
     const stats = {
       mode: compact ? ('compact' as const) : ('full' as const),
-      discipleScreenHeight: compact ? 0 : height * cam.zoom,
+      discipleScreenHeight: compact ? 0 : bodyHeight * cam.zoom,
       markers: 0,
       markerCssDiameter: compact ? marker.diameter * marker.scale : 0,
       buildingLabels: 0,
@@ -1210,10 +1249,41 @@ export async function createMap(
           stats.fallbacks++;
           continue;
         }
-        sprite.position.set(l.x, l.y);
-        sprite.zIndex = l.z;
-        sprite.label = l.file;
-        scene.addChild(sprite);
+        const depth = [...railDepth, gardenFence].find(
+          (r) => r.file === l.file,
+        );
+        if (depth) {
+          const bbox = v4ForegroundBounds.get(l.file) ?? [
+            0,
+            0,
+            sprite.texture.width,
+            sprite.texture.height,
+          ];
+          let slices = railTextures.get(l.file);
+          if (!slices) {
+            slices = depth.strips.map(
+              (s) =>
+                new Texture({
+                  source: sprite.texture.source,
+                  frame: new Rectangle(s.x, 0, s.width, sprite.texture.height),
+                }),
+            );
+            railTextures.set(l.file, slices);
+          }
+          sprite.destroy();
+          depth.strips.forEach((s, i) => {
+            const part = new Sprite(slices![i]);
+            part.position.set(l.x + bbox[0] + s.x, l.y + bbox[1]);
+            part.zIndex = s.baseline;
+            part.label = `${l.file}:strip:${s.x}`;
+            scene.addChild(part);
+          });
+        } else {
+          sprite.position.set(l.x, l.y);
+          sprite.zIndex = l.z;
+          sprite.label = l.file;
+          scene.addChild(sprite);
+        }
       }
     // Round platforms are baked below bridges in world.webp.
     // ?cool=1：B5–B9 立绘（地面层 z=-900；其余按最低足迹角 y 与弟子排序）。门楼不属 sim 建筑，常显。
@@ -1552,6 +1622,11 @@ export async function createMap(
         ...(v4Active
           ? {
               __worldV4: {
+                walkable: v4Walkable,
+                collisionStops: () => [...collisionStops],
+                groundingStats: () => groundingStats,
+                bodyPolygons: v4BodyPolygons,
+                bridgeClearance: v4BridgeClearance,
                 assignments: () =>
                   [...spotPlanner.assignments].map(([id, a]) => ({ id, ...a })),
                 // Presentation-only fixture: exercises draw transitions without writing app/sim/save state.
@@ -1818,6 +1893,38 @@ export async function createMap(
     for (const d of world.disciples) {
       const m = motions.get(d.id);
       if (!m) continue;
+      if (
+        v4Active &&
+        !m.expedition &&
+        !m.transfer &&
+        !checkedV4Paths.has(m.path)
+      ) {
+        // Navigation proposes a route; movement independently refuses unsafe segments.
+        // Geometry and path arrays are immutable between assignments, so validate once.
+        if (
+          !m.path.length ||
+          m.path.some(
+            (p, i) => !walkable(p) || (i > 0 && !lineClear(m.path[i - 1], p)),
+          )
+        ) {
+          const from: Point = [m.x, m.y],
+            target: Point = [m.toX, m.toY];
+          const safe = nearestWalkable(from);
+          collisionStops.push({
+            id: d.id,
+            from,
+            target,
+            reason: 'body-blocked route refused',
+          });
+          if (collisionStops.length > 100) collisionStops.shift();
+          m.path = [safe];
+          m.duration = 0;
+          m.start = now;
+          [m.x, m.y] = safe;
+          [m.toX, m.toY] = safe;
+        }
+        checkedV4Paths.add(m.path);
+      }
       if (m.returnWaiting) {
         const occupied = [...motions.values()].some(
           (other) =>
@@ -1833,6 +1940,12 @@ export async function createMap(
         m.returnWaiting = occupied;
         active ||= occupied;
       }
+      if (m.cueUntil)
+        m.start += Math.max(
+          0,
+          Math.min(now, m.cueUntil) - (m.lastPaint ?? now),
+        );
+      const cued = now < (m.cueUntil ?? 0);
       const elapsed = Math.max(0, now - m.start);
       const moving = elapsed < m.duration;
       active ||= moving;
@@ -1856,20 +1969,39 @@ export async function createMap(
         m.transfer && elapsed >= m.transfer.arrive + 800
           ? m.transfer.target
           : (indoor?.point ?? pathFoot);
-      const stepping = moving || !!indoor?.moving;
+      const stepping = !cued && (moving || !!indoor?.moving);
       active ||= stepping;
       if (indoor) roofOccupied.add(indoor.id);
       const dt = Math.max(0, (now - (m.lastPaint ?? now)) / 1000);
       const directionDt = Math.max(0, (now - (m.directionAt ?? now)) / 1000);
-      const vx = directionDt > 0 ? (positionOnPath[0] - m.x) / directionDt : 0,
-        vy = directionDt > 0 ? (positionOnPath[1] - m.y) / directionDt : 0;
+      const vx = directionDt > 0 ? (positionOnPath[0] - m.x) / directionDt : 0;
+      const vy = directionDt > 0 ? (positionOnPath[1] - m.y) / directionDt : 0;
       m.directionAt = now;
-      m.facing = horizontalFacing(vx, m.facing);
+      if (v4Active) {
+        // Commit a turn only after 6 world pixels on that axis; preserve facing at rest.
+        m.turnX ??= m.x;
+        m.turnY ??= m.y;
+        if (Math.abs(positionOnPath[0] - m.turnX) >= 6) {
+          m.facing = positionOnPath[0] > m.turnX ? 1 : -1;
+          m.turnX = positionOnPath[0];
+        }
+        if (Math.abs(positionOnPath[1] - m.turnY) >= 6) {
+          m.facingBack = positionOnPath[1] < m.turnY;
+          m.turnY = positionOnPath[1];
+        }
+      } else m.facing = horizontalFacing(vx, m.facing);
       // Accumulate observed foot displacement, not commanded route speed/time.
       const travelled =
         Math.hypot(positionOnPath[0] - m.x, positionOnPath[1] - m.y) +
         (m.pendingDistance ?? 0);
-      const gait = advanceGait(m.cycles ?? 0, travelled, dt, stepping, height);
+      const gait = advanceGait(
+        m.cycles ?? 0,
+        travelled,
+        dt,
+        stepping,
+        height,
+        gaitStride,
+      );
       m.cycles = gait.cycles;
       m.pendingDistance = 0;
       m.lastPaint = now;
@@ -1961,7 +2093,7 @@ export async function createMap(
         phase: gait.phase,
         cycles: gait.cycles,
         pose,
-        stride: strideLength(height),
+        stride: gaitStride,
         locomotion: gait.moving ? 'walk' : 'idle',
       });
       if (alpha === 0) continue;
@@ -1996,7 +2128,7 @@ export async function createMap(
         bounds.width / 2 + (m.x - cam.x) * cam.zoom,
         bounds.height / 2 + (m.y - cam.y) * cam.zoom,
       );
-      const hitHeight = compact ? 14 : height * cam.zoom;
+      const hitHeight = compact ? 14 : bodyHeight * cam.zoom;
       hit.hitArea = {
         contains: (x: number, y: number) =>
           Math.abs(x) <= Math.max(22, (height * cam.zoom) / 2) &&
@@ -2028,21 +2160,81 @@ export async function createMap(
             ? -1
             : 1
           : m.facing;
-      const coolFile = coolAct
-        ? coolFrame(
-            d.gender === '女' ? 'f' : 'm',
-            coolAct,
+      const assigned = spotPlanner.assignments.get(d.id);
+      let actionBehavior =
+        assigned?.waitingSince !== undefined || assigned?.fallback
+          ? ''
+          : (assigned?.key.split(':')[0] ?? d.state.behavior);
+      if (cued) {
+        actionBehavior = '';
+        const cue = label('!', 18, true);
+        cue.position.set(0, -58);
+        group.addChild(cue);
+      }
+      let talkPhase = 0;
+      if (v4Active && !stepping && actionBehavior === '社交') {
+        const partner = [...motions].find(
+          ([id, other]) =>
+            id !== d.id &&
+            spotPlanner.assignments.get(id)?.key.startsWith('社交:') &&
+            now - other.start >= other.duration &&
+            Math.hypot(other.x - m.x, other.y - m.y) <= 140,
+        );
+        if (partner) {
+          m.facing = partner[1].x < m.x ? -1 : 1;
+          m.facingBack = partner[1].y < m.y - 4;
+          talkPhase = now + (d.id < partner[0] ? 0 : 2000 / 3);
+        } else actionBehavior = '';
+      }
+      const actionKey = `${stepping}:${actionBehavior}:${assigned?.spot?.id ?? ''}`;
+      if (m.actionKey !== actionKey) {
+        m.actionKey = actionKey;
+        m.actionStarted = now;
+      }
+      const arrivalAction = v4Active
+        ? v4ActionFrame(
+            d.gender,
+            stepping,
+            actionBehavior,
+            spotPlanner.assignments.get(d.id)?.spot?.id ?? '',
+            assigned?.key.slice(assigned.key.indexOf(':') + 1) ??
+              d.state.location,
             gait.cycles,
-            now,
-            seedOf(d.id),
+            talkPhase || Math.max(0, now - (m.actionStarted ?? now)),
+            m.facingBack ?? false,
           )
         : undefined;
-      if (coolAct)
+      if (arrivalAction) {
+        active = true;
+        if (!stepping && arrivalAction.action === 'fan') {
+          m.facing = 1;
+          const fire = new Graphics().ellipse(35, -10, 3, 2).fill({
+            color: 0xe05a3a,
+            alpha: 0.6 + 0.15 * Math.sin(Math.floor(now / 166)),
+          });
+          group.addChild(fire);
+        }
+      }
+      const coolFile =
+        arrivalAction?.file ??
+        (coolAct
+          ? coolFrame(
+              d.gender === '女' ? 'f' : 'm',
+              coolAct,
+              gait.cycles,
+              now,
+              seedOf(d.id),
+            )
+          : undefined);
+      if (arrivalAction)
+        stats.coolActions[arrivalAction.action] =
+          (stats.coolActions[arrivalAction.action] ?? 0) + 1;
+      else if (coolAct)
         stats.coolActions[coolAct] = (stats.coolActions[coolAct] ?? 0) + 1;
       const sprite = compact
         ? undefined
         : coolFile
-          ? art(coolFile, coolDiscipleScale(height))
+          ? art(coolFile, v4Active ? 1 : coolDiscipleScale(height))
           : art(file, height / 96);
       if (coolFile) {
         stats.disciples.at(-1)!.frame = coolFile;
@@ -2053,12 +2245,18 @@ export async function createMap(
       }
       if (coolFile)
         stats.coolFrames[coolFile] = (stats.coolFrames[coolFile] ?? 0) + 1;
-      const groundMarks = discipleGroundMarks(pose, height, compact);
+      const groundMarks = discipleGroundMarks(pose, height, compact, v4Active);
       if (groundMarks.shadow) {
         const shadow = groundShadow(
           groundMarks.shadow.width,
           0,
-          cool ? COOL_CONTACT_SHADOW : groundMarks.shadow.color,
+          v4Active
+            ? groundMarks.shadow.color
+            : cool
+              ? COOL_CONTACT_SHADOW
+              : groundMarks.shadow.color,
+          groundMarks.shadow.flatness,
+          groundMarks.shadow.opacity,
         );
         shadow.position.set(groundMarks.shadow.x, groundMarks.shadow.y);
         shadow.label = 'contact-shadow';
@@ -2067,28 +2265,33 @@ export async function createMap(
       // Missing art keeps the ring: dot + ring is then the only identity mark.
       const ring = new Graphics();
       ring.label = 'root-ring';
-      ring.alpha = compact ? 1 : 0.6;
+      const ringStyle = sprite ? groundMarks.ringStyle : undefined;
+      const ringRx = compact
+        ? marker.diameter / 2 / cam.zoom
+        : (ringStyle?.radiusX ?? 11);
+      const ringRy = compact
+        ? marker.diameter / 2 / cam.zoom
+        : (ringStyle?.radiusY ?? 3.5);
+      ring.alpha = compact ? 1 : (ringStyle?.alpha ?? 0.6);
       colors.forEach((color, i) => {
         const start = (i * Math.PI * 2) / colors.length,
           end = ((i + 1) * Math.PI * 2) / colors.length;
-        const points = [0, 0];
+        const points = ringStyle?.outline ? [] : [0, 0];
         for (let j = 0; j <= 24; j++) {
           const angle = start + ((end - start) * j) / 24;
-          points.push(
-            Math.cos(angle) * (compact ? marker.diameter / 2 / cam.zoom : 11),
-            Math.sin(angle) * (compact ? marker.diameter / 2 / cam.zoom : 3.5),
-          );
+          points.push(Math.cos(angle) * ringRx, Math.sin(angle) * ringRy);
         }
-        ring.poly(points).fill(color);
+        if (ringStyle?.outline) {
+          ring.moveTo(points[0], points[1]);
+          for (let j = 2; j < points.length; j += 2)
+            ring.lineTo(points[j], points[j + 1]);
+          ring.stroke({ width: ringStyle.lineWidth, color });
+        } else ring.poly(points).fill(color);
       });
-      ring
-        .ellipse(
-          0,
-          0,
-          compact ? marker.diameter / 2 / cam.zoom : 11,
-          compact ? marker.diameter / 2 / cam.zoom : 3.5,
-        )
-        .stroke({ width: 1, color: 0x263f34 });
+      if (!ringStyle?.outline)
+        ring
+          .ellipse(0, 0, ringRx, ringRy)
+          .stroke({ width: 1, color: 0x263f34 });
       // 坐在蒲团上不画灵根彩环。
       // ?cool=1：灵根环常显。
       if (cool || (groundMarks.ring && !indoor?.seat) || !sprite) {
@@ -2098,7 +2301,11 @@ export async function createMap(
       const mask = masks.get(coolFile ?? file);
       // 室内弟子按脚底 y 排在外观之下，不做“露头抬层”。
       if (mask && !compact && !indoor && !hallStatus?.inside) {
-        const facing = coolAct ? coolActionFlip(coolAct, coolFacing) : flip;
+        const facing = v4Active
+          ? m.facing
+          : coolAct
+            ? coolActionFlip(coolAct, coolFacing)
+            : flip;
         const key = JSON.stringify([
           coolFile ?? file,
           m.x,
@@ -2165,7 +2372,12 @@ export async function createMap(
       stats.disciples.at(-1)!.z = group.zIndex;
       if (compact) stats.markers++;
       if (sprite) {
-        sprite.scale.x *= coolAct ? coolActionFlip(coolAct, coolFacing) : flip;
+        sprite.scale.x *= v4Active
+          ? m.facing
+          : coolAct
+            ? coolActionFlip(coolAct, coolFacing)
+            : flip;
+        if (arrivalAction) group.alpha *= arrivalAction.alpha;
         // 坐蒲团帧（帧内含蒲团）：蒲团中心对齐脚点。
         if (coolAct === 'sitCushion') sprite.y += coolCushionFootOffset(height);
         // 仍为占位的动作槽：仅 ?debug=1 角标「占位」（槽表 placeholder 字段）。
@@ -2184,6 +2396,49 @@ export async function createMap(
         group.addChild(new Graphics().circle(0, -8, 9).fill(0x4f8a8b));
         stats.fallbacks++;
       }
+      if (v4Active && params.get('debug') === '1') {
+        const bounds = sprite?.getLocalBounds();
+        groundingStats.push({
+          id: d.id,
+          frame: coolFile ?? file,
+          worldFoot: [m.x, m.y],
+          spriteFoot: sprite ? [m.x + sprite.x, m.y + sprite.y] : null,
+          spriteAnchor: sprite ? [sprite.anchor.x, sprite.anchor.y] : null,
+          spriteScale: sprite ? [sprite.scale.x, sprite.scale.y] : null,
+          spriteLocalCanvasBounds: bounds
+            ? {
+                x: bounds.x,
+                y: bounds.y,
+                width: bounds.width,
+                height: bounds.height,
+              }
+            : null,
+          targetStandingHeight: V4_DISCIPLE_HEIGHT,
+          renderHeight: height,
+          groupAlpha: alpha,
+          spriteVisible: !!sprite && alpha > 0 && group.visible,
+          shadow: groundMarks.shadow
+            ? {
+                center: [
+                  m.x + groundMarks.shadow.x,
+                  m.y + groundMarks.shadow.y,
+                ],
+                radii: [
+                  groundMarks.shadow.width / 2,
+                  (groundMarks.shadow.width * groundMarks.shadow.flatness) / 2,
+                ],
+                configuredCenterOpacity: groundMarks.shadow.opacity,
+              }
+            : null,
+          ring: {
+            center: [m.x, m.y],
+            radii: [ringRx, ringRy],
+            localAlpha: ring.alpha,
+            outline: !!ringStyle?.outline,
+            visible: !!ring.parent,
+          },
+        });
+      }
       group.alpha = alpha;
       // v4g 厅视图：殿内弟子都在一层正殿；看左右厅时不画（sim 不变，只是不显示）。
       if (
@@ -2195,8 +2450,13 @@ export async function createMap(
         group.visible = false;
       if (d.state.injuredUntil > world.tick) {
         const injuryRing = new Graphics();
-        const rx = compact ? marker.diameter / 2 / cam.zoom + 3 / cam.zoom : 30;
-        const ry = compact ? rx : 11;
+        const rx = compact
+          ? marker.diameter / 2 / cam.zoom + 3 / cam.zoom
+          : v4Active
+            ? ringRx + 2
+            : 30;
+        const ry = compact ? rx : v4Active ? ringRy + 1 : 11;
+        if (v4Active && !compact) injuryRing.alpha = 0.3;
         for (let dash = 0; dash < 12; dash++) {
           const angle = (dash * Math.PI * 2) / 12;
           injuryRing.moveTo(Math.cos(angle) * rx, Math.sin(angle) * ry);
@@ -2215,7 +2475,7 @@ export async function createMap(
         id: d.id,
         x: m.x,
         y: m.y,
-        height: compact ? 14 / cam.zoom : height,
+        height: compact ? 14 / cam.zoom : bodyHeight,
         bodyWidth: (entries.get(file)!.size[0] * height) / 96,
         name: shortName(d.name),
       });
@@ -2799,6 +3059,7 @@ export async function createMap(
           world,
           visibleDisciples,
           new Map([...motions].map(([id, m]) => [id, [m.x, m.y] as Point])),
+          now,
         )
       : discipleDestinations(visibleDisciples, w.tick);
     if (v4Active) {
@@ -2868,22 +3129,6 @@ export async function createMap(
         if (m) m.expedition = undefined;
       }
       if (m?.transfer && now - m.start < m.transfer.arrive + 1600) continue;
-      if (!m && v4Active) {
-        m = {
-          x: v4Spawn[0],
-          y: v4Spawn[1],
-          fromX: v4Spawn[0],
-          fromY: v4Spawn[1],
-          toX: v4Spawn[0],
-          toY: v4Spawn[1],
-          start: now,
-          facing: 1,
-          row,
-          path: [v4Spawn],
-          duration: 0,
-        };
-        motions.set(d.id, m);
-      }
       if (!m)
         motions.set(d.id, {
           x,
@@ -2977,7 +3222,25 @@ export async function createMap(
   return {
     draw,
     follow: (id: string) => camera.follow(id),
+    cueEvent: (ids: string[], duration = 2200) => {
+      for (const id of ids) {
+        const m = motions.get(id);
+        if (m) m.cueUntil = performance.now() + duration;
+      }
+    },
     select,
+    activity: (id: string) => {
+      const a = spotPlanner.assignments.get(id),
+        m = motions.get(id);
+      if (!v4Active || !a || !m) return undefined;
+      const split = a.key.indexOf(':');
+      return {
+        behavior: a.key.slice(0, split),
+        location: a.key.slice(split + 1),
+        moving: performance.now() - m.start < m.duration,
+        waiting: a.waitingSince !== undefined || !!a.fallback,
+      };
+    },
     reset: () => {
       motions.clear();
       if (v4Active) {

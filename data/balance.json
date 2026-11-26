@@ -186,5 +186,689 @@
   },
   "costs": {
     "c3BlessStone": 10
+  },
+  "cultivation": {
+    "unlockRound": 4,
+    "durationSteps": 30,
+    "foundationReservePills": 3,
+    "historyLimit": 8,
+    "mishapChance": 0.2,
+    "mishapMood": 8,
+    "mishapXpLoss": 5,
+    "idleTechnique": "闲云吐纳法",
+    "policies": {
+      "精修": {
+        "pill": 1,
+        "bonusXp": 15,
+        "breakthroughBonus": 0.05
+      },
+      "温养": {
+        "pill": 2,
+        "bonusXp": 0,
+        "lifespanSeasons": 1,
+        "breakthroughBonus": 0
+      }
+    },
+    "techniques": {
+      "金石开脉篇": {
+        "studyBonusMultiplier": 1,
+        "careBonusMultiplier": 0.5,
+        "breakthroughBonus": 0.05,
+        "mishapMultiplier": 1,
+        "mood": 0,
+        "drive": 0
+      },
+      "青木养元诀": {
+        "studyBonusMultiplier": 0,
+        "careBonusMultiplier": 0,
+        "breakthroughBonus": 0,
+        "mishapMultiplier": 1,
+        "mood": 8,
+        "drive": 6
+      },
+      "闲云吐纳法": {
+        "studyBonusMultiplier": 0,
+        "careBonusMultiplier": 0,
+        "breakthroughBonus": 0,
+        "mishapMultiplier": 0.3,
+        "mood": 0,
+        "drive": 0
+      }
+    },
+    "guest": {
+      "unlockRound": 4,
+      "staySteps": 30,
+      "farewellReputation": 2,
+      "farewellMood": 5,
+      "farewellDrive": 4,
+      "farewellTutorEnergy": 3,
+      "adviseEchoEnergy": 2,
+      "adviseEchoDrive": 3,
+      "declineEchoEnergy": 2,
+      "declineEchoMood": 3
+    },
+    "midEcho": {
+      "kettleCapEnergy": 2,
+      "kettleCapMood": 3,
+      "kettleLeaveDrive": 2,
+      "kettleLeaveEnergy": 3,
+      "routeCareEnergy": 3,
+      "routeCareDrive": 3,
+      "routeShortcutEnergy": 3,
+      "routeShortcutDrive": 2,
+      "inkCopyEnergy": 3,
+      "inkCopyDrive": 3,
+      "inkRestEnergy": 3,
+      "inkRestMood": 2,
+      "paceSlowEnergy": 2,
+      "paceSlowMood": 3,
+      "paceFastEnergy": 3,
+      "paceFastDrive": 3,
+      "gardenShelfEnergy": 3,
+      "gardenShelfMood": 3,
+      "gardenAirEnergy": 2,
+      "gardenAirMood": 2,
+      "meditAlignEnergy": 3,
+      "meditAlignDrive": 3,
+      "meditLeaveDrive": 2,
+      "meditLeaveMood": 3,
+      "artQmKeepEnergy": 3,
+      "artQmKeepMood": 2,
+      "artQmListenEnergy": 3,
+      "artQmListenMood": 3,
+      "artXyOwnMood": 3,
+      "artXyOwnDrive": 2,
+      "artXyGoalDrive": 3,
+      "artXyGoalMood": 2,
+      "artGsRestEnergy": 3,
+      "artGsRestDrive": 2,
+      "artGsRetryEnergy": 3,
+      "artGsRetryDrive": 3,
+      "noteKeepEnergy": 3,
+      "noteKeepDrive": 3,
+      "noteThanksMood": 3,
+      "noteThanksDrive": 2
+    }
+  },
+  "discipleStories": {
+    "unlockTick": 90,
+    "spacingSteps": 6,
+    "chainSteps": 12,
+    "firstTicks": {
+      "HRB": 97,
+      "RHY": 121
+    },
+    "effects": {
+      "EV_HRB_01:0": {
+        "A": {
+          "energy": -4
+        },
+        "B": {
+          "drive": -3
+        }
+      },
+      "EV_HRB_01:1": {
+        "A": {
+          "mood": -4
+        },
+        "B": {
+          "energy": 4
+        }
+      },
+      "EV_HRB_02:0": {
+        "A": {
+          "energy": -3
+        },
+        "B": {
+          "energy": -3
+        }
+      },
+      "EV_HRB_02:1": {
+        "A": {
+          "mood": 2
+        },
+        "B": {
+          "energy": -8
+        }
+      },
+      "EV_HRB_03:0": {
+        "A": {
+          "mood": 3
+        },
+        "B": {
+          "mood": 3
+        }
+      },
+      "EV_HRB_03:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_HRB_03:alone:0": {
+        "A": {
+          "mood": -2
+        },
+        "B": {
+          "drive": 3
+        }
+      },
+      "EV_HRB_03:alone:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_RHY_01:0": {
+        "A": {
+          "drive": -4
+        },
+        "B": {
+          "mood": 3
+        }
+      },
+      "EV_RHY_01:1": {
+        "A": {
+          "drive": 3
+        },
+        "B": {
+          "energy": -6
+        }
+      },
+      "EV_RHY_02:0": {
+        "A": {
+          "energy": -3
+        },
+        "B": {
+          "energy": -3
+        }
+      },
+      "EV_RHY_02:1": {
+        "A": {
+          "mood": -3
+        },
+        "B": {
+          "mood": -3
+        }
+      },
+      "EV_RHY_03:0": {
+        "A": {
+          "drive": 3
+        },
+        "B": {
+          "drive": 3
+        }
+      },
+      "EV_RHY_03:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_RHY_03:apart:0": {
+        "A": {
+          "drive": 2
+        },
+        "B": {
+          "mood": -2
+        }
+      },
+      "EV_RHY_03:apart:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_ART_GS_01:0": {
+        "A": {
+          "energy": 6,
+          "drive": -3
+        },
+        "B": {}
+      },
+      "EV_ART_GS_01:1": {
+        "A": {
+          "energy": -10,
+          "drive": 6
+        },
+        "B": {}
+      },
+      "EV_ART_QM_01:0": {
+        "A": {
+          "energy": 6,
+          "mood": -3
+        },
+        "B": {}
+      },
+      "EV_ART_QM_01:1": {
+        "A": {
+          "energy": -8,
+          "mood": 6
+        },
+        "B": {}
+      },
+      "EV_ART_XY_01:0": {
+        "A": {
+          "mood": 6,
+          "drive": -4
+        },
+        "B": {}
+      },
+      "EV_ART_XY_01:1": {
+        "A": {
+          "drive": 6,
+          "mood": -4
+        },
+        "B": {}
+      },
+      "EV_INK_01:0": {
+        "A": {
+          "energy": -4
+        },
+        "B": {
+          "mood": 2
+        }
+      },
+      "EV_INK_01:1": {
+        "A": {
+          "mood": -3
+        },
+        "B": {
+          "energy": 4
+        }
+      },
+      "EV_INK_02:0": {
+        "A": {
+          "drive": -3
+        },
+        "B": {
+          "drive": 3
+        }
+      },
+      "EV_INK_02:1": {
+        "A": {
+          "mood": 3
+        },
+        "B": {
+          "mood": -2
+        }
+      },
+      "EV_INK_03:0": {
+        "A": {
+          "mood": 3
+        },
+        "B": {
+          "mood": 3
+        }
+      },
+      "EV_INK_03:1": {
+        "A": {
+          "energy": -4
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_INK_03:quiet:0": {
+        "A": {
+          "drive": 3
+        },
+        "B": {
+          "mood": -2
+        }
+      },
+      "EV_INK_03:quiet:1": {
+        "A": {
+          "energy": -4
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_THD_01:0": {
+        "A": {
+          "energy": -4
+        },
+        "B": {
+          "drive": -3
+        }
+      },
+      "EV_THD_01:1": {
+        "B": {
+          "energy": -6
+        },
+        "A": {
+          "mood": -3
+        }
+      },
+      "EV_THD_02:0": {
+        "A": {
+          "energy": -3
+        },
+        "B": {
+          "energy": -3
+        }
+      },
+      "EV_THD_02:1": {
+        "B": {
+          "energy": -8
+        },
+        "A": {
+          "mood": 2
+        }
+      },
+      "EV_THD_03:0": {
+        "A": {
+          "mood": 3
+        },
+        "B": {
+          "mood": 3
+        }
+      },
+      "EV_THD_03:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_THD_03:alone:0": {
+        "B": {
+          "drive": 3
+        },
+        "A": {
+          "mood": -2
+        }
+      },
+      "EV_THD_03:alone:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": 6
+        }
+      },
+      "EV_ECH_DM_01:0": {
+        "A": {
+          "energy": -2,
+          "mood": 3
+        }
+      },
+      "EV_ECH_DM_01:1": {
+        "A": {
+          "drive": -2,
+          "energy": 3
+        }
+      },
+      "EV_ECH_GD_01:0": {
+        "A": {
+          "energy": -3,
+          "mood": 3
+        }
+      },
+      "EV_ECH_GD_01:1": {
+        "A": {
+          "mood": -2,
+          "energy": 2
+        }
+      },
+      "EV_ECH_MD_01:0": {
+        "A": {
+          "energy": -3,
+          "drive": 3
+        }
+      },
+      "EV_ECH_MD_01:1": {
+        "A": {
+          "drive": -2,
+          "mood": 3
+        }
+      },
+      "EV_LST_01:0": {},
+      "EV_LST_01:tell:1": {
+        "A": {
+          "energy": -2,
+          "mood": 2
+        },
+        "B": {
+          "energy": -5
+        }
+      },
+      "EV_LST_01:quiet:1": {
+        "A": {
+          "energy": -5
+        },
+        "B": {
+          "energy": -2,
+          "mood": 2
+        }
+      },
+      "EV_LST_02:oral:0": {
+        "A": {
+          "energy": -2,
+          "drive": 4
+        },
+        "B": {
+          "energy": -3
+        }
+      },
+      "EV_LST_02:oral:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": -2
+        }
+      },
+      "EV_LST_02:written:0": {
+        "A": {
+          "energy": -3
+        },
+        "B": {
+          "energy": -2,
+          "drive": 4
+        }
+      },
+      "EV_LST_02:written:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": -2
+        }
+      },
+      "EV_REV_01:0": {},
+      "EV_REV_01:bounded:1": {
+        "A": {
+          "energy": -2
+        },
+        "B": {
+          "energy": -4,
+          "drive": 1
+        }
+      },
+      "EV_REV_01:extended:1": {
+        "A": {
+          "energy": -5,
+          "drive": 1
+        },
+        "B": {
+          "energy": -2
+        }
+      },
+      "EV_REV_02:question:0": {
+        "A": {
+          "energy": -3,
+          "mood": 4
+        },
+        "B": {
+          "drive": -2
+        }
+      },
+      "EV_REV_02:question:1": {
+        "A": {
+          "energy": -5
+        },
+        "B": {
+          "energy": -1,
+          "drive": 4
+        }
+      },
+      "EV_REV_02:outline:0": {
+        "A": {
+          "energy": -4
+        },
+        "B": {
+          "energy": -2,
+          "drive": 5
+        }
+      },
+      "EV_REV_02:outline:1": {
+        "A": {
+          "energy": -1,
+          "mood": 3
+        },
+        "B": {
+          "drive": -4
+        }
+      },
+      "EV_WTN_01:0": {},
+      "EV_WTN_01:listen:1": {
+        "A": {
+          "energy": -2,
+          "mood": 2
+        },
+        "B": {
+          "energy": -4
+        }
+      },
+      "EV_WTN_01:apart:1": {
+        "A": {
+          "energy": -5
+        },
+        "B": {
+          "energy": -2,
+          "mood": 2
+        }
+      },
+      "EV_WTN_02:wait:0": {
+        "A": {
+          "energy": -3,
+          "drive": 4
+        },
+        "B": {
+          "energy": -2
+        }
+      },
+      "EV_WTN_02:wait:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": -2
+        }
+      },
+      "EV_WTN_02:speak:0": {
+        "A": {
+          "energy": -2
+        },
+        "B": {
+          "energy": -3,
+          "drive": 4
+        }
+      },
+      "EV_WTN_02:speak:1": {
+        "A": {
+          "energy": -1,
+          "mood": 3
+        },
+        "B": {
+          "drive": -4
+        }
+      },
+      "EV_LOG_01:0": {},
+      "EV_LOG_01:share:1": {
+        "A": {
+          "energy": -3,
+          "mood": 2
+        },
+        "B": {
+          "energy": -3
+        }
+      },
+      "EV_LOG_01:alone:1": {
+        "A": {
+          "energy": -2
+        },
+        "B": {
+          "energy": -5,
+          "mood": 2
+        }
+      },
+      "EV_LOG_02:split:0": {
+        "A": {
+          "energy": -3,
+          "drive": 4
+        },
+        "B": {
+          "energy": -2
+        }
+      },
+      "EV_LOG_02:split:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": -2
+        }
+      },
+      "EV_LOG_02:solo:0": {
+        "A": {
+          "energy": -2
+        },
+        "B": {
+          "energy": -3,
+          "drive": 4
+        }
+      },
+      "EV_LOG_02:solo:1": {
+        "A": {
+          "drive": -2
+        },
+        "B": {
+          "mood": -2
+        }
+      }
+    },
+    "estate": {
+      "firstTicks": {
+        "INK": 103,
+        "THD": 115,
+        "EV_ECH_DM_01": 105,
+        "EV_ECH_GD_01": 112,
+        "EV_ECH_MD_01": 118
+      },
+      "buildingDelaySteps": 6,
+      "chainSteps": 12
+    },
+    "repercussions": {
+      "firstTicks": {
+        "LST": 145,
+        "REV": 151,
+        "WTN": 161,
+        "LOG": 167
+      },
+      "observeDelaySteps": 12,
+      "chainSteps": 12
+    }
   }
 }

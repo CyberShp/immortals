@@ -703,3 +703,149 @@ html.cool progress {
 .pip-mode .life-line {
   display: none;
 }
+
+#scene-feedback {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: #243f3d;
+  background: rgba(245, 244, 229, 0.92);
+  pointer-events: none;
+  z-index: 20;
+  font-size: 13px;
+}
+#scene-feedback:empty,
+.pip-mode #scene-feedback {
+  display: none;
+}
+@media (max-width: 600px) {
+  #scene-feedback {
+    display: none;
+  }
+}
+
+.work-output {
+  position: absolute;
+  z-index: 25;
+  pointer-events: none;
+  color: #e8f8d4;
+  text-shadow: 0 1px 2px #16382b;
+  font-size: 13px;
+  animation: work-rise 0.85s ease-out forwards;
+  transform: translateX(-50%);
+}
+@keyframes work-rise {
+  to {
+    opacity: 0;
+    margin-top: -22px;
+  }
+}
+.pip-mode .work-output {
+  display: none;
+}
+@media (max-width: 600px) {
+  .work-output {
+    display: none;
+  }
+}
+
+#scene-narration {
+  position: absolute;
+  bottom: 24px;
+  left: 15%;
+  max-width: 70%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  color: #203f39;
+  background: rgba(245, 244, 229, 0.8);
+  font-size: 12px;
+  padding: 3px 8px;
+  z-index: 19;
+}
+#scene-narration:empty,
+.pip-mode #scene-narration {
+  display: none;
+}
+@media (max-width: 600px) {
+  #scene-narration {
+    display: none;
+  }
+}
+
+#journey-hint {
+  position: fixed;
+  left: 16px;
+  top: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  z-index: 3;
+  max-width: calc(100vw - 220px);
+}
+.journey-row {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+}
+#journey-open {
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-left: 3px solid #657c66;
+  background: rgba(246, 240, 224, 0.94);
+}
+#cultivation-open {
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-left: 3px solid #6a6e8a;
+  background: rgba(246, 240, 224, 0.94);
+}
+#cultivation-start,
+.cultivation-followup,
+.cultivation-pick {
+  margin-top: 12px;
+}
+#cultivation-start label,
+.cultivation-followup small {
+  display: block;
+  margin: 8px 0;
+}
+.journey-goals {
+  padding-left: 24px;
+}
+.journey-goals li {
+  padding: 12px 0;
+  border-bottom: 1px solid #b7ad9640;
+}
+.journey-goals li p {
+  margin: 5px 0;
+}
+.journey-goals li small {
+  display: block;
+  color: #6b705c;
+  margin-bottom: 6px;
+}
+.journey-goals .complete strong {
+  color: #627b55;
+}
+.build-hint {
+  color: #6b705c;
+  font-size: 12px;
+}
+.pip-mode #journey-hint {
+  display: none;
+}
+@media (max-width: 600px) {
+  #journey-hint {
+    display: none;
+  }
+}

@@ -502,5 +502,32 @@
       "x": 0,
       "y": 0
     }
+  },
+  {
+    "source": "props/brazier-light.png",
+    "file": "world-v4/props/brazier-light.png",
+    "size": [21, 21],
+    "anchor": {
+      "x": 10.5,
+      "y": 20
+    }
+  },
+  {
+    "source": "props/cliff-pine-crown.png",
+    "file": "world-v4/props/cliff-pine-crown.png",
+    "size": [160, 85],
+    "anchor": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "source": "props/garden-north-fence.png",
+    "file": "world-v4/props/garden-north-fence.png",
+    "size": [550, 330],
+    "anchor": {
+      "x": 0,
+      "y": 0
+    }
   }
 ]
