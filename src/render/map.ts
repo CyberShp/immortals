@@ -1,6 +1,10 @@
-import gardenFence from './v4-garden-fence.json';
-import railDepth from './v4-rail-depth.json';
+import {
+  architectureEnvironment,
+  architectureFinishes,
+  loadArchitecture,
+} from './architecture';
 import { v4ActionEntries, v4ActionFrame } from './v4-actions';
+import { createArchitectureActors } from './architecture-actors';
 import {
   SpotPlanner,
   bridgeTransfer,
@@ -14,13 +18,10 @@ import {
   ringPair,
 } from './v4-spots';
 import { outdoorHall, outdoorSeats } from './v4-outdoor';
-import encodedV4 from './world-v4-encoded.json';
 import {
-  v4ForegroundBounds,
   v4Walkable,
   v4Active,
-  v4Assets,
-  v4Layers,
+  V4,
   uv,
   v4Route,
   v4Fade,
@@ -59,7 +60,6 @@ import {
   Container,
   Graphics,
   Matrix,
-  Rectangle,
   Sprite,
   Text,
   Texture,
@@ -596,6 +596,7 @@ export async function createMap(
     });
   const app = new Application();
   await app.init({
+    ...(v4Active ? { preference: 'webgl' as const } : {}),
     resizeTo: host,
     resolution: devicePixelRatio || 1,
     autoDensity: true,
@@ -620,7 +621,13 @@ export async function createMap(
     (f) => (!v4Active && f.file.includes('-map@')) || f.file.includes('-96@'),
   );
   const mapEntries = v4Active
-    ? v4Assets.filter((a) => v4Layers.some((l) => l.file === a.file))
+    ? [
+        {
+          file: architectureEnvironment,
+          size: [V4.width, V4.height],
+          anchor: { x: 0, y: 0 },
+        },
+      ]
     : coolHall
       ? [
           coolHall.layers.base,
@@ -693,106 +700,35 @@ export async function createMap(
     ...depthEntries,
     ...coolDiscipleEntries,
   ];
-  await Promise.all(
-    loadList.map(async ({ file }) => {
-      try {
-        const encoded = v4Active
-          ? encodedV4.find((a) => a.file === file)
-          : undefined;
-        if (encoded) {
-          // Assemble source-aligned blocks before uploading ONE texture: no inter-tile
-          // filtering seams, unchanged layer identity/z, and every destination is ready.
-          const canvas = document.createElement('canvas');
-          [canvas.width, canvas.height] = encoded.size;
-          const ctx = canvas.getContext('2d')!;
-          await Promise.all(
-            encoded.tiles.map(async (tile) => {
-              if (!('file' in tile) || !tile.file) return;
-              const image = new Image();
-              image.src = import.meta.env.BASE_URL + 'assets/' + tile.file;
-              await image.decode();
-              const alphaFile =
-                'alphaFile' in tile ? tile.alphaFile : undefined;
-              const repairFile =
-                'repairFile' in tile ? tile.repairFile : undefined;
-              if (alphaFile || repairFile) {
-                const block = document.createElement('canvas');
-                block.width = tile.width;
-                block.height = tile.height;
-                const bc = block.getContext('2d', {
-                  willReadFrequently: true,
-                })!;
-                bc.drawImage(image, 0, 0);
-                const rgba = bc.getImageData(0, 0, tile.width, tile.height);
-                for (const [file, isAlpha] of [
-                  [alphaFile, true],
-                  [repairFile, false],
-                ] as const) {
-                  if (!file) continue;
-                  const auxiliary = new Image();
-                  auxiliary.src = import.meta.env.BASE_URL + 'assets/' + file;
-                  await auxiliary.decode();
-                  bc.clearRect(0, 0, tile.width, tile.height);
-                  bc.drawImage(auxiliary, 0, 0);
-                  const data = bc.getImageData(
-                    0,
-                    0,
-                    tile.width,
-                    tile.height,
-                  ).data;
-                  for (let i = 0; i < rgba.data.length; i += 4) {
-                    if (isAlpha) rgba.data[i + 3] = data[i];
-                    else if (data[i + 3])
-                      for (let c = 0; c < 3; c++)
-                        rgba.data[i + c] = data[i + c];
-                  }
-                }
-                ctx.putImageData(rgba, tile.x, tile.y);
-              } else ctx.drawImage(image, tile.x, tile.y);
-            }),
-          );
-          textures.set(file, Texture.from(canvas));
-          return;
-        }
-        const loaded = await Assets.load<Texture>({
-          src: import.meta.env.BASE_URL + 'assets/' + file,
-          // @2x filenames otherwise make Pixi halve texture dimensions too.
-          data: { resolution: 1 },
-        });
-        const bbox = v4Active ? v4ForegroundBounds.get(file) : undefined;
-        if (bbox && loaded.source.resource) {
-          const canvas = document.createElement('canvas');
-          canvas.width = bbox[2] - bbox[0];
-          canvas.height = bbox[3] - bbox[1];
-          canvas
-            .getContext('2d')!
-            .drawImage(
-              loaded.source.resource as CanvasImageSource,
-              bbox[0],
-              bbox[1],
-              canvas.width,
-              canvas.height,
-              0,
-              0,
-              canvas.width,
-              canvas.height,
-            );
-          textures.set(file, Texture.from(canvas));
-          const entry = entries.get(file)!;
-          entries.set(file, {
-            ...entry,
-            size: [canvas.width, canvas.height],
-            anchor: { x: -bbox[0], y: -bbox[1] },
+  const [architecture] = await Promise.all([
+    v4Active
+      ? loadArchitecture(import.meta.env.BASE_URL, app.renderer).catch(
+          (error) => {
+            console.error('宗门建筑模型加载失败', error);
+            throw error;
+          },
+        )
+      : undefined,
+    Promise.all(
+      loadList.map(async ({ file }) => {
+        try {
+          const loaded = await Assets.load<Texture>({
+            src: import.meta.env.BASE_URL + 'assets/' + file,
+            data: { resolution: 1 },
           });
-        } else textures.set(file, loaded);
-      } catch {
-        if (!warned) {
-          console.warn('部分地图素材不可用，已启用简化绘制。');
-          warned = true;
+          textures.set(file, loaded);
+        } catch {
+          if (!warned) {
+            console.warn('部分地图素材不可用，已启用简化绘制。');
+            warned = true;
+          }
         }
-      }
-    }),
-  );
+      }),
+    ),
+  ]);
+  const architectureActors = architecture
+    ? createArchitectureActors()
+    : undefined;
   const scene = new Container();
   scene.sortableChildren = true;
   app.stage.addChild(scene);
@@ -1001,16 +937,19 @@ export async function createMap(
       },
     });
   let coolGroundCache: Container | undefined;
+  const architectureMini = architecture?.minimap(
+    textures.get(architectureEnvironment),
+  );
   // S1 石台未验收：平面色块 + 描边 + 区域虚框，均带"占位"文字，不冒充美术。
   function coolGround(scale: number, labels: boolean) {
     const c = coolWorld!;
     const g = new Container();
     if (v4Active) {
-      for (const l of v4Layers.filter((l) => !labels || l.z < 0)) {
-        const sprite = art(l.file, scale);
-        if (!sprite) continue;
-        sprite.position.set(l.x * scale, l.y * scale);
-        g.addChild(sprite);
+      const sky = art(architectureEnvironment, 1);
+      if (sky) {
+        sky.width = V4.width * scale;
+        sky.height = V4.height * scale;
+        g.addChild(sky);
       }
       return g;
     }
@@ -1052,7 +991,6 @@ export async function createMap(
     g.addChild(note);
     return g;
   }
-  const railTextures = new Map<string, Texture[]>();
   function art(file: string, scale: number) {
     const texture = textures.get(file),
       entry = entries.get(file);
@@ -1077,10 +1015,48 @@ export async function createMap(
           width: cool.width,
           height: cool.height,
           start: { x: cool.camera.start[0], y: cool.camera.start[1] },
-          startViewWidth: cool.camera.startViewWidth,
+          get startViewWidth() {
+            if (!v4Active) return cool.camera.startViewWidth;
+            const { width, height } = app.canvas.getBoundingClientRect();
+            // Fit the long dimension of a portrait display to the painted world.
+            // The panorama control still fits every island across the screen.
+            return width > 0 && height > width
+              ? Math.min(
+                  cool.camera.startViewWidth,
+                  (width / height) * V4.height,
+                )
+              : cool.camera.startViewWidth;
+          },
         }
       : undefined,
   );
+  let restoreFrame = 0;
+  const restoreMap = () => {
+    restoreFrame = requestAnimationFrame(() => {
+      architecture?.restoreCaches();
+      cancelFrame();
+      paint(performance.now());
+    });
+  };
+  if (architecture)
+    app.canvas.addEventListener('webglcontextrestored', restoreMap);
+  let cutaway = false;
+  if (architecture) {
+    const button = document.createElement('button');
+    const updateButton = () => {
+      button.textContent = cutaway ? '显示屋顶' : '查看室内';
+      button.setAttribute('aria-pressed', String(cutaway));
+    };
+    updateButton();
+    button.addEventListener('click', () => {
+      cutaway = !cutaway;
+      architecture.setCutaway(cutaway);
+      updateButton();
+      cancelFrame();
+      paint(performance.now());
+    });
+    host.querySelector('.camera-controls')?.append(button);
+  }
   const worldWidth = cool ? cool.width : 3200,
     worldHeight = cool ? cool.height : 1400;
   mini.eventMode = 'static';
@@ -1164,12 +1140,14 @@ export async function createMap(
       replanLog.maxGapMs = Math.max(replanLog.maxGapMs, now - lastPaint);
       replanBudget = COOL_REPLAN_PER_FRAME;
     }
+    architectureActors?.detach();
     for (const child of scene.removeChildren())
-      if (child !== coolGroundCache) child.destroy({ children: true });
+      if (child !== coolGroundCache && !architecture?.meshes.has(child))
+        child.destroy({ children: true });
     for (const child of overlay.removeChildren())
       child.destroy({ children: true });
     for (const child of mini.removeChildren())
-      child.destroy({ children: true });
+      if (child !== architectureMini) child.destroy({ children: true });
     const followed = motions.get(camera.following() ?? '');
     if (followed)
       camera.track(followed.x, followed.y, Math.min(100, now - lastPaint));
@@ -1239,52 +1217,29 @@ export async function createMap(
         .lineTo(490, 70)
         .stroke({ width: 14, color: 0xf5eddc });
     if (!stats.baseLoaded) stats.fallbacks++;
-    ground.zIndex = -1000;
+    ground.zIndex = v4Active ? -100000 : -1000;
 
     scene.addChild(ground);
-    if (v4Active)
-      for (const l of v4Layers.filter((l) => l.z >= 0)) {
-        const sprite = art(l.file, 1);
-        if (!sprite) {
-          stats.fallbacks++;
-          continue;
-        }
-        const depth = [...railDepth, gardenFence].find(
-          (r) => r.file === l.file,
-        );
-        if (depth) {
-          const bbox = v4ForegroundBounds.get(l.file) ?? [
-            0,
-            0,
-            sprite.texture.width,
-            sprite.texture.height,
-          ];
-          let slices = railTextures.get(l.file);
-          if (!slices) {
-            slices = depth.strips.map(
-              (s) =>
-                new Texture({
-                  source: sprite.texture.source,
-                  frame: new Rectangle(s.x, 0, s.width, sprite.texture.height),
-                }),
-            );
-            railTextures.set(l.file, slices);
-          }
-          sprite.destroy();
-          depth.strips.forEach((s, i) => {
-            const part = new Sprite(slices![i]);
-            part.position.set(l.x + bbox[0] + s.x, l.y + bbox[1]);
-            part.zIndex = s.baseline;
-            part.label = `${l.file}:strip:${s.x}`;
-            scene.addChild(part);
-          });
-        } else {
-          sprite.position.set(l.x, l.y);
-          sprite.zIndex = l.z;
-          sprite.label = l.file;
-          scene.addChild(sprite);
-        }
+    if (architecture) {
+      architecture.draw(scene, {
+        left: cam.x - bounds.width / (2 * cam.zoom),
+        right: cam.x + bounds.width / (2 * cam.zoom),
+        top: cam.y - bounds.height / (2 * cam.zoom),
+        bottom: cam.y + bounds.height / (2 * cam.zoom),
+      });
+      for (const r of architecture.roots) {
+        if (r.terrain || !r.mesh.parent) continue;
+        stats.buildingSprites++;
+        stats.buildings.push({
+          id: r.id,
+          z: r.z,
+          x: bounds.width / 2 + (r.xmin - cam.x) * cam.zoom,
+          y: bounds.height / 2 + (r.ymin - cam.y) * cam.zoom,
+          width: (r.xmax - r.xmin) * cam.zoom,
+          height: (r.ymax - r.ymin) * cam.zoom,
+        });
       }
+    }
     // Round platforms are baked below bridges in world.webp.
     // ?cool=1：B5–B9 立绘（地面层 z=-900；其余按最低足迹角 y 与弟子排序）。门楼不属 sim 建筑，常显。
     const paintCoolBuilding = (id: string, alpha = 1): boolean => {
@@ -1667,11 +1622,19 @@ export async function createMap(
                 muster: musterPositions(),
                 ringPair,
                 textureStatus: () => ({
-                  expected: v4Layers.length,
-                  missing: v4Layers
-                    .filter((l) => !textures.has(l.file))
-                    .map((l) => l.file),
-                  loading: false, // All blocks awaited before the first paint.
+                  expected: 3,
+                  missing: [
+                    ...(!architecture ? ['architecture/map.glb'] : []),
+                    ...(!textures.has(architectureEnvironment)
+                      ? [architectureEnvironment]
+                      : []),
+                  ],
+                  loaded: [
+                    'architecture/map.glb',
+                    architectureFinishes,
+                    architectureEnvironment,
+                  ],
+                  loading: false,
                 }),
                 motionState: () =>
                   [...motions].map(([id, m]) => ({
@@ -1695,7 +1658,16 @@ export async function createMap(
                   cancelFrame();
                   paint(performance.now());
                 },
-                layers: v4Layers,
+                layers: architecture?.summary.map((r) => ({
+                  file: 'architecture/map.glb#' + r.id,
+                  x: r.x,
+                  y: r.y,
+                  z: r.z,
+                })),
+                architecture: architecture?.summary,
+                architectureTextures: architecture?.textureSummary,
+                cutaway: () => cutaway,
+                replacedArchitectureRoots: architecture?.replacedRoots,
                 uv,
                 fade: v4Fade,
                 expedition: (id: string, direction: 'out' | 'in' = 'out') => {
@@ -2391,6 +2363,10 @@ export async function createMap(
           group.addChild(badge);
         }
         group.addChild(sprite);
+        if (architectureActors) {
+          sprite.renderable = false;
+          group.addChild(architectureActors.draw(d.id, sprite, m.y));
+        }
         stats.discipleSprites++;
       } else if (!compact) {
         group.addChild(new Graphics().circle(0, -8, 9).fill(0x4f8a8b));
@@ -2721,9 +2697,11 @@ export async function createMap(
         .stroke({ width: 1, color: 0x8a8578 }),
     );
     const miniScale = 115 / worldWidth;
-    const miniArt = cool
-      ? coolGround(miniScale, false)
-      : art('map/world-mini.webp', 115 / 320);
+    const miniArt =
+      architectureMini ??
+      (cool
+        ? coolGround(miniScale, false)
+        : art('map/world-mini.webp', 115 / 320));
     if (miniArt) mini.addChild(miniArt);
     for (const m of motions.values())
       mini.addChild(
@@ -3304,6 +3282,12 @@ export async function createMap(
       if (depthTimer) depthWindow.cancelAnimationFrame(depthTimer);
       resize?.disconnect();
       camera.destroy();
+      if (architecture) {
+        app.canvas.removeEventListener('webglcontextrestored', restoreMap);
+        cancelAnimationFrame(restoreFrame);
+      }
+      architectureActors?.destroy();
+      architecture?.destroy();
       app.destroy(true, { children: true });
     },
   };

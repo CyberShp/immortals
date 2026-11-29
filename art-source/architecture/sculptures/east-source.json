@@ -1,0 +1,56 @@
+{
+  "furnace": {
+    "root": "outer-furnace",
+    "source": "public/assets/world-v4/platforms/east_platform_v1b.webp",
+    "sourceCrop": "references/east-furnace-original.png",
+    "drawing": "references/east-furnace-views.png",
+    "geometry": "sculptures/furnace.glb",
+    "sourceTask": "01a2283a-bc4f-7a2f-b00d-8d72409504a2",
+    "sourceModel": "01a2283c-ebdd-7dcc-bbb2-9d3e7f80d3ae",
+    "provider": "Tripo Studio HD v3.1 multiview, front and right orthographic image inputs; 2K PBR",
+    "nativeFront": "+X",
+    "triangles": 27640,
+    "embeddedTextures": [
+      {
+        "size": [2048, 2048],
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [2048, 2048],
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [2048, 2048],
+        "mime": "image/png"
+      }
+    ],
+    "sha256": "336758a24ff3ed1bf93557a1f75dbc38e0c7dff0e3d86cdc9f239b07e83a6728"
+  },
+  "alchemy-house": {
+    "root": "outer-alchemy-house",
+    "source": "public/assets/world-v4/platforms/east_platform_v1b.webp",
+    "sourceCrop": "references/east-danfang-original.png",
+    "drawing": "references/east-danfang-views.png",
+    "geometry": "sculptures/alchemy-house.glb",
+    "sourceTask": "01a2283d-1c92-73ca-89e2-36e74d8e765e",
+    "sourceModel": "01a2283e-ebec-7344-a896-b9cdeba310d0",
+    "provider": "Tripo Studio HD v3.1 multiview, front and right orthographic image inputs; 2K PBR",
+    "nativeFront": "+X",
+    "triangles": 35686,
+    "embeddedTextures": [
+      {
+        "size": [2048, 2048],
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [2048, 2048],
+        "mime": "image/jpeg"
+      },
+      {
+        "size": [2048, 2048],
+        "mime": "image/png"
+      }
+    ],
+    "sha256": "15dc35be68fb4794e1735887cb2c22da97159b567e3d9f792f3ad2badc0e07a1"
+  }
+}
