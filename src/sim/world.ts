@@ -28,7 +28,14 @@ import {
   tickSeasonCultivation,
 } from './cultivation';
 import { discipleStoriesSchema, tickDiscipleStories } from './disciple-stories';
+import {
+  mountainAidSchema,
+  recordMountainAidPill,
+  tickMountainAid,
+} from './mountain-aid';
 const nat = z.number().int().nonnegative();
+const pillPolicySchema = z.enum(['usual', 'elder', 'foundation']);
+export type PillPolicy = z.infer<typeof pillPolicySchema>;
 export const eventSchema = z.object({
   id: z.string(),
   hint: z.string(),
@@ -58,6 +65,8 @@ export const worldSchema = z
     flags: z.record(z.string(), z.union([z.boolean(), z.number(), z.string()])),
     cultivation: cultivationStateSchema.optional(),
     discipleStories: discipleStoriesSchema.optional(),
+    pillPolicy: pillPolicySchema.optional(),
+    mountainAid: mountainAidSchema.optional(),
   })
   .superRefine((w, ctx) => {
     const issue = (path: (string | number)[], message: string) =>
@@ -293,11 +302,92 @@ export function optionCost(option: EventOption): EventOption['cost'] {
       : {}),
   };
 }
+export function getPillPolicy(w: World): PillPolicy {
+  return w.pillPolicy ?? 'usual';
+}
+export function setPillPolicy(w: World, policy: PillPolicy): void {
+  const value = pillPolicySchema.parse(policy);
+  if (value === 'usual') delete w.pillPolicy;
+  else w.pillPolicy = value;
+}
+const elderPills = definitions
+  .find((def) => def.id === 'EV_B2')!
+  .options.find((o) => o.effects.some((f) => f.type === 'lifespan'))!.cost
+  .pill!;
+
+function savingElderPills(w: World) {
+  if (getPillPolicy(w) !== 'elder' || w.flags['done:EV_B2'] !== undefined)
+    return false;
+  const bound =
+    w.flags['cast:B:A'] ??
+    w.events.find(
+      (e) => e.definitionId === 'EV_B1' || e.definitionId === 'EV_B2',
+    )?.roles.A;
+  if (typeof bound === 'string')
+    return (byId(w, bound)?.remainingSeasons ?? 0) > 0;
+  // B1 selects a late-life elder. Older saves can lack the storyLines tags.
+  return w.disciples.some((d) => d.stage === '迟暮' && d.remainingSeasons > 0);
+}
+
+function reserveDelaysFoundation(w: World, e: Pending) {
+  if (e.definitionId !== 'EV_BRK_02' || !savingElderPills(w)) return false;
+  const paid = e.choices.find(
+    (o) => o.cost.pill && o.effects.some((f) => f.type === 'foundation'),
+  );
+  return !!paid && w.resources.pill - paid.cost.pill! < elderPills;
+}
 export function optionAvailable(w: World, e: Pending, index: number) {
   const o = e.choices[index];
-  return !!o && afford(w, optionCost(o)) && all(w, o.conditions, e.roles);
+  if (!o || !afford(w, optionCost(o))) return false;
+  if (
+    e.definitionId === 'EV_B2' &&
+    !byId(w, e.roles.A)?.remainingSeasons &&
+    o.effects.some((f) => f.type === 'lifespan' || f.type === 'remaining')
+  )
+    return false;
+  if (
+    o.effects.some((f) => f.type === 'wait') &&
+    reserveDelaysFoundation(w, e)
+  ) {
+    // The original wait option requires fewer than three pills. A standing
+    // reserve makes those pills unavailable for an automatic breakthrough.
+    return o.conditions.every(
+      (c) =>
+        (c.op === 'resource' && c.key === 'pill' && c.compare === 'lt') ||
+        matches(w, c, e.roles),
+    );
+  }
+  return all(w, o.conditions, e.roles);
 }
 export function defaultOption(w: World, e: Pending) {
+  const policy = getPillPolicy(w);
+  if (
+    policy === 'elder' &&
+    e.definitionId === 'EV_B2' &&
+    byId(w, e.roles.A)?.remainingSeasons
+  ) {
+    // Without both ingredients the elder's offer stays open for the player.
+    return e.choices.findIndex(
+      (o, i) =>
+        o.effects.some((f) => f.type === 'lifespan') &&
+        optionAvailable(w, e, i),
+    );
+  }
+  if (reserveDelaysFoundation(w, e)) {
+    return e.choices.findIndex(
+      (o, i) =>
+        o.effects.some((f) => f.type === 'wait') && optionAvailable(w, e, i),
+    );
+  }
+  if (policy === 'foundation' && e.definitionId === 'EV_BRK_01') {
+    const guard = e.choices.findIndex(
+      (o, i) =>
+        o.cost.pill &&
+        w.resources.pill - o.cost.pill >= C.majorPills &&
+        optionAvailable(w, e, i),
+    );
+    if (guard >= 0) return guard;
+  }
   const preferred = e.choices.findIndex(
     (o, i) => o.default && optionAvailable(w, e, i),
   );
@@ -1110,6 +1200,7 @@ function work(w: World, d: Disciple) {
         delete d.flags.nextAlchemy;
         if (random(w.rng) < chance) {
           w.resources.pill += alchemy.pill;
+          recordMountainAidPill(w, alchemy.pill);
           w.flags.firstPill ??= w.tick;
         } else d.flags.alchemyFailed = w.tick;
       }
@@ -1308,6 +1399,7 @@ export function step(w: World, ctx: StepContext = {}): World {
       }
   for (const n of [20, 50])
     if (w.resources.reputation >= n) w.flags[`reputation:${n}`] ??= w.tick;
+  tickMountainAid(w);
   capResources(w, ctx.onFull);
   return w;
 }

@@ -1,4 +1,3 @@
-import { CONFIG as C } from '../sim/config';
 import {
   GUEST_NAME,
   TECHNIQUE_IDS,
@@ -8,9 +7,7 @@ import {
   knownTechniques,
   midSeasonChronicle,
   occupiedDiscipleId,
-  policyCost,
   remainingSteps,
-  spendablePills,
   type CultivationPolicy,
   type TechniqueId,
 } from '../sim/cultivation';
@@ -23,8 +20,8 @@ export const techniqueBlurbs: Record<TechniqueId, string> = {
 };
 
 export const policyBlurbs: Record<CultivationPolicy, string> = {
-  精修: `一次付 ${C.cultivation.policies.精修.pill} 丹。改专修，一季后见效。`,
-  温养: `一次付 ${C.cultivation.policies.温养.pill} 丹。先延寿，再换季。`,
+  精修: '弟子改为专修，一季后结算修为。',
+  温养: '开季先为弟子延寿，仍可参与日常。',
 };
 
 export function cultivationEntryLabel(w: World) {
@@ -53,11 +50,7 @@ export function cultivationEntryLabel(w: World) {
   return '选一名弟子，花一季亲自扶持';
 }
 
-export function cultivationAffordHint(w: World, policy: CultivationPolicy) {
-  if (canAffordPolicy(w, policy))
-    return `本次消耗 ${policyCost(policy)} 丹；可用培养丹 ${spendablePills(w)}。`;
-  return '筑基用丹不可挪作培养';
-}
+export { cultivationPaymentHint as cultivationAffordHint } from '../sim/cultivation';
 
 export function guestPanelText(w: World) {
   const guest = w.cultivation?.guest;

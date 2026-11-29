@@ -145,7 +145,7 @@ it('unlocks at round 4, keeps a single mentee, and will not dip into the foundat
   grantAllTechniques(w);
   expect(spendablePills(w)).toBe(0);
   expect(startSeasonCultivation(w, 'd0', '精修', '金石开脉篇')).toBe(
-    '筑基用丹不可挪作培养',
+    '精修需 1 丹，现有 3 丹，筑基需预留 3 丹，还缺 1 丹。',
   );
   expect(w.resources.pill).toBe(C.cultivation.foundationReservePills);
 

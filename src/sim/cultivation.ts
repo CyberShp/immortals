@@ -191,6 +191,20 @@ export function canAffordPolicy(w: World, policy: CultivationPolicy) {
   return spendablePills(w) >= policyCost(policy);
 }
 
+export function cultivationPaymentHint(w: World, policy: CultivationPolicy) {
+  const price = policyCost(policy);
+  const reserve = foundationReserve(w);
+  const available = spendablePills(w);
+  const stock = w.resources.pill;
+  const reserveText = reserve > 0 ? `，筑基需预留 ${reserve} 丹` : '';
+  if (available >= price) {
+    const balance = reserve > 0 ? `${reserveText}，可用于培养 ${available} 丹` : '';
+    return `本次消耗 ${price} 丹，现有 ${stock} 丹${balance}。`;
+  }
+  const missing = reserve + price - stock;
+  return `${policy}需 ${price} 丹，现有 ${stock} 丹${reserveText}，还缺 ${missing} 丹。`;
+}
+
 export function occupiedDiscipleId(w: World) {
   return (
     w.cultivation?.active?.discipleId ?? w.cultivation?.followup?.discipleId
@@ -210,7 +224,7 @@ export function startSeasonCultivation(
   const d = byId(w, discipleId);
   if (!d || d.remainingSeasons <= 0) return '请选择一名在册弟子';
   const cost = policyCost(policy);
-  if (spendablePills(w) < cost) return '筑基用丹不可挪作培养';
+  if (!canAffordPolicy(w, policy)) return cultivationPaymentHint(w, policy);
   const known = new Set(knownTechniques(w));
   let chosen = technique;
   if (policy === '精修') {
@@ -1500,12 +1514,12 @@ function switchFollowupOption(w: World, f: CultivationFollowup) {
   if (f.policy === '精修')
     return {
       id: 'switch' as const,
-      label: '改以温养再修一季（付 2 丹）',
+      label: `改以温养再修一季（付 ${policyCost('温养')} 丹）`,
       default: false,
       disabled: !canAffordPolicy(w, '温养'),
       hint: canAffordPolicy(w, '温养')
         ? `按温养再付 ${policyCost('温养')} 丹，仍只扶持此人。`
-        : '筑基用丹不可挪作培养',
+        : cultivationPaymentHint(w, '温养'),
       policy: '温养' as const,
       technique: f.technique,
     };
@@ -1516,12 +1530,12 @@ function switchFollowupOption(w: World, f: CultivationFollowup) {
   if (!technique) return undefined;
   return {
     id: 'switch' as const,
-    label: `转精修《${technique}》（付 1 丹）`,
+    label: `转精修《${technique}》（付 ${policyCost('精修')} 丹）`,
     default: false,
     disabled: !canAffordPolicy(w, '精修'),
     hint: canAffordPolicy(w, '精修')
       ? `按精修再付 ${policyCost('精修')} 丹，仍只扶持此人。`
-      : '筑基用丹不可挪作培养',
+      : cultivationPaymentHint(w, '精修'),
     policy: '精修' as const,
     technique,
   };
@@ -1538,7 +1552,7 @@ function adviseEchoOption(w: World, f: CultivationFollowup) {
     disabled: !affordable,
     hint: affordable
       ? `按所选方针再付 ${price} 丹，仍只扶持此人；${f.name}精力-${g.adviseEchoEnergy}，道心+${g.adviseEchoDrive}。`
-      : '筑基用丹不可挪作培养',
+      : cultivationPaymentHint(w, f.policy),
   };
 }
 
@@ -1580,7 +1594,7 @@ export function followupChronicle(w: World) {
         disabled: !canAffordPolicy(w, f.policy),
         hint: canAffordPolicy(w, f.policy)
           ? `按所选方针再付 ${policyCost(f.policy)} 丹，仍只扶持此人。`
-          : '筑基用丹不可挪作培养',
+          : cultivationPaymentHint(w, f.policy),
       },
       ...(switched ? [switched] : []),
       ...(showAdvise ? [adviseEchoOption(w, f)] : []),

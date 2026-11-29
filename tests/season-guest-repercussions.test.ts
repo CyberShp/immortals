@@ -402,11 +402,11 @@ it('a declined guest cannot switch into 金石 or 青木; unpaid switch and cont
   expect(panel.options.find((o) => o.id === 'continue')?.disabled).toBe(true);
   expect(panel.options.find((o) => o.id === 'switch')?.disabled).toBe(true);
   expect(panel.options.find((o) => o.id === 'switch')?.hint).toBe(
-    '筑基用丹不可挪作培养',
+    '温养需 2 丹，现有 1 丹，筑基需预留 3 丹，还缺 4 丹。',
   );
   expect(panel.options.find((o) => o.id === 'return')?.disabled).toBe(false);
   expect(resolveFollowup(poor, 'continue', '温养')).toBe(
-    '筑基用丹不可挪作培养',
+    '温养需 2 丹，现有 1 丹，筑基需预留 3 丹，还缺 4 丹。',
   );
   expect(poor.cultivation?.followup).toBeTruthy();
   expect(canAffordPolicy(poor, '温养')).toBe(false);

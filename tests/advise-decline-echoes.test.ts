@@ -397,11 +397,11 @@ it('adviseEcho does not transfer to another disciple, and unpaid adviseEcho stay
   expect(panel.options.find((o) => o.id === 'continue')?.disabled).toBe(true);
   expect(panel.options.find((o) => o.id === 'adviseEcho')?.disabled).toBe(true);
   expect(panel.options.find((o) => o.id === 'adviseEcho')?.hint).toBe(
-    '筑基用丹不可挪作培养',
+    '温养需 2 丹，现有 3 丹，筑基需预留 3 丹，还缺 2 丹。',
   );
   expect(panel.options.find((o) => o.id === 'return')?.disabled).toBe(false);
   const energy = poor.disciples.find((d) => d.id === 'd2')!.needs.energy;
-  expect(resolveFollowup(poor, 'adviseEcho')).toBe('筑基用丹不可挪作培养');
+  expect(resolveFollowup(poor, 'adviseEcho')).toBe('温养需 2 丹，现有 3 丹，筑基需预留 3 丹，还缺 2 丹。');
   expect(poor.cultivation?.followup).toBeTruthy();
   expect(poor.disciples.find((d) => d.id === 'd2')!.needs.energy).toBe(energy);
   expect(resolveFollowup(poor, 'return')).toBeNull();

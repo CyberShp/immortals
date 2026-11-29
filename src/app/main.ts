@@ -17,6 +17,7 @@ import {
 } from '../display/cultivation';
 import {
   assignGuestTutee,
+  canAffordPolicy,
   followupChronicle,
   midSeasonChronicle,
   resolveFollowup,
@@ -32,6 +33,18 @@ import {
   observeWork,
 } from '../display/activity';
 import { lifeLine } from '../display/lifeline';
+import {
+  extensionCost,
+  mountainAidSummary,
+  pillPolicyDetails,
+  pillPolicyNames,
+  returnNotes,
+} from '../display/sect-affairs';
+import {
+  mountainAidView,
+  redeemMountainVisit,
+  startMountainAid,
+} from '../sim/mountain-aid';
 import {
   artImage,
   portraitFile,
@@ -62,6 +75,9 @@ import {
   optionCost,
   optionAvailable,
   defaultOption,
+  getPillPolicy,
+  setPillPolicy,
+  type PillPolicy,
   relationTier,
 } from '../sim/world';
 import { buildingDefinitions, traitDefinitions } from '../sim/catalog';
@@ -108,13 +124,14 @@ export async function start() {
   let background = false;
   let debugLastSeen = false;
   let debugFrozen = false;
+  let progressRevision = 0;
   const loop = new FixedLoop();
   let previous = performance.now();
   const workNarration: string[] = [];
   const root = document.querySelector<HTMLDivElement>('#app')!;
   if (coolEnabled(location.search))
     applyCoolSkin(document.documentElement, import.meta.env.BASE_URL);
-  root.innerHTML = `<div id="game"><div id="map"></div><header class="topbar"><section id="resources" aria-label="宗门资源"></section><span id="season"></span></header><button id="compact-event" class="event-hint" hidden aria-haspopup="dialog"></button><nav class="corner bottom-left"><button id="roster-open" aria-label="门人"><span class="desktop-label">门人</span><span class="compact-label">人</span></button><button id="build-open" aria-label="建造"><span class="desktop-label">建造</span><span class="compact-label">建</span></button></nav><nav class="corner bottom-right"><button id="journal-open" aria-label="纪事"><span class="desktop-label">纪事</span><span class="compact-label">记</span></button><button id="legacy-open" aria-label="传承录"><span class="desktop-label">传承录</span><span class="compact-label">传</span></button></nav><nav class="corner top-right"><button id="small" aria-label="小窗"><span class="desktop-label">小窗</span><span class="compact-label">窗</span></button><button id="settings-open" aria-label="设置/存档"><span class="desktop-label">设置/存档</span><span class="compact-label">设</span></button></nav><aside id="journey-hint"><div class="journey-row"><button id="journey-open" aria-label="营造手札"></button><button id="journey-next">查看</button></div><button id="cultivation-open" aria-label="一季培养"></button></aside><div id="scene-feedback" role="status"></div><div id="scene-narration"></div><div id="disciple-card" data-testid="disciple-card" hidden></div><div id="panel-store" hidden><div id="disciples"></div><section id="build-panel"><h2>山场营造</h2><span id="reputation"></span><div id="buildings"></div></section><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div></section><section id="journal-panel"><h2>山门纪事</h2><div id="events"></div><ol id="logs"></ol></section><div id="settings-links"><button id="save-open">导出/导入存档</button><button id="story-open">本局故事回顾</button><button id="offline-open">离线纪事</button></div></div></div><div id="cover" hidden><header><h1>季度工作台账</h1><span>内部资料 · 工作底稿</span></header><table><thead><tr><th>事项</th><th>负责人</th><th>进度</th><th>备注</th></tr></thead><tbody><tr><td>资料整理</td><td>项目组</td><td>已完成</td><td>归档备查</td></tr><tr><td>季度复核</td><td>综合组</td><td>进行中</td><td>等待反馈</td></tr></tbody></table></div><p id="notice" role="status"></p><dialog id="modal"><button id="close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></dialog>`;
+  root.innerHTML = `<div id="game"><div id="map"></div><header class="topbar"><section id="resources" aria-label="宗门资源"></section><span id="season"></span></header><button id="compact-event" class="event-hint" hidden aria-haspopup="dialog"></button><nav class="corner bottom-left"><button id="roster-open" aria-label="门人"><span class="desktop-label">门人</span><span class="compact-label">人</span></button><button id="build-open" aria-label="建造"><span class="desktop-label">建造</span><span class="compact-label">建</span></button></nav><nav class="corner bottom-right"><button id="journal-open" aria-label="纪事"><span class="desktop-label">纪事</span><span class="compact-label">记</span></button><button id="legacy-open" aria-label="传承录"><span class="desktop-label">传承录</span><span class="compact-label">传</span></button></nav><nav class="corner top-right"><button id="small" aria-label="小窗"><span class="desktop-label">小窗</span><span class="compact-label">窗</span></button><button id="settings-open" aria-label="设置/存档"><span class="desktop-label">设置/存档</span><span class="compact-label">设</span></button></nav><aside id="journey-hint"><div class="journey-row"><button id="journey-open" aria-label="营造手札"></button><button id="journey-next">查看</button></div><button id="cultivation-open" aria-label="一季培养"></button></aside><div id="scene-feedback" role="status"></div><div id="scene-narration"></div><div id="disciple-card" data-testid="disciple-card" hidden></div><div id="panel-store" hidden><div id="disciples"></div><section id="build-panel"><h2>山场营造</h2><span id="reputation"></span><div id="buildings"></div></section><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div></section><section id="journal-panel"><h2>山门纪事</h2><p><button id="journal-affairs">宗门事务</button></p><div id="events"></div><ol id="logs"></ol></section><div id="settings-links"><button id="save-open">导出/导入存档</button><button id="story-open">本局故事回顾</button><button id="offline-open">离线纪事</button></div></div></div><div id="cover" hidden><header><h1>季度工作台账</h1><span>内部资料 · 工作底稿</span></header><table><thead><tr><th>事项</th><th>负责人</th><th>进度</th><th>备注</th></tr></thead><tbody><tr><td>资料整理</td><td>项目组</td><td>已完成</td><td>归档备查</td></tr><tr><td>季度复核</td><td>综合组</td><td>进行中</td><td>等待反馈</td></tr></tbody></table></div><p id="notice" role="status"></p><dialog id="modal"><button id="close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></dialog>`;
   const el = <T extends HTMLElement = HTMLElement>(id: string) =>
     root.querySelector(`#${id}`) as T;
   const dialog = el<HTMLDialogElement>('modal');
@@ -317,6 +334,7 @@ export async function start() {
   el('roster-open').onclick = openRoster;
   el('build-open').onclick = () => openPanel('build-panel');
   el('journal-open').onclick = () => openPanel('journal-panel');
+  el('journal-affairs').onclick = showSectAffairs;
   el('legacy-open').onclick = () => openPanel('legacy-panel');
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAll();
@@ -379,9 +397,10 @@ export async function start() {
   function showJourney() {
     const goals = journey(world);
     show(
-      `<p class="eyebrow">营造手札</p><h2>让山门运转起来</h2><p>方针影响弟子的选择，精力不足时会休息。营造、生产与人物故事共同推进，进度会随存档保留。</p><p>自动掌门：${world.flags.autoMaster !== false ? '开启，按既有节奏营造' : '关闭，营造由你决定'} <button id="journey-settings">调整</button></p><ol class="journey-goals">${goals.map((g) => `<li class="${g.done ? 'complete' : ''}"><strong>${g.done ? '✓ ' : ''}${escape(g.title)}</strong><p>${escape(g.why)}</p><small>${g.done ? '已达成' : escape(g.hint)}</small>${g.done ? '' : `<button data-journey="${g.action}">${g.action === 'build' ? '查看营造' : g.action === 'roster' ? '安排方针' : '查看纪事'}</button>`}</li>`).join('')}</ol><h3>人物故事</h3>${storyTracks.map((t) => `<p>${t.title} · 已发生 ${Array.from({ length: t.steps }, (_, i) => world.flags[`done:EV_${t.id}${i + 1}`] !== undefined).filter(Boolean).length}/${t.steps} 章</p>`).join('')}<p><button id="open-cultivation">打开一季培养</button></p>`,
+      `<p class="eyebrow">营造手札</p><h2>让山门运转起来</h2><p>方针影响弟子的选择，精力不足时会休息。营造、生产与人物故事共同推进，进度会随存档保留。</p><p>自动掌门：${world.flags.autoMaster !== false ? '开启，按既有节奏营造' : '关闭，营造由你决定'} <button id="journey-settings">调整</button></p><p><button id="journey-affairs">宗门事务</button></p><ol class="journey-goals">${goals.map((g) => `<li class="${g.done ? 'complete' : ''}"><strong>${g.done ? '✓ ' : ''}${escape(g.title)}</strong><p>${escape(g.why)}</p><small>${g.done ? '已达成' : escape(g.hint)}</small>${g.done ? '' : `<button data-journey="${g.action}">${g.action === 'build' ? '查看营造' : g.action === 'roster' ? '安排方针' : '查看纪事'}</button>`}</li>`).join('')}</ol><h3>人物故事</h3>${storyTracks.map((t) => `<p>${t.title} · 已发生 ${Array.from({ length: t.steps }, (_, i) => world.flags[`done:EV_${t.id}${i + 1}`] !== undefined).filter(Boolean).length}/${t.steps} 章</p>`).join('')}<p><button id="open-cultivation">打开一季培养</button></p>`,
     );
     el('open-cultivation').onclick = showCultivation;
+    el('journey-affairs').onclick = showSectAffairs;
     el('modal-body').dataset.view = 'journey';
     el('journey-settings').onclick = () => el('settings-open').click();
     el('modal-body')
@@ -393,7 +412,78 @@ export async function start() {
     else if (action === 'roster') openRoster();
     else openPanel('journal-panel');
   }
+  function showSectAffairs() {
+    const aid = mountainAidView(world);
+    const policy = getPillPolicy(world);
+    const policyButtons = (Object.keys(pillPolicyNames) as PillPolicy[])
+      .map((id) => `<button data-pill-policy="${id}" aria-pressed="${policy === id}">${pillPolicyNames[id]}</button>`)
+      .join('');
+    const lines = [mountainAidSummary(aid)];
+    let orderActions = '';
+    if (!aid.unlocked) {
+      lines.push('主殿升到二级，可与山下医馆订立药约。');
+    } else if (aid.visitAvailable) {
+      if (aid.eligiblePatients.length) {
+        lines.push(`医者可为一名在山门人缩短最多 ${aid.durationSteps} 步伤期。`);
+        orderActions = aid.eligiblePatients
+          .map((patient) => `<button data-mountain-patient="${escape(patient.id)}">为${escape(patient.name)}回诊（余伤 ${patient.injurySteps} 步）</button>`)
+          .join('');
+      } else {
+        lines.push('当前在山门人无人带伤，本次回诊留待日后使用。');
+      }
+    } else if (!aid.active) {
+      lines.push(
+        `先付灵草 ${aid.costs.herb}、灵石 ${aid.costs.stone}、存丹 ${aid.costs.pill} 枚。在 ${aid.durationSteps} 步内，丹房新炼的前 ${aid.requiredPills} 枚直接交给医馆。`,
+        '如约交付可换一次回诊。到期未足，已经付出的药资与丹药归医馆。',
+        ...aid.startBlockers,
+      );
+      orderActions = `<button id="start-mountain-aid" ${aid.startBlockers.length ? 'disabled' : ''}>承接山下药约</button>`;
+    }
+    if (aid.unlocked && !aid.visitAvailable) lines.push(aid.productionHint);
+    show(`<h2>宗门事务</h2><h3>宗门用丹方针</h3>
+      <p>当前方针 · ${pillPolicyNames[policy]}。突破与长老传承交由托管时依此办理。掌门可以在纪事里亲自选择其他可行办法。</p>
+      <div class="actions" role="group" aria-label="宗门用丹方针">${policyButtons}</div>
+      <p>${pillPolicyDetails[policy]}</p>
+      <h3>山下药约</h3>${lines.filter(Boolean).map((line) => `<p>${escape(line)}</p>`).join('')}
+      <div class="actions">${orderActions}</div><p><button id="affairs-cultivation">打开一季培养</button></p>`);
+    const body = el('modal-body');
+    body.dataset.view = 'affairs';
+    body.querySelectorAll<HTMLButtonElement>('[data-pill-policy]').forEach((button) => {
+      button.onclick = () => {
+        setPillPolicy(world, button.dataset.pillPolicy as PillPolicy);
+        void publishProgress();
+      };
+    });
+    const start = body.querySelector<HTMLButtonElement>('#start-mountain-aid');
+    if (start) start.onclick = () => finishAffair(startMountainAid(world));
+    body.querySelectorAll<HTMLButtonElement>('[data-mountain-patient]').forEach((button) => {
+      button.onclick = () => {
+        const patient = aid.eligiblePatients.find((p) => p.id === button.dataset.mountainPatient);
+        if (patient) finishAffair(redeemMountainVisit(world, patient.id));
+      };
+    });
+    el('affairs-cultivation').onclick = showCultivation;
+  }
+  function finishAffair(error: string | null) {
+    if (error) {
+      notice(error);
+      return;
+    }
+    void publishProgress();
+  }
   function showCultivation() {
+    renderCultivation(false);
+  }
+  function renderCultivation(keepDraft: boolean) {
+    const body = el('modal-body');
+    const previousForm = keepDraft && body.querySelector<HTMLFormElement>('#cultivation-start');
+    const draft = previousForm && previousForm.dataset.edited ? {
+      disciple: el<HTMLSelectElement>('cultivation-disciple').value,
+      policy: el<HTMLSelectElement>('cultivation-policy').value,
+      technique: el<HTMLSelectElement>('cultivation-technique').value,
+    } : undefined;
+    const focusId = previousForm && previousForm.contains(body.ownerDocument.activeElement)
+      ? body.ownerDocument.activeElement?.id : undefined;
     const blocked = cultivationBlockedReason(world);
     const followup = followupChronicle(world);
     const active = world.cultivation?.active;
@@ -474,7 +564,7 @@ export async function start() {
           ? `<p>《${escape(active.technique)}》</p>`
           : '';
     show(
-      `<p class="eyebrow">一季培养</p><h2>亲自扶持一名本命弟子</h2>${statusHtml}${activeExtra}${midHtml}${followupHtml}${guestEventHtml}${pickHtml}${startHtml}<p>左上营造手札始终可用，培养不会覆盖其入口。</p>`,
+      `<p class="eyebrow">一季培养</p><h2>亲自扶持一名本命弟子</h2>${statusHtml}${activeExtra}${midHtml}${followupHtml}${guestEventHtml}${pickHtml}${startHtml}`,
     );
     el('modal-body').dataset.view = 'cultivation';
     el('modal-body')
@@ -498,9 +588,7 @@ export async function start() {
             )
           )
             notice('请先处理相关弟子的原纪事或季末后续；离山时稍候。');
-          render();
-          void persist();
-          showCultivation();
+          void publishProgress();
         };
       });
     el('modal-body')
@@ -523,10 +611,7 @@ export async function start() {
                       : undefined,
                   )
                 : '此项已不可用';
-          if (error) notice(error);
-          render();
-          void persist();
-          showCultivation();
+          finishAffair(error);
         };
       });
     el('modal-body')
@@ -538,10 +623,7 @@ export async function start() {
             id === 'kettleEcho' || id === 'routeEcho' || id === 'inkEcho' || id === 'paceEcho' || id === 'gardenEcho' || id === 'meditEcho' || id === 'artEcho' || id === 'noteEcho' || id === 'skip'
               ? resolveMidSeasonEcho(world, id)
               : '此项已不可用';
-          if (error) notice(error);
-          render();
-          void persist();
-          showCultivation();
+          finishAffair(error);
         };
       });
     el('modal-body')
@@ -549,10 +631,7 @@ export async function start() {
       .forEach((b) => {
         b.onclick = () => {
           const error = assignGuestTutee(world, b.dataset.tutee!);
-          if (error) notice(error);
-          render();
-          void persist();
-          showCultivation();
+          finishAffair(error);
         };
       });
     const policy = el('modal-body').querySelector<HTMLSelectElement>(
@@ -571,40 +650,50 @@ export async function start() {
     const submit = el('modal-body').querySelector<HTMLButtonElement>(
       '#cultivation-submit',
     );
+    const disciple = body.querySelector<HTMLSelectElement>('#cultivation-disciple');
+    const form = body.querySelector<HTMLFormElement>('#cultivation-start');
+    if (form) form.onchange = () => { form.dataset.edited = 'true'; };
+    if (draft && form && disciple && policy && tech) {
+      form.dataset.edited = 'true';
+      disciple.value = draft.disciple;
+      policy.value = draft.policy;
+      tech.value = draft.technique;
+      if (!disciple.value)
+        disciple.insertAdjacentHTML('afterbegin', '<option value="" selected>请重新选择在册弟子</option>');
+      if (known.length && !tech.value)
+        tech.insertAdjacentHTML('afterbegin', '<option value="" selected>请选功法，温养可留空</option>');
+    }
+    if (focusId) el(focusId)?.focus({ preventScroll: true });
     const refreshForm = () => {
       if (!policy || !afford || !policyBlurb || !submit) return;
       const value = policy.value as CultivationPolicy;
       policyBlurb.textContent = policyBlurbs[value];
       afford.textContent = cultivationAffordHint(world, value);
       submit.disabled =
-        !cultivationAffordHint(world, value).includes('本次消耗') ||
-        (value === '精修' && !usableTechniques(world).length);
-      if (tech && techBlurb && tech.value)
-        techBlurb.textContent =
-          techniqueBlurbs[tech.value as TechniqueId] ?? '';
+        !disciple?.value ||
+        !canAffordPolicy(world, value) ||
+        (value === '精修' && !tech?.value);
+      if (tech && techBlurb) {
+        if (tech.value) techBlurb.textContent = techniqueBlurbs[tech.value as TechniqueId] ?? '';
+        else if (known.length) techBlurb.textContent = '精修须选一部功法，温养可留空。';
+      }
     };
+    disciple?.addEventListener('change', refreshForm);
     policy?.addEventListener('change', refreshForm);
     tech?.addEventListener('change', refreshForm);
     refreshForm();
     submit?.addEventListener('click', () => {
-      const disciple = (
-        el('modal-body').querySelector(
-          '#cultivation-disciple',
-        ) as HTMLSelectElement | null
-      )?.value;
+      const discipleId = disciple?.value;
       const chosen = policy?.value as CultivationPolicy;
       const art = tech?.value as TechniqueId | undefined;
-      if (!disciple || !chosen) return;
+      if (!discipleId || !chosen) return;
       const error = startSeasonCultivation(
         world,
-        disciple,
+        discipleId,
         chosen,
         chosen === '精修' || art ? art : undefined,
       );
-      if (error) notice(error);
-      render();
-      void persist();
-      showCultivation();
+      finishAffair(error);
     });
   }
   el('journey-open').onclick = showJourney;
@@ -753,8 +842,12 @@ export async function start() {
     if (cardId) openCard(cardId);
     if (dialog.open && el('modal-body').dataset.view === 'journey')
       showJourney();
+    if (dialog.open && el('modal-body').dataset.view === 'affairs')
+      showSectAffairs();
+    if (dialog.open && el('modal-body').dataset.view === 'event')
+      eventModal(el('modal-body').dataset.openEvent!, true);
     if (dialog.open && el('modal-body').dataset.view === 'cultivation')
-      showCultivation();
+      renderCultivation(true);
     if (dialog.open && el('modal-body').dataset.view === 'roster') openRoster();
     if (dialog.open && el('modal-body').dataset.view === 'detail' && detailId)
       openDetail(detailId);
@@ -797,13 +890,34 @@ export async function start() {
     }
 
     const event = world.events.find((e) => e.id === id);
-    if (!event) return;
+    if (!event) {
+      if (dialog.open && el('modal-body').dataset.view === 'event') {
+        show('<h2>此事已有结果</h2><button id="view-event-journal">查看山门纪事</button>');
+        el('view-event-journal').onclick = () => openPanel('journal-panel');
+      }
+      return;
+    }
     const actor = world.disciples.find((d) =>
       Object.values(event.roles).includes(d.id),
     );
+    const automatic = defaultOption(world, event);
+    let waitHint = '';
+    if (automatic < 0) {
+      waitHint = '待掌门决定。';
+      if (getPillPolicy(world) === 'elder' && event.definitionId === 'EV_B2') {
+        const shortages = (['pill', 'stone'] as const).flatMap((key) => {
+          const missing = (extensionCost[key] ?? 0) - world.resources[key];
+          return missing > 0 ? [`${key === 'pill' ? '丹药' : '灵石'} ${formatResource(missing, key)}`] : [];
+        });
+        if (shortages.length)
+          waitHint += `延寿还缺${shortages.join('、')}。长老余寿照常减少，前台筹足后可交由托管办理。`;
+      }
+    }
     show(
-      `${actor ? `${portrait(actor, 32)}<strong>${escape(actor.name)}</strong><p>${escape(lifeLine(world, actor.id))}</p>` : ''}<p class="eyebrow">${escape(event.kind)}</p><h2 class="event-title">${icon(eventIcon(event.kind), 64)}${escape(event.hint)}</h2><p>${escape(event.text)}</p><div class="actions">${event.options.map((o, i) => `<button data-choice="${i}" ${optionAvailable(world, event, i) ? '' : 'disabled'}>${escape(o)}${i === (defaultOption(world, event) < 0 ? event.defaultOption : defaultOption(world, event)) ? ' · ★默认' : ''}<small>${formatLog(costText(event.choices[i] ? optionCost(event.choices[i]) : {}))}${optionAvailable(world, event, i) ? '' : ' · 条件或资源不足'}</small></button>`).join('')}</div>`,
+      `${actor ? `${portrait(actor, 32)}<strong>${escape(actor.name)}</strong><p>${escape(lifeLine(world, actor.id))}</p>` : ''}<p class="eyebrow">${escape(event.kind)}</p><h2 class="event-title">${icon(eventIcon(event.kind), 64)}${escape(event.hint)}</h2><p>${escape(event.text)}</p>${waitHint ? `<p>${escape(waitHint)}</p>` : ''}<div class="actions">${event.options.map((o, i) => `<button data-choice="${i}" ${optionAvailable(world, event, i) ? '' : 'disabled'}>${escape(o)}${i === automatic ? ' · ★默认' : ''}<small>${formatLog(costText(event.choices[i] ? optionCost(event.choices[i]) : {}))}${optionAvailable(world, event, i) ? '' : ' · 条件或资源不足'}</small></button>`).join('')}</div>`,
     );
+    el('modal-body').dataset.view = 'event';
+    el('modal-body').dataset.openEvent = id;
     el('modal-body')
       .querySelectorAll<HTMLButtonElement>('[data-choice]')
       .forEach(
@@ -844,14 +958,21 @@ export async function start() {
       (c, i) =>
         `${['剑与书', '薪火', '冰与酒', '摸鱼仙'][i]}：${world.flags[`done:EV_${c}${c === 'D' ? 2 : 3}`] !== undefined ? '已完成' : '未完成'}`,
     );
-    const favorite = [...world.disciples].sort(
-      (a, b) =>
-        Number(b.realm.major === '筑基') - Number(a.realm.major === '筑基') ||
-        b.realm.layer - a.realm.layer ||
-        b.realm.xp - a.realm.xp,
-    )[0];
+    const latest = world.cultivation?.active ??
+      world.cultivation?.followup ?? world.cultivation?.history.at(-1);
+    const favorite = latest
+      ? world.disciples.find((d) => d.id === latest.discipleId)
+      : [...world.disciples].sort(
+          (a, b) =>
+            Number(b.realm.major === '筑基') - Number(a.realm.major === '筑基') ||
+            b.realm.layer - a.realm.layer ||
+            b.realm.xp - a.realm.xp,
+        )[0];
     show(
-      `<p class="eyebrow">山门卷宗</p><h2>本局故事回顾</h2><ul>${lines.map((t) => `<li>${t}</li>`).join('')}</ul><h3>本命弟子 · ${escape(favorite.name)}</h3><p class="life-line">${escape(lifeLine(world, favorite.id))}</p><p>${favorite.root.grade} · ${favorite.realm.major}${favorite.realm.layer}层 · ${favorite.traits.map(traitName).join('、')}</p><p>山门升格，故事继续。</p>`,
+      `<p class="eyebrow">山门卷宗</p><h2>本局故事回顾</h2><ul>${lines.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <h3>${latest ? '最近扶持' : '本命弟子（按境界与修为推荐）'} · ${escape(latest?.name ?? favorite?.name ?? '尚无门人')}</h3>
+      ${favorite ? `<p class="life-line">${escape(lifeLine(world, favorite.id))}</p><p>${escape(favorite.root.grade)} · ${escape(favorite.realm.major)}${favorite.realm.layer}层 · ${favorite.traits.map((t) => escape(traitName(t))).join('、')}</p>` : ''}
+      ${returnNotes(world).map((note) => `<p>${escape(note)}</p>`).join('')}<p>山门升格，故事继续。</p>`,
     );
   }
   el('story-open').onclick = showStory;
@@ -868,7 +989,7 @@ export async function start() {
         .map((t) => `<li>${escape(formatLog(t))}</li>`)
         .join(
           '',
-        )}</ul><p>离线不筑基、不坐化；年龄最多推进八季。</p><button id="offline-ok">已阅，回山</button>`,
+        )}</ul>${returnNotes(world).map((note) => `<p>${escape(note)}</p>`).join('')}<p>离线不筑基、不坐化；年龄最多推进八季。</p><button id="offline-ok">已阅，回山</button>`,
     );
     el('offline-ok').onclick = () => {
       offline = null;
@@ -884,6 +1005,11 @@ export async function start() {
         `存档失败：${error instanceof Error ? error.message : String(error)}`,
       );
     }
+  }
+  async function publishProgress() {
+    const revision = ++progressRevision;
+    await persist();
+    if (revision === progressRevision) render();
   }
   function catchUp(backupOverride?: Save) {
     const now = Date.now();
@@ -1134,11 +1260,15 @@ export async function start() {
   void navigator.storage?.persist?.().catch(() => false);
   catchUp();
   background = !active();
-  setInterval(() => {
+  let savingStep = false;
+  setInterval(async () => {
+    if (savingStep) return;
     const now = performance.now();
+    const elapsed = now - previous;
+    previous = now;
     if (!background && !debugFrozen) {
       const before = world.tick;
-      loop.advance(now - previous, settings.speed, () => {
+      loop.advance(elapsed, settings.speed, () => {
         const resources = { ...world.resources };
         const beforeWork = structuredClone(world);
         step(world);
@@ -1202,9 +1332,17 @@ export async function start() {
         }
       });
       if (!debugLastSeen) lastSeen = Date.now();
-      if (world.tick !== before) render();
+      if (world.tick !== before) {
+        // A player can reload as soon as the new season or event is visible.
+        // Commit the entire elapsed batch before presenting its decisions.
+        savingStep = true;
+        try {
+          await publishProgress();
+        } finally {
+          savingStep = false;
+        }
+      }
     }
-    previous = now;
   }, 250);
   setInterval(() => {
     void persist();

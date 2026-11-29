@@ -634,7 +634,9 @@ it('legacy pending followup waits for a successful personal choice; failure to c
   const a = w.discipleStories!.arts[`d1:${arts[0]}`];
   expect(a.status).toBe('waitingPersonal');
   w.resources.pill = 0;
-  expect(resolveFollowup(w, 'continue')).toBe('筑基用丹不可挪作培养');
+  expect(resolveFollowup(w, 'continue')).toBe(
+    '精修需 1 丹，现有 0 丹，筑基需预留 3 丹，还缺 4 丹。',
+  );
   expect(a.status).toBe('waitingPersonal');
   applyOffline(w, 1, 77);
   expect(a.status).toBe('waitingPersonal');
