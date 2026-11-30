@@ -75,6 +75,8 @@ vec3 surfaceNormal(vec3 n) {
   return normalize(tangent*ts.x+bitangent*ts.y+n*ts.z);
 }
 vec3 sculptLight(vec3 base,vec3 n,float visible) {
+  float luminance=dot(base,vec3(.2126,.7152,.0722));
+  base=mix(vec3(luminance),base,.86);
   vec3 l=incidentSun(),v=normalize(vec3(1.,.76,1.)),h=normalize(l+v);
   float nl=max(dot(n,l),0.),nv=max(dot(n,v),.025),nh=max(dot(n,h),0.),vh=max(dot(v,h),0.);
   vec4 mr=texture2D(uMetalRoughTexture,vModelUV);
@@ -88,14 +90,14 @@ vec3 sculptLight(vec3 base,vec3 n,float visible) {
   vec3 spec=distribution*masking*fresnel/max(4.*nl*nv,.02);
   vec3 sky=mix(vec3(.69,.73,.79),vec3(.86,.89,.93),.5+.5*n.y);
   vec3 sunColor=vec3(.47,.43,.35);
-  vec3 diffuse=base*(1.-metal)*(sky*mix(.84,1.,visible)+sunColor*nl*visible);
+  vec3 diffuse=base*(1.-metal)*(sky*mix(.74,1.,visible)+sunColor*nl*visible);
   // The albedo already records local carving and enamel colour. An overcast
   // sky supplies the broad reflection for rough metal, with a second, direct
   // GGX highlight on its polished edges.
   vec3 reflection=reflect(-v,n);
   vec3 env=mix(vec3(.65,.66,.67),vec3(1.05,1.07,1.10),smoothstep(-.24,.79,reflection.y));
   vec3 indirect=base*metal*env*mix(.86,1.0,visible);
-  return diffuse+indirect+min(spec,vec3(.55))*nl*visible*vec3(.76,.73,.65);
+  return diffuse+indirect+min(spec,vec3(.40))*nl*visible*vec3(.66,.64,.58);
 }
 #endif
 `;

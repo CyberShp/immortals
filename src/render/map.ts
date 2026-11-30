@@ -1041,6 +1041,20 @@ export async function createMap(
   if (architecture)
     app.canvas.addEventListener('webglcontextrestored', restoreMap);
   let cutaway = false;
+  let showLandmarks = !v4Active;
+  if (v4Active) {
+    const button = document.createElement('button');
+    button.textContent = '地标';
+    button.setAttribute('aria-label', '显示建筑地标');
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      showLandmarks = !showLandmarks;
+      button.setAttribute('aria-pressed', String(showLandmarks));
+      cancelFrame();
+      paint(performance.now());
+    });
+    host.querySelector('.camera-controls')?.append(button);
+  }
   if (architecture) {
     const button = document.createElement('button');
     const updateButton = () => {
@@ -1539,7 +1553,7 @@ export async function createMap(
           stats.fallbacks++;
         }
       }
-      {
+      if (showLandmarks) {
         const text = b
           ? `${b.name} Lv${b.level}${b.targetLevel && b.targetLevel > b.level ? ' ⚒' : ''}`
           : `${def.name}预留位`;

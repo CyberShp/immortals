@@ -16,6 +16,7 @@ import { uv, V4 } from './world-v4';
 import { architecturalProjection, cameraDepthGl } from './architecture-actors';
 import { loadCanopies } from './architecture-canopies';
 import { surfaceTangents, pbrSurfaceGlsl } from './architecture-lighting';
+import { groundSurfaceGlsl } from './architecture-ground';
 import {
   loadModelTextures,
   type BaseColorTexture,
@@ -133,6 +134,7 @@ void main() {
 // A single light-space pass serves the static map, including roofs over porches,
 // furniture under eaves, and the ground around a building's footprint.
 const shadowResolution = 2048;
+const contactResolution = 1024;
 const sunSlope = { x: -0.22, z: 0.065 };
 const lightSpace = `
 uniform vec4 uShadowBounds;
@@ -146,9 +148,11 @@ const shadowVertex = `
 precision highp float;
 attribute vec3 aPosition;
 varying float vHeight;
+varying float vFootHeight;
 ${lightSpace}
 void main() {
   vHeight = (aPosition.y - uShadowHeight.x) * uShadowHeight.y;
+  vFootHeight=aPosition.y;
   gl_Position = vec4(lightUV(aPosition)*2.0-1.0, 0.98-1.96*vHeight, 1.0);
 }`;
 const shadowFragment = `
@@ -158,13 +162,21 @@ void main() {
   float h = clamp(vHeight,0.0,1.0)*255.0;
   gl_FragColor = vec4(floor(h)/255.0,fract(h),0.0,1.0);
 }`;
+const contactFragment = `
+precision highp float;
+varying float vFootHeight;
+void main() {
+  // Only geometry next to the ground contributes: roofs cannot hide wall feet.
+  if(vFootHeight>.28 || vFootHeight<-.08)discard;
+  gl_FragColor=vec4(1.0);
+}`;
 const fragmentSource = `
 precision highp float;
 varying vec4 vNormal;
 varying vec4 vBaseColor;
 varying vec3 vPoint;
 uniform vec4 uColor;
-uniform sampler2D uShadowMap, uFinishAtlas, uFinishMean, uModelTexture;
+uniform sampler2D uShadowMap, uContactMap, uFinishAtlas, uFinishMean, uModelTexture;
 uniform float uAlphaCutoff;
 varying vec2 vModelUV;
 uniform vec2 uAtlasInset;
@@ -182,6 +194,7 @@ vec3 sampleFinish(vec2 uv, vec2 cell) {
   vec2 repeatUV=mix(uAtlasInset,1.0-uAtlasInset,fract(uv));
   return texture2D(uFinishAtlas,(cell+repeatUV)*vec2(.25,.5)).rgb;
 }
+${groundSurfaceGlsl}
 vec3 finishColor(vec3 material, float kind, vec3 normal) {
   if (kind<.5) return material;
   vec2 cell=vec2(mod(kind-1.0,4.0),floor((kind-1.0)/4.0));
@@ -207,15 +220,27 @@ void main() {
   vec2 coord=lightUV(vPoint);
   float finish=vNormal.w;
   if (finish < -0.5) {
-    // A roof casts a softer edge than the foot of a column. The bright
-    // overcast sky continues to illuminate the sunlit stone in shade.
+    // Broad roof shadows and a tighter near-ground contact band are separate.
     float blocker=dot(texture2D(uShadowMap,coord).rg,vec2(1.,1./255.));
     float gap=max(0.,(blocker-height)/uShadowHeight.y);
-    float radius=1.35+2.6*smoothstep(.04,.9,gap);
+    float radius=1.25+2.6*smoothstep(.04,.9,gap);
     float visibility=.5*(shadowVisibility(coord,height,radius)+shadowVisibility(coord,height,radius*.46));
-    if(visibility>.999) discard;
-    float alpha=.245*(1.-visibility);
-    gl_FragColor=vec4(vec3(.19,.21,.23)*alpha,alpha);
+    vec2 texel=vec2(1.25/${contactResolution}.0);
+    float contact=.2*(texture2D(uContactMap,coord).r
+      +texture2D(uContactMap,coord+texel).r+texture2D(uContactMap,coord-texel).r
+      +texture2D(uContactMap,coord+vec2(texel.x,-texel.y)).r
+      +texture2D(uContactMap,coord+vec2(-texel.x,texel.y)).r);
+    float alpha=clamp(.27*(1.-visibility)+.18*contact,0.,.44);
+    vec4 paving=vec4(0.0);
+    if(finish < -1.5) {
+      vec2 map=vec2(${origin[0]}+${projectionX}*(vPoint.x-vPoint.z),
+                    ${origin[1]}+${projectionY}*(vPoint.x+vPoint.z));
+      paving=stoneSurface(vPoint,map/vec2(${V4.width}.0,${V4.height}.0));
+    }
+    float opacity=paving.a+(1.-paving.a)*alpha;
+    if(opacity<.001)discard;
+    vec3 color=paving.rgb*paving.a*(1.-alpha)+vec3(.19,.21,.23)*alpha;
+    gl_FragColor=vec4(color,opacity);
     return;
   }
   float visibility=shadowVisibility(coord,height,1.);
@@ -459,13 +484,17 @@ function projectedMaterialSpans(doc: Gltf) {
 
 export async function loadArchitecture(base: string, renderer: Renderer) {
   const path = base + 'assets/architecture/map.glb';
-  const [response, atlas, canopies] = await Promise.all([
+  const [response, atlas, canopies, environment] = await Promise.all([
     fetch(path),
     Assets.load<Texture>({
       src: base + 'assets/' + architectureFinishes,
       data: { resolution: 1 },
     }),
     loadCanopies(base + 'assets/'),
+    Assets.load<Texture>({
+      src: base + 'assets/' + architectureEnvironment,
+      data: { resolution: 1 },
+    }),
   ]);
   const means = finishAverages(atlas);
   atlas.source.autoGenerateMipmaps = true;
@@ -520,6 +549,12 @@ export async function loadArchitecture(base: string, renderer: Renderer) {
     depth: true,
   });
   shadowTarget.colorTexture.scaleMode = 'nearest';
+  const contactTarget = new RenderTarget({
+    width: contactResolution,
+    height: contactResolution,
+    depth: true,
+  });
+  contactTarget.colorTexture.scaleMode = 'linear';
   const shaders = new Map<string, Shader>();
   function surfaceShader(
     image: number,
@@ -564,6 +599,8 @@ export async function loadArchitecture(base: string, renderer: Renderer) {
             }
           : {}),
         uShadowMap: shadowTarget.colorTexture,
+        uContactMap: contactTarget.colorTexture,
+        uGroundTexture: environment.source,
         uFinishAtlas: atlas.source,
         uFinishMean: means.source,
         uModelTexture:
@@ -661,7 +698,9 @@ export async function loadArchitecture(base: string, renderer: Renderer) {
         const source = gltf.meshes[node.mesh];
         const receiver = catcher ? pavingSurface(source, accessor) : undefined;
         const finish = catcher
-          ? -1
+          ? assetName === 'land-main-ground'
+            ? -2
+            : -1
           : ((
               {
                 stone: 1,
@@ -922,6 +961,14 @@ export async function loadArchitecture(base: string, renderer: Renderer) {
     }),
     resources: { lightUniforms },
   });
+  const contactShader = new Shader({
+    glProgram: GlProgram.from({
+      name: 'xianfu-contact',
+      vertex: shadowVertex,
+      fragment: contactFragment,
+    }),
+    resources: { lightUniforms },
+  });
   const shadowState = new State();
   shadowState.depthTest = true;
   shadowState.blend = false;
@@ -943,6 +990,17 @@ export async function loadArchitecture(base: string, renderer: Renderer) {
         );
     }
   function renderShadows() {
+    // Both maps are static and refreshed together after cutaway/context restore.
+    for (const child of shadowScene.children)
+      (child as Mesh<Geometry, Shader>).shader = contactShader;
+    renderer.render({
+      container: shadowScene,
+      target: contactTarget,
+      clear: true,
+      clearColor: [0, 0, 0, 0],
+    });
+    for (const child of shadowScene.children)
+      (child as Mesh<Geometry, Shader>).shader = shadowShader;
     renderer.render({
       container: shadowScene,
       target: shadowTarget,
@@ -1044,6 +1102,7 @@ export async function loadArchitecture(base: string, renderer: Renderer) {
       miniTarget?.destroy();
       shadowScene.destroy({ children: true });
       shadowShader.destroy(false);
+      contactShader.destroy(false);
       for (const { mesh, batches } of roots) {
         for (const { surface } of batches) {
           const geometry = surface.geometry;
@@ -1055,6 +1114,7 @@ export async function loadArchitecture(base: string, renderer: Renderer) {
       for (const shader of shaders.values()) shader.destroy(false);
       modelTextures.destroy();
       shadowTarget.destroy();
+      contactTarget.destroy();
       means.destroy(true);
       for (const { sprite, texture, bitmap } of canopies) {
         sprite.destroy();

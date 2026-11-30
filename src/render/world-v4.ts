@@ -608,7 +608,7 @@ export function adaptV4(base: CoolWorld): CoolWorld {
     ...base,
     width: V4.width,
     height: V4.height,
-    camera: { start: [2350, 995], startViewWidth: 3000 },
+    camera: { start: [2350, 1150], startViewWidth: 3000 },
     background: { ...base.background, placeholder: '', polygon: v4Ground[0] },
     slots,
     spots,

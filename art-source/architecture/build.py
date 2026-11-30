@@ -439,6 +439,10 @@ if __name__=='__main__':
             done=set(postprocess(scene,HERE))
             if required!=done:
                 raise ValueError('Incomplete map exteriors: '+', '.join(sorted(required-done)))
+            from scene_finish import finish
+            from refresh_scene_details import refresh
+            finish(scene)
+            refresh(scene)
             publish(scene,PUBLIC)
             scene.replace(PUBLIC/'map.glb')
     else:
