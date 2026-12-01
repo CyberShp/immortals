@@ -1,0 +1,28 @@
+{
+  "raster_dimensions": [
+    1448,
+    1086
+  ],
+  "aerial_sha256": "fba302bff703da938602efa1516dcc3c15808caa4de615b67b78334c2f75e984",
+  "tracks_sha256": "a3156c11bf4f7bf500c4716fe6aa3ab582f0881a06f081c89f2cfceae919a3a4",
+  "shared_eastern_junction_xy": [
+    970.0,
+    513.0
+  ],
+  "council_front_door_xy": [
+    884.0,
+    317.0
+  ],
+  "preserved_pond_access_xy": [
+    166.0,
+    618.0
+  ],
+  "bamboo_court_xy": [
+    1169.0,
+    475.0
+  ],
+  "summit_xy": [
+    1308.0,
+    145.0
+  ]
+}

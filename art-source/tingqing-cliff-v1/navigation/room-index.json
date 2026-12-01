@@ -1,0 +1,375 @@
+{
+  "coordinateUnit": "室外世界单位",
+  "rooms": [
+    {
+      "indoorRoom": "T1",
+      "outdoorBuilding": "spring-1",
+      "name": "听泉院一室",
+      "routeNode": "door-spring-1",
+      "threshold": [
+        551,
+        1846
+      ],
+      "exteriorArrival": [
+        551,
+        1856
+      ],
+      "bedIds": [
+        "T1-A",
+        "T1-B",
+        "T1-C"
+      ]
+    },
+    {
+      "indoorRoom": "T2",
+      "outdoorBuilding": "spring-2",
+      "name": "听泉院二室",
+      "routeNode": "door-spring-2",
+      "threshold": [
+        674,
+        1847
+      ],
+      "exteriorArrival": [
+        674,
+        1857
+      ],
+      "bedIds": [
+        "T2-A",
+        "T2-B",
+        "T2-C"
+      ]
+    },
+    {
+      "indoorRoom": "T3",
+      "outdoorBuilding": "spring-3",
+      "name": "听泉院三室",
+      "routeNode": "door-spring-3",
+      "threshold": [
+        799,
+        1846
+      ],
+      "exteriorArrival": [
+        799,
+        1856
+      ],
+      "bedIds": [
+        "T3-A",
+        "T3-B",
+        "T3-C"
+      ]
+    },
+    {
+      "indoorRoom": "T4",
+      "outdoorBuilding": "spring-4",
+      "name": "听泉院四室",
+      "routeNode": "door-spring-4",
+      "threshold": [
+        474,
+        2013
+      ],
+      "exteriorArrival": [
+        474,
+        2023
+      ],
+      "bedIds": [
+        "T4-A",
+        "T4-B",
+        "T4-C"
+      ]
+    },
+    {
+      "indoorRoom": "T5",
+      "outdoorBuilding": "spring-5",
+      "name": "听泉院五室",
+      "routeNode": "door-spring-5",
+      "threshold": [
+        875,
+        2012
+      ],
+      "exteriorArrival": [
+        875,
+        2022
+      ],
+      "bedIds": [
+        "T5-A",
+        "T5-B",
+        "T5-C"
+      ]
+    },
+    {
+      "indoorRoom": "Z1",
+      "outdoorBuilding": "bamboo-1",
+      "name": "修竹院一室",
+      "routeNode": "door-bamboo-1",
+      "threshold": [
+        3296,
+        1376
+      ],
+      "exteriorArrival": [
+        3296,
+        1386
+      ],
+      "bedIds": [
+        "Z1-A",
+        "Z1-B",
+        "Z1-C"
+      ]
+    },
+    {
+      "indoorRoom": "Z2",
+      "outdoorBuilding": "bamboo-2",
+      "name": "修竹院二室",
+      "routeNode": "door-bamboo-2",
+      "threshold": [
+        3419,
+        1377
+      ],
+      "exteriorArrival": [
+        3419,
+        1387
+      ],
+      "bedIds": [
+        "Z2-A",
+        "Z2-B",
+        "Z2-C"
+      ]
+    },
+    {
+      "indoorRoom": "Z3",
+      "outdoorBuilding": "bamboo-3",
+      "name": "修竹院三室",
+      "routeNode": "door-bamboo-3",
+      "threshold": [
+        3544,
+        1376
+      ],
+      "exteriorArrival": [
+        3544,
+        1386
+      ],
+      "bedIds": [
+        "Z3-A",
+        "Z3-B",
+        "Z3-C"
+      ]
+    },
+    {
+      "indoorRoom": "Z4",
+      "outdoorBuilding": "bamboo-4",
+      "name": "修竹院四室",
+      "routeNode": "door-bamboo-4",
+      "threshold": [
+        3219,
+        1543
+      ],
+      "exteriorArrival": [
+        3219,
+        1553
+      ],
+      "bedIds": [
+        "Z4-A",
+        "Z4-B",
+        "Z4-C"
+      ]
+    },
+    {
+      "indoorRoom": "Z5",
+      "outdoorBuilding": "bamboo-5",
+      "name": "修竹院五室",
+      "routeNode": "door-bamboo-5",
+      "threshold": [
+        3620,
+        1542
+      ],
+      "exteriorArrival": [
+        3620,
+        1552
+      ],
+      "bedIds": [
+        "Z5-A",
+        "Z5-B",
+        "Z5-C"
+      ]
+    },
+    {
+      "indoorRoom": "S1",
+      "outdoorBuilding": "pine-1",
+      "name": "栖松院一室",
+      "routeNode": "door-pine-1",
+      "threshold": [
+        501,
+        631
+      ],
+      "exteriorArrival": [
+        501,
+        641
+      ],
+      "bedIds": [
+        "S1-A",
+        "S1-B",
+        "S1-C"
+      ]
+    },
+    {
+      "indoorRoom": "S2",
+      "outdoorBuilding": "pine-2",
+      "name": "栖松院二室",
+      "routeNode": "door-pine-2",
+      "threshold": [
+        624,
+        632
+      ],
+      "exteriorArrival": [
+        624,
+        642
+      ],
+      "bedIds": [
+        "S2-A",
+        "S2-B",
+        "S2-C"
+      ]
+    },
+    {
+      "indoorRoom": "S3",
+      "outdoorBuilding": "pine-3",
+      "name": "栖松院三室",
+      "routeNode": "door-pine-3",
+      "threshold": [
+        749,
+        631
+      ],
+      "exteriorArrival": [
+        749,
+        641
+      ],
+      "bedIds": [
+        "S3-A",
+        "S3-B",
+        "S3-C"
+      ]
+    },
+    {
+      "indoorRoom": "S4",
+      "outdoorBuilding": "pine-4",
+      "name": "栖松院四室",
+      "routeNode": "door-pine-4",
+      "threshold": [
+        424,
+        798
+      ],
+      "exteriorArrival": [
+        424,
+        808
+      ],
+      "bedIds": [
+        "S4-A",
+        "S4-B",
+        "S4-C"
+      ]
+    },
+    {
+      "indoorRoom": "S5",
+      "outdoorBuilding": "pine-5",
+      "name": "栖松院五室",
+      "routeNode": "door-pine-5",
+      "threshold": [
+        825,
+        797
+      ],
+      "exteriorArrival": [
+        825,
+        807
+      ],
+      "bedIds": [
+        "S5-A",
+        "S5-B",
+        "S5-C"
+      ]
+    },
+    {
+      "indoorRoom": "N1",
+      "outdoorBuilding": "master",
+      "name": "掌门静室",
+      "routeNode": "door-master",
+      "threshold": [
+        2144,
+        548
+      ],
+      "exteriorArrival": [
+        2144,
+        558
+      ],
+      "bedIds": [
+        "N1-A"
+      ]
+    },
+    {
+      "indoorRoom": "N2",
+      "outdoorBuilding": "elder-w",
+      "name": "长老西室",
+      "routeNode": "door-elder-w",
+      "threshold": [
+        1922,
+        548
+      ],
+      "exteriorArrival": [
+        1922,
+        558
+      ],
+      "bedIds": [
+        "N2-A"
+      ]
+    },
+    {
+      "indoorRoom": "N3",
+      "outdoorBuilding": "elder-e",
+      "name": "长老东室",
+      "routeNode": "door-elder-e",
+      "threshold": [
+        2362,
+        548
+      ],
+      "exteriorArrival": [
+        2362,
+        558
+      ],
+      "bedIds": [
+        "N3-A"
+      ]
+    },
+    {
+      "indoorRoom": "G1",
+      "outdoorBuilding": "steward-west",
+      "name": "执事西室",
+      "routeNode": "door-steward-west",
+      "threshold": [
+        1254,
+        2496
+      ],
+      "exteriorArrival": [
+        1254,
+        2506
+      ],
+      "bedIds": [
+        "G1-A"
+      ]
+    },
+    {
+      "indoorRoom": "G2",
+      "outdoorBuilding": "steward-east",
+      "name": "执事东室",
+      "routeNode": "door-steward-east",
+      "threshold": [
+        1395,
+        2497
+      ],
+      "exteriorArrival": [
+        1395,
+        2507
+      ],
+      "bedIds": [
+        "G2-A"
+      ]
+    }
+  ]
+}

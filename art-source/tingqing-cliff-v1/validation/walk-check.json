@@ -1,0 +1,216 @@
+{
+  "engine": {
+    "title": "听磬崖 · 山门步行图",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36",
+    "viewport": [
+      1440,
+      960
+    ],
+    "landmarks": 22
+  },
+  "articleSha256": "97531c4f593891c7245943f1f864656887c76f3bb5575c3d07877c6f60d38bad",
+  "basemapSha256": "2a2414e1202f20bbcaa7bedc386e98ffb007a8b9d324a5d55f4b0670fd456cad",
+  "geometryAgrees": true,
+  "junction": {
+    "node": "east-fork",
+    "position": [
+      2620,
+      1588
+    ],
+    "north": "council-south",
+    "east": "east-bridge-court",
+    "west": "central",
+    "courtyardSharedApproach": true
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "branchButtons": true,
+    "overlayAndClose": true
+  },
+  "aerial": {
+    "size": [
+      1448,
+      1086
+    ],
+    "guideToggle": true,
+    "physicalClose": true,
+    "guideSha256": "a3156c11bf4f7bf500c4716fe6aa3ab582f0881a06f081c89f2cfceae919a3a4",
+    "artWebpSha256": "0c2b4a274fd5b4cc4873edda84863732948f854a405cedef3e62ac488e7c436f"
+  },
+  "jsExceptions": 0,
+  "checks": 379,
+  "behavior": {
+    "routeSamples": 160,
+    "reached": [
+      "山门值房",
+      "执事西室",
+      "执事东室",
+      "试剑坪",
+      "共膳堂",
+      "有顶廊席",
+      "灶房",
+      "粮库",
+      "药庐",
+      "引水泉",
+      "灵药圃",
+      "听泉院",
+      "修竹院",
+      "栖松院",
+      "共修崖台",
+      "长老西室",
+      "掌门静室",
+      "长老东室",
+      "濯尘潭",
+      "听瀑桥",
+      "竹海栈道",
+      "问衡堂（议事厅）"
+    ],
+    "council": [
+      {
+        "actor": "guest",
+        "origin": [
+          1950,
+          2868
+        ],
+        "arrival": [
+          2235,
+          1043
+        ]
+      },
+      {
+        "actor": "master",
+        "origin": [
+          2144,
+          558
+        ],
+        "arrival": [
+          2410,
+          945
+        ]
+      }
+    ],
+    "tours": [
+      "弟子晨课",
+      "巡山环线"
+    ],
+    "doors": 15,
+    "branches": [
+      {
+        "direction": "west",
+        "origin": "court",
+        "arrival": [
+          675,
+          2040
+        ],
+        "stops": [
+          "gate",
+          "central",
+          "west-bridge-head",
+          "west-bridge-shore",
+          "pond-shore",
+          "spring"
+        ]
+      },
+      {
+        "direction": "west",
+        "origin": "gate",
+        "arrival": [
+          675,
+          2040
+        ],
+        "stops": [
+          "gate",
+          "central",
+          "west-bridge-head",
+          "west-bridge-shore",
+          "pond-shore",
+          "spring"
+        ]
+      },
+      {
+        "direction": "east",
+        "origin": "court",
+        "arrival": [
+          3150,
+          550
+        ],
+        "stops": [
+          "gate",
+          "central",
+          "e-plaza",
+          "east-fork",
+          "east-bridge-head",
+          "east-bridge-court",
+          "bamboo-entry",
+          "bamboo",
+          "board-south",
+          "board-mid",
+          "board-north",
+          "teach"
+        ]
+      },
+      {
+        "direction": "east",
+        "origin": "gate",
+        "arrival": [
+          3150,
+          550
+        ],
+        "stops": [
+          "gate",
+          "central",
+          "e-plaza",
+          "east-fork",
+          "east-bridge-head",
+          "east-bridge-court",
+          "bamboo-entry",
+          "bamboo",
+          "board-south",
+          "board-mid",
+          "board-north",
+          "teach"
+        ]
+      },
+      {
+        "direction": "council",
+        "origin": "court",
+        "arrival": [
+          2235,
+          1043
+        ],
+        "junction": [
+          2620,
+          1588
+        ]
+      },
+      {
+        "direction": "council",
+        "origin": "gate",
+        "arrival": [
+          2235,
+          1043
+        ],
+        "junction": [
+          2620,
+          1588
+        ]
+      }
+    ]
+  },
+  "pointer": {
+    "hallRoleSelection": true,
+    "drag": true,
+    "pinch": true
+  },
+  "floorDialog": {
+    "size": [
+      1840,
+      1110
+    ],
+    "focusTrapEscapeAndClose": true,
+    "physicalCloseButtonHit": true
+  }
+}

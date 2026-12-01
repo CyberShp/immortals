@@ -1,0 +1,25 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1448" height="1086" viewBox="0 0 1448 1086" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>从丹枫前庭走到潭岸、东桥头、问衡堂及共修崖台</title>
+<defs>
+ <path id="br-photo-west" d="M708 538 Q668 540 634 529 Q603 517 576 518 Q541 509 505 517 Q469 522 452 540 Q421 559 405 580 Q381 600 350 597 Q332 594 334 583 Q347 562 343 545 Q340 528 315 515 Q283 498 251 499 Q227 497 206 508 Q188 517 176 526 Q158 537 152 555 Q143 572 150 592 Q154 607 166 618"/>
+ <path id="br-photo-east" d="M708 538 Q743 544 773 541 Q822 538 859 521 Q885 511 913 511 Q943 512 970 513 Q996 512 1021 512 Q1041 511 1057 508 Q1058 488 1057 469 Q1056 447 1050 432 Q1046 419 1038 408 Q1025 396 1029 380 Q1029 362 1052 355 Q1069 350 1080 347 Q1093 341 1089 330 Q1088 322 1081 317 Q1073 310 1082 302 Q1093 293 1115 292 Q1140 287 1160 295 Q1180 301 1199 304 Q1222 306 1237 292 Q1250 277 1254 269 Q1256 259 1240 253 Q1216 247 1211 240 Q1205 230 1214 220 Q1220 209 1236 205 Q1252 200 1270 201 Q1285 201 1291 189 Q1296 172 1300 159 Q1303 151 1308 145"/>
+ <path id="br-photo-court" d="M1057 508 Q1086 505 1105 493 Q1121 488 1138 490 Q1150 497 1161 489 Q1167 482 1169 475"/>
+ <path id="br-photo-council" d="M970 513 Q970 503 971 491 Q978 476 982 466 Q986 451 984 436 Q982 423 974 409 Q966 394 955 388 Q942 379 927 374 Q906 369 884 370 L884 336 L884 317"/>
+</defs>
+<g data-area="west">
+ <use xlink:href="#br-photo-west" stroke="#173934" stroke-width="8" opacity=".9"/><use xlink:href="#br-photo-west" stroke="#93f7ee" stroke-width="4" stroke-dasharray="9 6"/>
+ <circle cx="166" cy="618" r="5.5" fill="#93f7ee" stroke="#173934" stroke-width="2"/>
+</g>
+<g data-area="east">
+ <use xlink:href="#br-photo-east" stroke="#113739" stroke-width="8" opacity=".92"/><use xlink:href="#br-photo-court" stroke="#113739" stroke-width="8" opacity=".92"/>
+ <use xlink:href="#br-photo-east" stroke="#ffd984" stroke-width="4" stroke-dasharray="9 6"/><use xlink:href="#br-photo-court" stroke="#ffd984" stroke-width="4" stroke-dasharray="9 6"/>
+ <circle cx="1169" cy="475" r="5.5" fill="#ffd984" stroke="#113739" stroke-width="2"/>
+ <circle cx="1308" cy="145" r="5.5" fill="#ffd984" stroke="#113739" stroke-width="2"/>
+</g>
+<g data-area="council">
+ <use xlink:href="#br-photo-council" stroke="#322e43" stroke-width="8" opacity=".92"/>
+ <use xlink:href="#br-photo-council" stroke="#ead1ff" stroke-width="4" stroke-dasharray="9 6"/>
+ <circle cx="884" cy="317" r="5.5" fill="#ead1ff" stroke="#322e43" stroke-width="2"/>
+</g>
+<circle cx="708" cy="538" r="5.5" fill="#fff3cd" stroke="#173934" stroke-width="2"/>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "seatCount": 9,
+  "recordingFurniture": "一处立式记录案",
+  "seatIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "reachableSeatApproaches": 9,
+  "reachableRecordingDesk": true,
+  "doorsConnected": [
+    "south",
+    "east"
+  ],
+  "testedPersonRadius_m": 0.28,
+  "rasterCell_m": 0.02,
+  "routes": {
+    "south": {
+      "samples": 259,
+      "minStaticClearance_m": 0.46
+    },
+    "east": {
+      "samples": 462,
+      "minStaticClearance_m": 0.48
+    }
+  }
+}

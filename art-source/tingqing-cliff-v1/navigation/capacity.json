@@ -1,0 +1,2288 @@
+{
+  "capacities": {
+    "daily_residents": 20,
+    "maximum_residents": 50,
+    "staff": 5,
+    "daily_disciples": 15,
+    "max_disciples": 45,
+    "permanent_single_beds": 50,
+    "occupied_daily_beds": 20,
+    "vacant_daily_beds": 30,
+    "hall_seats": 30,
+    "gallery_seats": 20,
+    "total_seats": 50,
+    "daily_seats": 20
+  },
+  "coordinate_system": {
+    "unit": "m",
+    "origin": "室内或餐厅整体西北净墙角，x向东，y向南",
+    "rectangle": "x, y, width, height",
+    "floor_plan_reference": "设计净尺寸"
+  },
+  "guest_courts": [
+    {
+      "name": "听泉院",
+      "location": "西中",
+      "rooms": 5,
+      "daily": 5,
+      "full": 15
+    },
+    {
+      "name": "修竹院",
+      "location": "东中",
+      "rooms": 5,
+      "daily": 5,
+      "full": 15
+    },
+    {
+      "name": "栖松院",
+      "location": "西北",
+      "rooms": 5,
+      "daily": 5,
+      "full": 15
+    }
+  ],
+  "single_room_groups": [
+    {
+      "name": "北崖静室",
+      "rooms": 3,
+      "roles": [
+        "掌门",
+        "西长老",
+        "东长老"
+      ]
+    },
+    {
+      "name": "山门值房后",
+      "rooms": 2,
+      "roles": [
+        "西执事",
+        "东执事"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "T1",
+      "name": "一室",
+      "zone": "听泉院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "T1-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "T1-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "T1-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "二室",
+      "zone": "听泉院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "T2-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "T2-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "T2-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "三室",
+      "zone": "听泉院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "T3-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "T3-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "T3-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "四室",
+      "zone": "听泉院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "T4-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "T4-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "T4-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "五室",
+      "zone": "听泉院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "T5-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "T5-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "T5-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "Z1",
+      "name": "一室",
+      "zone": "修竹院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "Z1-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "Z1-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "Z1-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "Z2",
+      "name": "二室",
+      "zone": "修竹院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "Z2-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "Z2-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "Z2-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "Z3",
+      "name": "三室",
+      "zone": "修竹院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "Z3-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "Z3-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "Z3-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "Z4",
+      "name": "四室",
+      "zone": "修竹院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "Z4-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "Z4-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "Z4-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "Z5",
+      "name": "五室",
+      "zone": "修竹院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "Z5-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "Z5-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "Z5-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "S1",
+      "name": "一室",
+      "zone": "栖松院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "S1-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "S1-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "S1-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "二室",
+      "zone": "栖松院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "S2-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "S2-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "S2-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "三室",
+      "zone": "栖松院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "S3-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "S3-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "S3-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "四室",
+      "zone": "栖松院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "S4-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "S4-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "S4-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "五室",
+      "zone": "栖松院",
+      "size": [
+        5.2,
+        4.0
+      ],
+      "beds": [
+        {
+          "id": "S5-A",
+          "rect": [
+            0.2,
+            0.25,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.7,
+            2.6
+          ]
+        },
+        {
+          "id": "S5-B",
+          "rect": [
+            2.1,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "id": "S5-C",
+          "rect": [
+            4.0,
+            0.25,
+            1,
+            2
+          ],
+          "daily": false,
+          "access": [
+            4.5,
+            2.6
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          2.05,
+          3.15
+        ],
+        "swing_bounds": [
+          2.05,
+          2.9,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        2.6,
+        3.65
+      ]
+    },
+    {
+      "id": "N1",
+      "name": "掌门",
+      "zone": "北崖静室",
+      "size": [
+        3.15,
+        3.45
+      ],
+      "beds": [
+        {
+          "id": "N1-A",
+          "rect": [
+            0.24,
+            0.23,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.74,
+            2.58
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          1.025,
+          2.125
+        ],
+        "swing_bounds": [
+          1.025,
+          2.35,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        1.575,
+        3.1
+      ]
+    },
+    {
+      "id": "N2",
+      "name": "西长老",
+      "zone": "北崖静室",
+      "size": [
+        3.15,
+        3.45
+      ],
+      "beds": [
+        {
+          "id": "N2-A",
+          "rect": [
+            0.24,
+            0.23,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.74,
+            2.58
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          1.025,
+          2.125
+        ],
+        "swing_bounds": [
+          1.025,
+          2.35,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        1.575,
+        3.1
+      ]
+    },
+    {
+      "id": "N3",
+      "name": "东长老",
+      "zone": "北崖静室",
+      "size": [
+        3.15,
+        3.45
+      ],
+      "beds": [
+        {
+          "id": "N3-A",
+          "rect": [
+            0.24,
+            0.23,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.74,
+            2.58
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          1.025,
+          2.125
+        ],
+        "swing_bounds": [
+          1.025,
+          2.35,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        1.575,
+        3.1
+      ]
+    },
+    {
+      "id": "G1",
+      "name": "西执事",
+      "zone": "山门值房后",
+      "size": [
+        3.15,
+        3.45
+      ],
+      "beds": [
+        {
+          "id": "G1-A",
+          "rect": [
+            0.24,
+            0.23,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.74,
+            2.58
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          1.025,
+          2.125
+        ],
+        "swing_bounds": [
+          1.025,
+          2.35,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        1.575,
+        3.1
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "东执事",
+      "zone": "山门值房后",
+      "size": [
+        3.15,
+        3.45
+      ],
+      "beds": [
+        {
+          "id": "G2-A",
+          "rect": [
+            0.24,
+            0.23,
+            1,
+            2
+          ],
+          "daily": true,
+          "access": [
+            0.74,
+            2.58
+          ]
+        }
+      ],
+      "closets": [],
+      "entrance": {
+        "side": "south",
+        "hinge": "east",
+        "clear_width": 1.1,
+        "span": [
+          1.025,
+          2.125
+        ],
+        "swing_bounds": [
+          1.025,
+          2.35,
+          1.1,
+          1.1
+        ]
+      },
+      "inside_entry": [
+        1.575,
+        3.1
+      ]
+    }
+  ],
+  "dining": {
+    "size": [
+      18,
+      9.85
+    ],
+    "hall_size": [
+      18,
+      5.4
+    ],
+    "gallery_size": [
+      18,
+      4.45
+    ],
+    "hall_gallery_opening": {
+      "line_y": 5.4,
+      "span": [
+        7.8,
+        10.2
+      ],
+      "clear_width": 2.4
+    },
+    "public_entrance": {
+      "wall": "west",
+      "span": [
+        0.58,
+        1.78
+      ],
+      "clear_width": 1.2
+    },
+    "tables": [
+      {
+        "id": "H1",
+        "zone": "共膳堂",
+        "rect": [
+          1.2,
+          2.225,
+          2.4,
+          0.95
+        ],
+        "seats": [
+          {
+            "id": "H1-1",
+            "rect": [
+              1.37,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              1.6,
+              1.295
+            ]
+          },
+          {
+            "id": "H1-2",
+            "rect": [
+              2.17,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              2.4,
+              1.295
+            ]
+          },
+          {
+            "id": "H1-3",
+            "rect": [
+              2.97,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              3.2,
+              1.295
+            ]
+          },
+          {
+            "id": "H1-4",
+            "rect": [
+              1.37,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              1.6,
+              4.105
+            ]
+          },
+          {
+            "id": "H1-5",
+            "rect": [
+              2.17,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              2.4,
+              4.105
+            ]
+          },
+          {
+            "id": "H1-6",
+            "rect": [
+              2.97,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              3.2,
+              4.105
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V1",
+        "zone": "有顶廊席",
+        "rect": [
+          1.92,
+          7.12,
+          0.96,
+          0.96
+        ],
+        "seats": [
+          {
+            "id": "V1-1",
+            "rect": [
+              2.17,
+              6.49,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              2.4,
+              6.17
+            ]
+          },
+          {
+            "id": "V1-2",
+            "rect": [
+              3.05,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "east",
+            "daily": false,
+            "access": [
+              3.83,
+              7.6
+            ]
+          },
+          {
+            "id": "V1-3",
+            "rect": [
+              2.17,
+              8.25,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              2.4,
+              9.03
+            ]
+          },
+          {
+            "id": "V1-4",
+            "rect": [
+              1.29,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "west",
+            "daily": false,
+            "access": [
+              0.97,
+              7.6
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H2",
+        "zone": "共膳堂",
+        "rect": [
+          4.5,
+          2.225,
+          2.4,
+          0.95
+        ],
+        "seats": [
+          {
+            "id": "H2-1",
+            "rect": [
+              4.67,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              4.9,
+              1.295
+            ]
+          },
+          {
+            "id": "H2-2",
+            "rect": [
+              5.47,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              5.7,
+              1.295
+            ]
+          },
+          {
+            "id": "H2-3",
+            "rect": [
+              6.27,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              6.5,
+              1.295
+            ]
+          },
+          {
+            "id": "H2-4",
+            "rect": [
+              4.67,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              4.9,
+              4.105
+            ]
+          },
+          {
+            "id": "H2-5",
+            "rect": [
+              5.47,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              5.7,
+              4.105
+            ]
+          },
+          {
+            "id": "H2-6",
+            "rect": [
+              6.27,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              6.5,
+              4.105
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V2",
+        "zone": "有顶廊席",
+        "rect": [
+          5.22,
+          7.12,
+          0.96,
+          0.96
+        ],
+        "seats": [
+          {
+            "id": "V2-1",
+            "rect": [
+              5.47,
+              6.49,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              5.7,
+              6.17
+            ]
+          },
+          {
+            "id": "V2-2",
+            "rect": [
+              6.35,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "east",
+            "daily": false,
+            "access": [
+              7.13,
+              7.6
+            ]
+          },
+          {
+            "id": "V2-3",
+            "rect": [
+              5.47,
+              8.25,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              5.7,
+              9.03
+            ]
+          },
+          {
+            "id": "V2-4",
+            "rect": [
+              4.59,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "west",
+            "daily": false,
+            "access": [
+              4.27,
+              7.6
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H3",
+        "zone": "共膳堂",
+        "rect": [
+          7.8,
+          2.225,
+          2.4,
+          0.95
+        ],
+        "seats": [
+          {
+            "id": "H3-1",
+            "rect": [
+              7.97,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              8.2,
+              1.295
+            ]
+          },
+          {
+            "id": "H3-2",
+            "rect": [
+              8.77,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              9.0,
+              1.295
+            ]
+          },
+          {
+            "id": "H3-3",
+            "rect": [
+              9.57,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              9.8,
+              1.295
+            ]
+          },
+          {
+            "id": "H3-4",
+            "rect": [
+              7.97,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              8.2,
+              4.105
+            ]
+          },
+          {
+            "id": "H3-5",
+            "rect": [
+              8.77,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              9.0,
+              4.105
+            ]
+          },
+          {
+            "id": "H3-6",
+            "rect": [
+              9.57,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": true,
+            "access": [
+              9.8,
+              4.105
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V3",
+        "zone": "有顶廊席",
+        "rect": [
+          8.52,
+          7.12,
+          0.96,
+          0.96
+        ],
+        "seats": [
+          {
+            "id": "V3-1",
+            "rect": [
+              8.77,
+              6.49,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              9.0,
+              6.17
+            ]
+          },
+          {
+            "id": "V3-2",
+            "rect": [
+              9.65,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "east",
+            "daily": false,
+            "access": [
+              10.43,
+              7.6
+            ]
+          },
+          {
+            "id": "V3-3",
+            "rect": [
+              8.77,
+              8.25,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              9.0,
+              9.03
+            ]
+          },
+          {
+            "id": "V3-4",
+            "rect": [
+              7.89,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "west",
+            "daily": false,
+            "access": [
+              7.57,
+              7.6
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H4",
+        "zone": "共膳堂",
+        "rect": [
+          11.1,
+          2.225,
+          2.4,
+          0.95
+        ],
+        "seats": [
+          {
+            "id": "H4-1",
+            "rect": [
+              11.27,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              11.5,
+              1.295
+            ]
+          },
+          {
+            "id": "H4-2",
+            "rect": [
+              12.07,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": true,
+            "access": [
+              12.3,
+              1.295
+            ]
+          },
+          {
+            "id": "H4-3",
+            "rect": [
+              12.87,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              13.1,
+              1.295
+            ]
+          },
+          {
+            "id": "H4-4",
+            "rect": [
+              11.27,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              11.5,
+              4.105
+            ]
+          },
+          {
+            "id": "H4-5",
+            "rect": [
+              12.07,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              12.3,
+              4.105
+            ]
+          },
+          {
+            "id": "H4-6",
+            "rect": [
+              12.87,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              13.1,
+              4.105
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V4",
+        "zone": "有顶廊席",
+        "rect": [
+          11.82,
+          7.12,
+          0.96,
+          0.96
+        ],
+        "seats": [
+          {
+            "id": "V4-1",
+            "rect": [
+              12.07,
+              6.49,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              12.3,
+              6.17
+            ]
+          },
+          {
+            "id": "V4-2",
+            "rect": [
+              12.95,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "east",
+            "daily": false,
+            "access": [
+              13.73,
+              7.6
+            ]
+          },
+          {
+            "id": "V4-3",
+            "rect": [
+              12.07,
+              8.25,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              12.3,
+              9.03
+            ]
+          },
+          {
+            "id": "V4-4",
+            "rect": [
+              11.19,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "west",
+            "daily": false,
+            "access": [
+              10.87,
+              7.6
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H5",
+        "zone": "共膳堂",
+        "rect": [
+          14.4,
+          2.225,
+          2.4,
+          0.95
+        ],
+        "seats": [
+          {
+            "id": "H5-1",
+            "rect": [
+              14.57,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              14.8,
+              1.295
+            ]
+          },
+          {
+            "id": "H5-2",
+            "rect": [
+              15.37,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              15.6,
+              1.295
+            ]
+          },
+          {
+            "id": "H5-3",
+            "rect": [
+              16.17,
+              1.615,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              16.4,
+              1.295
+            ]
+          },
+          {
+            "id": "H5-4",
+            "rect": [
+              14.57,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              14.8,
+              4.105
+            ]
+          },
+          {
+            "id": "H5-5",
+            "rect": [
+              15.37,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              15.6,
+              4.105
+            ]
+          },
+          {
+            "id": "H5-6",
+            "rect": [
+              16.17,
+              3.325,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              16.4,
+              4.105
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V5",
+        "zone": "有顶廊席",
+        "rect": [
+          15.12,
+          7.12,
+          0.96,
+          0.96
+        ],
+        "seats": [
+          {
+            "id": "V5-1",
+            "rect": [
+              15.37,
+              6.49,
+              0.46,
+              0.46
+            ],
+            "side": "north",
+            "daily": false,
+            "access": [
+              15.6,
+              6.17
+            ]
+          },
+          {
+            "id": "V5-2",
+            "rect": [
+              16.25,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "east",
+            "daily": false,
+            "access": [
+              17.03,
+              7.6
+            ]
+          },
+          {
+            "id": "V5-3",
+            "rect": [
+              15.37,
+              8.25,
+              0.46,
+              0.46
+            ],
+            "side": "south",
+            "daily": false,
+            "access": [
+              15.6,
+              9.03
+            ]
+          },
+          {
+            "id": "V5-4",
+            "rect": [
+              14.49,
+              7.37,
+              0.46,
+              0.46
+            ],
+            "side": "west",
+            "daily": false,
+            "access": [
+              14.17,
+              7.6
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

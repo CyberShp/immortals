@@ -1,0 +1,1448 @@
+{
+  "world": [
+    4096,
+    3072
+  ],
+  "worldArea": 12582912,
+  "priorWorldArea": 6291456,
+  "worldAreaRatio": 2.0,
+  "footprintRadius": 3,
+  "priorSafeArea": 1334249,
+  "walkableRawArea": 3703163,
+  "walkableSafeArea": 3590946,
+  "walkableAreaRatio": 2.69136,
+  "safeComponents": 1,
+  "graphVertices": 74,
+  "graphEdges": 80,
+  "independentCycles": 7,
+  "sampleStep": "at most 1/3 world unit",
+  "routes": {
+    "office": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1309,
+        2685
+      ],
+      "samples": 2634,
+      "length": 876.75
+    },
+    "steward-w": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1395,
+        2507
+      ],
+      "samples": 3055,
+      "length": 1016.57
+    },
+    "steward-e": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1395,
+        2507
+      ],
+      "samples": 2614,
+      "length": 870.03
+    },
+    "sword": {
+      "ok": true,
+      "minClearance": 57.98,
+      "minimumAt": [
+        2424,
+        2579
+      ],
+      "samples": 4272,
+      "length": 1422.95
+    },
+    "hall": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2014,
+        1463
+      ],
+      "samples": 4880,
+      "length": 1623.55
+    },
+    "loggia": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2302,
+        1462
+      ],
+      "samples": 5912,
+      "length": 1966.64
+    },
+    "kitchen": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1305,
+        1185
+      ],
+      "samples": 6815,
+      "length": 2267.56
+    },
+    "granary": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1460,
+        1170
+      ],
+      "samples": 6586,
+      "length": 2191.28
+    },
+    "medicine": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1182,
+        1592
+      ],
+      "samples": 6893,
+      "length": 2293.36
+    },
+    "springhead": {
+      "ok": true,
+      "minClearance": 17.0,
+      "minimumAt": [
+        1290,
+        1605
+      ],
+      "samples": 6582,
+      "length": 2189.94
+    },
+    "herbs": {
+      "ok": true,
+      "minClearance": 20.0,
+      "minimumAt": [
+        1436,
+        1680
+      ],
+      "samples": 6766,
+      "length": 2251.04
+    },
+    "spring": {
+      "ok": true,
+      "minClearance": 23.0,
+      "minimumAt": [
+        1285,
+        2001
+      ],
+      "samples": 7959,
+      "length": 2646.81
+    },
+    "bamboo": {
+      "ok": true,
+      "minClearance": 39.12,
+      "minimumAt": [
+        3282,
+        1654
+      ],
+      "samples": 8622,
+      "length": 2867.93
+    },
+    "pine": {
+      "ok": true,
+      "minClearance": 26.87,
+      "minimumAt": [
+        1216,
+        1194
+      ],
+      "samples": 9358,
+      "length": 3113.98
+    },
+    "teach": {
+      "ok": true,
+      "minClearance": 36.12,
+      "minimumAt": [
+        3083,
+        560
+      ],
+      "samples": 11436,
+      "length": 3804.91
+    },
+    "elder-w": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1922,
+        558
+      ],
+      "samples": 10290,
+      "length": 3424.02
+    },
+    "master": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2144,
+        558
+      ],
+      "samples": 10161,
+      "length": 3381.04
+    },
+    "elder-e": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2362,
+        558
+      ],
+      "samples": 9930,
+      "length": 3303.75
+    },
+    "wash": {
+      "ok": true,
+      "minClearance": 23.0,
+      "minimumAt": [
+        1285,
+        2001
+      ],
+      "samples": 6470,
+      "length": 2151.52
+    },
+    "falls": {
+      "ok": true,
+      "minClearance": 26.87,
+      "minimumAt": [
+        1216,
+        1194
+      ],
+      "samples": 7936,
+      "length": 2640.87
+    },
+    "boardwalk": {
+      "ok": true,
+      "minClearance": 22.2,
+      "minimumAt": [
+        3673,
+        1564
+      ],
+      "samples": 11359,
+      "length": 3777.21
+    },
+    "council": {
+      "ok": true,
+      "minClearance": 14.0,
+      "minimumAt": [
+        2235,
+        1043
+      ],
+      "samples": 8320,
+      "length": 2767.42
+    }
+  },
+  "rooms": {
+    "spring-1": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        551,
+        1856
+      ],
+      "samples": 6565,
+      "length": 2184.91
+    },
+    "spring-2": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        674,
+        1857
+      ],
+      "samples": 6193,
+      "length": 2060.91
+    },
+    "spring-3": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        799,
+        1856
+      ],
+      "samples": 6565,
+      "length": 2184.91
+    },
+    "spring-4": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        474,
+        2023
+      ],
+      "samples": 6336,
+      "length": 2108.33
+    },
+    "spring-5": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        875,
+        2022
+      ],
+      "samples": 6336,
+      "length": 2108.34
+    },
+    "pine-1": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        501,
+        641
+      ],
+      "samples": 10282,
+      "length": 3421.98
+    },
+    "pine-2": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        624,
+        642
+      ],
+      "samples": 9910,
+      "length": 3297.98
+    },
+    "pine-3": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        749,
+        641
+      ],
+      "samples": 10282,
+      "length": 3421.98
+    },
+    "pine-4": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        424,
+        808
+      ],
+      "samples": 10053,
+      "length": 3345.4
+    },
+    "pine-5": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        825,
+        807
+      ],
+      "samples": 10053,
+      "length": 3345.4
+    },
+    "bamboo-1": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3296,
+        1386
+      ],
+      "samples": 8142,
+      "length": 2710.38
+    },
+    "bamboo-2": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3419,
+        1387
+      ],
+      "samples": 7770,
+      "length": 2586.38
+    },
+    "bamboo-3": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3544,
+        1386
+      ],
+      "samples": 8142,
+      "length": 2710.38
+    },
+    "bamboo-4": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3219,
+        1553
+      ],
+      "samples": 7913,
+      "length": 2633.8
+    },
+    "bamboo-5": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3620,
+        1552
+      ],
+      "samples": 7913,
+      "length": 2633.8
+    }
+  },
+  "tours": {
+    "morning": {
+      "ok": true,
+      "minClearance": 23.0,
+      "minimumAt": [
+        1285,
+        2001
+      ],
+      "samples": 11967,
+      "length": 3980.34
+    },
+    "tourLoop": {
+      "ok": true,
+      "minClearance": 22.2,
+      "minimumAt": [
+        3673,
+        1564
+      ],
+      "samples": 24259,
+      "length": 8071.29
+    }
+  },
+  "edges": {
+    "spring-spring-aisle": {
+      "ok": true,
+      "minClearance": 48.0,
+      "minimumAt": [
+        675,
+        1895
+      ],
+      "samples": 436,
+      "length": 145.0
+    },
+    "spring-aisle-door-spring-1": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        551,
+        1856
+      ],
+      "samples": 490,
+      "length": 163.0
+    },
+    "spring-aisle-door-spring-2": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        674,
+        1857
+      ],
+      "samples": 118,
+      "length": 39.0
+    },
+    "spring-aisle-door-spring-3": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        799,
+        1856
+      ],
+      "samples": 490,
+      "length": 163.0
+    },
+    "spring-door-spring-4": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        474,
+        2023
+      ],
+      "samples": 696,
+      "length": 231.42
+    },
+    "spring-door-spring-5": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        875,
+        2022
+      ],
+      "samples": 696,
+      "length": 231.42
+    },
+    "pine-pine-aisle": {
+      "ok": true,
+      "minClearance": 48.0,
+      "minimumAt": [
+        625,
+        680
+      ],
+      "samples": 436,
+      "length": 145.0
+    },
+    "pine-aisle-door-pine-1": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        501,
+        641
+      ],
+      "samples": 490,
+      "length": 163.0
+    },
+    "pine-aisle-door-pine-2": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        624,
+        642
+      ],
+      "samples": 118,
+      "length": 39.0
+    },
+    "pine-aisle-door-pine-3": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        749,
+        641
+      ],
+      "samples": 490,
+      "length": 163.0
+    },
+    "pine-door-pine-4": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        424,
+        808
+      ],
+      "samples": 696,
+      "length": 231.42
+    },
+    "pine-door-pine-5": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        825,
+        807
+      ],
+      "samples": 696,
+      "length": 231.42
+    },
+    "bamboo-bamboo-aisle": {
+      "ok": true,
+      "minClearance": 48.0,
+      "minimumAt": [
+        3420,
+        1425
+      ],
+      "samples": 436,
+      "length": 145.0
+    },
+    "bamboo-aisle-door-bamboo-1": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3296,
+        1386
+      ],
+      "samples": 490,
+      "length": 163.0
+    },
+    "bamboo-aisle-door-bamboo-2": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3419,
+        1387
+      ],
+      "samples": 118,
+      "length": 39.0
+    },
+    "bamboo-aisle-door-bamboo-3": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3544,
+        1386
+      ],
+      "samples": 490,
+      "length": 163.0
+    },
+    "bamboo-door-bamboo-4": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3219,
+        1553
+      ],
+      "samples": 696,
+      "length": 231.42
+    },
+    "bamboo-door-bamboo-5": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        3620,
+        1552
+      ],
+      "samples": 696,
+      "length": 231.42
+    },
+    "gate-gatefork": {
+      "ok": true,
+      "minClearance": 71.03,
+      "minimumAt": [
+        1946,
+        2813
+      ],
+      "samples": 596,
+      "length": 198.16
+    },
+    "gatefork-office-entry": {
+      "ok": true,
+      "minClearance": 105.0,
+      "minimumAt": [
+        1510,
+        2630
+      ],
+      "samples": 1315,
+      "length": 437.61
+    },
+    "office-entry-door-office-roof": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1309,
+        2685
+      ],
+      "samples": 725,
+      "length": 240.99
+    },
+    "office-entry-quarters-yard": {
+      "ok": true,
+      "minClearance": 64.14,
+      "minimumAt": [
+        1505,
+        2530
+      ],
+      "samples": 320,
+      "length": 105.98
+    },
+    "quarters-yard-door-steward-east": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1395,
+        2507
+      ],
+      "samples": 386,
+      "length": 128.28
+    },
+    "door-steward-east-door-steward-west": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1395,
+        2507
+      ],
+      "samples": 442,
+      "length": 146.54
+    },
+    "gatefork-lower-stair": {
+      "ok": true,
+      "minClearance": 65.76,
+      "minimumAt": [
+        1956,
+        2452
+      ],
+      "samples": 934,
+      "length": 310.37
+    },
+    "lower-stair-stair-landing": {
+      "ok": true,
+      "minClearance": 57.98,
+      "minimumAt": [
+        1845,
+        2321
+      ],
+      "samples": 1093,
+      "length": 363.46
+    },
+    "stair-landing-central": {
+      "ok": true,
+      "minClearance": 58.67,
+      "minimumAt": [
+        1927,
+        1935
+      ],
+      "samples": 1294,
+      "length": 430.22
+    },
+    "central-hallfront": {
+      "ok": true,
+      "minClearance": 57.0,
+      "minimumAt": [
+        2015,
+        1510
+      ],
+      "samples": 825,
+      "length": 274.33
+    },
+    "hallfront-door-hall-roof": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2014,
+        1463
+      ],
+      "samples": 143,
+      "length": 47.01
+    },
+    "hallfront-food-lane": {
+      "ok": true,
+      "minClearance": 32.0,
+      "minimumAt": [
+        2120,
+        1508
+      ],
+      "samples": 964,
+      "length": 320.04
+    },
+    "food-lane-door-loggia-roof": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2302,
+        1462
+      ],
+      "samples": 212,
+      "length": 70.06
+    },
+    "food-lane-e-plaza": {
+      "ok": true,
+      "minClearance": 55.0,
+      "minimumAt": [
+        2335,
+        1507
+      ],
+      "samples": 802,
+      "length": 266.6
+    },
+    "central-e-plaza": {
+      "ok": true,
+      "minClearance": 48.04,
+      "minimumAt": [
+        2182,
+        1758
+      ],
+      "samples": 2000,
+      "length": 665.06
+    },
+    "east-inlet-span": {
+      "ok": true,
+      "minClearance": 55.36,
+      "minimumAt": [
+        2827,
+        1654
+      ],
+      "samples": 1526,
+      "length": 507.66
+    },
+    "east-bridge-landing": {
+      "ok": true,
+      "minClearance": 55.58,
+      "minimumAt": [
+        3157,
+        1695
+      ],
+      "samples": 295,
+      "length": 97.67
+    },
+    "bamboo-entry-bamboo": {
+      "ok": true,
+      "minClearance": 39.12,
+      "minimumAt": [
+        3282,
+        1654
+      ],
+      "samples": 649,
+      "length": 215.11
+    },
+    "bamboo-entry-sword-gate": {
+      "ok": true,
+      "minClearance": 49.65,
+      "minimumAt": [
+        3104,
+        1869
+      ],
+      "samples": 1573,
+      "length": 523.13
+    },
+    "sword-gate-sword": {
+      "ok": true,
+      "minClearance": 66.85,
+      "minimumAt": [
+        3060,
+        2130
+      ],
+      "samples": 727,
+      "length": 241.19
+    },
+    "gatefork-sword": {
+      "ok": true,
+      "minClearance": 57.98,
+      "minimumAt": [
+        2424,
+        2579
+      ],
+      "samples": 3677,
+      "length": 1224.79
+    },
+    "central-west-plaza": {
+      "ok": true,
+      "minClearance": 130.08,
+      "minimumAt": [
+        1714,
+        1699
+      ],
+      "samples": 1192,
+      "length": 396.41
+    },
+    "west-plaza-garden-junction": {
+      "ok": true,
+      "minClearance": 39.2,
+      "minimumAt": [
+        1487,
+        1543
+      ],
+      "samples": 1223,
+      "length": 406.63
+    },
+    "garden-junction-door-medicine-roof": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1182,
+        1592
+      ],
+      "samples": 567,
+      "length": 188.11
+    },
+    "garden-junction-spring-water": {
+      "ok": true,
+      "minClearance": 17.0,
+      "minimumAt": [
+        1290,
+        1605
+      ],
+      "samples": 256,
+      "length": 84.69
+    },
+    "garden-junction-herbs": {
+      "ok": true,
+      "minClearance": 20.0,
+      "minimumAt": [
+        1436,
+        1680
+      ],
+      "samples": 440,
+      "length": 145.79
+    },
+    "garden-wash-bank": {
+      "ok": true,
+      "minClearance": 32.98,
+      "minimumAt": [
+        1388,
+        1896
+      ],
+      "samples": 1044,
+      "length": 347.03
+    },
+    "shore-stone-dock": {
+      "ok": true,
+      "minClearance": 23.0,
+      "minimumAt": [
+        1285,
+        2001
+      ],
+      "samples": 664,
+      "length": 220.04
+    },
+    "pond-shore-spring": {
+      "ok": true,
+      "minClearance": 23.35,
+      "minimumAt": [
+        929,
+        2035
+      ],
+      "samples": 1490,
+      "length": 495.29
+    },
+    "spring-south-westbend": {
+      "ok": true,
+      "minClearance": 51.24,
+      "minimumAt": [
+        1271,
+        2273
+      ],
+      "samples": 2699,
+      "length": 898.07
+    },
+    "south-westbend-lower-stair": {
+      "ok": true,
+      "minClearance": 46.75,
+      "minimumAt": [
+        1686,
+        2330
+      ],
+      "samples": 1415,
+      "length": 470.32
+    },
+    "west-plaza-kitchen-court": {
+      "ok": true,
+      "minClearance": 52.63,
+      "minimumAt": [
+        1554,
+        1380
+      ],
+      "samples": 1225,
+      "length": 407.51
+    },
+    "kitchen-court-door-kitchen-roof": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1305,
+        1185
+      ],
+      "samples": 487,
+      "length": 161.43
+    },
+    "kitchen-court-door-granary-roof": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1460,
+        1170
+      ],
+      "samples": 258,
+      "length": 85.15
+    },
+    "kitchen-court-falls-east": {
+      "ok": true,
+      "minClearance": 26.87,
+      "minimumAt": [
+        1216,
+        1194
+      ],
+      "samples": 1329,
+      "length": 441.85
+    },
+    "falls-east-falls-mid": {
+      "ok": true,
+      "minClearance": 41.98,
+      "minimumAt": [
+        1153,
+        1004
+      ],
+      "samples": 280,
+      "length": 92.89
+    },
+    "falls-mid-falls-west": {
+      "ok": true,
+      "minClearance": 41.19,
+      "minimumAt": [
+        1006,
+        972
+      ],
+      "samples": 363,
+      "length": 120.51
+    },
+    "falls-west-pine": {
+      "ok": true,
+      "minClearance": 43.32,
+      "minimumAt": [
+        839,
+        904
+      ],
+      "samples": 1061,
+      "length": 352.6
+    },
+    "kitchen-court-north-foot": {
+      "ok": true,
+      "minClearance": 53.0,
+      "minimumAt": [
+        1624,
+        1218
+      ],
+      "samples": 1004,
+      "length": 333.65
+    },
+    "north-foot-north-turn": {
+      "ok": true,
+      "minClearance": 50.25,
+      "minimumAt": [
+        1779,
+        876
+      ],
+      "samples": 1362,
+      "length": 452.44
+    },
+    "north-turn-upper-court": {
+      "ok": true,
+      "minClearance": 47.63,
+      "minimumAt": [
+        1785,
+        783
+      ],
+      "samples": 998,
+      "length": 331.9
+    },
+    "upper-court-door-elder-w": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        1922,
+        558
+      ],
+      "samples": 601,
+      "length": 199.9
+    },
+    "upper-court-door-master": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2144,
+        558
+      ],
+      "samples": 472,
+      "length": 156.92
+    },
+    "upper-court-upper-east": {
+      "ok": true,
+      "minClearance": 54.04,
+      "minimumAt": [
+        2451,
+        635
+      ],
+      "samples": 1281,
+      "length": 426.08
+    },
+    "upper-east-door-elder-e": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2362,
+        558
+      ],
+      "samples": 536,
+      "length": 178.14
+    },
+    "upper-east-teach": {
+      "ok": true,
+      "minClearance": 36.12,
+      "minimumAt": [
+        3083,
+        560
+      ],
+      "samples": 2042,
+      "length": 679.3
+    },
+    "upper-east-ridge": {
+      "ok": true,
+      "minClearance": 40.61,
+      "minimumAt": [
+        2538,
+        800
+      ],
+      "samples": 1206,
+      "length": 401.27
+    },
+    "bamboo-board-south": {
+      "ok": true,
+      "minClearance": 22.2,
+      "minimumAt": [
+        3673,
+        1564
+      ],
+      "samples": 1956,
+      "length": 649.39
+    },
+    "board-south-board-mid": {
+      "ok": true,
+      "minClearance": 32.98,
+      "minimumAt": [
+        3640,
+        1087
+      ],
+      "samples": 783,
+      "length": 259.89
+    },
+    "board-mid-board-north": {
+      "ok": true,
+      "minClearance": 32.31,
+      "minimumAt": [
+        3545,
+        798
+      ],
+      "samples": 1132,
+      "length": 376.27
+    },
+    "board-north-teach": {
+      "ok": true,
+      "minClearance": 29.0,
+      "minimumAt": [
+        3206,
+        633
+      ],
+      "samples": 1354,
+      "length": 450.19
+    },
+    "council-front-landing-council-south": {
+      "ok": true,
+      "minClearance": 14.0,
+      "minimumAt": [
+        2235,
+        1043
+      ],
+      "samples": 283,
+      "length": 94.0
+    },
+    "ridge-council-east-landing": {
+      "ok": true,
+      "minClearance": 25.46,
+      "minimumAt": [
+        2529,
+        985
+      ],
+      "samples": 749,
+      "length": 248.28
+    },
+    "council-east-landing-council-east": {
+      "ok": true,
+      "minClearance": 14.0,
+      "minimumAt": [
+        2410,
+        945
+      ],
+      "samples": 181,
+      "length": 60.0
+    },
+    "council-front-landing-council-east-landing": {
+      "ok": true,
+      "minClearance": 23.09,
+      "minimumAt": [
+        2468,
+        994
+      ],
+      "samples": 1058,
+      "length": 351.59
+    },
+    "court-west-stairs": {
+      "ok": true,
+      "minClearance": 37.34,
+      "minimumAt": [
+        1719,
+        1818
+      ],
+      "samples": 770,
+      "length": 255.6
+    },
+    "west-inlet-span": {
+      "ok": true,
+      "minClearance": 36.67,
+      "minimumAt": [
+        1435,
+        1945
+      ],
+      "samples": 1125,
+      "length": 373.68
+    },
+    "east-fork-approach": {
+      "ok": true,
+      "minClearance": 63.39,
+      "minimumAt": [
+        2613,
+        1588
+      ],
+      "samples": 122,
+      "length": 40.11
+    },
+    "east-bridge-approach": {
+      "ok": true,
+      "minClearance": 57.27,
+      "minimumAt": [
+        2660,
+        1591
+      ],
+      "samples": 122,
+      "length": 40.11
+    },
+    "east-fork-north": {
+      "ok": true,
+      "minClearance": 40.5,
+      "minimumAt": [
+        2634,
+        1519
+      ],
+      "samples": 322,
+      "length": 106.4
+    },
+    "ridge-east-rise": {
+      "ok": true,
+      "minClearance": 44.72,
+      "minimumAt": [
+        2659,
+        1413
+      ],
+      "samples": 1836,
+      "length": 610.56
+    },
+    "east-rise-council-front": {
+      "ok": true,
+      "minClearance": 34.54,
+      "minimumAt": [
+        2326,
+        1188
+      ],
+      "samples": 1684,
+      "length": 559.64
+    }
+  },
+  "baselineBeforeCouncil": {
+    "worldArea": 12582912,
+    "walkableSafeArea": 3445192,
+    "landmarks": 21,
+    "lostSafeArea": 0
+  },
+  "councilApproaches": {
+    "guest": {
+      "ok": true,
+      "minClearance": 14.0,
+      "minimumAt": [
+        2235,
+        1043
+      ],
+      "samples": 8320,
+      "length": 2767.42,
+      "start": [
+        1950,
+        2868
+      ],
+      "end": [
+        2235,
+        1043
+      ],
+      "arrival": "council-south",
+      "southDoorWidth": 52
+    },
+    "master": {
+      "ok": true,
+      "minClearance": 10.0,
+      "minimumAt": [
+        2144,
+        558
+      ],
+      "samples": 3885,
+      "length": 1292.55,
+      "start": [
+        2144,
+        558
+      ],
+      "end": [
+        2410,
+        945
+      ],
+      "arrival": "council-east",
+      "eastDoorWidth": 40
+    }
+  },
+  "branchWalks": {
+    "west": {
+      "ok": true,
+      "minClearance": 23.0,
+      "minimumAt": [
+        1285,
+        2001
+      ],
+      "samples": 7959,
+      "length": 2646.81,
+      "stops": [
+        "gate",
+        "central",
+        "west-bridge-head",
+        "west-bridge-shore",
+        "pond-shore",
+        "spring"
+      ],
+      "start": [
+        1950,
+        2868
+      ],
+      "end": [
+        675,
+        2040
+      ]
+    },
+    "east": {
+      "ok": true,
+      "minClearance": 22.2,
+      "minimumAt": [
+        3673,
+        1564
+      ],
+      "samples": 13843,
+      "length": 4603.66,
+      "stops": [
+        "gate",
+        "central",
+        "e-plaza",
+        "east-fork",
+        "east-bridge-head",
+        "east-bridge-court",
+        "bamboo-entry",
+        "bamboo",
+        "board-south",
+        "board-mid",
+        "board-north",
+        "teach"
+      ],
+      "start": [
+        1950,
+        2868
+      ],
+      "end": [
+        3150,
+        550
+      ]
+    }
+  },
+  "landings": {
+    "west": {
+      "span": "west-inlet-span",
+      "width": 75,
+      "deckClearance": 36.67,
+      "landings": [
+        {
+          "node": "west-bridge-head",
+          "point": [
+            1710,
+            1820
+          ],
+          "approach": "court-west-stairs"
+        },
+        {
+          "node": "west-bridge-shore",
+          "point": [
+            1370,
+            1975
+          ],
+          "approach": "shore-stone-dock"
+        }
+      ],
+      "overRavineSampleFraction": 0.7902
+    },
+    "east": {
+      "span": "east-inlet-span",
+      "width": 113,
+      "deckClearance": 55.36,
+      "landings": [
+        {
+          "node": "east-bridge-head",
+          "point": [
+            2660,
+            1591
+          ],
+          "approach": "east-bridge-approach"
+        },
+        {
+          "node": "east-bridge-court",
+          "point": [
+            3144,
+            1698
+          ],
+          "approach": "east-bridge-landing"
+        }
+      ],
+      "overRavineSampleFraction": 0.8342
+    }
+  },
+  "beforeBridgeRepair": {
+    "walkableSafeArea": 3569098,
+    "newSafeArea": 20905,
+    "lostSafeArea": 0
+  },
+  "eastFork": {
+    "node": "east-fork",
+    "position": [
+      2620,
+      1588
+    ],
+    "connections": 3,
+    "paths": {
+      "west": {
+        "ok": true,
+        "minClearance": 48.04,
+        "minimumAt": [
+          2182,
+          1758
+        ],
+        "samples": 2121,
+        "length": 705.17,
+        "node": "central",
+        "bearing": 175.71,
+        "entryWidthTested": 48,
+        "entryDepthTested": 28,
+        "entrySamples": 375,
+        "minEntryClearance": 39.81
+      },
+      "north": {
+        "ok": true,
+        "minClearance": 14.0,
+        "minimumAt": [
+          2235,
+          1043
+        ],
+        "samples": 2287,
+        "length": 760.04,
+        "node": "council-south",
+        "bearing": 83.88,
+        "entryWidthTested": 48,
+        "entryDepthTested": 28,
+        "entrySamples": 375,
+        "minEntryClearance": 37.54
+      },
+      "east": {
+        "ok": true,
+        "minClearance": 39.12,
+        "minimumAt": [
+          3282,
+          1654
+        ],
+        "samples": 2589,
+        "length": 860.55,
+        "node": "bamboo",
+        "bearing": -4.29,
+        "entryWidthTested": 48,
+        "entryDepthTested": 28,
+        "entrySamples": 375,
+        "minEntryClearance": 38.01
+      }
+    },
+    "northAndEastShareGateApproach": true,
+    "guestDivergesAt": "east-fork",
+    "radius": 3,
+    "levelCenterClearance": 64.54,
+    "geometryChecked": "All 3 entrances cover a 48-world-unit clear band, tested up to 28 units from the same branch point."
+  },
+  "beforeForkRepair": {
+    "walkableSafeArea": 3590003,
+    "newSafeArea": 954,
+    "retiredSafeArea": 11
+  }
+}
