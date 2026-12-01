@@ -28,6 +28,7 @@ import {
   tickSeasonCultivation,
 } from './cultivation';
 import { discipleStoriesSchema, tickDiscipleStories } from './disciple-stories';
+import { sectTalesSchema } from './sect-tales';
 import {
   mountainAidSchema,
   recordMountainAidPill,
@@ -67,6 +68,7 @@ export const worldSchema = z
     discipleStories: discipleStoriesSchema.optional(),
     pillPolicy: pillPolicySchema.optional(),
     mountainAid: mountainAidSchema.optional(),
+    sectTales: sectTalesSchema.optional(),
   })
   .superRefine((w, ctx) => {
     const issue = (path: (string | number)[], message: string) =>
@@ -78,6 +80,14 @@ export const worldSchema = z
     for (const key of ['disciples', 'buildings', 'events'] as const)
       if (new Set(w[key].map((x) => x.id)).size !== w[key].length)
         issue([key], '编号重复');
+    for (const id of ['romance', 'vengeance'] as const)
+      w.sectTales?.[id]?.forEach((entry, index) => {
+        if (entry.tick > w.tick)
+          issue(
+            ['sectTales', id, index, 'tick'],
+            '故事选择时间超过当前世界时刻',
+          );
+      });
     w.buildings.forEach((b, i) => {
       if (!buildings.some((x) => x.id === b.id))
         issue(['buildings', i, 'id'], '未知建筑');

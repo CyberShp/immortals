@@ -1,4 +1,5 @@
 import { resolveDiscipleStory } from '../sim/disciple-stories';
+import { chooseSectTale, getSectTales, talesForDisciple } from '../sim/sect-tales';
 import {
   journey,
   buildingHint,
@@ -125,13 +126,14 @@ export async function start() {
   let debugLastSeen = false;
   let debugFrozen = false;
   let progressRevision = 0;
+  let lastTalesHtml = '';
   const loop = new FixedLoop();
   let previous = performance.now();
   const workNarration: string[] = [];
   const root = document.querySelector<HTMLDivElement>('#app')!;
   if (coolEnabled(location.search))
     applyCoolSkin(document.documentElement, import.meta.env.BASE_URL);
-  root.innerHTML = `<div id="game"><div id="map"></div><header class="topbar"><section id="resources" aria-label="宗门资源"></section><span id="season"></span></header><button id="compact-event" class="event-hint" hidden aria-haspopup="dialog"></button><nav class="corner bottom-left"><button id="roster-open" aria-label="门人"><span class="desktop-label">门人</span><span class="compact-label">人</span></button><button id="build-open" aria-label="建造"><span class="desktop-label">建造</span><span class="compact-label">建</span></button></nav><nav class="corner bottom-right"><button id="journal-open" aria-label="纪事"><span class="desktop-label">纪事</span><span class="compact-label">记</span></button><button id="legacy-open" aria-label="传承录"><span class="desktop-label">传承录</span><span class="compact-label">传</span></button></nav><nav class="corner top-right"><button id="small" aria-label="小窗"><span class="desktop-label">小窗</span><span class="compact-label">窗</span></button><button id="settings-open" aria-label="设置/存档"><span class="desktop-label">设置/存档</span><span class="compact-label">设</span></button></nav><aside id="journey-hint"><div class="journey-row"><button id="journey-open" aria-label="营造手札"></button><button id="journey-next">查看</button></div><button id="cultivation-open" aria-label="一季培养"></button></aside><div id="scene-feedback" role="status"></div><div id="scene-narration"></div><div id="disciple-card" data-testid="disciple-card" hidden></div><div id="panel-store" hidden><div id="disciples"></div><section id="build-panel"><h2>山场营造</h2><span id="reputation"></span><div id="buildings"></div></section><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div></section><section id="journal-panel"><h2>山门纪事</h2><p><button id="journal-affairs">宗门事务</button></p><div id="events"></div><ol id="logs"></ol></section><div id="settings-links"><button id="save-open">导出/导入存档</button><button id="story-open">本局故事回顾</button><button id="offline-open">离线纪事</button></div></div></div><div id="cover" hidden><header><h1>季度工作台账</h1><span>内部资料 · 工作底稿</span></header><table><thead><tr><th>事项</th><th>负责人</th><th>进度</th><th>备注</th></tr></thead><tbody><tr><td>资料整理</td><td>项目组</td><td>已完成</td><td>归档备查</td></tr><tr><td>季度复核</td><td>综合组</td><td>进行中</td><td>等待反馈</td></tr></tbody></table></div><p id="notice" role="status"></p><dialog id="modal"><button id="close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></dialog>`;
+  root.innerHTML = `<div id="game"><div id="map"></div><header class="topbar"><section id="resources" aria-label="宗门资源"></section><span id="season"></span></header><button id="compact-event" class="event-hint" hidden aria-haspopup="dialog"></button><nav class="corner bottom-left"><button id="roster-open" aria-label="门人"><span class="desktop-label">门人</span><span class="compact-label">人</span></button><button id="build-open" aria-label="建造"><span class="desktop-label">建造</span><span class="compact-label">建</span></button></nav><nav class="corner bottom-right"><button id="journal-open" aria-label="纪事"><span class="desktop-label">纪事</span><span class="compact-label">记</span></button><button id="legacy-open" aria-label="传承录"><span class="desktop-label">传承录</span><span class="compact-label">传</span></button></nav><nav class="corner top-right"><button id="small" aria-label="小窗"><span class="desktop-label">小窗</span><span class="compact-label">窗</span></button><button id="settings-open" aria-label="设置/存档"><span class="desktop-label">设置/存档</span><span class="compact-label">设</span></button></nav><aside id="journey-hint"><div class="journey-row"><button id="journey-open" aria-label="营造手札"></button><button id="journey-next">查看</button></div><button id="cultivation-open" aria-label="一季培养"></button></aside><div id="scene-feedback" role="status"></div><div id="scene-narration"></div><div id="disciple-card" data-testid="disciple-card" hidden></div><div id="panel-store" hidden><div id="disciples"></div><section id="build-panel"><h2>山场营造</h2><span id="reputation"></span><div id="buildings"></div></section><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div></section><section id="journal-panel"><h2>山门纪事</h2><div class="actions"><button id="journal-affairs">宗门事务</button><button id="journal-tales" aria-label="山门长卷">山门长卷</button></div><div id="events"></div><ol id="logs"></ol></section><div id="settings-links"><button id="save-open">导出/导入存档</button><button id="story-open">本局故事回顾</button><button id="offline-open">离线纪事</button></div></div></div><div id="cover" hidden><header><h1>季度工作台账</h1><span>内部资料 · 工作底稿</span></header><table><thead><tr><th>事项</th><th>负责人</th><th>进度</th><th>备注</th></tr></thead><tbody><tr><td>资料整理</td><td>项目组</td><td>已完成</td><td>归档备查</td></tr><tr><td>季度复核</td><td>综合组</td><td>进行中</td><td>等待反馈</td></tr></tbody></table></div><p id="notice" role="status"></p><dialog id="modal"><button id="close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></dialog>`;
   const el = <T extends HTMLElement = HTMLElement>(id: string) =>
     root.querySelector(`#${id}`) as T;
   const dialog = el<HTMLDialogElement>('modal');
@@ -270,8 +272,11 @@ export async function start() {
     const article = Array.from(el('disciples').children).find(
       (n) => (n as HTMLElement).dataset.id === id,
     );
+    const taleLinks = talesForDisciple(world, id).map(
+      (tale) => `<button data-tale-open="${escape(tale.id)}">查看《${escape(tale.title)}》</button>`,
+    );
     show(
-      `<h2>门人详情</h2>${article?.outerHTML ?? ''}<button data-follow="${id}">定位</button><h3>相关纪事</h3><ol>${
+      `<h2>门人详情</h2>${article?.outerHTML ?? ''}<div class="actions"><button data-follow="${id}">定位</button>${taleLinks.join('')}</div><h3>相关纪事</h3><ol>${
         world.logs
           .filter((l) => l.includes(d.name) || l.includes(d.id))
           .slice(-20)
@@ -284,6 +289,7 @@ export async function start() {
     if (placeholder) placeholder.outerHTML = portrait(d, 128);
     el('modal-body').dataset.view = 'detail';
     bindDiscipleActions(el('modal-body'));
+    bindTaleLinks(el('modal-body'));
   }
   function openRoster() {
     show(
@@ -335,6 +341,7 @@ export async function start() {
   el('build-open').onclick = () => openPanel('build-panel');
   el('journal-open').onclick = () => openPanel('journal-panel');
   el('journal-affairs').onclick = showSectAffairs;
+  el('journal-tales').onclick = () => showSectTales();
   el('legacy-open').onclick = () => openPanel('legacy-panel');
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAll();
@@ -445,7 +452,7 @@ export async function start() {
       <div class="actions" role="group" aria-label="宗门用丹方针">${policyButtons}</div>
       <p>${pillPolicyDetails[policy]}</p>
       <h3>山下药约</h3>${lines.filter(Boolean).map((line) => `<p>${escape(line)}</p>`).join('')}
-      <div class="actions">${orderActions}</div><p><button id="affairs-cultivation">打开一季培养</button></p>`);
+      <div class="actions">${orderActions}</div><div class="actions"><button id="affairs-cultivation">打开一季培养</button><button id="affairs-tales" aria-label="山门长卷">山门长卷</button></div>`);
     const body = el('modal-body');
     body.dataset.view = 'affairs';
     body.querySelectorAll<HTMLButtonElement>('[data-pill-policy]').forEach((button) => {
@@ -463,6 +470,67 @@ export async function start() {
       };
     });
     el('affairs-cultivation').onclick = showCultivation;
+    el('affairs-tales').onclick = () => showSectTales();
+  }
+  function bindTaleLinks(container: HTMLElement) {
+    container.querySelectorAll<HTMLButtonElement>('[data-tale-open]').forEach((button) => {
+      button.onclick = () => showSectTales(button.dataset.taleOpen);
+    });
+  }
+  function showSectTales(taleId?: string, tales = getSectTales(world)) {
+    const body = el('modal-body');
+    const tale = tales.find((entry) => entry.id === taleId);
+    const samePage = dialog.open && body.dataset.view === 'tales' &&
+      body.dataset.tale === (tale?.id ?? '');
+    let html;
+    if (!tale) {
+      const status = { locked: '尚未开篇', ready: '可选下一步', waiting: '等待后续', ended: '已完卷' };
+      const cards = tales.map((entry) => `<article>
+        <h3><button data-tale-open="${escape(entry.id)}">${escape(entry.title)}</button></h3>
+        <p>${escape(entry.premise)}</p><small>${status[entry.status]}${entry.chapter ? ` · ${escape(entry.chapter)}` : ''}</small>
+      </article>`);
+      html = `<h2>山门长卷</h2>${cards.join('')}`;
+    } else {
+      const paragraphs = (tale.text ?? '').split(/\n+/).filter(Boolean)
+        .map((line) => `<p>${escape(line)}</p>`).join('');
+      const options = tale.choices.map((choice) => `<button
+        data-tale-choice="${escape(choice.id)}" ${choice.blocked ? 'disabled' : ''}>
+        ${escape(choice.label)}<small>${escape(choice.consequence)}</small>
+        ${choice.blocked ? `<small>${escape(choice.blocked)}</small>` : ''}
+      </button>`);
+      const history = tale.history.map((item) => {
+        const season = Math.floor(item.tick / C.stepsPerRound) + 1;
+        return `<li><strong>${escape(item.chapter)}</strong> · 第 ${season} 季
+          <p>${escape(item.label)}</p><p>${escape(item.receipt)}</p></li>`;
+      });
+      const hint = tale.status === 'ready' || tale.hint === tale.history.at(-1)?.receipt ? '' : tale.hint;
+      html = `<button id="all-sect-tales">返回长卷目录</button><h2>${escape(tale.title)}</h2>
+        ${tale.history.length === 0 ? `<p>${escape(tale.premise)}</p>` : ''}
+        ${tale.chapter ? `<h3>${escape(tale.chapter)}</h3>` : ''}
+        ${paragraphs}
+        ${hint ? `<p>${escape(hint)}</p>` : ''}
+        ${options.length ? `<div class="actions" role="group" aria-label="本章抉择">${options.join('')}</div>` : ''}
+        ${tale.ending ? `<h3>${escape(tale.ending)}</h3>` : ''}
+        ${history.length ? `<h3>已办回顾</h3><ol aria-label="已办回顾">${history.join('')}</ol>` : ''}`;
+    }
+    if (samePage && lastTalesHtml === html) return;
+    const scroll = samePage ? dialog.scrollTop : 0;
+    show(html);
+    lastTalesHtml = html;
+    body.dataset.view = 'tales';
+    body.dataset.tale = tale?.id ?? '';
+    dialog.scrollTop = scroll;
+    bindTaleLinks(body);
+    if (tale) {
+      el('all-sect-tales').onclick = () => showSectTales();
+      const node = tale.nodeId;
+      if (node) body.querySelectorAll<HTMLButtonElement>('[data-tale-choice]').forEach((button) => {
+        button.onclick = () => {
+          const choice = button.dataset.taleChoice;
+          if (choice) finishAffair(chooseSectTale(world, tale.id, node, choice));
+        };
+      });
+    }
   }
   function finishAffair(error: string | null) {
     if (error) {
@@ -785,6 +853,11 @@ export async function start() {
     const followup = followupChronicle(world);
     const guestEvent =
       world.cultivation?.guestEvent ?? world.discipleStories?.pending;
+    const tales = getSectTales(world);
+    const readyTales = tales.filter((tale) => tale.status === 'ready');
+    const continuedTales = readyTales.filter((tale) => tale.history.length);
+    el('journal-tales').textContent = readyTales.length
+      ? `山门长卷 · ${readyTales.length} 卷待决` : '山门长卷';
     el('events').innerHTML =
       world.events
         .map(
@@ -809,10 +882,12 @@ export async function start() {
       world.events.length +
       Number(!!offline) +
       Number(!!followup) +
-      Number(!!guestEvent);
+      Number(!!guestEvent) +
+      continuedTales.length;
     const compact = el<HTMLButtonElement>('compact-event');
     compact.hidden = unread === 0;
-    compact.innerHTML = `<i aria-hidden="true"></i><b>${escape(urgent?.hint ?? followup?.hint ?? guestEvent?.hint ?? latest?.hint ?? '离线纪事待阅')}</b><span>未读 ${unread} · 展开 →</span>`;
+    const nextTale = continuedTales[0];
+    compact.innerHTML = `<i aria-hidden="true"></i><b>${escape(urgent?.hint ?? followup?.hint ?? guestEvent?.hint ?? latest?.hint ?? nextTale?.chapter ?? nextTale?.title ?? '离线纪事待阅')}</b><span>未读 ${unread} · 展开 →</span>`;
     compact.onclick = () =>
       urgent
         ? eventModal(urgent.id)
@@ -822,7 +897,7 @@ export async function start() {
             ? showCultivation()
             : latest
               ? eventModal(latest.id)
-              : showOffline();
+              : nextTale ? showSectTales(nextTale.id) : showOffline();
     el('logs').innerHTML = world.logs
       .slice()
       .reverse()
@@ -844,6 +919,8 @@ export async function start() {
       showJourney();
     if (dialog.open && el('modal-body').dataset.view === 'affairs')
       showSectAffairs();
+    if (dialog.open && el('modal-body').dataset.view === 'tales')
+      showSectTales(el('modal-body').dataset.tale, tales);
     if (dialog.open && el('modal-body').dataset.view === 'event')
       eventModal(el('modal-body').dataset.openEvent!, true);
     if (dialog.open && el('modal-body').dataset.view === 'cultivation')
