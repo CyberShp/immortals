@@ -145,7 +145,7 @@ function paintState(state) {
     hint.hidden = true;
   }
   const outdoors = state.sceneId === 'outside';
-  byId('region').textContent = outdoors ? '听磬崖 · 问衡山庭' : '听磬崖';
+  byId('region').textContent = '听磬崖 · 雨霁';
   byId('location').textContent = outdoors ? (state.nearestPlace?.title || state.title) : state.title;
   byId('overview').setAttribute('aria-pressed', String(state.overview));
   byId('map-label').textContent = state.overview ? '跟随' : '全景';
