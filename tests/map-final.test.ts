@@ -1,55 +1,58 @@
 import { avoidDiscipleHeads } from '../src/render/visibility';
 import { expect, it } from 'vitest';
-import { advance, createWorld } from '../src/sim/world';
-import { loadData } from '../src/sim/data';
-import { buildingDefinitions } from '../src/sim/catalog';
 import {
   buildingLabelBox,
   compactMetrics,
   compactSlot,
-  discipleSlot,
   intersects,
-  locationRegion,
   placeNames,
   regions,
 } from '../src/render/layout';
 
-it.each([0, 60])(
-  'tick %i names avoid all building labels and stay within 18px of their owner',
-  (tick) => {
-    const w = createWorld(42, loadData());
-    advance(w, tick);
-    const visible = w.disciples.filter(
-      (d) =>
-        d.stage !== '坐化' &&
-        !d.state.awayUntil &&
-        !['休息', '历练'].includes(d.state.behavior),
-    );
-    const points = visible.map((d) => {
-      const peers = visible.filter(
-        (other) =>
-          locationRegion(other.state.location) ===
-          locationRegion(d.state.location),
-      );
-      return {
-        ...discipleSlot(
-          locationRegion(d.state.location),
-          peers.indexOf(d),
-          peers.length,
-        ),
-        name: d.name,
-        height: 48,
-      };
-    });
-    const buildings = buildingDefinitions.map((def) => {
-      const b = w.buildings.find((b) => b.id === def.id);
-      return buildingLabelBox(
-        def.id,
-        b
-          ? `${b.name} Lv${b.level}${b.targetLevel && b.targetLevel > b.level ? ' ⚒' : ''}`
-          : `${def.name}预留位`,
-      );
-    });
+// Seed 42 from the original 9b150da8 layout, captured before the fixed-cliff migration.
+const oldMapScenes = [
+  {
+    tick: 0,
+    points: [
+      { name: '陆青崖', x: 181, y: 300, row: 0, height: 48 },
+      { name: '沈墨', x: 215, y: 300, row: 0, height: 48 },
+      { name: '白芷', x: 249, y: 300, row: 0, height: 48 },
+      { name: '苏小禾', x: 181, y: 280, row: 1, height: 48 },
+      { name: '钱多多', x: 215, y: 280, row: 1, height: 48 },
+      { name: '林守拙', x: 249, y: 280, row: 1, height: 48 },
+    ],
+    labels: [
+      ['B_HALL', '主殿 Lv1'],
+      ['B_DORM', '弟子居舍 Lv1'],
+      ['B_GARDEN', '药圃预留位'],
+      ['B_MEDIT', '静修室预留位'],
+      ['B_ALCHEMY', '炼丹房预留位'],
+    ],
+  },
+  {
+    tick: 60,
+    points: [
+      { name: '陆青崖', x: 368, y: 66, row: 0, height: 48 },
+      { name: '沈墨', x: 268, y: 185, row: 0, height: 48 },
+      { name: '白芷', x: 402, y: 66, row: 0, height: 48 },
+      { name: '苏小禾', x: 302, y: 185, row: 0, height: 48 },
+      { name: '钱多多', x: 195, y: 90, row: 0, height: 48 },
+      { name: '林守拙', x: 215, y: 300, row: 0, height: 48 },
+    ],
+    labels: [
+      ['B_HALL', '主殿 Lv1'],
+      ['B_DORM', '弟子居舍 Lv1'],
+      ['B_GARDEN', '药圃 Lv1'],
+      ['B_MEDIT', '静修室 Lv1'],
+      ['B_ALCHEMY', '炼丹房预留位'],
+    ],
+  },
+];
+
+it.each(oldMapScenes)(
+  'legacy tick $tick names avoid all building labels and stay within 18px of their owner',
+  ({ points, labels }) => {
+    const buildings = labels.map(([id, text]) => buildingLabelBox(id, text));
     const names = placeNames(points, buildings);
     expect(names.length).toBeGreaterThan(0);
     names.forEach((box, i) => {

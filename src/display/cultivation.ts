@@ -67,7 +67,7 @@ export function guestPanelText(w: World) {
 
 export function journeyEntryIntact() {
   return {
-    journeyButton: '营造手札',
+    journeyButton: '修行手札',
     cultivationTitle: '一季培养',
   };
 }

@@ -656,9 +656,9 @@
     "trigger": {
       "conditions": [
         {
-          "op": "building",
-          "key": "B_HALL",
-          "value": 2
+          "op": "resource",
+          "key": "reputation",
+          "value": 50
         },
         {
           "op": "notCompleted",
@@ -668,7 +668,7 @@
       "chance": 1,
       "cadence": "step"
     },
-    "hint": "主殿重光，宗门升格",
+    "hint": "山门扬名，宗门升格",
     "text": "新匾挂上，朱砂未干，山下人开始叫这里仙府。",
     "options": [
       {
@@ -1737,8 +1737,8 @@
             }
           },
           {
-            "type": "hallDiscount",
-            "value": 30
+            "type": "resources",
+            "values": { "stone": 30 }
           }
         ],
         "cost": {},

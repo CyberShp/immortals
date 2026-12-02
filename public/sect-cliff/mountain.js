@@ -1,0 +1,112 @@
+// Exterior and spring paths use painting pixels. Hall and dorm paths already
+// use the 0…1000 coordinates expected by the movement engine.
+const sceneIds = ['outside', 'hall', 'dorm', 'spring'];
+export const artwork = Object.fromEntries(
+  [...sceneIds, 'traveler'].map((id) => [
+    id,
+    new URL('./assets/' + id + '.webp', import.meta.url).href,
+  ]),
+);
+
+// Match the fixed map export, which rounds exact half values to even.
+function precision(value, digits) {
+  const factor = 10 ** digits,
+    scaled = value * factor,
+    lower = Math.floor(scaled);
+  if (scaled - lower === 0.5 && lower % 2 === 0) return lower / factor;
+  return +value.toFixed(digits);
+}
+
+function compilePainting(source, outside) {
+  const [width, height] = source.size;
+  const normalize = ([x, y]) => [
+    precision((x * 1000) / width, 4),
+    precision((y * 1000) / height, 4),
+  ];
+  const nodes = {},
+    ids = new Map();
+  function nodeId(point) {
+    const foot = typeof point === 'string' ? source.points[point] : point;
+    const key = foot.join(',');
+    if (!ids.has(key)) {
+      const id = String(ids.size);
+      ids.set(key, id);
+      nodes[id] = normalize(foot);
+    }
+    return ids.get(key);
+  }
+  const edges = [];
+  for (const [breadth, ...line] of source.paths) {
+    const road = line.map(nodeId);
+    for (let i = 1; i < road.length; i++) {
+      if (road[i - 1] !== road[i])
+        edges.push([
+          road[i - 1],
+          road[i],
+          precision((breadth * 1000) / width, 3),
+        ]);
+    }
+  }
+  const places = source.spots.map(({ point, ...place }) => ({
+    pin: false,
+    ...place,
+    node: nodeId(point),
+  }));
+  return {
+    title: source.title,
+    nodes,
+    edges,
+    places,
+    spawn: nodeId(source.spawn),
+    actorHeight: source.actor,
+    speed: source.speed,
+    footRadius: source.footRadius ?? (outside ? 0.85 : 1.7),
+    interactRadius: source.interactRadius ?? (outside ? 7 : 15),
+    patches: source.patches.map((floor) => floor.map(normalize)),
+    occluders: source.front.map(([y, polygon]) => ({
+      frontY: precision((y * 1000) / height, 4),
+      points: polygon.map(normalize),
+    })),
+  };
+}
+
+export function compileMountain(sources) {
+  const scenes = Object.fromEntries(
+    sceneIds.map((id) => {
+      const outside = id === 'outside';
+      const map = sources[id].nodes
+        ? sources[id]
+        : compilePainting(sources[id], outside);
+      return [id, { ...map, id, kind: outside ? 'outdoor' : 'indoor' }];
+    }),
+  );
+  for (const door of scenes.outside.places.filter((p) => p.enter)) {
+    const inside = scenes[door.enter].places.find(
+      (p) => p.id === door.destinationKey,
+    );
+    if (
+      !inside ||
+      inside.enter !== 'outside' ||
+      inside.arrivalPlace !== door.id
+    ) {
+      throw new Error('室内外门口不对应：' + door.title);
+    }
+    door.arrivalNode = inside.node;
+    door.arrivalPlace = inside.id;
+    inside.arrivalNode = door.node;
+  }
+  return scenes;
+}
+
+export async function loadMountain() {
+  const entries = await Promise.all(
+    sceneIds.map(async (id) => {
+      const response = await fetch(
+        new URL('./map/' + id + '.json', import.meta.url),
+      );
+      if (!response.ok) throw new Error('无法载入山图：' + id);
+      return [id, await response.json()];
+    }),
+  );
+  return compileMountain(Object.fromEntries(entries));
+}

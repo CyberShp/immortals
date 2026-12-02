@@ -35,7 +35,7 @@ for (let n = 0; n < count; n++) {
     }
     if (!args.includes('--seeds'))
       console.log(
-        `第 ${w.round} 轮｜资源 ${JSON.stringify(formatResources(w.resources))}\n建筑：${w.buildings.map((b) => `${b.name} Lv${b.level}${b.targetLevel ? '（建造中）' : ''}`).join('；')}\n弟子：${w.disciples.map((d) => `${d.name} ${d.realm.major}${d.realm.layer}层 ${d.stage}`).join('；')}\n事件：${w.logs.slice(before).map(formatLog).join('；')}\n故事：${['A', 'B', 'C', 'D'].map((c) => `${c} ${[1, 2, 3].filter((i) => w.flags[`done:EV_${c}${i}`] !== undefined).length}`).join(' / ')}`,
+        `第 ${w.round} 轮｜资源 ${JSON.stringify(formatResources(w.resources))}\n常设设施：${w.buildings.map((b) => `${b.name} Lv${b.level}`).join('；')}\n弟子：${w.disciples.map((d) => `${d.name} ${d.realm.major}${d.realm.layer}层 ${d.stage}`).join('；')}\n事件：${w.logs.slice(before).map(formatLog).join('；')}\n故事：${['A', 'B', 'C', 'D'].map((c) => `${c} ${[1, 2, 3].filter((i) => w.flags[`done:EV_${c}${i}`] !== undefined).length}`).join(' / ')}`,
       );
   }
   results.push(w);
@@ -54,24 +54,19 @@ if (args.includes('--seeds')) {
     distribution[n] = (distribution[n] ?? 0) + 1;
   }
   const timingKeys = [
-    'built:B_GARDEN:1',
     'first:EV_BRK_01',
     'first:EV_A1',
-    'built:B_MEDIT:1',
     'first:EV_B1',
     'first:EV_C1',
     'first:EV_D1',
-    'built:B_ALCHEMY:1',
     'first:EV_BRK_02',
     'first:EV_A2',
-    'built:B_DORM:2',
     'firstPill',
     'first:EV_B2',
     'first:EV_C2',
     'first:EV_D2',
     'first:EV_A3',
     'first:EV_B3',
-    'built:B_HALL:2',
     'first:EV_C3',
     'first:EV_SEC_02',
     'reputation:20',
@@ -105,10 +100,6 @@ if (args.includes('--seeds')) {
     ),
     种子数: count,
     轮数: rounds,
-    主殿Lv2完成率:
-      results.filter((w) =>
-        w.buildings.some((b) => b.id === 'B_HALL' && b.level === 2),
-      ).length / count,
     故事线完成率: Object.fromEntries(
       ends.map((id) => [
         id,

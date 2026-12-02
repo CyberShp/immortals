@@ -103,9 +103,10 @@ export function cardPosition(
 }
 export const panelEntries = [
   '门人',
-  '建造',
   '纪事',
   '传承录',
-  '小窗',
+  '宗门事务',
+  '一季培养',
   '设置/存档',
+  '小窗',
 ] as const;

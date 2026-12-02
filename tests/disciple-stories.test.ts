@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { readFileSync } from 'node:fs';
 import cards from '../data/disciple-stories.json';
 import { CONFIG as C } from '../src/sim/config';
@@ -270,14 +271,13 @@ it('does nothing through tick90 including RNG and resources; new state starts on
   });
   expect(JSON.stringify(w)).toBe(before);
   expect(w.discipleStories).toBeUndefined();
-  expect(hash(w)).toBe(
-    '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-  );
+  expect(hash(w)).toBe(fixedCliffTraces[7].a90);
   const off = createWorld(7, data);
+  const originalBuildings = structuredClone(off.buildings);
   applyOffline(off, 2, 123456);
-  expect(hash(off)).toBe(
-    'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-  );
+  expect(off.discipleStories).toBeUndefined();
+  expect(off.buildings).toEqual(originalBuildings);
+  expect(hash(off)).toBe(fixedCliffTraces[7].off);
   w.events = [];
   w.flags.lastEvent = 0;
   w.tick = 91;
@@ -897,10 +897,17 @@ it('legacy live active finishes naturally; completed history truncation cannot e
   ).world;
   expect(reread.discipleStories!.arts[key].status).toBe('eligible');
 });
-it('the original twenty event data are byte-identical to this batch rollback snapshot', () => {
+it('the eighteen events independent of construction keep their archived definitions', () => {
+  const events = JSON.parse(readFileSync('data/events.json', 'utf8')) as {
+    id: string;
+  }[];
+  const independent = events.filter(
+    (e) => e.id !== 'EV_SEC_02' && e.id !== 'EV_D2',
+  );
+  expect(independent).toHaveLength(18);
   expect(
-    createHash('sha256').update(readFileSync('data/events.json')).digest('hex'),
-  ).toBe('ad08c365d3b577dd7d57bb216c7b5fd7b597ca92f1d9cf7f826b40764ca280b8');
+    createHash('sha256').update(JSON.stringify(independent)).digest('hex'),
+  ).toBe('5644b7e2d5f9ffa1d0ba373c8e95d0138e466e767280be8425c78ff0f49f1796');
 });
 
 it('offline never rewards an absent actor or consumes an echo over a later personal followup', () => {

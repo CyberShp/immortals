@@ -101,3 +101,78 @@ it('导入后离线结算写回仍保留导入前进度', async () => {
   expect(await storage.read(BACKUP)).toEqual(before);
   expect(await storage.read(MAIN)).toEqual(incoming);
 });
+
+it('旧档入山时结清已付工程，保留资源、门人和旧坐标，重复读档不重复发放', async () => {
+  const store = new MemoryStorage();
+  const manager = new SaveManager(store);
+  const saved = sample();
+  saved.world.tick = 151;
+  const hall = saved.world.buildings.find((b) => b.id === 'B_HALL')!;
+  Object.assign(hall, {
+    level: 1,
+    targetLevel: 2,
+    progress: 5.5,
+    x: 818,
+    y: 27,
+  });
+  const dorm = saved.world.buildings.find((b) => b.id === 'B_DORM')!;
+  Object.assign(dorm, { level: 2, builtTick: 23 });
+  saved.world.buildings = [hall, dorm];
+  saved.world.flags.hallDiscount = 30;
+  const worker = saved.world.disciples[0];
+  Object.assign(worker.state, {
+    behavior: '做工',
+    location: '工地:B_HALL',
+    stepsLeft: 4,
+  });
+  const old = { ...saved, version: 2 };
+  const original = structuredClone(old);
+  await store.write([
+    [MAIN, old],
+    [BACKUP, sample()],
+  ]);
+  const beforeBackup = await store.read(BACKUP);
+  const first = (await manager.load()).save!;
+  expect(first.version).toBe(3);
+  expect(first.world.resources).toEqual(old.world.resources);
+  expect(first.world.rng).toEqual(old.world.rng);
+  expect(first.world.flags['built:B_HALL:2']).toBe(151);
+  expect(first.world.buildings[0]).toMatchObject({
+    level: 2,
+    targetLevel: 0,
+    progress: 0,
+    builtTick: 151,
+    x: 818,
+    y: 27,
+  });
+  expect(first.world.buildings[1].builtTick).toBe(23);
+  expect(first.world.buildings.map((b) => b.level)).toEqual([2, 2, 1, 1, 1]);
+  expect(first.world.disciples[0].state).toMatchObject({
+    behavior: '休息',
+    location: '居舍',
+    stepsLeft: 0,
+  });
+  expect(first.world.disciples.slice(1)).toEqual(old.world.disciples.slice(1));
+  expect(await store.read(MAIN)).toEqual(first);
+  expect(await store.read(BACKUP)).toEqual(beforeBackup);
+  expect((await manager.load()).save).toEqual(first);
+  expect(await manager.import(JSON.stringify(old), first)).toEqual(first);
+  expect(await store.read(BACKUP)).toEqual(first);
+  expect(old).toEqual(original);
+});
+
+it('主殿尚未开工的旧抵价折为一次库银，重读与重复导入均不能叠加', async () => {
+  const legacy = { ...sample(), version: 1 };
+  const hall = legacy.world.buildings.find((b) => b.id === 'B_HALL')!;
+  hall.level = 1;
+  legacy.world.flags.hallDiscount = 30;
+  const result = migrate(legacy);
+  expect(result.world.resources.stone).toBe(legacy.world.resources.stone + 30);
+  expect(result.world.flags.hallDiscount).toBeUndefined();
+  expect(migrate(result)).toEqual(result);
+  const manager = new SaveManager(new MemoryStorage());
+  await manager.import(JSON.stringify(legacy), result);
+  expect(
+    (await manager.import(JSON.stringify(legacy), result)).world.resources,
+  ).toEqual(result.world.resources);
+});

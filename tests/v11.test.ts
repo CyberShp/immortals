@@ -4,7 +4,6 @@ import { loadData } from '../src/sim/data';
 import { eventDefinitions as defs } from '../src/sim/catalog';
 import {
   advance,
-  build,
   createWorld,
   defaultOption,
   matches,
@@ -39,14 +38,6 @@ function pending(w: World, id: string, roles = { A: 'd2', B: 'd1' }) {
   w.events.push(e);
   return e;
 }
-function medit(w: World) {
-  w.resources.reputation = 20;
-  w.resources.herb = 20;
-  expect(build(w, 'B_MEDIT')).toBe(true);
-  const b = w.buildings.find((b) => b.id === 'B_MEDIT')!;
-  b.level = 1;
-  b.targetLevel = 0;
-}
 const originalTimeout = C.scheduler.autoResolveSteps;
 const originalCost = C.costs.c3BlessStone;
 afterEach(() => {
@@ -76,8 +67,10 @@ describe('v1.1 条件边界', () => {
   });
   it('C1 要求建筑和 B 打坐，允许 A 不社交、B 不独处，默认关系加二十', () => {
     const w = fresh();
+    const room = w.buildings.find((b) => b.id === 'B_MEDIT')!;
+    room.level = 0;
     expect(trigger(w, 'EV_C1')).toBe(false);
-    medit(w);
+    room.level = 1;
     expect(trigger(w, 'EV_C1')).toBe(true);
     w.disciples[1].state.behavior = '做工';
     expect(trigger(w, 'EV_C1')).toBe(false);
@@ -110,8 +103,10 @@ describe('v1.1 条件边界', () => {
     w.tick = 30;
     w.flags['done:EV_C1'] = 0;
     w.disciples[2].relations.d1.value = 20;
+    const room = w.buildings.find((b) => b.id === 'B_MEDIT')!;
+    room.level = 0;
     expect(trigger(w, 'EV_C2')).toBe(false);
-    medit(w);
+    room.level = 1;
     expect(trigger(w, 'EV_C2')).toBe(true);
     w.tick = 29;
     expect(trigger(w, 'EV_C2')).toBe(false);
@@ -317,9 +312,9 @@ it('招新姓名十二签不放回，存档接续仍不重名；年龄、性别�
   expect([...roots].sort()).toEqual([4, 5]);
   expect([...traits].sort()).toEqual([1, 2]);
 });
-it('离线结束各层修为封顶，已有工程完工但不新开，保护仍在', () => {
+it('离线结束各层修为封顶，常设设施保持原样，保护仍在', () => {
   const w = fresh();
-  expect(build(w, 'B_GARDEN')).toBe(true);
+  const facilities = structuredClone(w.buildings);
   w.disciples.slice(0, 3).forEach((d, i) => {
     d.realm = { major: '炼气', layer: i + 1, xp: 5000 };
     d.state.awayUntil = 10000;
@@ -330,10 +325,10 @@ it('离线结束各层修为封顶，已有工程完工但不新开，保护仍�
     100, 150, 200,
   ]);
   expect(w.buildings.find((b) => b.id === 'B_GARDEN')!.level).toBe(1);
-  expect(w.buildings.some((b) => b.id === 'B_MEDIT')).toBe(false);
+  expect(w.buildings).toEqual(facilities);
   expect(w.buildings.some((b) => b.targetLevel)).toBe(false);
   expect(w.events.filter((e) => e.chain).length).toBeLessThanOrEqual(3);
-  w.disciples.forEach((d, i) => {
+  w.disciples.slice(0, ages.length).forEach((d, i) => {
     expect(d.ageSeasons - ages[i]).toBe(8);
     expect(d.remainingSeasons).toBeGreaterThanOrEqual(1);
     expect(d.realm.xp).toBeLessThanOrEqual(C.xpThreshold[d.realm.layer - 1]);

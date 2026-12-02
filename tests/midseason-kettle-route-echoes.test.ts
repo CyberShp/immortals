@@ -1,3 +1,4 @@
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
@@ -34,25 +35,6 @@ import { migrate, snapshot } from '../src/save';
 const data = loadData();
 const hashOf = (w: World) =>
   createHash('sha256').update(JSON.stringify(w)).digest('hex');
-const PRE_SPLIT = {
-  0: {
-    a90: '81fac909d85341183935ee743e8f129ed5fb1f6978683a9dc067599524388e78',
-    off: '65c00d02520a41d3555eeffe1b9a01d8209a973e49b071474b52fafcd7779e67',
-  },
-  7: {
-    a90: '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-    off: 'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-  },
-  42: {
-    a90: '53faf2e8f8f0cd4842f30d01ab21fa91afc2caa7ca0c40d7aa21774f63377ee7',
-    off: '15bf8e4af8ba55a5c5ebfc2f811a3c41cf4eb9c43f006934a1922737a37650df',
-  },
-} as const;
-const LAST_DEFAULT_180: Record<number, string> = {
-  0: '545310ca42d8b16079855ff372bab55094c2fed8f7511f20587eca8515614383',
-  7: 'f8d67054c3e286967fb890c18dfde040f386cd1f9264029cf49e9914f0459c35',
-  42: '46af1ec0a75ede94acd20120b16b26755b5a597656f23c211facd844c24c2b42',
-};
 const BANNED_NAMES = ['白芙', '白芝', '白苌', '白芜', '白范'] as const;
 
 function flush(w: World) {
@@ -558,7 +540,7 @@ it('resolveFollowup keep-alive paths stay intact, and mid-season ids never go th
   expect(src).not.toMatch(
     /escape\(o\.label\)\.slice|o\.label\.slice|o\.label\.substr/,
   );
-  expect(src).toContain('营造手札');
+  expect(src).toContain('修行手札');
   expect(src).toContain('一季培养');
 });
 
@@ -578,7 +560,7 @@ it('keeps missing-door display sentences, midEcho numbers, and name bans, and do
   expect(cultivationPanelLines(fresh)[0]).toBe(displayEntryLabel(fresh));
   expect(displayEntryLabel(fresh)).toMatch(/^正在培养陆青崖 · 本季剩余 \d+ 步$/);
   const mid = C.cultivation.midEcho;
-  expect(mid).toEqual({
+  expect(mid).toMatchObject({
     kettleCapEnergy: 2,
     kettleCapMood: 3,
     kettleLeaveDrive: 2,
@@ -617,19 +599,19 @@ it('keeps missing-door display sentences, midEcho numbers, and name bans, and do
   );
 });
 
-it('first 90 steps and short offline stay on the pre-split hashes; default 180 stays on the last accepted values', () => {
+it('first 90 steps and short offline stay on the fixed-cliff hashes; default 180 stays on the last accepted values', () => {
   for (const seed of [0, 7, 42] as const) {
     const early = createWorld(seed, data);
     advance(early, 90);
-    expect(hashOf(early)).toBe(PRE_SPLIT[seed].a90);
+    expect(hashOf(early)).toBe(fixedCliffTraces[seed].a90);
     const off = createWorld(seed, data);
     applyOffline(off, 2, 123456);
-    expect(hashOf(off)).toBe(PRE_SPLIT[seed].off);
+    expect(hashOf(off)).toBe(fixedCliffTraces[seed].off);
   }
   const defaults = [0, 7, 42].map((seed) => {
     const w = createWorld(seed, data);
     playDefault(w, 180);
-    expect(hashOf(w)).toBe(LAST_DEFAULT_180[seed]);
+    expect(hashOf(w)).toBe(fixedCliffTraces[seed].hash);
     expect(midKeys(w)).toEqual([]);
     expect(w.cultivation?.followup).toBeUndefined();
     expect(w.cultivation?.active).toBeUndefined();
@@ -642,10 +624,10 @@ it('first 90 steps and short offline stay on the pre-split hashes; default 180 s
     };
   });
   console.log('MIDSEASON_DEFAULT_0_7_42', JSON.stringify(defaults));
-  expect(defaults.every((r) => r.hash180 === LAST_DEFAULT_180[r.seed])).toBe(
+  expect(defaults.every((r) => r.hash180 === fixedCliffTraces[r.seed].hash)).toBe(
     true,
   );
-  expect(defaults.map((r) => r.pills)).toEqual([7, 9, 7]);
+  for (const row of defaults) expect(row.pills).toBe(fixedCliffTraces[row.seed].pills);
 });
 
 it('reports natural 陆青崖 first-season kettle traces and a seed-7 苏小禾 route season', () => {

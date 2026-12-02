@@ -296,7 +296,7 @@ export const buildingsSchema = z
         unlock: z.array(conditionSchema),
         output: z.record(z.string(), z.number().nonnegative()),
         slot: z.tuple([z.number(), z.number()]),
-        initialLevel: z.number().int().min(0).max(1),
+        initialLevel: z.number().int().min(1).max(2),
       })
       .strict(),
   )

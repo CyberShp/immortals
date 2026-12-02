@@ -1,0 +1,91 @@
+{
+  "title": "问衡堂",
+  "spawn": "southThreshold",
+  "nodes": {
+    "southSteps": [500, 953],
+    "southThreshold": [500, 860],
+    "front": [500, 817],
+    "lowerAisle": [500, 670],
+    "centre": [500, 575],
+    "upperAisle": [500, 456],
+    "head": [500, 428],
+    "lowerWest": [356, 815],
+    "lowerEast": [625, 815],
+    "westAisle": [356, 578],
+    "eastAisle": [625, 578],
+    "upperWest": [356, 453],
+    "upperEast": [625, 453],
+    "scribe": [156, 815],
+    "betweenEastRows": [768, 578],
+    "wallAisle": [858, 578],
+    "eastDoor": [944, 579]
+  },
+  "edges": [
+    ["southSteps", "southThreshold", 56],
+    ["southThreshold", "front", 187],
+    ["front", "lowerAisle", 206],
+    ["lowerAisle", "centre", 221],
+    ["centre", "upperAisle", 64],
+    ["upperAisle", "head", 36],
+    ["upperAisle", "upperWest", 53],
+    ["upperAisle", "upperEast", 44],
+    ["upperWest", "westAisle", 40],
+    ["westAisle", "lowerWest", 47],
+    ["lowerWest", "front", 33],
+    ["lowerWest", "scribe", 21],
+    ["westAisle", "centre", 60],
+    ["upperEast", "eastAisle", 33],
+    ["eastAisle", "lowerEast", 36],
+    ["front", "lowerEast", 33],
+    ["centre", "eastAisle", 62],
+    ["eastAisle", "betweenEastRows", 10],
+    ["betweenEastRows", "wallAisle", 11],
+    ["wallAisle", "eastDoor", 28]
+  ],
+  "places": [
+    {
+      "id": "hallHead",
+      "title": "掌门席",
+      "node": "head",
+      "description": "九枚石磬分悬在玉璧两侧，璧下设掌门矮案。议事前先敲一枚磬，待余声散尽，两列八席才开口。"
+    },
+    {
+      "id": "hallScribe",
+      "title": "记录案",
+      "node": "scribe",
+      "description": "记录案上摊着宗门议事簿。哪一脉带新弟子晨课、哪一队下山巡守，值日弟子都在这里记下。"
+    },
+    {
+      "id": "hallEast",
+      "title": "东侧门",
+      "node": "eastDoor",
+      "enter": "outside",
+      "description": "推开东侧门，先落脚在问衡堂东檐下，再沿石路回到堂前。",
+      "pin": false,
+      "arrivalPlace": "hall-east"
+    },
+    {
+      "id": "hallSouth",
+      "title": "南正门",
+      "node": "southSteps",
+      "enter": "outside",
+      "description": "出南正门，沿石阶回到晨课坪。",
+      "pin": false,
+      "arrivalPlace": "hall-south"
+    }
+  ],
+  "patches": [
+    [
+      [379.167, 421.875],
+      [614.583, 421.875],
+      [656.25, 840.625],
+      [335.417, 840.625]
+    ],
+    [
+      [335.417, 800.0],
+      [650.0, 800.0],
+      [654.167, 871.875],
+      [327.083, 871.875]
+    ]
+  ]
+}

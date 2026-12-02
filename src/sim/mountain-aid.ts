@@ -99,7 +99,7 @@ export function mountainAidView(w: World) {
   const active = state?.active;
   const visitAvailable = state?.visitAvailable ?? false;
   const startBlockers: string[] = [];
-  if (!unlocked) startBlockers.push('主殿升到二级后可接药约。');
+  if (!unlocked) startBlockers.push('问衡堂开放后可接药约。');
   if (active) startBlockers.push('这份药约结清后才能再接。');
   if (visitAvailable) startBlockers.push('先为一位在山的受伤弟子安排回诊。');
   for (const key of ['herb', 'stone', 'pill'] as const) {

@@ -1,0 +1,106 @@
+{
+  "title": "修竹院内",
+  "spawn": "entryCourt",
+  "nodes": {
+    "gate": [500, 897],
+    "entryCourt": [500, 801],
+    "southCourt": [500, 687],
+    "centralCourt": [500, 545],
+    "northCourt": [508, 492],
+    "westCourt": [277, 682],
+    "eastCourt": [746, 682],
+    "northwestCourt": [340, 468],
+    "northeastCourt": [690, 468],
+    "westDoor": [101, 685],
+    "northWestDoor": [343, 425],
+    "northMiddleDoor": [512, 425],
+    "northEastDoor": [691, 425],
+    "eastDoor": [900, 685]
+  },
+  "edges": [
+    ["gate", "entryCourt", 132],
+    ["entryCourt", "southCourt", 166],
+    ["southCourt", "centralCourt", 173],
+    ["centralCourt", "northCourt", 155],
+    ["southCourt", "westCourt", 84],
+    ["southCourt", "eastCourt", 84],
+    ["centralCourt", "westCourt", 106],
+    ["centralCourt", "eastCourt", 130],
+    ["westCourt", "westDoor", 41],
+    ["eastCourt", "eastDoor", 47],
+    ["westCourt", "northwestCourt", 76],
+    ["eastCourt", "northeastCourt", 83],
+    ["northwestCourt", "northCourt", 82],
+    ["northCourt", "northeastCourt", 82],
+    ["northwestCourt", "northWestDoor", 40],
+    ["northCourt", "northMiddleDoor", 44],
+    ["northeastCourt", "northEastDoor", 43]
+  ],
+  "places": [
+    {
+      "id": "bambooWest",
+      "title": "四室 · 西厢房",
+      "node": "westDoor",
+      "description": "西厢的矮案上放着砥石和一罐剑油。晨课收剑后，弟子在这里拭去刃上的露水。"
+    },
+    {
+      "id": "bambooNW",
+      "title": "一室 · 北屋西间",
+      "node": "northWestDoor",
+      "description": "北屋西间住着同一位师父门下的弟子。榻后格架上，入门时领的剑匣和头一卷剑谱一人一格。"
+    },
+    {
+      "id": "bambooN",
+      "title": "二室 · 北屋中间",
+      "node": "northMiddleDoor",
+      "description": "北屋中间的两列木榻之间留着过道。有弟子把今日拆过的剑招誊在手卷上，收在枕后。"
+    },
+    {
+      "id": "bambooNE",
+      "title": "三室 · 北屋东间",
+      "node": "northEastDoor",
+      "description": "北屋东间掩着双扇青门。轮到夜间坐功的弟子，要等檐外风竹静下来才开始数息。"
+    },
+    {
+      "id": "bambooEast",
+      "title": "五室 · 东厢房",
+      "node": "eastDoor",
+      "description": "东厢木架按师承分格。每只剑匣下都压着借阅剑谱的竹签，代课师兄一看就知该找谁。"
+    },
+    {
+      "id": "bambooExit",
+      "title": "出院往东岭",
+      "node": "gate",
+      "enter": "outside",
+      "description": "沿院门石道回到东岭，可循东路上共修崖。",
+      "pin": false,
+      "arrivalPlace": "dorm-entry"
+    }
+  ],
+  "patches": [
+    [
+      [239.583, 450.0],
+      [791.667, 450.0],
+      [804.167, 600.0],
+      [239.583, 600.0]
+    ],
+    [
+      [152.083, 590.625],
+      [814.583, 590.625],
+      [845.833, 671.875],
+      [827.083, 753.125],
+      [691.667, 828.125],
+      [291.667, 828.125],
+      [166.667, 756.25],
+      [135.417, 681.25]
+    ],
+    [
+      [247.917, 768.75],
+      [758.333, 768.75],
+      [652.083, 900.0],
+      [560.417, 956.25],
+      [406.25, 956.25],
+      [295.833, 875.0]
+    ]
+  ]
+}

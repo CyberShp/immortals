@@ -1,23 +1,23 @@
 import { it, expect } from 'vitest';
-import { journey, buildingHint, decisionChanges } from '../src/display/journey';
+import { journey, decisionChanges } from '../src/display/journey';
 import {
   createWorld,
-  build,
+  setPolicy,
   step,
   resolveEvent,
   defaultOption,
 } from '../src/sim/world';
 import { loadData } from '../src/sim/data';
-it('initial elder is not a new breakthrough; hints track real costs and construction', () => {
+it('山门手札从弟子方针开始，记录亲历的筑基和山门事务', () => {
   const w = createWorld(42, loadData());
-  expect(journey(w).every((g) => !g.done)).toBe(true);
-  expect(buildingHint(w, 'B_GARDEN')).toContain('已满足');
-  w.resources.stone = 0;
-  expect(buildingHint(w, 'B_GARDEN')).toContain('40');
-  expect(buildingHint(w, 'B_ALCHEMY')).toContain('先建成药圃');
-  w.resources.stone = 80;
-  build(w, 'B_GARDEN');
-  expect(buildingHint(w, 'B_GARDEN')).toContain('营造中');
+  expect(journey(w).find((g) => g.id === 'realm')?.done).toBe(false);
+  expect(
+    journey(w).every((g) => ['journal', 'roster'].includes(g.action)),
+  ).toBe(true);
+  setPolicy(w, w.disciples[0].id, '勤工');
+  setPolicy(w, w.disciples[0].id, '均衡');
+  expect(journey(w).find((g) => g.id === 'policy')?.done).toBe(true);
+  expect(journey(w).find((g) => g.id === 'decision')?.done).toBe(false);
 });
 it('read-only progress survives serialization and consumed pills do not erase first production', () => {
   const w = createWorld(7, loadData());
@@ -42,6 +42,7 @@ it('actual outcome reports both losses and gains', () => {
 it('multiple seeds can progress through the existing six-round economy without mutating via hints', () => {
   for (const seed of [0, 7, 42]) {
     const w = createWorld(seed, loadData());
+    setPolicy(w, w.disciples[0].id, '勤工');
     for (let t = 0; t < 180; t++) {
       step(w);
       for (const e of [...w.events]) {

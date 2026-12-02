@@ -1,3 +1,4 @@
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -32,33 +33,11 @@ import {
 } from '../src/display/cultivation';
 
 const data = loadData();
-const PRE_SPLIT = {
-  0: {
-    a90: '81fac909d85341183935ee743e8f129ed5fb1f6978683a9dc067599524388e78',
-    off: '65c00d02520a41d3555eeffe1b9a01d8209a973e49b071474b52fafcd7779e67',
-  },
-  7: {
-    a90: '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-    off: 'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-  },
-  42: {
-    a90: '53faf2e8f8f0cd4842f30d01ab21fa91afc2caa7ca0c40d7aa21774f63377ee7',
-    off: '15bf8e4af8ba55a5c5ebfc2f811a3c41cf4eb9c43f006934a1922737a37650df',
-  },
-} as const;
-const LAST_DEFAULT_180: Record<number, { hash: string; pills: number }> = {
-  0: {
-    hash: '545310ca42d8b16079855ff372bab55094c2fed8f7511f20587eca8515614383',
-    pills: 7,
-  },
-  7: {
-    hash: 'f8d67054c3e286967fb890c18dfde040f386cd1f9264029cf49e9914f0459c35',
-    pills: 9,
-  },
-  42: {
-    hash: '46af1ec0a75ede94acd20120b16b26755b5a597656f23c211facd844c24c2b42',
-    pills: 7,
-  },
+// Spendable stock at the two season boundaries with the fixed facilities operating.
+const continuationPills: Record<number, [number, number]> = {
+  0: [15, 14],
+  7: [13, 15],
+  42: [12, 12],
 };
 const MISSING_DOOR_LABEL = '正在培养苏小禾 · 本季剩余 30 步';
 const BANNED = [
@@ -426,15 +405,15 @@ describe('midseason herb-note echoes', () => {
 });
 
 describe('natural traces', () => {
-  it('keeps PRE_SPLIT hashes after 90 ticks and a short offline walk', () => {
+  it('keeps fixed-cliff hashes after 90 ticks and a short offline walk', () => {
     for (const seed of [0, 7, 42] as const) {
       const early = createWorld(seed, data);
       advance(early, 90);
-      expect(hashWorld(early)).toBe(PRE_SPLIT[seed].a90);
+      expect(hashWorld(early)).toBe(fixedCliffTraces[seed].a90);
       expect(midKeys(early)).toEqual([]);
       const off = createWorld(seed, data);
       applyOffline(off, 2, 123456);
-      expect(hashWorld(off)).toBe(PRE_SPLIT[seed].off);
+      expect(hashWorld(off)).toBe(fixedCliffTraces[seed].off);
       expect(midKeys(off)).toEqual([]);
     }
   });
@@ -455,15 +434,14 @@ describe('natural traces', () => {
     });
     console.log('NOTE_DEFAULT_180', JSON.stringify(rows));
     for (const row of rows) {
-      expect(row.hash).toBe(LAST_DEFAULT_180[row.seed].hash);
-      expect(row.pills).toBe(LAST_DEFAULT_180[row.seed].pills);
+      expect(row.hash).toBe(fixedCliffTraces[row.seed].hash);
+      expect(row.pills).toBe(fixedCliffTraces[row.seed].pills);
       expect(row.noteTick).toBeUndefined();
       expect(row.midKeys).not.toContain('noteEchoTick');
     }
   });
 
   it('shows route then kettle then note for 苏小禾 started at tick 92 without a technique', () => {
-    const expectedNote: Record<number, number> = { 0: 157, 7: 152, 42: 157 };
     const rows = [0, 7, 42].map((seed) => {
       const w = createWorld(seed, data);
       playDefault(w, 92);
@@ -566,8 +544,8 @@ describe('natural traces', () => {
       expect(row.secondMidKind).toBe('kettle');
       expect(row.secondFollowup).toBe(152);
       expect(row.secondKeys).toEqual(['kettleEchoTick', 'routeEchoTick']);
-      expect(row.noteWrite).toBe(row.seed === 7 ? 151 : 157);
-      expect(row.noteFirstTick).toBe(expectedNote[row.seed]);
+      expect(row.noteWrite).toBe(151);
+      expect(row.noteFirstTick).toBe(row.thirdStart);
       expect(row.noteAt180).toBe('note');
       expect(row.noteLastTick).toBe(181);
       expect(row.followupTick).toBe(182);
@@ -578,25 +556,15 @@ describe('natural traces', () => {
       ]);
       expect(row.firstSeenPast180).toBe(false);
       expect(row.past180AtFinish).toBe(true);
-      if (row.seed === 7) {
-        expect(row.spendable122).toBe(0);
-        expect(row.pill122).toContain('spendablePills=0');
-      } else {
-        expect(row.spendable122).toBe(2);
-        expect(row.pill122).toBeUndefined();
-      }
-      if (row.seed === 42) {
-        expect(row.spendable152).toBe(1);
-        expect(row.pill152).toContain('spendablePills=1');
-      } else if (row.seed === 0) {
-        expect(row.spendable152).toBe(2);
-        expect(row.pill152).toBeUndefined();
-      }
+      expect([row.spendable122, row.spendable152]).toEqual(
+        continuationPills[row.seed],
+      );
+      expect(row.pill122).toBeUndefined();
+      expect(row.pill152).toBeUndefined();
     }
   });
 
-  it('keeps the 青木 path showing only art in the third season and does not prewrite noteEchoTick', () => {
-    const expectedArt: Record<number, number> = { 0: 163, 7: 157, 42: 163 };
+  it('switches the 青木 path from note to art in the third season and writes only the art lock', () => {
     const rows = [0, 7, 42].map((seed) => {
       const w = createWorld(seed, data);
       playDefault(w, 92);
@@ -664,13 +632,11 @@ describe('natural traces', () => {
       expect(row.firstKeys).toEqual(['routeEchoTick']);
       expect(row.secondMidKind).toBe('kettle');
       expect(row.secondKeys).toEqual(['kettleEchoTick', 'routeEchoTick']);
-      expect(row.artFirst).toBe(expectedArt[row.seed]);
+      expect(row.artFirst).toBe(157);
       expect(row.artLast).toBe(181);
-      // HRB 第三段可能早于功法余响门落盘，短暂展示架脚小记；门一成立即改出功法余响，本季不写 note 锁。
-      if (row.noteFirst !== undefined) {
-        expect(row.noteFirst).toBeLessThan(row.artFirst!);
-        expect(row.noteLast).toBe(row.artFirst! - 1);
-      }
+      expect(row.hrb3).toBe(151);
+      expect(row.noteFirst).toBe(152);
+      expect(row.noteLast).toBe(row.artFirst! - 1);
       expect(row.noteAfterArt).toBe(false);
       expect(row.followupTick).toBe(182);
       expect(row.midKeys).toEqual([
@@ -679,15 +645,10 @@ describe('natural traces', () => {
         'artEchoTick',
       ]);
       expect(row.midKeys).not.toContain('noteEchoTick');
-      if (row.seed === 7) {
-        expect(row.spendable122).toBe(0);
-        expect(row.pill122).toContain('spendablePills=0');
-      } else {
-        expect(row.spendable122).toBe(2);
-        expect(row.pill122).toBeUndefined();
-      }
-      // seed 7 在 122 已补丹，152 的可花数不再当作自然值。
-      if (row.seed !== 7) expect(row.spendable152).toBe(2);
+      expect([row.spendable122, row.spendable152]).toEqual(
+        continuationPills[row.seed],
+      );
+      expect(row.pill122).toBeUndefined();
       expect(row.pill152).toBeUndefined();
     }
   });

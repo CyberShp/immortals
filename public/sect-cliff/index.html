@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#29372f" />
+    <title>听磬崖 · 无缝山境</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="stage" aria-label="听磬崖山图">
+      <canvas
+        id="world"
+        tabindex="0"
+        aria-label="可行走的听磬崖山图，使用方向键或点地寻路"
+      ></canvas>
+      <header class="hud" id="mast">
+        <h1>听磬崖</h1>
+        <span id="where"></span>
+      </header>
+      <nav class="hud" id="tools" aria-label="山图操作">
+        <button class="chip" id="frame" type="button" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 20 20">
+            <path d="M3 7V3h4m6 0h4v4M3 13v4h4m6 0h4v-4" />
+            <circle cx="10" cy="10" r="2.3" /></svg
+          ><span>看全景</span>
+        </button>
+        <button class="chip" id="goals" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 20 20">
+            <path d="m2 5 5-2 6 2 5-2v12l-5 2-6-2-5 2zm5-2v12m6-10v12" /></svg
+          >去处
+        </button>
+        <button
+          class="chip"
+          id="sect-menu"
+          type="button"
+          aria-haspopup="dialog"
+          hidden
+        >
+          宗门
+        </button>
+      </nav>
+      <div id="hint" hidden></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="foot" class="hud">
+        <button class="chip" type="button" id="action" hidden>
+          <kbd>E</kbd><span></span>
+        </button>
+      </div>
+      <div id="stick" role="group" aria-label="行走摇杆">
+        <div id="knob"></div>
+      </div>
+      <div id="loading" role="status">正在展开山图…</div>
+    </main>
+    <dialog id="book" aria-labelledby="book-title">
+      <header class="bookhead">
+        <h2 id="book-title">山中去处</h2>
+        <button id="closebook" type="button" aria-label="关闭去处">
+          收起 ×
+        </button>
+      </header>
+      <div id="places"></div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -32,14 +33,15 @@ const hash = (s: unknown) =>
     .update(typeof s === 'string' ? s : JSON.stringify(s))
     .digest('hex');
 const isEstate = (id: string) => /^EV_(INK|THD|ECH)_/.test(id);
-function init(tick = 91) {
+function isolate(chain?: 'INK' | 'THD', echo?: string, unfinished?: string) {
   const w = createWorld(7, data);
-  w.tick = tick;
+  // Recreate an unfinished legacy facility before stories first observe the grounds.
+  if (unfinished) {
+    const building = w.buildings.find((b) => b.id === unfinished)!;
+    Object.assign(building, { level: 0, targetLevel: 1, progress: 3 });
+  }
+  w.tick = 91;
   tickDiscipleStories(w);
-  return w;
-}
-function isolate(chain?: 'INK' | 'THD', echo?: string) {
-  const w = init();
   const s = w.discipleStories!;
   s.chains.HRB.closed = s.chains.RHY.closed = true;
   for (const id of ['INK', 'THD'] as const)
@@ -169,23 +171,13 @@ for (const [id, building, first] of [
 ] as const)
   for (const choice of [0, 1])
     it(`${id} choice ${choice}: completed building, six-step clock, real actor and one-time result`, () => {
-      const w = isolate(undefined, id);
-      if (!w.buildings.some((b) => b.id === building))
-        w.buildings.push({
-          id: building,
-          name: building,
-          level: 0,
-          x: 0,
-          y: 0,
-          progress: 0,
-          targetLevel: 0,
-          builtTick: 0,
-        });
+      const w = isolate(
+        undefined,
+        id,
+        building === 'B_DORM' ? undefined : building,
+      );
       const b = w.buildings.find((b) => b.id === building)!;
       if (building !== 'B_DORM') {
-        b.level = 0;
-        b.targetLevel = 1;
-        b.progress = 3;
         w.tick = 150;
         tickDiscipleStories(w);
         expect(
@@ -194,6 +186,7 @@ for (const [id, building, first] of [
         expect(w.discipleStories!.pending).toBeUndefined();
         b.level = 1;
         b.targetLevel = 0;
+        b.progress = 0;
         w.tick = 151;
         tickDiscipleStories(w);
         expect(w.discipleStories!.estate!.buildingTicks[building]).toBe(151);
@@ -486,15 +479,10 @@ it('natural defaults/nondefaults deliver INK and built echoes; THD respects orig
 });
 it('records this batch first appeared/selectable for seeds 0..29 and first90 baseline', () => {
   const rows = [];
-  const baseline: Record<number, string> = {
-    0: '81fac909d85341183935ee743e8f129ed5fb1f6978683a9dc067599524388e78',
-    7: '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-    42: '53faf2e8f8f0cd4842f30d01ab21fa91afc2caa7ca0c40d7aa21774f63377ee7',
-  };
   for (const seed of [0, 7, 42]) {
     const w = createWorld(seed, data);
     advance(w, 90);
-    expect(hash(w)).toBe(baseline[seed]);
+    expect(hash(w)).toBe(fixedCliffTraces[seed].a90);
   }
   for (let seed = 0; seed < 30; seed++) {
     const w = createWorld(seed, data);
@@ -679,11 +667,6 @@ it('all new placements share six-step spacing; chains use settlement plus twelve
 });
 it('records zero-click batch first seen and 180 hashes, and asserts short offline baselines', () => {
   const rows = [];
-  const baselines: Record<number, string> = {
-    0: '65c00d02520a41d3555eeffe1b9a01d8209a973e49b071474b52fafcd7779e67',
-    7: 'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-    42: '15bf8e4af8ba55a5c5ebfc2f811a3c41cf4eb9c43f006934a1922737a37650df',
-  };
   for (const seed of [0, 7, 42]) {
     const w = createWorld(seed, data);
     let appeared: number | undefined,
@@ -701,7 +684,7 @@ it('records zero-click batch first seen and 180 hashes, and asserts short offlin
     expect(anySelectable).toBeLessThan(150);
     const off = createWorld(seed, data);
     applyOffline(off, 2, 123456);
-    expect(hash(off)).toBe(baselines[seed]);
+    expect(hash(off)).toBe(fixedCliffTraces[seed].off);
     rows.push({
       seed,
       appeared,

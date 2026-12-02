@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
@@ -39,27 +40,8 @@ import {
 import { journey } from '../src/display/journey';
 
 const data = loadData();
-const hashOf = (w: World) =>
+const digest = (w: World) =>
   createHash('sha256').update(JSON.stringify(w)).digest('hex');
-
-const PRE_SPLIT = {
-  0: {
-    a90: '81fac909d85341183935ee743e8f129ed5fb1f6978683a9dc067599524388e78',
-    a180: '422781568f79076a0bb84342d8792f921d6d491e30ab18fbe28f25086bdc39fa',
-    off: '65c00d02520a41d3555eeffe1b9a01d8209a973e49b071474b52fafcd7779e67',
-  },
-  7: {
-    a90: '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-    a180: '7e644495adbbb4d739f211b284bb1edae25e2d481e762df694fb1ae8e0e85278',
-    off: 'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-  },
-  42: {
-    a90: '53faf2e8f8f0cd4842f30d01ab21fa91afc2caa7ca0c40d7aa21774f63377ee7',
-    a180: '58c2bd29b78d419859c368aed86b8929f2c2271fb92b3d8feb3ec6355fc99e9a',
-    off: '15bf8e4af8ba55a5c5ebfc2f811a3c41cf4eb9c43f006934a1922737a37650df',
-  },
-} as const;
-
 function flushEvents(w: World) {
   for (const e of [...w.events]) {
     const o = defaultOption(w, e);
@@ -95,13 +77,15 @@ function waitForEvent(w: World, id: string, limit = 360) {
     : undefined;
 }
 
-it('first three rounds and short offline keep the pre-cultivation hashes', () => {
+it('before cultivation unlocks, foreground and short offline runs preserve the permanent facilities', () => {
   for (const seed of [0, 7, 42] as const) {
     const a90 = createWorld(seed, data);
+    const facilities = structuredClone(a90.buildings);
     advance(a90, 90);
     expect(cultivationUnlocked(a90)).toBe(false);
     expect(a90.cultivation).toBeUndefined();
-    expect(hashOf(a90)).toBe(PRE_SPLIT[seed].a90);
+    expect(a90.buildings).toEqual(facilities);
+    expect(digest(a90)).toBe(fixedCliffTraces[seed].a90);
     expect(spendablePills(a90)).toBe(
       Math.max(0, a90.resources.pill - foundationReserve(a90)),
     );
@@ -112,7 +96,8 @@ it('first three rounds and short offline keep the pre-cultivation hashes', () =>
     const off = createWorld(seed, data);
     applyOffline(off, 2, 123456);
     expect(off.cultivation).toBeUndefined();
-    expect(hashOf(off)).toBe(PRE_SPLIT[seed].off);
+    expect(off.buildings).toEqual(facilities);
+    expect(digest(off)).toBe(fixedCliffTraces[seed].off);
   }
 });
 
@@ -141,6 +126,14 @@ it('unlocks at round 4, keeps a single mentee, and will not dip into the foundat
   unlock(w);
   expect(cultivationUnlocked(w)).toBe(true);
   expect(cultivationEntryLabel(w)).toBe('选一名弟子，花一季亲自扶持');
+  // Exercise the pre-breakthrough reserve independently of this seed's economy.
+  for (const d of w.disciples)
+    if (
+      !data.disciples.some(
+        (initial) => initial.id === d.id && initial.realm.major === '筑基',
+      )
+    )
+      d.realm.major = '炼气';
   w.resources.pill = C.cultivation.foundationReservePills;
   grantAllTechniques(w);
   expect(spendablePills(w)).toBe(0);
@@ -253,10 +246,10 @@ it('settles a season, waits for a personal follow-up, and does not auto-pick off
 
 it('keeps the journey entrance wording and does not cover it with midgame systems', () => {
   const labels = journeyEntryIntact();
-  expect(labels.journeyButton).toBe('营造手札');
+  expect(labels.journeyButton).toBe('修行手札');
   expect(labels.cultivationTitle).toBe('一季培养');
   const main = readFileSync('src/app/main.ts', 'utf8');
-  expect(main).toContain('aria-label="营造手札"');
+  expect(main).toContain('aria-label="修行手札"');
   expect(main).toContain('id="journey-open"');
   expect(main).toContain('id="cultivation-open"');
   expect(main).toContain('const goals = journey(world)');
@@ -302,32 +295,17 @@ it('balance values drive costs and no parked midgame systems are wired back', ()
   expect(readFileSync('src/app/main.ts', 'utf8')).not.toContain('静养');
 });
 
-it('records six-round hashes when the guest line may appear, without starting cultivation', () => {
-  const report: Record<
-    number,
-    { a180: string; off: string; pills: number; history: number }
-  > = {};
+it('a guest can appear in six rounds without starting cultivation or changing the fixed scene', () => {
   for (const seed of [0, 7, 42]) {
     const w = createWorld(seed, data);
+    const facilities = structuredClone(w.buildings);
     advance(w, 180);
     expect(w.cultivation?.active).toBeUndefined();
     expect(w.cultivation?.followup).toBeUndefined();
     expect(w.cultivation?.history ?? []).toHaveLength(0);
-    report[seed] = {
-      a180: hashOf(w),
-      off: '',
-      pills: w.resources.pill,
-      history: w.cultivation?.history.length ?? 0,
-    };
-    const off = createWorld(seed, data);
-    applyOffline(off, 2, 123456);
-    report[seed].off = hashOf(off);
-    expect(report[seed].off).toBe(PRE_SPLIT[seed as 0 | 7 | 42].off);
+    expect(w.buildings).toEqual(facilities);
+    expect(digest(w)).toBe(fixedCliffTraces[seed].idle180);
   }
-  // New 6-round hashes are recorded for the report; they may differ after
-  // the guest line appears in rounds 4–6. Offline 2 rounds stay unchanged.
-  console.log('POST_IMPL_HASHES', JSON.stringify(report));
-  expect(Object.keys(report)).toHaveLength(3);
 });
 
 it('locked panel copy names the unlock round only once', () => {

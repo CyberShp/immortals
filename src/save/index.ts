@@ -2,8 +2,8 @@ import { lifeLines } from '../display/lifeline';
 import { z } from 'zod';
 import { createStore, get, setMany } from 'idb-keyval';
 import { parseJson, validate } from '../sim/data';
-import { worldSchema, type World } from '../sim/world';
-export const VERSION = 2;
+import { settleCliffFacilities, worldSchema, type World } from '../sim/world';
+export const VERSION = 3;
 export const saveSchema = z.object({
   version: z.literal(VERSION),
   lastSeen: z.number().nonnegative(),
@@ -14,12 +14,31 @@ export type Save = z.infer<typeof saveSchema>;
 export const migrations: Record<
   number,
   (value: Record<string, unknown>) => unknown
-> = { 1: (value) => ({ ...value, version: 2, lastSeen: value.lastSeen ?? 0 }) };
+> = {
+  1: (value) => ({ ...value, version: 2, lastSeen: value.lastSeen ?? 0 }),
+  2: (value) => ({ ...value, version: 3 }),
+};
 export function migrate(value: unknown): Save {
   if (!value || typeof value !== 'object') throw new Error('存档：必须是对象');
   let raw = value as Record<string, unknown>;
   if (raw.version === 1) raw = migrations[1](raw) as Record<string, unknown>;
+  if (raw.version === 2) raw = migrations[2](raw) as Record<string, unknown>;
   const save = validate(saveSchema, raw, '存档');
+  const hall = save.world.buildings.find((b) => b.id === 'B_HALL');
+  const credit = save.world.flags.hallDiscount;
+  const unusedCredit =
+    (value as { version?: number }).version !== VERSION &&
+    typeof credit === 'number' &&
+    credit > 0 &&
+    (hall?.level ?? 0) < 2 &&
+    (hall?.targetLevel ?? 0) < 2;
+  settleCliffFacilities(save.world);
+  if (unusedCredit)
+    save.world.resources.stone = Math.min(
+      save.world.capacity.stone * 2,
+      save.world.resources.stone + credit,
+    );
+  delete save.world.flags.hallDiscount;
   save.lifeLines = lifeLines(save.world, save.lifeLines);
   return save;
 }
@@ -68,7 +87,7 @@ export class SaveManager {
     if (main !== undefined) {
       try {
         const save = migrate(main);
-        if (!(main as { lifeLines?: unknown }).lifeLines)
+        if ((main as Save).version !== VERSION || !(main as Save).lifeLines)
           await this.storage.write([[MAIN, save]]);
         return { save, recovered: false };
       } catch {

@@ -1,5 +1,5 @@
 import { loadData } from '../sim/data';
-import { buildingOrder, type World } from '../sim/world';
+import type { World } from '../sim/world';
 import { buildingDefinitions } from '../sim/catalog';
 import { resourceChanges } from './activity';
 const initialFoundation = new Set(
@@ -13,75 +13,28 @@ export const storyTracks = [
   { id: 'C', title: '冰与酒', steps: 3 },
   { id: 'D', title: '摸鱼仙', steps: 2 },
 ];
-const names: Record<string, string> = {
-  stone: '灵石',
-  herb: '灵草',
-  pill: '丹药',
-  reputation: '声望',
-};
-export function buildingHint(w: World, id: string) {
-  const def = buildingDefinitions.find((b) => b.id === id)!;
-  const b = w.buildings.find((b) => b.id === id);
-  const order = buildingOrder(w, id);
-  if ((b?.level ?? 0) >= def.maxLevel) return '已达最高等级';
-  if (b?.targetLevel)
-    return `营造中 ${b.progress}/${def.duration} 步；弟子做工推进进度`;
-  const gaps = Object.entries(order.cost)
-    .filter(([k, v]) => w.resources[k as keyof World['resources']] < v!)
-    .map(
-      ([k, v]) =>
-        `还缺 ${Math.ceil(v! - w.resources[k as keyof World['resources']])} ${names[k]}`,
-    );
-  for (const c of def.unlock) {
-    if (
-      c.op === 'resource' &&
-      w.resources[c.key as keyof World['resources']] < Number(c.value)
-    )
-      gaps.push(`${names[c.key!]}需达到 ${c.value}`);
-    if (
-      c.op === 'building' &&
-      (w.buildings.find((b) => b.id === c.key)?.level ?? 0) < Number(c.value)
-    )
-      gaps.push(
-        `先建成${buildingDefinitions.find((b) => b.id === c.key)?.name ?? c.key}`,
-      );
-  }
-  return (
-    gaps.join('；') ||
-    (order.available ? '资源与条件已满足，可开始营造' : order.reason)
-  );
-}
 export function journey(w: World) {
   const alchemy = buildingDefinitions.find((b) => b.id === 'B_ALCHEMY')!.output;
-  const built = (id: string) =>
-    (w.buildings.find((b) => b.id === id)?.level ?? 0) > 0;
   return [
     {
-      id: 'garden',
-      title: '建成药圃',
-      why: '让做工弟子采集灵草，为炼丹准备原料。',
-      done: built('B_GARDEN'),
-      action: 'build',
-      target: 'B_GARDEN',
-      hint: buildingHint(w, 'B_GARDEN'),
+      id: 'policy',
+      title: '为一位弟子定下方针',
+      why: '让弟子侧重修行或做工，分担山门中的事务。',
+      done:
+        w.flags.firstPolicy !== undefined ||
+        w.disciples.some((d) => d.policy !== '均衡'),
+      action: 'roster',
+      target: '',
+      hint: '打开门人名册，为一位弟子选定专修或勤工。',
     },
     {
-      id: 'meditation',
-      title: '建成静修室',
-      why: '提供修炼岗位，提高修为增长效率。',
-      done: built('B_MEDIT'),
-      action: 'build',
-      target: 'B_MEDIT',
-      hint: buildingHint(w, 'B_MEDIT'),
-    },
-    {
-      id: 'alchemy',
-      title: '建成炼丹房',
-      why: '把灵草和灵石转为丹药；每批有成功与失败。',
-      done: built('B_ALCHEMY'),
-      action: 'build',
-      target: 'B_ALCHEMY',
-      hint: buildingHint(w, 'B_ALCHEMY'),
+      id: 'decision',
+      title: '处理一桩山门纪事',
+      why: '门中人的抉择会影响资源、修为与同门关系。',
+      done: Number(w.flags.resolved ?? 0) > 0,
+      action: 'journal',
+      target: '',
+      hint: '到山门纪事查看待办，选定处理办法。',
     },
     {
       id: 'pill',
@@ -90,9 +43,7 @@ export function journey(w: World) {
       done: w.flags.firstPill !== undefined,
       action: 'roster',
       target: '',
-      hint: built('B_ALCHEMY')
-        ? `每批需要 ${alchemy.herbCost} 灵草、${alchemy.stoneCost} 灵石，经过 ${alchemy.batchSteps} 次炼丹工作；等待炼丹岗位开工。`
-        : '先建成炼丹房，再安排勤工方针。',
+      hint: `每批需要 ${alchemy.herbCost} 灵草、${alchemy.stoneCost} 灵石，经过 ${alchemy.batchSteps} 次炼丹工作。`,
     },
     {
       id: 'realm',

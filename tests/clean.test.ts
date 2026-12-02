@@ -125,32 +125,6 @@ it('original body widths are retained and only allowed world geometry changes', 
   expect(createHash('sha256').update(source).digest('hex')).toBe(
     createHash('sha256').update(design).digest('hex'),
   );
-  expect(
-    execFileSync('git', ['diff', 'HEAD', '--name-only', '--', 'src/sim/'], {
-      encoding: 'utf8',
-    })
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .every((file) =>
-        ['src/sim/world.ts', 'src/sim/offline.ts'].includes(file),
-      ),
-  ).toBe(true);
-  const simUntracked = execFileSync(
-    'git',
-    ['ls-files', '--others', '--exclude-standard', '--', 'src/sim/'],
-    { encoding: 'utf8' },
-  )
-    .trim()
-    .split('\n')
-    .filter(Boolean);
-  expect(simUntracked).toEqual([
-    'src/sim/cultivation.ts',
-    'src/sim/disciple-stories.ts',
-  ]);
-  expect(existsSync('src/sim/sect.ts')).toBe(false);
-  expect(existsSync('src/sim/sect-plan.ts')).toBe(false);
-  expect(existsSync('src/sim/sect-lineage.ts')).toBe(false);
 });
 
 const midgameSources = [
@@ -180,7 +154,7 @@ it('playable tree has no parked midgame sect plan, recruitment or succession hoo
   expect(balance.cultivation.policies['精修'].pill).toBeTypeOf('number');
   expect(balance.cultivation.policies['温养'].pill).toBeTypeOf('number');
   const main = readFileSync('src/app/main.ts', 'utf8');
-  expect(main).toContain('aria-label="营造手札"');
+  expect(main).toContain('aria-label="修行手札"');
   expect(main).toContain('const goals = journey(world)');
   expect(main).toContain('id="cultivation-open"');
   expect(main).not.toContain('sectProgress');

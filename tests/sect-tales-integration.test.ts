@@ -74,6 +74,7 @@ it.each([
     const w = fresh();
     const opening = waitForChoice(w, id);
     const actor = w.disciples.find((d) => d.id === actorId)!;
+    if (w.tick < 2) advance(w, 2 - w.tick);
     actor.state.awayUntil = w.tick - 1;
     actor.state.behavior = '历练';
     actor.state.location = '山外';

@@ -1,3 +1,4 @@
+import { statSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import sharp from 'sharp';
 import { headSpecks } from '../scripts/alpha-components';
@@ -36,7 +37,7 @@ describe('W3 presentation', () => {
     expect(eventIcon('突破')).toBe('event-breakthrough');
     expect(eventIcon('情缘')).toBe('event-romance');
   });
-  it('only female walk/meditate use female textures', () => {
+  it('archives gender-specific walk and meditate textures outside the active art manifest', () => {
     expect(roster.filter((d) => d.gender === '女').map((d) => d.name)).toEqual([
       '白芷',
       '苏小禾',
@@ -44,7 +45,9 @@ describe('W3 presentation', () => {
     for (const pose of ['walk-step', 'walk-pass', 'meditate', 'work', 'talk'])
       for (const d of roster) {
         const file = discipleArtFile(d.gender, pose);
-        expect(assetUrl(file)).toBeTruthy();
+        expect(statSync(`public/assets/${file}`).isFile()).toBe(true);
+        expect(assetUrl(file)).toBeUndefined();
+        expect(artImage(file, 48)).toBe('');
         expect(file.includes('/f-')).toBe(
           d.gender === '女' && !['work', 'talk'].includes(pose),
         );

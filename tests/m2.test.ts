@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { loadData, validate } from '../src/sim/data';
+import { CONFIG } from '../src/sim/config';
 import {
   eventDefinitions,
   buildingDefinitions,
@@ -18,8 +19,6 @@ import {
   resolveEvent,
   defaultOption,
   matches,
-  build,
-  buildingOrder,
   setPolicy,
   traitEffect,
   worldSchema,
@@ -82,38 +81,43 @@ describe('条件解释器与结算', () => {
     expect(matches(w, { op: 'trait', values: ['T_PROUD'] }, r)).toBe(true);
     expect(matches(w, { op: 'root', values: ['木'] }, r)).toBe(false);
     expect(matches(w, { op: 'building', key: 'B_GARDEN', value: 1 }, r)).toBe(
-      false,
+      true,
     );
     w.disciples[0].realm.xp = 150;
     expect(matches(w, { op: 'xpFull' }, r)).toBe(true);
     expect(traitEffect(w.disciples[1], 'xp')).toBe(1.2);
     expect(traitEffect(w.disciples[4], 'rest')).toBe(1.3);
   });
-  it('建造解锁、成本原子性、土灵根工期与无人半速', () => {
+  it('新开山门即有堂院、药圃和丹房，自动掌门旧开关不动设施和账目', () => {
+    const w = fresh(),
+      other = structuredClone(w);
+    expect(w.buildings.map((b) => [b.id, b.level])).toEqual([
+      ['B_HALL', 2],
+      ['B_DORM', 2],
+      ['B_GARDEN', 1],
+      ['B_MEDIT', 1],
+      ['B_ALCHEMY', 1],
+    ]);
+    expect(matches(w, { op: 'vacancy' })).toBe(true);
+    w.flags.autoMaster = true;
+    other.flags.autoMaster = false;
+    const original = structuredClone(w.buildings);
+    advance(w, 180);
+    advance(other, 180);
+    expect(w.buildings).toEqual(original);
+    expect(w.resources).toEqual(other.resources);
+    expect(w.logs.some((line) => /开工|落成/.test(line))).toBe(false);
+  });
+  it('全员在外时，离线灵石收入等于山门自然产出', () => {
     const w = fresh();
-    w.flags.autoMaster = false;
-    expect(build(w, 'B_ALCHEMY')).toBe(false);
-    expect(w.resources.stone).toBe(80);
-    expect(build(w, 'B_GARDEN')).toBe(true);
-    expect(w.resources.stone).toBe(40);
-    expect(build(w, 'B_GARDEN')).toBe(false);
-    w.disciples.forEach((d) => {
-      d.needs.energy = 0;
-      d.state.behavior = '休息';
-    });
-    step(w);
-    expect(w.buildings.find((b) => b.id === 'B_GARDEN')!.progress).toBe(0.5);
-    const d = w.disciples[1];
-    d.needs.energy = 90;
-    d.state = {
-      ...d.state,
-      behavior: '做工',
-      location: '工地:B_GARDEN',
-      stepsLeft: 5,
-    };
-    step(w);
-    expect(w.buildings.find((b) => b.id === 'B_GARDEN')!.progress).toBe(1.75);
-    expect(buildingOrder(w, 'B_HALL').available).toBe(false);
+    w.flags.autoMaster = true;
+    w.resources.stone = 200;
+    for (const disciple of w.disciples) disciple.state.awayUntil = 10000;
+    const facilities = structuredClone(w.buildings);
+    const income = applyOffline(w, 1, 1000).resources.stone;
+    expect(income).toBe(CONFIG.passiveStone * CONFIG.stepsPerRound);
+    expect(w.resources.stone).toBe(200 + income);
+    expect(w.buildings).toEqual(facilities);
   });
   it('固定剧本 A1/B1、保底、角色锁定及同人队列约束', () => {
     const w = fresh();
@@ -133,12 +137,12 @@ describe('条件解释器与结算', () => {
     const w = fresh();
     step(w);
     const e = w.events[0];
-    expect(e.definitionId).toBe('EV_A1');
+    expect(e.chain).toBe(true);
     const before = structuredClone(w);
     expect(resolveEvent(w, e.id, 99)).toBe(false);
     expect(w).toEqual(before);
     advance(w, 30);
-    expect(w.flags['done:EV_A1']).toBeTypeOf('number');
+    expect(w.flags[`done:${e.definitionId}`]).toBeTypeOf('number');
     const def = eventDefinitions.find((d) => d.id === 'EV_B2')!;
     const pending = {
       ...e,
@@ -237,6 +241,7 @@ it('坏效果参数和越界存档被拒绝', () => {
   bad[0].options[0].effects[0].value = '无法计算';
   expect(eventsSchema.safeParse(bad).success).toBe(false);
   const w = fresh();
-  w.resources.stone = 401;
+  w.resources.stone =
+    w.capacity.stone * w.buildings.find((b) => b.id === 'B_HALL')!.level + 1;
   expect(worldSchema.safeParse(w).success).toBe(false);
 });

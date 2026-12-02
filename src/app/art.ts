@@ -1,7 +1,22 @@
-import manifest from '../../public/assets/manifest.json';
 import type { Disciple } from '../sim/data';
-const available = new Set(manifest.files.map((f) => f.file));
+const available = new Set(
+  Object.keys(
+    import.meta.glob('/public/assets/{icon,portrait,accessory}/*.webp'),
+  ).map((path) => path.slice('/public/assets/'.length)),
+);
 const failed = new Set<string>();
+export const accessories: Record<string, string> = {
+  腰间书卷: 'scroll',
+  蒲扇: 'fan',
+  背负长剑: 'sword',
+  背药篓: 'basket',
+  腰挂酒葫芦: 'gourd',
+  桃花簪: 'hairpin',
+  斗笠: 'hat',
+  朱红发带: 'ribbon',
+  手串念珠: 'beads',
+  铜钱串: 'coins',
+};
 export const portraitNames: Record<string, string> = {
   陆青崖: 'lu-qingya',
   沈墨: 'shen-mo',

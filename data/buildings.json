@@ -41,7 +41,7 @@
       "storageMultiplier": 2
     },
     "slot": [330, 135],
-    "initialLevel": 1
+    "initialLevel": 2
   },
   {
     "id": "B_DORM",
@@ -65,7 +65,7 @@
       "capacityLevel2": 9
     },
     "slot": [145, 235],
-    "initialLevel": 1
+    "initialLevel": 2
   },
   {
     "id": "B_GARDEN",
@@ -81,7 +81,7 @@
       "herb": 1.5
     },
     "slot": [410, 250],
-    "initialLevel": 0
+    "initialLevel": 1
   },
   {
     "id": "B_MEDIT",
@@ -104,7 +104,7 @@
       "xp": 1.5
     },
     "slot": [160, 110],
-    "initialLevel": 0
+    "initialLevel": 1
   },
   {
     "id": "B_ALCHEMY",
@@ -131,6 +131,6 @@
       "pill": 1
     },
     "slot": [480, 130],
-    "initialLevel": 0
+    "initialLevel": 1
   }
 ]

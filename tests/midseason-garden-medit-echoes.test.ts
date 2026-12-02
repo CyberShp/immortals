@@ -1,3 +1,4 @@
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -32,35 +33,7 @@ import {
 } from '../src/display/cultivation';
 
 const data = loadData();
-const PRE_SPLIT = {
-  0: {
-    a90: '81fac909d85341183935ee743e8f129ed5fb1f6978683a9dc067599524388e78',
-    off: '65c00d02520a41d3555eeffe1b9a01d8209a973e49b071474b52fafcd7779e67',
-  },
-  7: {
-    a90: '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-    off: 'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-  },
-  42: {
-    a90: '53faf2e8f8f0cd4842f30d01ab21fa91afc2caa7ca0c40d7aa21774f63377ee7',
-    off: '15bf8e4af8ba55a5c5ebfc2f811a3c41cf4eb9c43f006934a1922737a37650df',
-  },
-} as const;
 
-const LAST_DEFAULT_180: Record<number, { hash: string; pills: number }> = {
-  0: {
-    hash: '545310ca42d8b16079855ff372bab55094c2fed8f7511f20587eca8515614383',
-    pills: 7,
-  },
-  7: {
-    hash: 'f8d67054c3e286967fb890c18dfde040f386cd1f9264029cf49e9914f0459c35',
-    pills: 9,
-  },
-  42: {
-    hash: '46af1ec0a75ede94acd20120b16b26755b5a597656f23c211facd844c24c2b42',
-    pills: 7,
-  },
-};
 
 const MISSING_DOOR_LABEL = '正在培养陆青崖 · 本季剩余 30 步';
 const MID_SKIP_HINT = '先照现在这样修。';
@@ -600,15 +573,15 @@ describe('midseason garden / medit echoes', () => {
 });
 
 describe('natural traces', () => {
-  it('keeps PRE_SPLIT hashes after 90 ticks and a short offline walk', () => {
+  it('keeps fixed-cliff hashes after 90 ticks and a short offline walk', () => {
     for (const seed of [0, 7, 42] as const) {
       const early = createWorld(seed, data);
       advance(early, 90);
-      expect(hashWorld(early)).toBe(PRE_SPLIT[seed].a90);
+      expect(hashWorld(early)).toBe(fixedCliffTraces[seed].a90);
       expect(midKeys(early)).toEqual([]);
       const off = createWorld(seed, data);
       applyOffline(off, 2, 123456);
-      expect(hashWorld(off)).toBe(PRE_SPLIT[seed].off);
+      expect(hashWorld(off)).toBe(fixedCliffTraces[seed].off);
       expect(midKeys(off)).toEqual([]);
     }
   });
@@ -632,15 +605,15 @@ describe('natural traces', () => {
     });
     console.log('GARDEN_MEDIT_DEFAULT_180', JSON.stringify(rows));
     for (const row of rows) {
-      expect(row.hash).toBe(LAST_DEFAULT_180[row.seed].hash);
-      expect(row.pills).toBe(LAST_DEFAULT_180[row.seed].pills);
+      expect(row.hash).toBe(fixedCliffTraces[row.seed].hash);
+      expect(row.pills).toBe(fixedCliffTraces[row.seed].pills);
       expect(row.midKeys).toEqual([]);
       expect(row.gardenTick).toBe(121);
       expect(row.meditTick).toBe(139);
     }
   });
 
-  it('shows kettle then a garden window then pace for 陆青崖 and 白芷, and medit for 林守拙', () => {
+  it('shows garden after kettle, switches to pace when its story resolves, and opens medit for 林守拙', () => {
     const luRows = [0, 7, 42].map((seed) => {
       const w = createWorld(seed, data);
       playDefault(w, 91);
@@ -727,11 +700,19 @@ describe('natural traces', () => {
       expect(row.gardenAt121).toBe(121);
       // 门在 121 完季当步写下；立即「再修」时新季 startTick 也是 121，故当步即可出现。
       expect(row.gardenFirstTick).toBe(121);
-      expect(row.gardenLastTick).toBe(144);
-      expect(row.switchedTick).toBe(145);
-      expect(row.switchedKind).toBe('pace');
       expect(row.followupTick).toBe(151);
-      expect(row.midKeys).toEqual(['kettleEchoTick', 'paceEchoTick']);
+      if (row.seed === 7) {
+        expect(row.paceTick).toBeUndefined();
+        expect(row.switchedTick).toBeUndefined();
+        expect(row.gardenLastTick).toBe(row.followupTick! - 1);
+        expect(row.midKeys).toEqual(['kettleEchoTick', 'gardenEchoTick']);
+      } else {
+        expect(row.paceTick).toBe(145);
+        expect(row.switchedTick).toBe(row.paceTick);
+        expect(row.switchedKind).toBe('pace');
+        expect(row.gardenLastTick).toBe(row.switchedTick! - 1);
+        expect(row.midKeys).toEqual(['kettleEchoTick', 'paceEchoTick']);
+      }
       expect(row.past180).toBe(false);
     }
 
@@ -865,17 +846,9 @@ describe('natural traces', () => {
       expect(row.followupTick).toBe(151);
       expect(row.past180).toBe(false);
       expect(row.afterFirst).toBe(row.lifeBefore);
-      if (row.seed === 0) {
-        // seed 0 再修林守拙时，钱多多在 127 起离山，EV_INK_02 无法结算并占住轻槽，
-        // EV_ECH_MD_01 未能在 151 前写下。这是自然局副作用，不是门锁写错。
-        expect(row.meditWrite).toBeUndefined();
-        expect(row.meditFirstTick).toBeUndefined();
-        expect(row.midKeys).toEqual(['kettleEchoTick']);
-      } else {
-        expect(row.meditWrite).toBe(139);
-        expect(row.meditFirstTick).toBe(139);
-        expect(row.midKeys).toEqual(['kettleEchoTick', 'meditEchoTick']);
-      }
+      expect(row.meditWrite).toBe(row.seed === 42 ? 139 : 133);
+      expect(row.meditFirstTick).toBe(row.meditWrite);
+      expect(row.midKeys).toEqual(['kettleEchoTick', 'meditEchoTick']);
     }
   });
 });

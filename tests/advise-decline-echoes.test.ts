@@ -1,3 +1,4 @@
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
@@ -15,6 +16,7 @@ import {
 import {
   assignGuestTutee,
   followupChronicle,
+  foundationReserve,
   resolveFollowup,
   resolveGuestEvent,
   startSeasonCultivation,
@@ -26,25 +28,6 @@ import { migrate, snapshot } from '../src/save';
 const data = loadData();
 const hashOf = (w: World) =>
   createHash('sha256').update(JSON.stringify(w)).digest('hex');
-const PRE_SPLIT = {
-  0: {
-    a90: '81fac909d85341183935ee743e8f129ed5fb1f6978683a9dc067599524388e78',
-    off: '65c00d02520a41d3555eeffe1b9a01d8209a973e49b071474b52fafcd7779e67',
-  },
-  7: {
-    a90: '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-    off: 'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-  },
-  42: {
-    a90: '53faf2e8f8f0cd4842f30d01ab21fa91afc2caa7ca0c40d7aa21774f63377ee7',
-    off: '15bf8e4af8ba55a5c5ebfc2f811a3c41cf4eb9c43f006934a1922737a37650df',
-  },
-} as const;
-const LAST_DEFAULT_180: Record<number, string> = {
-  0: '545310ca42d8b16079855ff372bab55094c2fed8f7511f20587eca8515614383',
-  7: 'f8d67054c3e286967fb890c18dfde040f386cd1f9264029cf49e9914f0459c35',
-  42: '46af1ec0a75ede94acd20120b16b26755b5a597656f23c211facd844c24c2b42',
-};
 const ECHO_KEYS = [
   'advisedId',
   'advisedTick',
@@ -387,6 +370,13 @@ it('adviseEcho does not transfer to another disciple, and unpaid adviseEcho stay
 
   const poor = createWorld(7, data);
   advise(poor, 'd2');
+  // Exercise the unpaid option before the first home-grown foundation breakthrough.
+  for (const disciple of poor.disciples) {
+    const initial = data.disciples.find((d) => d.id === disciple.id);
+    if (initial?.realm.major === '炼气' && disciple.realm.major === '筑基')
+      disciple.realm = { ...initial.realm };
+  }
+  expect(foundationReserve(poor)).toBe(C.cultivation.foundationReservePills);
   poor.resources.pill =
     C.cultivation.policies.温养.pill + C.cultivation.foundationReservePills;
   expect(startSeasonCultivation(poor, 'd2', '温养')).toBeNull();
@@ -487,6 +477,7 @@ it('a declined guest shows the decline echo only on the first successful followu
   );
   const d = w.disciples.find((x) => x.id === 'd2')!;
   const energy = d.needs.energy;
+  d.needs.mood = 60;
   const mood = d.needs.mood;
   expect(resolveFollowup(w, 'declineEcho')).toBeNull();
   expect(d.needs.energy).toBe(energy - 2);
@@ -613,14 +604,14 @@ it('dirty saves with both echo locks hide both new options, and mismatched resol
   expect(w.cultivation?.followup).toBeTruthy();
 });
 
-it('first 90 steps and short offline stay on the pre-split hashes; 26 light cards and previous-batch files stay intact', () => {
+it('first 90 steps and short offline stay on the fixed-cliff hashes; 26 light cards and previous-batch files stay intact', () => {
   for (const seed of [0, 7, 42] as const) {
     const early = createWorld(seed, data);
     advance(early, 90);
-    expect(hashOf(early)).toBe(PRE_SPLIT[seed].a90);
+    expect(hashOf(early)).toBe(fixedCliffTraces[seed].a90);
     const off = createWorld(seed, data);
     applyOffline(off, 2, 123456);
-    expect(hashOf(off)).toBe(PRE_SPLIT[seed].off);
+    expect(hashOf(off)).toBe(fixedCliffTraces[seed].off);
   }
   const stories = readFileSync('data/disciple-stories.json');
   expect(createHash('sha256').update(stories).digest('hex')).toBe(
@@ -678,7 +669,7 @@ it('reports default 0/7/42 traces, first followup without echoes, seed7 post-adv
       const story = w.discipleStories?.pending;
       if (story) resolveDiscipleStory(w, story.id, 0);
     }
-    expect(hashOf(w)).toBe(LAST_DEFAULT_180[seed]);
+    expect(hashOf(w)).toBe(fixedCliffTraces[seed].hash);
     expect(echoKeys(w)).toEqual([]);
     expect(w.cultivation?.followup).toBeUndefined();
     return {
@@ -845,7 +836,7 @@ it('reports default 0/7/42 traces, first followup without echoes, seed7 post-adv
     'ADVISE_DECLINE_DECLINED_FIRST_FOLLOWUP',
     JSON.stringify(declineRow),
   );
-  expect(defaults.every((r) => r.hash180 === LAST_DEFAULT_180[r.seed])).toBe(
+  expect(defaults.every((r) => r.hash180 === fixedCliffTraces[r.seed].hash)).toBe(
     true,
   );
 });

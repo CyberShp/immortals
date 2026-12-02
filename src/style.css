@@ -248,11 +248,6 @@ select {
   flex-wrap: wrap;
   margin: 16px 0;
 }
-.sect-scene-link {
-  align-self: center;
-  color: inherit;
-  text-underline-offset: 0.2em;
-}
 .actions button small {
   display: block;
 }
@@ -852,5 +847,85 @@ html.cool progress {
 @media (max-width: 600px) {
   #journey-hint {
     display: none;
+  }
+}
+
+#sect-cliff-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #29372f;
+}
+#scene-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: #f2ebd6;
+  background: #29372f;
+}
+#sect-management {
+  width: min(100%, 37rem);
+  margin: auto;
+}
+#sect-ledger {
+  display: grid;
+  gap: 10px;
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+#sect-ledger #resources {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#sect-ledger #resources > div {
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+#sect-ledger #resources .resource-name,
+#sect-ledger #resources .icon-slot {
+  display: inline-flex;
+}
+#sect-management .sect-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+#sect-management .sect-menu button {
+  text-align: left;
+  min-height: 39px;
+}
+#sect-management #journey-hint,
+#sect-management #compact-event,
+#sect-management #scene-feedback,
+#sect-management #scene-narration {
+  position: static;
+  inset: auto;
+  transform: none;
+  max-width: 100%;
+  width: auto;
+  margin: 10px 0;
+}
+#sect-management #journey-hint {
+  display: flex;
+}
+#sect-management #compact-event {
+  display: block;
+}
+#sect-management #scene-feedback:empty,
+#sect-management #scene-narration:empty {
+  display: none;
+}
+@media (max-width: 540px) {
+  #sect-ledger #resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #sect-management .sect-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

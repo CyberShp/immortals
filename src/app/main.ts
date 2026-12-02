@@ -2,7 +2,6 @@ import { resolveDiscipleStory } from '../sim/disciple-stories';
 import { chooseSectTale, getSectTales, talesForDisciple } from '../sim/sect-tales';
 import {
   journey,
-  buildingHint,
   decisionChanges,
   storyTracks,
 } from '../display/journey';
@@ -29,7 +28,6 @@ import {
   type TechniqueId,
 } from '../sim/cultivation';
 import {
-  activityReason,
   resourceChanges,
   observeWork,
 } from '../display/activity';
@@ -47,6 +45,7 @@ import {
   startMountainAid,
 } from '../sim/mountain-aid';
 import {
+  accessories,
   artImage,
   portraitFile,
   icon,
@@ -54,12 +53,10 @@ import {
   installArtFallback,
 } from './art';
 import {
-  cardPosition,
   rosterRows,
   relatedEvents,
   type RosterFilter,
 } from './ui-model';
-import { accessories } from '../render/layout';
 import { formatAge } from '../display/format';
 import { formatResource, formatLog } from '../display/format';
 import { CONFIG as C } from '../sim/config';
@@ -70,8 +67,6 @@ import {
   step,
   advance,
   setPolicy,
-  build,
-  buildingOrder,
   costText,
   optionCost,
   optionAvailable,
@@ -81,7 +76,7 @@ import {
   type PillPolicy,
   relationTier,
 } from '../sim/world';
-import { buildingDefinitions, traitDefinitions } from '../sim/catalog';
+import { traitDefinitions } from '../sim/catalog';
 import type { Disciple } from '../sim/data';
 import {
   applyOffline,
@@ -97,9 +92,7 @@ import {
   migrate,
   type Save,
 } from '../save';
-import { createMap } from '../render/map';
-import { coolEnabled } from '../render/cool-config';
-import { applyCoolSkin } from './cool-skin';
+import { activityPlace, cliffScene } from './sect-cliff';
 import { FixedLoop } from './loop';
 import { loadSettings, storeSettings } from './settings';
 const escape = (s: string) =>
@@ -131,12 +124,38 @@ export async function start() {
   let previous = performance.now();
   const workNarration: string[] = [];
   const root = document.querySelector<HTMLDivElement>('#app')!;
-  if (coolEnabled(location.search))
-    applyCoolSkin(document.documentElement, import.meta.env.BASE_URL);
-  root.innerHTML = `<div id="game"><div id="map"></div><header class="topbar"><section id="resources" aria-label="宗门资源"></section><span id="season"></span></header><button id="compact-event" class="event-hint" hidden aria-haspopup="dialog"></button><nav class="corner bottom-left"><button id="roster-open" aria-label="门人"><span class="desktop-label">门人</span><span class="compact-label">人</span></button><button id="build-open" aria-label="建造"><span class="desktop-label">建造</span><span class="compact-label">建</span></button></nav><nav class="corner bottom-right"><button id="journal-open" aria-label="纪事"><span class="desktop-label">纪事</span><span class="compact-label">记</span></button><button id="legacy-open" aria-label="传承录"><span class="desktop-label">传承录</span><span class="compact-label">传</span></button></nav><nav class="corner top-right"><button id="small" aria-label="小窗"><span class="desktop-label">小窗</span><span class="compact-label">窗</span></button><button id="settings-open" aria-label="设置/存档"><span class="desktop-label">设置/存档</span><span class="compact-label">设</span></button></nav><aside id="journey-hint"><div class="journey-row"><button id="journey-open" aria-label="营造手札"></button><button id="journey-next">查看</button></div><button id="cultivation-open" aria-label="一季培养"></button></aside><div id="scene-feedback" role="status"></div><div id="scene-narration"></div><div id="disciple-card" data-testid="disciple-card" hidden></div><div id="panel-store" hidden><div id="disciples"></div><section id="build-panel"><h2>山场营造</h2><span id="reputation"></span><div id="buildings"></div></section><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div></section><section id="journal-panel"><h2>山门纪事</h2><div class="actions"><button id="journal-affairs">宗门事务</button><button id="journal-tales" aria-label="山门长卷">山门长卷</button></div><div id="events"></div><ol id="logs"></ol></section><div id="settings-links"><button id="save-open">导出/导入存档</button><button id="story-open">本局故事回顾</button><button id="offline-open">离线纪事</button></div></div></div><div id="cover" hidden><header><h1>季度工作台账</h1><span>内部资料 · 工作底稿</span></header><table><thead><tr><th>事项</th><th>负责人</th><th>进度</th><th>备注</th></tr></thead><tbody><tr><td>资料整理</td><td>项目组</td><td>已完成</td><td>归档备查</td></tr><tr><td>季度复核</td><td>综合组</td><td>进行中</td><td>等待反馈</td></tr></tbody></table></div><p id="notice" role="status"></p><dialog id="modal"><button id="close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></dialog>`;
+  root.innerHTML = `<div id="game">
+    <div id="map"><iframe id="sect-cliff-frame" title="听磬崖山图"></iframe></div>
+    <div id="scene-fallback" hidden><p>山图未能展开。</p><button id="retry-scene">重试山图</button><button id="fallback-menu">宗门</button></div>
+    <div id="panel-store" hidden>
+      <section id="sect-management" aria-label="宗门">
+        <h2>宗门</h2>
+        <header id="sect-ledger"><section id="resources" aria-label="宗门资源"></section><span id="season"></span></header>
+        <button id="compact-event" class="event-hint" hidden aria-haspopup="dialog"></button>
+        <nav class="sect-menu" aria-label="宗门簿册">
+          <button id="roster-open">门人</button><button id="journal-open">纪事</button><button id="legacy-open">传承录</button>
+          <button id="affairs-open">宗门事务</button><button id="cultivation-open" aria-label="一季培养">一季培养</button>
+          <button id="settings-open">设置/存档</button><button id="small">小窗</button>
+        </nav><aside id="journey-hint"><div class="journey-row"><button id="journey-open" aria-label="修行手札"></button><button id="journey-next">查看</button></div></aside>
+        <div id="scene-feedback" role="status"></div><div id="scene-narration"></div>
+      </section>
+      <div id="disciples"></div><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div></section>
+      <section id="journal-panel"><h2>山门纪事</h2><div class="actions"><button id="journal-affairs">宗门事务</button><button id="journal-tales" aria-label="山门长卷">山门长卷</button></div><div id="events"></div><ol id="logs"></ol></section>
+      <div id="settings-links"><button id="save-open">导出/导入存档</button><button id="story-open">本局故事回顾</button><button id="offline-open">离线纪事</button></div>
+    </div></div><div id="cover" tabindex="-1" hidden><header><h1>季度工作台账</h1><span>内部资料 · 工作底稿</span></header><table><thead><tr><th>事项</th><th>负责人</th><th>进度</th><th>备注</th></tr></thead><tbody><tr><td>资料整理</td><td>项目组</td><td>已完成</td><td>归档备查</td></tr><tr><td>季度复核</td><td>综合组</td><td>进行中</td><td>等待反馈</td></tr></tbody></table></div><p id="notice" role="status"></p><dialog id="modal"><button id="close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></dialog>`;
   const el = <T extends HTMLElement = HTMLElement>(id: string) =>
     root.querySelector(`#${id}`) as T;
   const dialog = el<HTMLDialogElement>('modal');
+  const frame = el<HTMLIFrameElement>('sect-cliff-frame');
+  const sceneUrl = new URL(
+    import.meta.env.BASE_URL + 'sect-cliff/index.html?embedded',
+    document.baseURI,
+  ).href;
+  function syncScene() {
+    const scene = cliffScene(frame);
+    if (hidden || dialog.open || root.ownerDocument.hidden) scene?.pause();
+    else scene?.resume();
+  }
   const notice = (text: string) => {
     el('notice').textContent = text;
   };
@@ -147,14 +166,15 @@ export async function start() {
       el('panel-store').append(node);
   };
   const show = (html: string) => {
-    closeCard();
     parkPanel();
     el('modal-body').dataset.view = '';
     el('modal-body').innerHTML = html;
-    if (!hidden && !dialog.open) dialog.showModal();
+    if (!hidden && !dialog.open) {
+      dialog.showModal();
+      syncScene();
+    }
   };
   el('close').onclick = () => {
-    eventPreviewToken++;
     dialog.close();
   };
   dialog.addEventListener('click', (e) => {
@@ -170,7 +190,11 @@ export async function start() {
     }
   });
   dialog.addEventListener('close', () => {
-    if (!dialog.open) parkPanel();
+    if (!dialog.open) {
+      parkPanel();
+      syncScene();
+      if (!hidden) frame.focus();
+    }
   });
   const openPanel = (id: string) => {
     show('');
@@ -178,7 +202,6 @@ export async function start() {
     node.dataset.park = 'true';
     el('modal-body').append(node);
   };
-  let cardId: string | undefined;
   let detailId: string | undefined;
   const filters: RosterFilter = {
     realm: '',
@@ -186,16 +209,15 @@ export async function start() {
     sort: 'energy',
     descending: false,
   };
-  function closeCard() {
-    cardId = undefined;
-    map?.select();
-    el('disciple-card').hidden = true;
-  }
   function closeAll() {
-    eventPreviewToken++;
-    el('scene-feedback').textContent = '';
-    closeCard();
     dialog.close();
+    syncScene();
+  }
+  function followControl(d: Disciple) {
+    const place = activityPlace(d);
+    return place.id
+      ? `<button data-follow="${escape(d.id)}">去${escape(place.message)}</button>`
+      : `<span class="activity-location">${escape(place.message)}</span>`;
   }
   installArtFallback(document.body);
   const portrait = (d: Disciple, size = 64) =>
@@ -207,31 +229,21 @@ export async function start() {
           `<label>${['精力', '心境'][i]} <meter min="0" max="100" value="${d.needs[k]}"></meter> ${fmt(d.needs[k])}</label>`,
       )
       .join('');
-  function positionCard() {
-    if (!cardId) return;
-    const p = map?.position(cardId);
-    const card = el('disciple-card');
-    if (!p) {
-      closeCard();
-      return;
-    }
-    const pos = cardPosition(
-      p.x,
-      p.y,
-      card.offsetWidth,
-      card.offsetHeight,
-      p.viewport,
-      map?.labels(),
-    );
-    card.style.left = `${pos.x}px`;
-    card.style.top = `${pos.y}px`;
-  }
   function bindDiscipleActions(container: HTMLElement) {
     container.querySelectorAll<HTMLElement>('[data-follow]').forEach(
       (b) =>
-        (b.onclick = () => {
+        (b.onclick = async () => {
+          const d = world.disciples.find((d) => d.id === b.dataset.follow);
+          if (!d) return;
+          const place = activityPlace(d);
+          if (!place.id) {
+            openDetail(d.id);
+            return;
+          }
           closeAll();
-          map?.follow(b.dataset.follow!);
+          const scene = cliffScene(frame);
+          if (!scene || !(await scene.focusPlace(place.id).catch(() => false)))
+            notice('未能前往' + place.message + '，请在山图的「去处」中重试。');
         }),
     );
     container
@@ -249,22 +261,6 @@ export async function start() {
         }),
     );
   }
-  function openCard(id: string) {
-    const d = world.disciples.find((d) => d.id === id);
-    if (!d) return;
-    dialog.close();
-    cardId = id;
-    map?.select(id);
-    const card = el('disciple-card');
-    card.hidden = false;
-    const activity = map?.activity(id);
-    const activityText = activity
-      ? `${activity.location} · ${activity.waiting ? '等待岗位' : activity.moving ? '前往岗位' : activity.behavior}${activity.behavior !== d.state.behavior || activity.location !== d.state.location ? `；随后安排：${d.state.location} ${d.state.behavior}` : ''}`
-      : activityReason(d);
-    card.innerHTML = `${portrait(d)}<strong>${escape(d.name)}</strong><p class="life-line">${escape(lifeLine(world, d.id))}</p><p>${d.realm.major}${d.realm.layer}层 · ${escape(activityText)}</p><div class="card-needs">${needs(d)}</div><button data-detail="${id}">详情</button><button data-follow="${id}">定位</button>`;
-    bindDiscipleActions(card);
-    positionCard();
-  }
   function openDetail(id: string) {
     detailId = id;
     const d = world.disciples.find((d) => d.id === id);
@@ -276,7 +272,7 @@ export async function start() {
       (tale) => `<button data-tale-open="${escape(tale.id)}">查看《${escape(tale.title)}》</button>`,
     );
     show(
-      `<h2>门人详情</h2>${article?.outerHTML ?? ''}<div class="actions"><button data-follow="${id}">定位</button>${taleLinks.join('')}</div><h3>相关纪事</h3><ol>${
+      `<h2>门人详情</h2>${article?.outerHTML ?? ''}<div class="actions">${followControl(d)}${taleLinks.join('')}</div><h3>相关纪事</h3><ol>${
         world.logs
           .filter((l) => l.includes(d.name) || l.includes(d.id))
           .slice(-20)
@@ -308,7 +304,7 @@ export async function start() {
       )
         .map(
           (d) =>
-            `<article class="roster-row">${portrait(d, 32)}<button data-detail="${d.id}">${escape(d.name)}</button><span>${d.realm.major}${d.realm.layer}层</span><span>${d.state.behavior}</span><div>${needs(d)}</div><span class="roster-status"><span>${d.state.behavior.includes('突破') ? icon('event-breakthrough') : relatedEvents(world, d.id)[0] ? icon(eventIcon(relatedEvents(world, d.id)[0].kind)) : ''}</span><span>${relatedEvents(world, d.id).length ? '有事件 ' : ''}${d.state.injuredUntil > world.tick ? '受伤 ' : ''}${d.state.behavior.includes('突破') ? '突破中' : ''}</span></span><select data-policy="${d.id}" aria-label="${escape(d.name)}的方针">${['均衡', '专修', '勤工'].map((p) => `<option ${d.policy === p ? 'selected' : ''}>${p}</option>`).join('')}</select><button data-follow="${d.id}">定位</button><div class="roster-events">${relatedEvents(
+            `<article class="roster-row">${portrait(d, 32)}<button data-detail="${d.id}">${escape(d.name)}</button><span>${d.realm.major}${d.realm.layer}层</span><span>${d.state.behavior}</span><div>${needs(d)}</div><span class="roster-status"><span>${d.state.behavior.includes('突破') ? icon('event-breakthrough') : relatedEvents(world, d.id)[0] ? icon(eventIcon(relatedEvents(world, d.id)[0].kind)) : ''}</span><span>${relatedEvents(world, d.id).length ? '有事件 ' : ''}${d.state.injuredUntil > world.tick ? '受伤 ' : ''}${d.state.behavior.includes('突破') ? '突破中' : ''}</span></span><select data-policy="${d.id}" aria-label="${escape(d.name)}的方针">${['均衡', '专修', '勤工'].map((p) => `<option ${d.policy === p ? 'selected' : ''}>${p}</option>`).join('')}</select>${followControl(d)}<div class="roster-events">${relatedEvents(
               world,
               d.id,
             )
@@ -338,7 +334,11 @@ export async function start() {
     bindDiscipleActions(el('modal-body'));
   }
   el('roster-open').onclick = openRoster;
-  el('build-open').onclick = () => openPanel('build-panel');
+  const openManagement = () => {
+    if (!hidden) openPanel('sect-management');
+  };
+  el('fallback-menu').onclick = openManagement;
+  el('affairs-open').onclick = showSectAffairs;
   el('journal-open').onclick = () => openPanel('journal-panel');
   el('journal-affairs').onclick = showSectAffairs;
   el('journal-tales').onclick = () => showSectTales();
@@ -347,19 +347,60 @@ export async function start() {
     if (e.key === 'Escape') closeAll();
   });
   if (new URLSearchParams(location.search).get('debug') === '1')
-    Object.assign(window, { __ui: { openCard, openRoster, closeAll } });
-  let map: Awaited<ReturnType<typeof createMap>> | undefined;
-  try {
-    map = await createMap(el('map'), {
-      card: openCard,
-      event: eventModal,
-      blank: closeCard,
-      frame: positionCard,
-    });
-  } catch {
-    el('map').textContent =
-      '地图暂不可用：浏览器未提供可用的图形环境。宗门簿册仍可使用。';
+    Object.assign(window, { __ui: { openDetail, openRoster, closeAll } });
+  function sceneMessage(event: MessageEvent) {
+    if (
+      event.origin !== location.origin ||
+      event.source !== frame.contentWindow
+    )
+      return;
+    switch (event.data?.type) {
+      case 'sect-cliff:ready':
+        el('scene-fallback').hidden = true;
+        syncScene();
+        break;
+      case 'sect-cliff:menu':
+        openManagement();
+        break;
+      case 'sect-cliff:escape':
+        if (dialog.open) closeAll();
+        break;
+    }
   }
+  window.addEventListener('message', sceneMessage);
+  frame.addEventListener('load', async () => {
+    const api = cliffScene(frame);
+    try {
+      const ready = !!api && (await api.ready);
+      if (cliffScene(frame) !== api) return;
+      el('scene-fallback').hidden = ready;
+      if (ready) {
+        syncScene();
+        // Capture the configured key before it can start walking in the child.
+        frame.contentWindow?.addEventListener(
+          'keydown',
+          (event) => {
+            if (!event.repeat && event.key === settings.bossKey) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              disguise(!hidden);
+            }
+          },
+          true,
+        );
+      }
+    } catch {
+      el('scene-fallback').hidden = false;
+    }
+  });
+  frame.onerror = () => {
+    el('scene-fallback').hidden = false;
+  };
+  el('retry-scene').onclick = () => {
+    el('scene-fallback').hidden = true;
+    frame.src = sceneUrl;
+  };
+  frame.src = sceneUrl;
   const faviconUrl = (cover: boolean) =>
     `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="${cover ? '#527b5b' : '#a74432'}"/><text x="7" y="29" font-size="27" fill="white">${cover ? '表' : '仙'}</text></svg>`)}`;
   function title() {
@@ -374,13 +415,12 @@ export async function start() {
     el('game').hidden = value;
     el('cover').hidden = !value;
     el('notice').hidden = value;
-    if (value) {
-      closeAll();
-      map?.pause();
-    }
+    if (value) closeAll();
     title();
     renderChild();
-    if (!value) map?.draw(world);
+    syncScene();
+    if (value) el('cover').focus();
+    else frame.focus();
   }
   function renderChild() {
     if (!child || child.closed) return;
@@ -404,19 +444,17 @@ export async function start() {
   function showJourney() {
     const goals = journey(world);
     show(
-      `<p class="eyebrow">营造手札</p><h2>让山门运转起来</h2><p>方针影响弟子的选择，精力不足时会休息。营造、生产与人物故事共同推进，进度会随存档保留。</p><p>自动掌门：${world.flags.autoMaster !== false ? '开启，按既有节奏营造' : '关闭，营造由你决定'} <button id="journey-settings">调整</button></p><p class="actions"><button id="journey-affairs">宗门事务</button><a class="sect-scene-link" href="${import.meta.env.BASE_URL}tingqing-cliff/index.html" target="_blank" rel="noopener">游览听磬崖<span aria-hidden="true"> ↗</span></a></p><ol class="journey-goals">${goals.map((g) => `<li class="${g.done ? 'complete' : ''}"><strong>${g.done ? '✓ ' : ''}${escape(g.title)}</strong><p>${escape(g.why)}</p><small>${g.done ? '已达成' : escape(g.hint)}</small>${g.done ? '' : `<button data-journey="${g.action}">${g.action === 'build' ? '查看营造' : g.action === 'roster' ? '安排方针' : '查看纪事'}</button>`}</li>`).join('')}</ol><h3>人物故事</h3>${storyTracks.map((t) => `<p>${t.title} · 已发生 ${Array.from({ length: t.steps }, (_, i) => world.flags[`done:EV_${t.id}${i + 1}`] !== undefined).filter(Boolean).length}/${t.steps} 章</p>`).join('')}<p><button id="open-cultivation">打开一季培养</button></p>`,
+      `<p class="eyebrow">修行手札</p><h2>山门近况</h2><p><button id="journey-affairs">宗门事务</button></p><ol class="journey-goals">${goals.map((g) => `<li class="${g.done ? 'complete' : ''}"><strong>${g.done ? '✓ ' : ''}${escape(g.title)}</strong><p>${escape(g.why)}</p><small>${g.done ? '已达成' : escape(g.hint)}</small>${g.done ? '' : `<button data-journey="${g.action}">${g.action === 'roster' ? '安排方针' : '查看纪事'}</button>`}</li>`).join('')}</ol><h3>人物故事</h3>${storyTracks.map((t) => `<p>${t.title} · 已发生 ${Array.from({ length: t.steps }, (_, i) => world.flags[`done:EV_${t.id}${i + 1}`] !== undefined).filter(Boolean).length}/${t.steps} 章</p>`).join('')}<p><button id="open-cultivation">打开一季培养</button></p>`,
     );
     el('open-cultivation').onclick = showCultivation;
     el('journey-affairs').onclick = showSectAffairs;
     el('modal-body').dataset.view = 'journey';
-    el('journey-settings').onclick = () => el('settings-open').click();
     el('modal-body')
       .querySelectorAll<HTMLElement>('[data-journey]')
       .forEach((b) => (b.onclick = () => journeyAction(b.dataset.journey!)));
   }
   function journeyAction(action: string) {
-    if (action === 'build') openPanel('build-panel');
-    else if (action === 'roster') openRoster();
+    if (action === 'roster') openRoster();
     else openPanel('journal-panel');
   }
   function showSectAffairs() {
@@ -428,7 +466,7 @@ export async function start() {
     const lines = [mountainAidSummary(aid)];
     let orderActions = '';
     if (!aid.unlocked) {
-      lines.push('主殿升到二级，可与山下医馆订立药约。');
+      lines.push('问衡堂掌理与山下医馆的药约。');
     } else if (aid.visitAvailable) {
       if (aid.eligiblePatients.length) {
         lines.push(`医者可为一名在山门人缩短最多 ${aid.durationSteps} 步伤期。`);
@@ -594,7 +632,7 @@ export async function start() {
           })
           .join(
             '',
-          )}</div><p>离线不会代为选择。日常、炼丹、营造手札照常进行。</p></div>`
+          )}</div><p>离线不会代为选择。弟子的日常修行和炼丹照常进行。</p></div>`
       : '';
     const pickHtml = world.cultivation?.guest.needsTuteePick
       ? `<div class="cultivation-pick"><p>请指定一名在山弟子记下。</p><div class="actions">${living
@@ -775,7 +813,7 @@ export async function start() {
     const goals = journey(world),
       nextGoal = goals.find((g) => !g.done);
     el('journey-open').textContent =
-      `营造手札 ${goals.filter((g) => g.done).length}/${goals.length} · ${nextGoal?.title ?? '故事继续'}`;
+      `修行手札 ${goals.filter((g) => g.done).length}/${goals.length} · ${nextGoal?.title ?? '故事继续'}`;
     el('journey-open').title = nextGoal?.hint ?? '查看已完成的里程碑';
     el('cultivation-open').textContent = cultivationEntryLabel(world);
     el('cultivation-open').title = '一季培养';
@@ -811,15 +849,6 @@ export async function start() {
         img.onerror = fallback;
         if (img.complete && !img.naturalWidth) fallback();
       });
-    el('reputation').textContent =
-      `声望 ${formatResource(world.resources.reputation, 'reputation')}`;
-    el('buildings').innerHTML = buildingDefinitions
-      .map((def) => {
-        const b = world.buildings.find((b) => b.id === def.id),
-          order = buildingOrder(world, def.id);
-        return `<article><h3>${def.name} <small>${b?.level ? `Lv${b.level}` : '预留位'}</small></h3><p>${formatLog(costText(order.cost))} · ${def.duration} 步</p><p class="build-hint">${escape(buildingHint(world, def.id))}</p>${b?.targetLevel ? `<progress value="${b.progress}" max="${def.duration}"></progress><small>建造 ${Math.floor((b.progress / def.duration) * 100)}%</small>` : `<button data-build="${def.id}" ${order.available ? '' : 'disabled'} title="${order.reason}">${order.reason || (b?.level ? '升级' : '建造')}</button>`}</article>`;
-      })
-      .join('');
     el('legacy').innerHTML =
       world.disciples
         .filter((d) => d.stage === '坐化')
@@ -838,14 +867,6 @@ export async function start() {
             select.dataset.policy!,
             select.value as Disciple['policy'],
           );
-          render();
-          void persist();
-        }),
-    );
-    root.querySelectorAll<HTMLButtonElement>('[data-build]').forEach(
-      (button) =>
-        (button.onclick = () => {
-          build(world, button.dataset.build!);
           render();
           void persist();
         }),
@@ -913,8 +934,6 @@ export async function start() {
     root
       .querySelector('#guest-event-hint')
       ?.addEventListener('click', showCultivation);
-    if (!hidden) map?.draw(world);
-    if (cardId) openCard(cardId);
     if (dialog.open && el('modal-body').dataset.view === 'journey')
       showJourney();
     if (dialog.open && el('modal-body').dataset.view === 'affairs')
@@ -922,7 +941,7 @@ export async function start() {
     if (dialog.open && el('modal-body').dataset.view === 'tales')
       showSectTales(el('modal-body').dataset.tale, tales);
     if (dialog.open && el('modal-body').dataset.view === 'event')
-      eventModal(el('modal-body').dataset.openEvent!, true);
+      eventModal(el('modal-body').dataset.openEvent!);
     if (dialog.open && el('modal-body').dataset.view === 'cultivation')
       renderCultivation(true);
     if (dialog.open && el('modal-body').dataset.view === 'roster') openRoster();
@@ -939,33 +958,7 @@ export async function start() {
     )
       showStory();
   }
-  let eventPreviewToken = 0;
-  function eventModal(id: string, ready = false) {
-    if (
-      !ready &&
-      innerWidth > 600 &&
-      !hidden &&
-      world.events.some((e) => e.id === id)
-    ) {
-      closeAll();
-      const token = ++eventPreviewToken;
-      const event = world.events.find((e) => e.id === id)!;
-      const actor = world.disciples.find((d) =>
-        Object.values(event.roles).includes(d.id),
-      );
-      el('scene-feedback').textContent =
-        `${actor?.name ?? '山中'} · ${event.hint}`;
-      map?.cueEvent(Object.values(event.roles));
-      if (actor) map?.follow(actor.id);
-      setTimeout(() => {
-        if (token === eventPreviewToken && !hidden) {
-          el('scene-feedback').textContent = '';
-          eventModal(id, true);
-        }
-      }, 2200);
-      return;
-    }
-
+  function eventModal(id: string) {
     const event = world.events.find((e) => e.id === id);
     if (!event) {
       if (dialog.open && el('modal-body').dataset.view === 'event') {
@@ -1104,8 +1097,7 @@ export async function start() {
   const active = () =>
     !document.hidden || !!(child && !child.closed && !child.document.hidden);
   function visibility() {
-    if (root.ownerDocument.hidden) map?.pause();
-    else if (!hidden) map?.draw(world);
+    syncScene();
     const next = !active();
     if (next === background) return;
     background = next;
@@ -1120,7 +1112,10 @@ export async function start() {
     void persist();
   });
   window.addEventListener('blur', () => {
-    if (settings.hideOnBlur) disguise(true);
+    // Focusing the embedded map also blurs the host window.
+    setTimeout(() => {
+      if (settings.hideOnBlur && !root.ownerDocument.hasFocus()) disguise(true);
+    }, 0);
   });
   const keyHandler = (e: KeyboardEvent) => {
     if (e.key === settings.bossKey && !e.repeat) {
@@ -1131,7 +1126,7 @@ export async function start() {
   window.addEventListener('keydown', keyHandler);
   el('settings-open').onclick = () => {
     show(
-      `<h2>山门设置</h2><form id="settings-form"><label>老板键<input name="bossKey" maxlength="20" value="${escape(settings.bossKey)}" required></label><label>自定义标题<input name="title" maxlength="40" value="${escape(settings.title)}" required></label><label><input type="checkbox" name="hideOnBlur" ${settings.hideOnBlur ? 'checked' : ''}> 失焦自动隐藏</label><label><input type="checkbox" name="autoMaster" ${world.flags.autoMaster !== false ? 'checked' : ''}> 自动掌门（按节奏排建造）</label><label><input type="checkbox" name="sound" ${settings.sound ? 'checked' : ''}> 声音（预留开关，当前无音频）</label><label>加速调试（默认一倍，仅前台）<input type="number" name="speed" min="1" max="300" value="${settings.speed}" required></label><button>保存设置</button></form>`,
+      `<h2>山门设置</h2><form id="settings-form"><label>老板键<input name="bossKey" maxlength="20" value="${escape(settings.bossKey)}" required></label><label>自定义标题<input name="title" maxlength="40" value="${escape(settings.title)}" required></label><label><input type="checkbox" name="hideOnBlur" ${settings.hideOnBlur ? 'checked' : ''}> 失焦自动隐藏</label><label><input type="checkbox" name="sound" ${settings.sound ? 'checked' : ''}> 声音（预留开关，当前无音频）</label><label>加速调试（默认一倍，仅前台）<input type="number" name="speed" min="1" max="300" value="${settings.speed}" required></label><button>保存设置</button></form>`,
     );
     const links = el('settings-links');
     links.dataset.park = 'true';
@@ -1143,7 +1138,6 @@ export async function start() {
       settings.title = String(form.get('title'));
       settings.hideOnBlur = form.has('hideOnBlur');
       settings.sound = form.has('sound');
-      world.flags.autoMaster = form.has('autoMaster');
       void persist();
       settings.speed = Number(form.get('speed'));
       try {
@@ -1249,8 +1243,10 @@ export async function start() {
           'style,link[rel="stylesheet"]',
         ))
           child.document.head.append(style.cloneNode(true));
+        closeAll();
         root.classList.add('pip-mode');
         child.document.body.append(root);
+        child.addEventListener('message', sceneMessage);
         child.addEventListener('keydown', keyHandler);
         child.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeAll();
@@ -1260,10 +1256,8 @@ export async function start() {
           root.classList.remove('pip-mode');
           document.body.append(root);
           child = null;
-          map?.draw(world);
           visibility();
         });
-        map?.draw(world);
         renderChild();
         visibility();
       } catch {
@@ -1277,7 +1271,6 @@ export async function start() {
       // Directed presentation fixtures are validated, never auto-saved by this hook.
       previewSave: (value: unknown) => {
         const incoming = migrate(value);
-        map?.reset();
         world = incoming.world;
         lastSeen = Date.now();
         debugFrozen = true;
@@ -1287,23 +1280,6 @@ export async function start() {
         debugFrozen = value;
         loop.reset();
         previous = performance.now();
-      },
-      settleArt: () => {
-        map?.reset();
-        render();
-      },
-      artAllBuilt: (tier?: 1 | 2) => {
-        world.buildings = buildingDefinitions.map((def) => ({
-          id: def.id,
-          name: def.name,
-          level: tier ?? (def.maxLevel >= 2 ? 2 : 1),
-          progress: 0,
-          targetLevel: 0,
-          builtTick: world.tick,
-          x: def.slot[0],
-          y: def.slot[1],
-        }));
-        render();
       },
       advance: (steps: number) => {
         advance(world, steps);
@@ -1318,13 +1294,7 @@ export async function start() {
         await manager.write(snapshot(world, lastSeen));
       },
       export: () => JSON.stringify(snapshot(world, lastSeen)),
-      walkDormToHall: (id: string) => {
-        loop.reset();
-        previous = performance.now();
-        return map?.walkDormToHall(id);
-      },
       reset: () => {
-        map?.reset();
         world = createWorld(42, loadData());
         lastSeen = Date.now();
         offline = null;
@@ -1372,22 +1342,6 @@ export async function start() {
               `${d?.name ?? ''}在${observation.location}产出 ${produced.join('、')}`,
             );
             if (workNarration.length > 3) workNarration.shift();
-            const a = map?.activity(observation.actorId),
-              p = map?.position(observation.actorId);
-            if (
-              p &&
-              a?.location === observation.location &&
-              !a.moving &&
-              !a.waiting
-            ) {
-              const floating = document.createElement('span');
-              floating.className = 'work-output';
-              floating.textContent = produced.join(' ');
-              floating.style.left = `${p.x}px`;
-              floating.style.top = `${p.y}px`;
-              el('game').append(floating);
-              setTimeout(() => floating.remove(), 900);
-            }
           }
         }
         const changes = resourceChanges(resources, world.resources);

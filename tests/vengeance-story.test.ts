@@ -25,11 +25,10 @@ function roundTrip(w: World) {
   return migrate(JSON.parse(JSON.stringify(snapshot(w, 1000)))).world;
 }
 
-it('旧案在主殿二级落成后才出现，自动推进不代掌门作主', () => {
+it('听磬崖主殿开局可接旧案，自动推进不代掌门作主', () => {
   const w = createWorld(42, data);
-  expect(view(w).status).toBe('locked');
-  expect(choose(w, 'notice', 'listen')).toBeTruthy();
-  for (let i = 0; i < 360 && view(w).status !== 'ready'; i++) step(w);
+  expect(view(w).status).toBe('ready');
+  step(w);
   expect(view(w)).toMatchObject({
     status: 'ready',
     nodeId: 'notice',

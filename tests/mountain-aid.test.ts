@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { migrate, snapshot } from '../src/save';
-import { buildingDefinitions } from '../src/sim/catalog';
 import { loadData } from '../src/sim/data';
 import { applyOffline } from '../src/sim/offline';
 import {
@@ -20,20 +19,6 @@ import {
 
 function matureWorld() {
   const w = createWorld(7, loadData());
-  w.buildings.find((b) => b.id === 'B_HALL')!.level = 2;
-  for (const id of ['B_GARDEN', 'B_ALCHEMY']) {
-    const b = buildingDefinitions.find((b) => b.id === id)!;
-    w.buildings.push({
-      id,
-      name: b.name,
-      x: b.slot[0],
-      y: b.slot[1],
-      level: 1,
-      progress: 0,
-      targetLevel: 0,
-      builtTick: 0,
-    });
-  }
   w.resources = { herb: 120, stone: 100, pill: 6, reputation: 0 };
   w.flags.autoMaster = false;
   // Only the alchemist works in these fixtures. No incidental workers,
@@ -94,12 +79,10 @@ describe('山下药约', () => {
     }
     expect(treated).toBe(true);
   });
-  it('旧档在主殿二级后开放，自愿接约前照常推进和离线', () => {
+  it('主殿可承接药约，自愿接约前照常推进和离线', () => {
     const w = createWorld(7, loadData());
-    const before = structuredClone(w);
-    expect(mountainAidView(w).unlocked).toBe(false);
-    expect(startMountainAid(w)).toContain('主殿');
-    expect(w).toEqual(before);
+    expect(mountainAidView(w).unlocked).toBe(true);
+    expect(w.mountainAid).toBeUndefined();
     const oldSave = worldSchema.parse(matureWorld());
     expect(mountainAidView(oldSave).startBlockers).toEqual([]);
     applyOffline(oldSave, 1, 0);

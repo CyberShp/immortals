@@ -152,9 +152,12 @@ it('all UI entries and one shared dialog are wired in source', () => {
   const source = readFileSync('src/app/main.ts', 'utf8');
   panelEntries.forEach((label) => expect(source).toContain(label));
   expect(source.match(/<dialog /g)).toHaveLength(1);
+  expect(source).toContain('id="sect-cliff-frame"');
+  expect(source).not.toMatch(/build-open|data-build|artAllBuilt/);
   for (const id of [
     'roster-open',
-    'build-open',
+    'affairs-open',
+    'cultivation-open',
     'journal-open',
     'legacy-open',
     'settings-open',

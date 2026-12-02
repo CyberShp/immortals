@@ -1,3 +1,4 @@
+import { fixedCliffTraces } from './fixtures/fixed-cliff-traces';
 import { expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -33,16 +34,6 @@ const hash = (w: unknown) =>
     .update(typeof w === 'string' ? w : JSON.stringify(w))
     .digest('hex');
 const isNew = (id: string) => /^EV_(WTN|LOG)_/.test(id);
-const baselines90: Record<number, string> = {
-  0: '81fac909d85341183935ee743e8f129ed5fb1f6978683a9dc067599524388e78',
-  7: '0ad022e377dfb7bc9e3f9c2d0107038a710e4dc9ed4cc8ed3653fa66697096dc',
-  42: '53faf2e8f8f0cd4842f30d01ab21fa91afc2caa7ca0c40d7aa21774f63377ee7',
-};
-const baselinesOff: Record<number, string> = {
-  0: '65c00d02520a41d3555eeffe1b9a01d8209a973e49b071474b52fafcd7779e67',
-  7: 'd0e3f8929df07bc02ab95cde22e9957785a025cbe3f2cd0e6722e293a16d95c1',
-  42: '15bf8e4af8ba55a5c5ebfc2f811a3c41cf4eb9c43f006934a1922737a37650df',
-};
 
 function flush(w: World) {
   for (const e of [...w.events]) {
@@ -758,7 +749,7 @@ it('tick 90 writes no new fields; 22-card prefix, 26 cards, 白芷 and limits ho
   const early = createWorld(7, data);
   advance(early, 90);
   expect(early.discipleStories).toBeUndefined();
-  expect(hash(early)).toBe(baselines90[7]);
+  expect(hash(early)).toBe(fixedCliffTraces[7].a90);
   const source = readFileSync('data/disciple-stories.json', 'utf8');
   const [head] = source.split(',\n  {\n    "id": "EV_WTN_01"');
   expect(hash(head + '\n]\n')).toBe(
@@ -821,10 +812,10 @@ it('reports default-reject natural traces for seeds 0/7/42 and keeps first-90 / 
   for (const seed of [0, 7, 42]) {
     const early = createWorld(seed, data);
     advance(early, 90);
-    expect(hash(early)).toBe(baselines90[seed]);
+    expect(hash(early)).toBe(fixedCliffTraces[seed].a90);
     const off = createWorld(seed, data);
     applyOffline(off, 2, 123456);
-    expect(hash(off)).toBe(baselinesOff[seed]);
+    expect(hash(off)).toBe(fixedCliffTraces[seed].off);
     const w = createWorld(seed, data);
     const first: Record<string, { appeared?: number; selectable?: number }> =
       {};

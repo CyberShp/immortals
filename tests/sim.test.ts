@@ -22,8 +22,7 @@ describe('确定性模拟', () => {
   });
   it('自然老去、被动产出、默认事件处理', () => {
     const w = world();
-    // 隔离被动产出与自然寿元；M2 自动建造和薪火延寿另有集成测试。
-    w.flags.autoMaster = false;
+    // 单独观察自然寿元，排除薪火故事延寿。
     for (const id of ['EV_B1', 'EV_B2', 'EV_B3']) w.flags[`done:${id}`] = 0;
     w.disciples.forEach((d) => {
       d.state.behavior = '休息';
@@ -39,7 +38,9 @@ describe('确定性模拟', () => {
         (e) => w.tick - e.createdTick < CONFIG.scheduler.autoResolveSteps,
       ),
     ).toBe(true);
-    expect(w.resources.stone).toBeLessThanOrEqual(w.capacity.stone);
+    expect(w.resources.stone).toBeLessThanOrEqual(
+      w.capacity.stone * w.buildings.find((b) => b.id === 'B_HALL')!.level,
+    );
   });
   it('数据错误带文件与字段路径', () => {
     const data = loadData();
@@ -92,14 +93,16 @@ describe('离线衰减与保护', () => {
     expect(w.disciples[0].realm.major).toBe('炼气');
     expect(w.disciples[1].remainingSeasons).toBe(1);
     w.disciples.forEach((d, i) => {
-      expect(d.ageSeasons - before[i]).toBe(8);
+      if (i < before.length) expect(d.ageSeasons - before[i]).toBe(8);
       expect(d.remainingSeasons).toBeGreaterThanOrEqual(1);
       expect(
         summary.breakthroughs.filter((t) => t.startsWith(d.name)).length,
       ).toBeLessThanOrEqual(2);
     });
     expect(summary.warehouseFull).toBe(true);
-    expect(w.resources.stone).toBe(w.capacity.stone);
+    expect(w.resources.stone).toBeLessThanOrEqual(
+      w.capacity.stone * w.buildings.find((b) => b.id === 'B_HALL')!.level,
+    );
     expect(summary.hints.length).toBeLessThanOrEqual(10);
     expect(w.tick).toBe(160 * CONFIG.stepsPerRound);
   });

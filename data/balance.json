@@ -138,28 +138,6 @@
     "daySteps": 15,
     "autoResolveSteps": 10
   },
-  "autoBuild": [
-    {
-      "id": "B_GARDEN",
-      "round": 0
-    },
-    {
-      "id": "B_MEDIT",
-      "round": 1
-    },
-    {
-      "id": "B_ALCHEMY",
-      "round": 2
-    },
-    {
-      "id": "B_DORM",
-      "round": 3
-    },
-    {
-      "id": "B_HALL",
-      "round": 4
-    }
-  ],
   "names": [
     "云知秋",
     "叶听雨",
@@ -175,14 +153,11 @@
     "方寸心"
   ],
   "jobs": {
-    "constructionPriority": 100,
-    "reservePriority": 10,
     "stonePriority": 1,
     "gardenPriority": 2,
     "woodGardenPriority": 5,
     "alchemyPriority": 3,
-    "fireAlchemyPriority": 6,
-    "reserveConstruction": true
+    "fireAlchemyPriority": 6
   },
   "costs": {
     "c3BlessStone": 10

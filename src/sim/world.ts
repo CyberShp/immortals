@@ -150,6 +150,39 @@ function changeRelation(a: Disciple, b: Disciple, n: number) {
   ])
     relation(x, y).value = clamp(relation(x, y).value + n, -100, 100);
 }
+// The cliff's buildings are permanent. Old orders were paid when placed;
+// granting their target settles them without touching the treasury.
+export function settleCliffFacilities(w: World) {
+  for (const def of buildings) {
+    const b = bld(w, def.id);
+    if (!b) {
+      w.buildings.push({
+        id: def.id,
+        name: def.name,
+        level: def.initialLevel,
+        progress: 0,
+        targetLevel: 0,
+        builtTick: w.tick,
+        x: def.slot[0],
+        y: def.slot[1],
+      });
+      continue;
+    }
+    const level = Math.max(b.level, def.initialLevel, b.targetLevel);
+    if (b.targetLevel > b.level)
+      w.flags[`built:${b.id}:${b.targetLevel}`] ??= w.tick;
+    if (level > b.level) b.builtTick = w.tick;
+    b.level = level;
+    b.targetLevel = 0;
+    b.progress = 0;
+  }
+  for (const disciple of w.disciples) {
+    if (!disciple.state.location.startsWith('工地:')) continue;
+    disciple.state.location = '居舍';
+    disciple.state.behavior = '休息';
+    disciple.state.stepsLeft = 0;
+  }
+}
 export function createWorld(seed: number, data: GameData): World {
   const w: World = {
     tick: 0,
@@ -162,8 +195,9 @@ export function createWorld(seed: number, data: GameData): World {
     events: [],
     logs: ['山门初开，六位弟子入册。'],
     rng: makeRng(seed),
-    flags: { autoMaster: true },
+    flags: {},
   };
+  settleCliffFacilities(w);
   w.disciples.forEach(updateStage);
   return w;
 }
@@ -410,54 +444,9 @@ export function setPolicy(w: World, id: string, policy: Disciple['policy']) {
   const d = byId(w, id);
   if (!d) throw new Error('弟子不存在');
   d.policy = policy;
+  if (policy !== '均衡') w.flags.firstPolicy ??= w.tick;
   d.state.stepsLeft = 0;
 }
-export function buildingOrder(w: World, id: string) {
-  const def = buildings.find((b) => b.id === id);
-  if (!def) return { available: false, reason: '未知建筑', cost: {} };
-  const b = bld(w, id);
-  const cost = { ...def.cost };
-  if (id === 'B_HALL')
-    cost.stone = Math.max(
-      0,
-      (cost.stone ?? 0) - Number(w.flags.hallDiscount ?? 0),
-    );
-  const reason = b?.targetLevel
-    ? '正在建造'
-    : (b?.level ?? 0) >= def.maxLevel
-      ? '已达最高等级'
-      : !all(w, def.unlock)
-        ? '未满足解锁条件'
-        : !afford(w, cost)
-          ? '资源不足'
-          : '';
-  return { available: !reason, reason, cost };
-}
-export function build(w: World, id: string) {
-  const order = buildingOrder(w, id);
-  if (!order.available) return false;
-  const def = buildings.find((b) => b.id === id)!;
-  pay(w, order.cost);
-  let b = bld(w, id);
-  if (!b) {
-    b = {
-      id,
-      name: def.name,
-      level: 0,
-      x: def.slot[0],
-      y: def.slot[1],
-      progress: 0,
-      targetLevel: 0,
-      builtTick: 0,
-    };
-    w.buildings.push(b);
-  }
-  b.targetLevel = b.level + 1;
-  b.progress = 0;
-  log(w, `${b.name}开工`);
-  return true;
-}
-export const upgrade = build;
 function pick<T>(w: World, items: T[]): T {
   return items[Math.floor(random(w.rng) * items.length)];
 }
@@ -944,7 +933,8 @@ const handlers: Record<Effect['type'], (f: Effect, c: EffectContext) => void> =
       a.flags.motivationUntil = w.tick + Number(f.value) * 30;
     },
     hallDiscount: (f, { w }) => {
-      w.flags.hallDiscount = Number(f.value);
+      // Pending choices in older saves carry the old hall-credit effect.
+      w.resources.stone += rewardAmount('stone', Number(f.value));
     },
   };
 export function resolveEvent(
@@ -1000,51 +990,27 @@ export function resolveEvent(
 }
 function jobs(w: World, d: Disciple) {
   const slots: { location: string; capacity: number; priority: number }[] = [];
-  const next = C.autoBuild.find(
-    (o) =>
-      (bld(w, o.id)?.level ?? 0) <
-      buildings.find((b) => b.id === o.id)!.maxLevel,
-  );
-  const reserve =
-    w.flags.autoMaster !== false &&
-    C.jobs.reserveConstruction &&
-    next &&
-    !bld(w, next.id)?.targetLevel
-      ? buildingOrder(w, next.id).cost
-      : {};
   for (const b of w.buildings) {
     const def = buildings.find((x) => x.id === b.id)!;
-    if (b.targetLevel)
-      slots.push({
-        location: `工地:${b.id}`,
-        capacity: 1,
-        priority: C.jobs.constructionPriority,
-      });
     if (!b.level) continue;
     if (b.id === 'B_HALL')
       slots.push({
         location: '采石点',
         capacity: def.capacity,
-        priority:
-          w.resources.stone < (reserve.stone ?? 0)
-            ? C.jobs.reservePriority
-            : C.jobs.stonePriority,
+        priority: C.jobs.stonePriority,
       });
     if (b.id === 'B_GARDEN')
       slots.push({
         location: '药圃',
         capacity: def.capacity,
-        priority:
-          w.resources.herb < (reserve.herb ?? 0)
-            ? C.jobs.reservePriority
-            : d.root.elements.includes('木')
-              ? C.jobs.woodGardenPriority
-              : C.jobs.gardenPriority,
+        priority: d.root.elements.includes('木')
+          ? C.jobs.woodGardenPriority
+          : C.jobs.gardenPriority,
       });
     if (
       b.id === 'B_ALCHEMY' &&
       w.resources.herb >= def.output.herbCost &&
-      w.resources.stone >= def.output.stoneCost + (reserve.stone ?? 0) &&
+      w.resources.stone >= def.output.stoneCost &&
       Number(w.flags.alchemyStop ?? 0) <= w.tick
     )
       slots.push({
@@ -1185,15 +1151,7 @@ function work(w: World, d: Disciple) {
     if (
       !w.flags.alchemySteps &&
       w.resources.herb >= alchemy.herbCost &&
-      w.resources.stone >=
-        alchemy.stoneCost +
-          (w.flags.autoMaster !== false &&
-          C.jobs.reserveConstruction &&
-          w.round >= 4 &&
-          (bld(w, 'B_HALL')?.level ?? 1) < 2 &&
-          !bld(w, 'B_HALL')?.targetLevel
-            ? (buildingOrder(w, 'B_HALL').cost.stone ?? 0)
-            : 0)
+      w.resources.stone >= alchemy.stoneCost
     ) {
       w.resources.herb -= alchemy.herbCost;
       w.resources.stone -= alchemy.stoneCost;
@@ -1243,14 +1201,6 @@ export function step(w: World, ctx: StepContext = {}): World {
   if (w.flags.recruitAt && w.tick >= Number(w.flags.recruitAt)) {
     recruit(w, 10);
     delete w.flags.recruitAt;
-  }
-  if (w.flags.autoMaster !== false && !ctx.offline) {
-    for (const order of C.autoBuild) {
-      const def = buildings.find((b) => b.id === order.id)!;
-      if ((bld(w, order.id)?.level ?? 0) >= def.maxLevel) continue;
-      if (w.round >= order.round) build(w, order.id);
-      break;
-    }
   }
   for (const d of w.disciples) {
     if (!d.remainingSeasons || d.state.awayUntil) continue;
@@ -1347,21 +1297,6 @@ export function step(w: World, ctx: StepContext = {}): World {
         if (Number(a.flags[key]) % 3 === 0) changeRelation(a, b, 1);
       } else a.flags[key] = 0;
     }
-  for (const b of w.buildings) {
-    if (!b.targetLevel) continue;
-    const worker = workers.find((d) => d.state.location === `工地:${b.id}`);
-    b.progress +=
-      (worker ? 1 : 0.5) / (worker?.root.elements.includes('土') ? 0.8 : 1);
-    const def = buildings.find((x) => x.id === b.id)!;
-    if (b.progress >= def.duration) {
-      b.level = b.targetLevel;
-      b.targetLevel = 0;
-      b.progress = 0;
-      b.builtTick = w.tick;
-      w.flags[`built:${b.id}:${b.level}`] = w.tick;
-      log(w, `${b.name} Lv${b.level}落成`);
-    }
-  }
   if (w.tick % 30 === 0) {
     w.round++;
     w.season = (['春', '夏', '秋', '冬'] as const)[w.round % 4];

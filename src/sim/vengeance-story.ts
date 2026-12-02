@@ -28,7 +28,7 @@ export const vengeanceStory: TaleDefinition = {
   premise:
     '本宗弟子白芷出身温石庄。幼年随父母和同门修习水法，每到初一便去灵泉换灯。归泉宗吞并温石庄那夜，母亲把她推上渡船，父亲和师兄还守在岸上。渡志只记了“庄毁于泉火”。如今掌管本宗渡务的陶四娘，带来一张为温石全门报丧的旧帖。',
   first: 'notice',
-  unlockHint: '主殿升到二级，渡务长老陶四娘会携旧帖来找白芷。',
+  unlockHint: '渡务长老陶四娘带来了旧帖，在问衡堂等白芷。',
   unlocked: (w) =>
     w.buildings.some(
       (building) => building.id === 'B_HALL' && building.level >= 2,
