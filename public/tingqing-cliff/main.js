@@ -84,6 +84,7 @@ function renderPlaces() {
     if (!direct) meta.textContent = current.region === 'north' ? '经堂内南门' : '经堂内东门';
     else if (current.nearPlace?.id === place.id && !current.walking) meta.textContent = '已到达';
     else if (place.enter) meta.textContent = place.enter === 'outside' ? '出口' : '可进入';
+    if (place.usage) meta.textContent = [place.usage, meta.textContent].filter(Boolean).join(' · ');
     button.append(symbol, name, meta);
     button.onclick = () => {
       book.close();
