@@ -148,7 +148,8 @@ export async function start() {
   const dialog = el<HTMLDialogElement>('modal');
   const frame = el<HTMLIFrameElement>('sect-cliff-frame');
   const sceneUrl = new URL(
-    import.meta.env.BASE_URL + 'sect-cliff/index.html?embedded',
+    import.meta.env.BASE_URL + 'sect-cliff/index.html?embedded' +
+      (import.meta.env.VITE_CLIFF_REV ? '&v=' + import.meta.env.VITE_CLIFF_REV : ''),
     document.baseURI,
   ).href;
   function syncScene() {

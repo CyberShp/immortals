@@ -33,6 +33,13 @@ const waterPlates = {
         [175, 435, 2.1],
       ],
       [
+        [725, 282, 1.6],
+        [718, 288, 1.7],
+        [717, 296, 2.2],
+        [711, 305, 1.9],
+        [709, 318, 1.3],
+      ],
+      [
         [709, 349, 3.8],
         [710, 354, 2.1],
         [710, 362, 2.8],
@@ -50,8 +57,39 @@ const waterPlates = {
         [681, 409, 2.6],
         [680, 419, 2.1],
       ],
+      // The lower cascade is visible from the gate. Each ledge breaks the flow.
+      [
+        [775, 452, 2.2],
+        [781, 455, 3.1],
+        [785, 458, 2.7],
+      ],
+      [
+        [792, 461, 2.5],
+        [799, 464, 3.8],
+        [806, 469, 2.4],
+      ],
+      [
+        [811, 474, 2.2],
+        [815, 480, 3.1],
+        [816, 486, 2.3],
+        [813, 492, 2.1],
+      ],
+      [
+        [812, 495, 3.0],
+        [806, 499, 2.6],
+        [804, 505, 2.1],
+      ],
     ],
     pools: [
+      [
+        [110, 351],
+        [139, 349],
+        [172, 348],
+        [176, 353],
+        [161, 358],
+        [142, 361],
+        [117, 357],
+      ],
       [
         [184, 329],
         [208, 333],
@@ -72,6 +110,12 @@ const waterPlates = {
         [172, 371],
         [154, 366],
       ],
+    ],
+    ripples: [
+      [188, 336, 3.6],
+      [202, 348, 4.5],
+      [170, 364, 3.8],
+      [135, 354, 3.2],
     ],
   },
   spring: {
@@ -207,6 +251,24 @@ export function drawSceneWater(
         ctx.beginPath();
         ctx.moveTo(x - 1.4, y);
         ctx.quadraticCurveTo(x, y + 0.55, x + 1.6 + 0.6 * Math.sin(a), y);
+        ctx.stroke();
+      }
+      for (const [x, y, radius] of plate.ripples ?? []) {
+        if (x < left || x > right || y < top || y > bottom) continue;
+        const age = (time * 0.45 + x * 0.13) % 1;
+        ctx.globalAlpha = Math.sin(age * Math.PI) * 0.42;
+        ctx.lineWidth = 0.65;
+        ctx.strokeStyle = '#e3f1dc';
+        ctx.beginPath();
+        ctx.ellipse(
+          x,
+          y,
+          0.5 + radius * age,
+          0.25 + radius * age * 0.3,
+          -0.08,
+          0.22,
+          4.8,
+        );
         ctx.stroke();
       }
     }

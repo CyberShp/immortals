@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,17 +30,43 @@ function* filesIn(directory: string): Generator<string> {
 // The art workshop still uses historical sprite sheets. Ship only the artwork
 // used by the fixed scene and the management panels.
 function gameAssets(): Plugin {
+  let revision = '';
   return {
     name: 'sect-game-assets',
+    config(_, { command }) {
+      if (command !== 'build') return;
+      const hash = createHash('sha256');
+      for (const file of [...filesIn('sect-cliff')].sort()) {
+        hash.update(file).update(readFileSync(join(publicRoot, file)));
+      }
+      revision = hash.digest('hex').slice(0, 12);
+      return {
+        define: { 'import.meta.env.VITE_CLIFF_REV': JSON.stringify(revision) },
+      };
+    },
     generateBundle() {
       for (const file of [
         ...bookmarks,
         ...gameDirectories.flatMap((dir) => [...filesIn(dir)]),
       ]) {
+        let source: Buffer | string = readFileSync(join(publicRoot, file));
+        if (file === 'sect-cliff/index.html') {
+          source = source
+            .toString()
+            .replace(/(src|href)="(\.\/[^"]+)"/g, '$1="$2?v=' + revision + '"');
+        } else if (file.startsWith('sect-cliff/') && file.endsWith('.js')) {
+          // These native ES modules ship verbatim beside the painted map.
+          source = source
+            .toString()
+            .replace(
+              /(from ['"]\.\/[^'"]+\.js)(['"])/g,
+              '$1?v=' + revision + '$2',
+            );
+        }
         this.emitFile({
           type: 'asset',
           fileName: file,
-          source: readFileSync(join(publicRoot, file)),
+          source,
         });
       }
     },

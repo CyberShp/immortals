@@ -17,7 +17,10 @@ async function openGame(page, url) {
   const iframe = page.locator('#sect-cliff-frame');
   await page.frameLocator('#sect-cliff-frame').locator('#stage[data-ready=true][data-scene=outside][data-region=gate]').waitFor();
   const frame = await (await iframe.elementHandle()).contentFrame();
-  assert.equal(frame.url(), new URL('sect-cliff/index.html?embedded', base).href);
+  const sceneUrl = new URL(frame.url());
+  assert.ok(sceneUrl.searchParams.has('embedded'));
+  sceneUrl.search = '';
+  assert.equal(sceneUrl.href, new URL('sect-cliff/index.html', base).href);
   return frame;
 }
 

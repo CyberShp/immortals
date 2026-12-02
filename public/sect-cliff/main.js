@@ -177,11 +177,15 @@ function toggleFrame() {
   focusMap();
 }
 frame.addEventListener('click', toggleFrame);
+function inspectPlace(target) {
+  say(target.description || target.title);
+  tellHost('interact', { sceneId: state.sceneId, placeId: target.id });
+}
 action.addEventListener('click', () => {
   const target = state?.nearPlace;
   if (!target) return;
   if (target.enter) game.enter(target.id);
-  else say(target.description || target.title);
+  else inspectPlace(target);
   focusMap();
 });
 function closeBook() {
@@ -274,7 +278,7 @@ window.addEventListener('keydown', (event) => {
     state.nearPlace &&
     !state.nearPlace.enter
   )
-    say(state.nearPlace.description || state.nearPlace.title);
+    inspectPlace(state.nearPlace);
 });
 
 // A locate request from a roster or event walks to a real landmark. From a

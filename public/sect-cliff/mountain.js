@@ -1,10 +1,16 @@
 // Exterior and spring paths use painting pixels. Hall and dorm paths already
 // use the 0…1000 coordinates expected by the movement engine.
+export function sceneAsset(path) {
+  const url = new URL(path, import.meta.url);
+  url.search = new URL(import.meta.url).search;
+  return url.href;
+}
+
 const sceneIds = ['outside', 'hall', 'dorm', 'spring'];
 export const artwork = Object.fromEntries(
   [...sceneIds, 'traveler'].map((id) => [
     id,
-    new URL('./assets/' + id + '.webp', import.meta.url).href,
+    sceneAsset('./assets/' + id + '.webp'),
   ]),
 );
 
@@ -101,9 +107,7 @@ export function compileMountain(sources) {
 export async function loadMountain() {
   const entries = await Promise.all(
     sceneIds.map(async (id) => {
-      const response = await fetch(
-        new URL('./map/' + id + '.json', import.meta.url),
-      );
+      const response = await fetch(sceneAsset('./map/' + id + '.json'));
       if (!response.ok) throw new Error('无法载入山图：' + id);
       return [id, await response.json()];
     }),

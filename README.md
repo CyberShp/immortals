@@ -168,4 +168,10 @@ IndexedDB 数据库 `xianfu`、对象仓库 `saves`，`main` 主档、`backup` �
 
 听磬崖的室外图与三张室内图共用坐标转换、行走区域和遮挡规则。`mountain.js` 加载地图数据，`engine.js` 控制行走、寻路和镜头，`water.js` 绘制溪流与瀑布。修改门位时，须同时核对室外落点及室内出口。
 
+### 玩法接入
+
+宗门宿主在 `src/app/main.ts` 的 `sceneMessage` 接收山图消息，已校验来源窗口和域名。玩家在药圃、晨课坪等地点按 E 或点击「查看」时，山图发送 `{ type: 'sect-cliff:interact', sceneId, placeId }`。室外地点 ID 见 `public/sect-cliff/map/outside.json` 的 `spots`，例如灵药圃为 `herbs`。门的进出由山图处理。
+
+玩法面板可通过 `src/app/sect-cliff.ts` 里的 `cliffScene(frame)` 取得山图，关闭面板后调用 `await scene.focusPlace(placeId)` 引导玩家走到目标。返回 `true` 表示已开始寻路，途中仍可用方向键接管。山图里的巡行弟子、落花、云雾与流水均为表现层，玩法结算沿用宗门模拟和存档。
+
 旧版 Iris 图集、浮空地图坐标和历史验收见[美术接入说明](docs/ART-INTEGRATION.md)。

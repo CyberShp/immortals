@@ -1,4 +1,5 @@
 import { drawSceneWater } from './water.js';
+import { createSceneLife } from './life.js';
 
 // World distances use a plate width of 1,000 units and square world units.
 // Authored y coordinates are normalized to the plate height.
@@ -86,7 +87,10 @@ function graphFor(scene, aspect) {
       v,
       vertices[(i + 1) % vertices.length],
     ]);
-    const patch = { sides, neighbors: new Set(), portals: [] };
+    const winding = Math.sign(
+      sides.reduce((sum, [a, b]) => sum + a.x * b.y - a.y * b.x, 0),
+    );
+    const patch = { sides, winding, neighbors: new Set(), portals: [] };
     if (vertices.length < 3 || !vertices.every((p) => containsPoint(patch, p)))
       throw new Error('可步行地面必须是凸多边形');
     for (const vertex of vertices) {
@@ -226,6 +230,79 @@ function nearestProjection(point, edges) {
   return best;
 }
 
+// A single footstep can reach a seam mid-frame. Spend the rest of that
+// step on the next floor instead of requiring the player to steer onto a vertex.
+function moveFoot(position, wish, current) {
+  let hit = nearestProjection(wish, localSurfaces(position, current));
+  while (hit.outside > 0.0001) {
+    const next = nearestProjection(wish, localSurfaces(hit.allowed, hit.edge));
+    if (next.outside >= hit.outside - 0.0001) break;
+    hit = next;
+  }
+  return hit;
+}
+
+// Clip the desired straight walk to one convex piece of a paved terrace.
+function floorInterval(start, end, patch) {
+  let enter = 0,
+    exit = 1;
+  for (const [a, b] of patch.sides) {
+    const dx = b.x - a.x,
+      dy = b.y - a.y;
+    const side = patch.winding * (dx * (start.y - a.y) - dy * (start.x - a.x));
+    const delta =
+      patch.winding * (dx * (end.y - start.y) - dy * (end.x - start.x));
+    if (Math.abs(delta) < 1e-9) {
+      if (side < -0.0005 * Math.hypot(dx, dy)) return null;
+    } else {
+      const crossing = -side / delta;
+      if (delta > 0) enter = Math.max(enter, crossing);
+      else exit = Math.min(exit, crossing);
+      if (enter > exit + 1e-7) return null;
+    }
+  }
+  return { enter, exit };
+}
+
+function acrossTerrace(start, end, starts, ends) {
+  const intervals = new Map(),
+    previous = new Map();
+  const queue = [];
+  for (const floor of starts) {
+    if (!floor.sides) continue;
+    const span = floorInterval(start, end, floor);
+    if (!span) continue;
+    intervals.set(floor, span);
+    previous.set(floor, { at: 0 });
+    queue.push(floor);
+  }
+  for (let i = 0; i < queue.length; i++) {
+    const floor = queue[i],
+      reach = intervals.get(floor).exit;
+    if (reach >= 1 - 1e-7 && ends.has(floor)) {
+      const points = [{ ...end, edge: floor }];
+      let link = previous.get(floor);
+      while (link.from) {
+        points.push({ ...mix(start, end, link.at), edge: link.from });
+        link = previous.get(link.from);
+      }
+      return points.reverse();
+    }
+    for (const next of floor.neighbors) {
+      if (!next.sides || previous.has(next)) continue;
+      if (!intervals.has(next))
+        intervals.set(next, floorInterval(start, end, next));
+      const span = intervals.get(next);
+      if (!span) continue;
+      const at = Math.max(previous.get(floor).at, span.enter);
+      if (at > reach + 1e-7 || at > span.exit + 1e-7) continue;
+      previous.set(next, { from: floor, at });
+      queue.push(next);
+    }
+  }
+  return null;
+}
+
 // All points on a convex floor (or inside the same road capsule) can see one
 // another. For longer journeys, enter and leave through the connected portals.
 function findRoute(graph, source, target, limit = Infinity) {
@@ -236,6 +313,8 @@ function findRoute(graph, source, target, limit = Infinity) {
   for (const surface of starts) {
     if (ends.has(surface)) return [waypoint(target.allowed, surface)];
   }
+  const direct = acrossTerrace(source.allowed, target.allowed, starts, ends);
+  if (direct) return direct;
   const costs = new Map(),
     previous = new Map(),
     visited = new Set(),
@@ -391,6 +470,7 @@ export function startGame(
   { onUpdate = () => {}, onNotice = () => {} } = {},
 ) {
   const ctx = canvas.getContext('2d');
+  const drawLife = createSceneLife();
   const plates = new Map();
   const traveler = new Image();
   traveler.src = artwork.traveler;
@@ -399,9 +479,14 @@ export function startGame(
     target.addEventListener(type, fn, { ...options, signal: listeners.signal });
   const held = new Set(),
     pointers = new Map();
-  const reducedMotion = window.matchMedia(
+  const motionPreference = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
-  ).matches;
+  );
+  let reducedMotion = motionPreference.matches;
+  listen(motionPreference, 'change', (event) => {
+    reducedMotion = event.matches;
+    dirty = true;
+  });
   let sceneId = '',
     plate = null,
     position = { x: 0, y: 0 },
@@ -437,7 +522,7 @@ export function startGame(
     dirty = true,
     ready = false,
     stopped = false;
-  let animatedWaterVisible = false;
+  let ambientMotionVisible = false;
   let sceneSwitch = 0,
     switching = false,
     suspended = true,
@@ -834,7 +919,7 @@ export function startGame(
         x: position.x + (x / norm) * step,
         y: position.y + (y / norm) * step,
       };
-      const hit = nearestProjection(wish, localSurfaces(position, currentEdge));
+      const hit = moveFoot(position, wish, currentEdge);
       const moved = distance(position, hit.allowed);
       if (moved > 0.015) {
         orient(hit.allowed.x - position.x, hit.allowed.y - position.y, moved);
@@ -964,6 +1049,7 @@ export function startGame(
   function drawFront(height) {
     const spriteH = (height * 1.34) / camera.scale;
     const feetY = position.y / plate.aspect;
+    const foot = toScreen(position);
     for (const item of plate.occluders) {
       if (
         feetY >= item.frontY ||
@@ -974,6 +1060,17 @@ export function startGame(
       )
         continue;
       ctx.save();
+      ctx.beginPath();
+      // Redraw foreground artwork only over the player's sprite and foot ring.
+      // The rest of this roof or tree may share the screen with moving disciples.
+      const radius = Math.max(7, height * 0.72);
+      ctx.rect(
+        foot.x - radius,
+        foot.y - height * 1.35,
+        radius * 2,
+        height * 1.65 + 4,
+      );
+      ctx.clip();
       ctx.beginPath();
       for (const [i, [x, y]] of item.points.entries()) {
         const p = toScreen({ x, y: y * plate.aspect });
@@ -992,22 +1089,48 @@ export function startGame(
     ctx.fillRect(0, 0, screenW, screenH);
     if (!ready) return;
     drawPicture();
-    animatedWaterVisible =
+    const origin = toScreen({ x: 0, y: 0 });
+    const waterVisible =
       !reducedMotion &&
       drawSceneWater(
         ctx,
         sceneId,
         plate.bitmap,
-        toScreen({ x: 0, y: 0 }),
+        origin,
         camera.scale,
         screenW,
         screenH,
         time,
       );
+    const lifeBehind = drawLife(
+      ctx,
+      sceneId,
+      origin,
+      camera.scale,
+      screenW,
+      screenH,
+      time,
+      reducedMotion,
+      position.y,
+      false,
+    );
     if (marker && (walking || time - marker.start < 1.25))
       markerAt(marker.point, time - marker.start);
     const height = drawPlayer();
     drawFront(height);
+    const lifeInFront = drawLife(
+      ctx,
+      sceneId,
+      origin,
+      camera.scale,
+      screenW,
+      screenH,
+      time,
+      reducedMotion,
+      position.y,
+      true,
+    );
+    ambientMotionVisible = waterVisible || lifeBehind || lifeInFront;
     if (transition > 0) {
       ctx.fillStyle = 'rgba(22,26,24,' + (transition / 0.24) * 0.45 + ')';
       ctx.fillRect(0, 0, screenW, screenH);
@@ -1042,7 +1165,8 @@ export function startGame(
       cameraMoving ||
       transition > 0 ||
       (marker && time - marker.start < 1.3) ||
-      time - lastPaint >= (animatedWaterVisible ? 1 / 24 : 0.16)
+      time - lastPaint >=
+        (ambientMotionVisible && !reducedMotion ? 1 / 24 : 0.16)
     ) {
       draw();
       lastPaint = time;
