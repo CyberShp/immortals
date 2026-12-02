@@ -1,0 +1,278 @@
+[
+ {
+  "id": "timber_foot",
+  "name": "削角方趺",
+  "number": 1,
+  "family": 0,
+  "count": 2,
+  "dimensions": [
+   0.674,
+   0.674,
+   0.164
+  ]
+ },
+ {
+  "id": "timber_plinth",
+  "name": "覆盆柱础",
+  "number": 2,
+  "family": 0,
+  "count": 2,
+  "dimensions": [
+   0.53,
+   0.53,
+   0.228
+  ]
+ },
+ {
+  "id": "timber_column",
+  "name": "收分檐柱 · 内侧卯口",
+  "number": 3,
+  "family": 1,
+  "count": 2,
+  "dimensions": [
+   0.382,
+   0.382,
+   3.708
+  ]
+ },
+ {
+  "id": "timber_fang",
+  "name": "阑额 · 双肩梁榫",
+  "number": 4,
+  "family": 2,
+  "count": 1,
+  "dimensions": [
+   3.38,
+   0.266,
+   0.314
+  ]
+ },
+ {
+  "id": "timber_link",
+  "name": "正心柱头联系枋",
+  "number": 5,
+  "family": 2,
+  "count": 1,
+  "dimensions": [
+   4.582,
+   0.148,
+   0.155
+  ]
+ },
+ {
+  "id": "timber_ludou",
+  "name": "柱头栌斗 · 十字斗口",
+  "number": 6,
+  "family": 3,
+  "count": 2,
+  "dimensions": [
+   0.464,
+   0.43,
+   0.187
+  ]
+ },
+ {
+  "id": "timber_sheng",
+  "name": "升斗 · 顺栱托口",
+  "number": 7,
+  "family": 3,
+  "count": 8,
+  "dimensions": [
+   0.252,
+   0.248,
+   0.149
+  ]
+ },
+ {
+  "id": "timber_cross_gong",
+  "name": "泥道栱 · 上半搭口",
+  "number": 8,
+  "family": 3,
+  "count": 2,
+  "dimensions": [
+   1.15,
+   0.159,
+   0.236
+  ]
+ },
+ {
+  "id": "timber_huagong",
+  "name": "华栱 · 双向出跳下搭口",
+  "number": 9,
+  "family": 3,
+  "count": 2,
+  "dimensions": [
+   0.163,
+   1.454,
+   0.236
+  ]
+ },
+ {
+  "id": "timber_outer_gong",
+  "name": "厢栱 · 外转承檩",
+  "number": 10,
+  "family": 3,
+  "count": 4,
+  "dimensions": [
+   0.926,
+   0.153,
+   0.17
+  ]
+ },
+ {
+  "id": "timber_saddle",
+  "name": "檩垫木 · 承檩弧口",
+  "number": 11,
+  "family": 3,
+  "count": 4,
+  "dimensions": [
+   0.8,
+   0.336,
+   0.163
+  ]
+ },
+ {
+  "id": "timber_tuofeng",
+  "name": "内转短驼峰 · 后檩抬高木",
+  "number": 12,
+  "family": 3,
+  "count": 2,
+  "dimensions": [
+   0.43,
+   0.188,
+   0.34
+  ]
+ },
+ {
+  "id": "door_jamb",
+  "name": "南门抱框",
+  "number": 13,
+  "family": 7,
+  "count": 2,
+  "dimensions": [
+   0.16,
+   0.249,
+   3.15
+  ]
+ },
+ {
+  "id": "door_header",
+  "name": "南门横披枋",
+  "number": 14,
+  "family": 7,
+  "count": 1,
+  "dimensions": [
+   2.89,
+   0.348,
+   0.284
+  ]
+ },
+ {
+  "id": "door_pin",
+  "name": "八棱门簪",
+  "number": 15,
+  "family": 7,
+  "count": 4,
+  "dimensions": [
+   0.135,
+   0.196,
+   0.135
+  ]
+ },
+ {
+  "id": "eave_purlin",
+  "name": "檐部圆檩",
+  "number": 16,
+  "family": 4,
+  "count": 2,
+  "dimensions": [
+   4.68,
+   0.28,
+   0.28
+  ]
+ },
+ {
+  "id": "round_rafter",
+  "name": "圆身檐椽",
+  "number": 17,
+  "family": 5,
+  "count": 18,
+  "dimensions": [
+   0.146,
+   2.344,
+   0.146
+  ]
+ },
+ {
+  "id": "eave_fascia",
+  "name": "榫口小连檐",
+  "number": 18,
+  "family": 5,
+  "count": 1,
+  "dimensions": [
+   4.68,
+   0.08,
+   0.077
+  ]
+ },
+ {
+  "id": "roof_sheathing",
+  "name": "檐部望板",
+  "number": 19,
+  "family": 5,
+  "count": 8,
+  "dimensions": [
+   4.68,
+   0.288,
+   0.034
+  ]
+ },
+ {
+  "id": "pan_tile",
+  "name": "沟底仰瓦",
+  "number": 20,
+  "family": 6,
+  "count": 126,
+  "dimensions": [
+   0.275,
+   0.35,
+   0.08
+  ]
+ },
+ {
+  "id": "barrel_tile",
+  "name": "覆垄筒瓦",
+  "number": 21,
+  "family": 6,
+  "count": 133,
+  "dimensions": [
+   0.144,
+   0.35,
+   0.08
+  ]
+ },
+ {
+  "id": "drip_pan",
+  "name": "花叶滴水",
+  "number": 22,
+  "family": 6,
+  "count": 18,
+  "dimensions": [
+   0.275,
+   0.372,
+   0.151
+  ]
+ },
+ {
+  "id": "round_tile_end",
+  "name": "八瓣莲纹瓦当",
+  "number": 23,
+  "family": 6,
+  "count": 19,
+  "dimensions": [
+   0.154,
+   0.375,
+   0.154
+  ]
+ }
+]

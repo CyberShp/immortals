@@ -4,6 +4,8 @@
 
 [山门礼器设计与动线优先工作流](design/gate-chime-crane/README.md) 收录后续布景的固定机位全景、负磬玄鹤与编磬的玩家近景，以及标有路缘净距的摆位图。
 
+[问衡堂南檐构件试拼](design/wenheng-eave-bay/README.md) 收录整殿拆解图、23 种白模构件图和一跨可编辑的 Blender 拼装样段。
+
 ## 已交付的 Blender 三维灰盒 R1
 
 从 [Blender 工程交接说明](blender/START-HERE.md) 接手。用 Blender 4.3.2 打开 [可行走场景](blender/tingqing-cliff-walkable.blend)。按组件编辑或重建场景时，生成脚本在 [blender/model/](blender/model/)，主入口是 [build.py](blender/model/build.py)。

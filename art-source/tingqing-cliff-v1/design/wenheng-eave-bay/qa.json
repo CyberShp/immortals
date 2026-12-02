@@ -1,0 +1,1395 @@
+{
+  "passed": true,
+  "blend": "wenheng-eave-bay.blend",
+  "sha256": "cf4105e5e7a1bef3e914d72aadbd55f589061a265cad47bdbda20d80e91d409a",
+  "blender": "4.3.2",
+  "units": "metres",
+  "checks": {
+    "inventory_and_reuse": {
+      "passed": true,
+      "errors": [],
+      "scene_objects": {
+        "01 · 拼装": 364,
+        "02 · 分层拆解": 364,
+        "03 · 构件库": 23
+      },
+      "unique_module_types": 23,
+      "instances_in_assembly": 364,
+      "identical_mesh_datablocks": 23,
+      "assembly_by_part": {
+        "barrel_tile": 133,
+        "door_header": 1,
+        "door_jamb": 2,
+        "door_pin": 4,
+        "drip_pan": 18,
+        "eave_fascia": 1,
+        "eave_purlin": 2,
+        "pan_tile": 126,
+        "roof_sheathing": 8,
+        "round_rafter": 18,
+        "round_tile_end": 19,
+        "timber_column": 2,
+        "timber_cross_gong": 2,
+        "timber_fang": 1,
+        "timber_foot": 2,
+        "timber_huagong": 2,
+        "timber_link": 1,
+        "timber_ludou": 2,
+        "timber_outer_gong": 4,
+        "timber_plinth": 2,
+        "timber_saddle": 4,
+        "timber_sheng": 8,
+        "timber_tuofeng": 2
+      },
+      "instances_by_family": {
+        "石础": 4,
+        "柱": 2,
+        "梁枋": 2,
+        "斗拱": 24,
+        "檩": 2,
+        "椽椽板": 27,
+        "瓦": 296,
+        "门框": 7
+      },
+      "exploded_movement_m_by_family": {
+        "瓦": [
+          3.88,
+          3.880001
+        ],
+        "柱": [
+          0.27,
+          0.27
+        ],
+        "门框": [
+          2.6,
+          2.6
+        ],
+        "椽椽板": [
+          3.14,
+          3.14
+        ],
+        "斗拱": [
+          1.94,
+          1.94
+        ],
+        "石础": [
+          0.0,
+          0.0
+        ],
+        "檩": [
+          2.64,
+          2.64
+        ],
+        "梁枋": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "south_opening": {
+      "passed": true,
+      "errors": [],
+      "reference_z_m": 0.0,
+      "lateral_cross_sections": [
+        {
+          "y_m": 0.075,
+          "z_m": 0.35,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.075,
+          "z_m": 1.15,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.075,
+          "z_m": 1.75,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.075,
+          "z_m": 2.55,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.11,
+          "z_m": 0.35,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.11,
+          "z_m": 1.15,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.11,
+          "z_m": 1.75,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.11,
+          "z_m": 2.55,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.145,
+          "z_m": 0.35,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.145,
+          "z_m": 1.15,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.145,
+          "z_m": 1.75,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_m": 0.145,
+          "z_m": 2.55,
+          "width_m": 2.4,
+          "inner_x_m": [
+            -1.2,
+            1.2
+          ],
+          "hits": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        }
+      ],
+      "header_sections": [
+        {
+          "x_m": -0.9,
+          "y_m": 0.075,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": 0,
+          "y_m": 0.075,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": 0.9,
+          "y_m": 0.075,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": -0.9,
+          "y_m": 0.11,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": 0,
+          "y_m": 0.11,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": 0.9,
+          "y_m": 0.11,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": -0.9,
+          "y_m": 0.145,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": 0,
+          "y_m": 0.145,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "x_m": 0.9,
+          "y_m": 0.145,
+          "header_underside_z_m": 3.15,
+          "hit": "door_header"
+        }
+      ]
+    },
+    "column_axes": {
+      "passed": true,
+      "shafts": [
+        {
+          "axis_x_m": -1.69,
+          "aabb_center_y_m": 0.0,
+          "top_z_m": 4.1,
+          "bottom_z_m": 0.392,
+          "part_id": "timber_column"
+        },
+        {
+          "axis_x_m": 1.69,
+          "aabb_center_y_m": 0.0,
+          "top_z_m": 4.1,
+          "bottom_z_m": 0.392,
+          "part_id": "timber_column"
+        }
+      ],
+      "measured_axis_spacing_m": 3.38
+    },
+    "bearing_and_roof": {
+      "passed": true,
+      "errors": [],
+      "physical_bearing_results": [
+        {
+          "upper": "03 · 收分檐柱 · 内侧卯口 · 01",
+          "role": "column_to_base",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": -0.0,
+            "lower_part": "timber_plinth",
+            "at_xy_m": [
+              -1.85044,
+              0.0
+            ]
+          }
+        },
+        {
+          "upper": "03 · 收分檐柱 · 内侧卯口 · 02",
+          "role": "column_to_base",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": -0.0,
+            "lower_part": "timber_plinth",
+            "at_xy_m": [
+              1.52956,
+              0.0
+            ]
+          }
+        },
+        {
+          "upper": "06 · 柱头栌斗 · 十字斗口 · 01",
+          "role": "bracket_to_column",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_column",
+            "at_xy_m": [
+              -1.7855,
+              -0.0955
+            ]
+          }
+        },
+        {
+          "upper": "06 · 柱头栌斗 · 十字斗口 · 02",
+          "role": "bracket_to_column",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_column",
+            "at_xy_m": [
+              1.5945,
+              -0.0955
+            ]
+          }
+        },
+        {
+          "upper": "02 · 覆盆柱础 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_foot",
+            "at_xy_m": [
+              -1.9126,
+              0.0
+            ]
+          }
+        },
+        {
+          "upper": "02 · 覆盆柱础 · 02",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_foot",
+            "at_xy_m": [
+              1.4674,
+              0.0
+            ]
+          }
+        },
+        {
+          "upper": "05 · 正心柱头联系枋 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": -0.0,
+            "lower_part": "timber_sheng",
+            "at_xy_m": [
+              -2.24584,
+              -0.06216
+            ]
+          }
+        },
+        {
+          "upper": "08 · 泥道栱 · 上半搭口 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_ludou",
+            "at_xy_m": [
+              -1.806,
+              -0.06678
+            ]
+          }
+        },
+        {
+          "upper": "09 · 华栱 · 双向出跳下搭口 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_ludou",
+            "at_xy_m": [
+              -1.75846,
+              -0.1075
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_cross_gong",
+            "at_xy_m": [
+              -2.20225,
+              -0.06678
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 02",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_cross_gong",
+            "at_xy_m": [
+              -1.30325,
+              -0.06678
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 03",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_huagong",
+            "at_xy_m": [
+              -1.75846,
+              -0.662
+            ]
+          }
+        },
+        {
+          "upper": "10 · 厢栱 · 外转承檩 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": -0.0,
+            "lower_part": "timber_sheng",
+            "at_xy_m": [
+              -1.753,
+              -0.66426
+            ]
+          }
+        },
+        {
+          "upper": "11 · 檩垫木 · 承檩弧口 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_outer_gong",
+            "at_xy_m": [
+              -2.026,
+              -0.66426
+            ]
+          }
+        },
+        {
+          "upper": "12 · 内转短驼峰 · 后檩抬高木 · 01",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_huagong",
+            "at_xy_m": [
+              -1.75846,
+              0.52104
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 04",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": -0.0,
+            "lower_part": "timber_tuofeng",
+            "at_xy_m": [
+              -1.753,
+              0.52104
+            ]
+          }
+        },
+        {
+          "upper": "10 · 厢栱 · 外转承檩 · 02",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_sheng",
+            "at_xy_m": [
+              -1.753,
+              0.53574
+            ]
+          }
+        },
+        {
+          "upper": "11 · 檩垫木 · 承檩弧口 · 02",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_outer_gong",
+            "at_xy_m": [
+              -2.026,
+              0.53574
+            ]
+          }
+        },
+        {
+          "upper": "08 · 泥道栱 · 上半搭口 · 02",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_ludou",
+            "at_xy_m": [
+              1.574,
+              -0.06678
+            ]
+          }
+        },
+        {
+          "upper": "09 · 华栱 · 双向出跳下搭口 · 02",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_ludou",
+            "at_xy_m": [
+              1.62154,
+              -0.1075
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 05",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_cross_gong",
+            "at_xy_m": [
+              1.17775,
+              -0.06678
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 06",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_cross_gong",
+            "at_xy_m": [
+              2.07675,
+              -0.06678
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 07",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_huagong",
+            "at_xy_m": [
+              1.62154,
+              -0.662
+            ]
+          }
+        },
+        {
+          "upper": "10 · 厢栱 · 外转承檩 · 03",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": -0.0,
+            "lower_part": "timber_sheng",
+            "at_xy_m": [
+              1.627,
+              -0.66426
+            ]
+          }
+        },
+        {
+          "upper": "11 · 檩垫木 · 承檩弧口 · 03",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_outer_gong",
+            "at_xy_m": [
+              1.354,
+              -0.66426
+            ]
+          }
+        },
+        {
+          "upper": "12 · 内转短驼峰 · 后檩抬高木 · 02",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_huagong",
+            "at_xy_m": [
+              1.62154,
+              0.52104
+            ]
+          }
+        },
+        {
+          "upper": "07 · 升斗 · 顺栱托口 · 08",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": -0.0,
+            "lower_part": "timber_tuofeng",
+            "at_xy_m": [
+              1.627,
+              0.52104
+            ]
+          }
+        },
+        {
+          "upper": "10 · 厢栱 · 外转承檩 · 04",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_sheng",
+            "at_xy_m": [
+              1.627,
+              0.53574
+            ]
+          }
+        },
+        {
+          "upper": "11 · 檩垫木 · 承檩弧口 · 04",
+          "role": "profiled_timber_or_stone_interface",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_outer_gong",
+            "at_xy_m": [
+              1.354,
+              0.53574
+            ]
+          }
+        },
+        {
+          "upper": "16 · 檐部圆檩 · 01",
+          "side": -1,
+          "role": "purlin_to_bracket",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_saddle",
+            "at_xy_m": [
+              -2.026,
+              -0.6
+            ]
+          }
+        },
+        {
+          "upper": "16 · 檐部圆檩 · 01",
+          "side": 1,
+          "role": "purlin_to_bracket",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_saddle",
+            "at_xy_m": [
+              1.354,
+              -0.6
+            ]
+          }
+        },
+        {
+          "upper": "16 · 檐部圆檩 · 02",
+          "side": -1,
+          "role": "purlin_to_bracket",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_saddle",
+            "at_xy_m": [
+              -2.026,
+              0.6
+            ]
+          }
+        },
+        {
+          "upper": "16 · 檐部圆檩 · 02",
+          "side": 1,
+          "role": "purlin_to_bracket",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.0,
+            "lower_part": "timber_saddle",
+            "at_xy_m": [
+              1.354,
+              0.6
+            ]
+          }
+        }
+      ],
+      "tile_instance_counts": {
+        "barrel_tile": 133,
+        "drip_pan": 18,
+        "pan_tile": 126,
+        "round_tile_end": 19
+      },
+      "roof_cover": {
+        "sample_count": 1625,
+        "holes": 0,
+        "first_missing_xy_m": [],
+        "x_range_m": [
+          -2.217,
+          2.217
+        ],
+        "y_range_m": [
+          -1.193791,
+          0.826102
+        ],
+        "exposed_tile_type_hits": {
+          "drip_pan": 72,
+          "pan_tile": 780,
+          "barrel_tile": 715,
+          "round_tile_end": 58
+        }
+      },
+      "rafter_to_purlin_checks": [
+        {
+          "upper": "round_rafter/001",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -2.21,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/001",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -2.21,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/002",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.95,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/002",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.95,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/003",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.69,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/003",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.69,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/004",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.43,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/004",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.43,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/005",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.17,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/005",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -1.17,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/006",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.91,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/006",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.91,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/007",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.65,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/007",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.65,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/008",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.39,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/008",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.39,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/009",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.13,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/009",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              -0.13,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/010",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.13,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/010",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.13,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/011",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.39,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/011",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.39,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/012",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.65,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/012",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.65,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/013",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.91,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/013",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              0.91,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/014",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.17,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/014",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.17,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/015",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.43,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/015",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.43,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/016",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.69,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/016",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.69,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/017",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.95,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/017",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              1.95,
+              0.53
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/018",
+          "lower": "eave_purlin/001",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              2.21,
+              -0.67
+            ]
+          }
+        },
+        {
+          "upper": "round_rafter/018",
+          "lower": "eave_purlin/002",
+          "bearing": {
+            "supported": true,
+            "nearest_interface_gap_m": 0.00311,
+            "lower_part": "eave_purlin",
+            "at_xy_m": [
+              2.21,
+              0.53
+            ]
+          }
+        }
+      ],
+      "board_to_rafters_checks": [
+        {
+          "upper": "roof_sheathing/001",
+          "supported_rafter_count": 18
+        },
+        {
+          "upper": "roof_sheathing/002",
+          "supported_rafter_count": 18
+        },
+        {
+          "upper": "roof_sheathing/003",
+          "supported_rafter_count": 18
+        },
+        {
+          "upper": "roof_sheathing/004",
+          "supported_rafter_count": 18
+        },
+        {
+          "upper": "roof_sheathing/005",
+          "supported_rafter_count": 18
+        },
+        {
+          "upper": "roof_sheathing/006",
+          "supported_rafter_count": 18
+        },
+        {
+          "upper": "roof_sheathing/007",
+          "supported_rafter_count": 18
+        },
+        {
+          "upper": "roof_sheathing/008",
+          "supported_rafter_count": 18
+        }
+      ]
+    },
+    "native_camera_framing": {
+      "passed": true,
+      "scenes": {
+        "01 · 拼装": {
+          "passed": true,
+          "native_camera": "镜头 · 01 · 拼装",
+          "tested_instances": 364,
+          "tested_vertices_including_instances": 96322,
+          "native_render_px": [
+            1200,
+            1450
+          ],
+          "minimum_frame_margin_percent": {
+            "left": 5.513,
+            "right": 5.486,
+            "bottom": 4.752,
+            "top": 4.973
+          },
+          "margin_px": {
+            "left": 66.2,
+            "right": 65.8,
+            "bottom": 68.9,
+            "top": 72.1
+          },
+          "actual_depth_range_m": [
+            42.404458,
+            47.598482
+          ],
+          "camera_clip_range_m": [
+            0.1,
+            500.0
+          ],
+          "parts_outside_camera": []
+        },
+        "02 · 分层拆解": {
+          "passed": true,
+          "native_camera": "镜头 · 02 · 分层拆解",
+          "tested_instances": 364,
+          "tested_vertices_including_instances": 96322,
+          "native_render_px": [
+            1200,
+            1450
+          ],
+          "minimum_frame_margin_percent": {
+            "left": 22.911,
+            "right": 22.894,
+            "bottom": 4.616,
+            "top": 4.806
+          },
+          "margin_px": {
+            "left": 274.9,
+            "right": 274.7,
+            "bottom": 66.9,
+            "top": 69.7
+          },
+          "actual_depth_range_m": [
+            41.69403,
+            48.308913
+          ],
+          "camera_clip_range_m": [
+            0.1,
+            500.0
+          ],
+          "parts_outside_camera": []
+        },
+        "03 · 构件库": {
+          "passed": true,
+          "native_camera": "镜头 · 03 · 构件库",
+          "tested_instances": 23,
+          "tested_vertices_including_instances": 4332,
+          "native_render_px": [
+            1200,
+            850
+          ],
+          "minimum_frame_margin_percent": {
+            "left": 4.607,
+            "right": 4.57,
+            "bottom": 8.33,
+            "top": 8.452
+          },
+          "margin_px": {
+            "left": 55.3,
+            "right": 54.8,
+            "bottom": 70.8,
+            "top": 71.8
+          },
+          "actual_depth_range_m": [
+            38.233435,
+            51.767895
+          ],
+          "camera_clip_range_m": [
+            0.1,
+            500.0
+          ],
+          "parts_outside_camera": []
+        }
+      }
+    }
+  }
+}
