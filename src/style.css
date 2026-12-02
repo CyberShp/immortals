@@ -248,6 +248,11 @@ select {
   flex-wrap: wrap;
   margin: 16px 0;
 }
+.sect-scene-link {
+  align-self: center;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
 .actions button small {
   display: block;
 }
