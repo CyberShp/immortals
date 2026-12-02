@@ -292,6 +292,286 @@ const loggiaFront = [
   ]),
 ];
 
+// Each near edge changes depth at its front corner; the irregular top follows
+// the leaves and blossoms that protrude above the raised brick bed.
+const herbBeds = [
+  // Western broad-leaf bed.
+  [
+    [
+      [296.2, 227.2],
+      [312.5, 228.8],
+      [334.0, 224.0],
+    ],
+    [
+      [333.5, 220.6],
+      [331.9, 219.9],
+      [331.5, 217.9],
+      [327.8, 216.5],
+      [325.4, 216.5],
+      [325.0, 215.1],
+      [319.5, 214.9],
+      [310.9, 216.8],
+      [309.5, 216.2],
+      [309.4, 217.0],
+      [301.4, 218.4],
+      [299.8, 220.2],
+      [300.5, 221.4],
+      [299.1, 222.2],
+      [297.0, 226.1],
+      [313.0, 228.1],
+      [331.8, 224.2],
+      [333.6, 222.8],
+    ],
+  ],
+  // Marigolds beside the inspection path.
+  [
+    [
+      [314.4, 239.8],
+      [336.6, 241.6],
+      [353.9, 230.6],
+    ],
+    [
+      [353.9, 228.4],
+      [349.9, 227.2],
+      [349.5, 226.1],
+      [346.0, 225.8],
+      [338.4, 226.1],
+      [336.8, 225.2],
+      [331.5, 225.5],
+      [329.6, 226.2],
+      [328.0, 225.8],
+      [326.9, 226.2],
+      [326.8, 227.2],
+      [322.5, 227.9],
+      [320.0, 231.2],
+      [317.2, 232.5],
+      [316.2, 233.8],
+      [316.4, 235.0],
+      [314.4, 237.2],
+      [314.5, 239.1],
+      [318.8, 240.1],
+      [321.1, 239.1],
+      [324.9, 240.1],
+      [326.4, 239.6],
+      [336.5, 240.6],
+      [343.8, 237.0],
+      [353.9, 229.6],
+    ],
+  ],
+  // Southern broad-leaf bed.
+  [
+    [
+      [355.4, 241.1],
+      [379.4, 243.1],
+      [393.8, 235.2],
+    ],
+    [
+      [355.5, 239.6],
+      [355.6, 240.2],
+      [379.6, 242.2],
+      [385.1, 239.9],
+      [386.8, 240.2],
+      [390.9, 238.2],
+      [391.5, 235.2],
+      [393.4, 234.2],
+      [392.6, 231.8],
+      [393.1, 231.1],
+      [392.5, 229.9],
+      [389.8, 228.6],
+      [390.1, 228.0],
+      [388.4, 228.6],
+      [386.9, 227.5],
+      [374.4, 226.1],
+      [368.8, 226.6],
+      [367.5, 228.0],
+      [366.4, 227.4],
+      [364.9, 228.9],
+      [362.5, 228.9],
+      [362.4, 229.8],
+      [360.6, 230.5],
+      [356.4, 235.4],
+      [357.2, 236.6],
+    ],
+  ],
+  // Pink blossoms at the central crossing.
+  [
+    [
+      [341.5, 225.5],
+      [362.8, 227.2],
+      [372.9, 223.1],
+    ],
+    [
+      [341.8, 224.9],
+      [344.1, 225.0],
+      [344.8, 225.8],
+      [363.6, 227.1],
+      [369.6, 224.6],
+      [372.2, 221.9],
+      [369.8, 218.1],
+      [361.1, 217.4],
+      [358.8, 217.8],
+      [358.6, 217.1],
+      [356.2, 217.9],
+      [352.8, 216.8],
+      [350.9, 218.5],
+      [347.0, 218.4],
+      [346.2, 219.9],
+      [343.9, 220.0],
+      [343.8, 221.6],
+    ],
+  ],
+  // Purple flower spikes.
+  [
+    [
+      [341.8, 219.6],
+      [352.1, 220.5],
+      [360.1, 218.1],
+    ],
+    [
+      [357.9, 205.0],
+      [355.4, 204.9],
+      [355.5, 207.8],
+      [353.4, 206.5],
+      [351.8, 207.5],
+      [351.6, 208.2],
+      [350.9, 208.4],
+      [351.0, 210.0],
+      [348.2, 211.4],
+      [347.2, 213.6],
+      [344.1, 212.8],
+      [343.8, 214.9],
+      [343.0, 215.5],
+      [343.2, 217.4],
+      [341.9, 218.2],
+      [342.0, 219.5],
+      [349.5, 220.2],
+      [351.9, 219.2],
+      [354.0, 220.4],
+      [360.0, 218.0],
+      [359.6, 215.5],
+      [360.5, 214.4],
+      [360.0, 208.4],
+      [358.2, 207.4],
+    ],
+  ],
+  // Silver-leaf herbs.
+  [
+    [
+      [359.9, 219.5],
+      [376.5, 220.8],
+      [384.6, 217.4],
+    ],
+    [
+      [360.1, 215.6],
+      [360.4, 217.5],
+      [361.1, 217.2],
+      [361.4, 218.5],
+      [362.9, 219.2],
+      [364.2, 218.9],
+      [366.8, 219.9],
+      [377.2, 220.6],
+      [383.1, 218.0],
+      [383.4, 217.1],
+      [382.6, 214.6],
+      [379.9, 212.1],
+      [380.0, 210.4],
+      [374.6, 210.2],
+      [369.9, 208.9],
+      [368.1, 209.1],
+      [367.1, 210.4],
+      [364.5, 209.8],
+      [364.0, 211.2],
+      [362.8, 211.6],
+      [361.4, 213.5],
+      [362.0, 214.6],
+    ],
+  ],
+  // Eastern marigolds.
+  [
+    [
+      [376.4, 226.9],
+      [399.9, 228.1],
+      [406.1, 225.5],
+    ],
+    [
+      [406.0, 223.8],
+      [404.6, 223.4],
+      [404.6, 222.4],
+      [403.8, 222.2],
+      [403.0, 220.8],
+      [395.5, 220.4],
+      [394.6, 219.2],
+      [392.6, 218.5],
+      [391.1, 219.6],
+      [390.8, 218.9],
+      [388.9, 218.8],
+      [388.4, 219.4],
+      [387.4, 218.8],
+      [384.8, 220.2],
+      [382.5, 220.0],
+      [377.6, 224.8],
+      [376.6, 224.6],
+      [376.5, 226.5],
+      [400.0, 228.0],
+      [405.6, 225.6],
+    ],
+  ],
+];
+
+// The four legs cast separate silhouettes, leaving the space under the table open.
+function diningTable(top, legs) {
+  const [west, , near, east] = legs;
+  const baseline = [west, near, east].map(([x, , y]) => [x, y]);
+  return [
+    [baseline, top],
+    ...legs.map(([x, topY, footY, halfWidth]) => [
+      footY,
+      [
+        [x - halfWidth, topY],
+        [x + halfWidth, topY],
+        [x + halfWidth, footY],
+        [x - halfWidth, footY],
+      ],
+    ]),
+  ];
+}
+const diningTables = [
+  ...diningTable(
+    [
+      [462.9, 312.7],
+      [471.1, 310.1],
+      [484.4, 311.8],
+      [485.0, 312.6],
+      [484.0, 313.7],
+      [477.7, 315.9],
+      [463.0, 314.0],
+    ],
+    [
+      [464.2, 314.0, 318.7, 0.55],
+      [468.3, 314.7, 317.4, 0.6],
+      [477.5, 315.4, 319.7, 0.65],
+      [483.4, 313.3, 318.1, 0.6],
+    ],
+  ),
+  ...diningTable(
+    [
+      [503.7, 315.4],
+      [511.2, 313.0],
+      [525.8, 314.3],
+      [526.3, 315.3],
+      [525.5, 316.4],
+      [519.1, 318.9],
+      [503.9, 316.9],
+    ],
+    [
+      [505.3, 316.7, 321.3, 0.55],
+      [509.7, 317.3, 320.2, 0.6],
+      [518.6, 318.6, 322.4, 0.7],
+      [524.8, 316.4, 320.6, 0.6],
+    ],
+  ),
+];
+
 export function clipSceneActors(scene, aspect) {
   const shapes = (scene.occluders || []).map(
     ({ frontY, depth, points, openings }) => ({
@@ -303,14 +583,19 @@ export function clipSceneActors(scene, aspect) {
   if (scene.id === 'outside') {
     const factor = 1000 / 960;
     const scaled = (points) => points.map(([x, y]) => [x * factor, y * factor]);
-    for (const [depth, points] of [...outsideRails, ...loggiaFront]) {
-      shapes.push({
-        points: scaled(points),
-        depth: typeof depth === 'number' ? depth * factor : scaled(depth),
-      });
+    function addShapes(items, belowTools) {
+      for (const [depth, points] of items) {
+        shapes.push({
+          points: scaled(points),
+          depth: typeof depth === 'number' ? depth * factor : scaled(depth),
+          belowTools,
+        });
+      }
     }
+    addShapes([...outsideRails, ...loggiaFront], false);
+    addShapes([...herbBeds, ...diningTables], true);
   }
-  const masks = shapes.map(({ points, depth, openings }) => {
+  const masks = shapes.map(({ points, depth, openings, belowTools }) => {
     const path = new Path2D();
     path.rect(-2000, -2000, 5000, 5000);
     for (const polygon of [points, ...(openings || [])]) {
@@ -324,6 +609,7 @@ export function clipSceneActors(scene, aspect) {
     return {
       path,
       depth,
+      belowTools,
       left: Math.min(...xs),
       right: Math.max(...xs),
       top: Math.min(...ys),
@@ -333,7 +619,15 @@ export function clipSceneActors(scene, aspect) {
   // The caller has already saved the canvas and positioned it on this plate.
   // Cut the sprite itself. Repainting the background over a figure would also
   // erase another disciple standing in front of the same post.
-  return function clipActor(ctx, x, y, height, plateWidth) {
+  // Tools and cups extend above their working surface and still pass behind railings.
+  return function clipActor(
+    ctx,
+    x,
+    y,
+    height,
+    plateWidth,
+    elevatedProp = false,
+  ) {
     const toWorld = 1000 / plateWidth,
       h = height * toWorld;
     x *= toWorld;
@@ -341,6 +635,7 @@ export function clipSceneActors(scene, aspect) {
     let scaled = false;
     for (const mask of masks) {
       if (
+        (elevatedProp && mask.belowTools) ||
         x + h < mask.left ||
         x - h > mask.right ||
         y + h * 0.27 < mask.top ||

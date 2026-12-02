@@ -113,7 +113,9 @@ function update(snapshot) {
       ? target.enter === 'outside'
         ? '出门'
         : '进入'
-      : '查看';
+      : target.id === 'herbs'
+        ? '察看药株'
+        : '查看';
     setText(action.querySelector('span'), verb + ' · ' + target.title);
   }
   if (trip) completeExit();
@@ -178,6 +180,7 @@ function toggleFrame() {
 }
 frame.addEventListener('click', toggleFrame);
 function inspectPlace(target) {
+  if (target.id === 'herbs') game.inspectHerbs();
   say(target.description || target.title);
   tellHost('interact', { sceneId: state.sceneId, placeId: target.id });
 }

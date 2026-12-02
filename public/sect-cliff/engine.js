@@ -1,7 +1,16 @@
+import { createOutsidePainting } from './painting.js';
 import { clipSceneActors } from './foreground.js';
-import { loadActorAtlas, drawActorSprite, standingHeight } from './actors.js';
+import {
+  loadActorAtlas,
+  drawActorSprite,
+  roofShade,
+  standingHeight,
+} from './actors.js';
 import { drawSceneWater } from './water.js';
 import { createSceneLife } from './life.js';
+import { inspectedHerb } from './scene-work.js';
+
+const herbActionDuration = 1.5;
 
 // World distances use a plate width of 1,000 units and square world units.
 // Authored y coordinates are normalized to the plate height.
@@ -319,7 +328,6 @@ function findRoute(graph, source, target, limit = Infinity) {
   if (direct) return direct;
   const costs = new Map(),
     previous = new Map(),
-    visited = new Set(),
     firstSurface = new Map();
   for (const surface of starts) {
     for (const id of surface.portals) {
@@ -329,22 +337,25 @@ function findRoute(graph, source, target, limit = Infinity) {
       firstSurface.set(id, surface);
     }
   }
-  for (;;) {
+  // The detailed beds add many portals. Once Dijkstra settles a portal,
+  // its distance stays final; only compare the still-open frontier.
+  const frontier = new Map(costs);
+  while (frontier.size) {
     let current = null,
       cost = Infinity;
-    for (const [id, candidate] of costs) {
-      if (!visited.has(id) && candidate < cost) {
+    for (const [id, candidate] of frontier) {
+      if (candidate < cost) {
         cost = candidate;
         current = id;
       }
     }
-    if (current === null) break;
-    visited.add(current);
+    frontier.delete(current);
     for (const edge of graph.links.get(current)) {
       const next = edge.a === current ? edge.b : edge.a;
       const candidate = cost + edge.length;
       if (candidate <= limit && candidate < (costs.get(next) ?? Infinity)) {
         costs.set(next, candidate);
+        frontier.set(next, candidate);
         previous.set(next, { id: current, edge });
       }
     }
@@ -463,6 +474,7 @@ export function startGame(
   const actorAtlas = loadActorAtlas();
   const drawLife = createSceneLife(actorAtlas);
   const plates = new Map();
+  const outsidePainting = createOutsidePainting();
   const listeners = new AbortController();
   const listen = (target, type, fn, options) =>
     target.addEventListener(type, fn, { ...options, signal: listeners.signal });
@@ -516,6 +528,9 @@ export function startGame(
     switching = false,
     suspended = true,
     pinch = null;
+
+  let actionUntil = -Infinity,
+    tendOnArrival = false;
 
   function getState() {
     return {
@@ -617,11 +632,21 @@ export function startGame(
       : portrait
         ? 0.48
         : 0.84;
-    return Math.max(
+    const frame = Math.max(
       (screenW / (1000 * widthFraction)) * zoomFactor,
       screenW / 1000,
       screenH / (plate.aspect * 1000),
     );
+    if (!outside) return frame;
+    // Ease closer along the terrace so individual beds are legible on arrival.
+    // Position is ground space, independent of the display's pixel ratio.
+    const distanceToBeds = Math.hypot(
+      position.x * 0.96 - inspectedHerb[0],
+      position.y * 0.96 - inspectedHerb[1],
+    );
+    const approach = clamp(1 - distanceToBeds / 95, 0, 1);
+    const weight = approach * approach * (3 - 2 * approach);
+    return frame * (1 + (portrait ? 0.32 : 0.17) * weight);
   }
   function clampCenter(value, length, visible) {
     return visible >= length
@@ -744,6 +769,8 @@ export function startGame(
       : scenePlate.scene.places.find((p) => p.id === node)?.node;
   }
   function resetTravel() {
+    tendOnArrival = false;
+    actionUntil = -Infinity;
     route = [];
     walking = false;
     destination = null;
@@ -799,6 +826,8 @@ export function startGame(
     return true;
   }
   function stopAtDestination() {
+    if (tendOnArrival) actionUntil = time + herbActionDuration;
+    tendOnArrival = false;
     route = [];
     walking = false;
     destination = null;
@@ -813,6 +842,8 @@ export function startGame(
       notice('此处没有相通的山路');
       return false;
     }
+    tendOnArrival = false;
+    actionUntil = -Infinity;
     held.clear();
     stick.x = stick.y = 0;
     followPlayer();
@@ -841,6 +872,26 @@ export function startGame(
     const edge = plate.graph.surfacesAt.get(place?.node ?? id)?.[0];
     if (!edge) return false;
     return walkTo(project(node, edge), place?.id ?? id);
+  }
+  function inspectHerbs() {
+    if (
+      sceneId !== 'outside' ||
+      near?.id !== 'herbs' ||
+      suspended ||
+      switching ||
+      walking
+    )
+      return;
+    // An inspection can start anywhere within reach. Use the same walking
+    // surface to reach the stalk before the hand touches it.
+    const workSpot = plate.graph.nodes.get(near.node);
+    if (distance(position, workSpot) <= 0.4) {
+      marker = null;
+      actionUntil = time + herbActionDuration;
+      dirty = true;
+    } else if (go('herbs')) {
+      tendOnArrival = true;
+    }
   }
   function enter(id) {
     if (!ready || suspended || switching || walking) return false;
@@ -901,6 +952,7 @@ export function startGame(
     const speed =
       plate.scene.speed ?? (plate.scene.kind === 'outdoor' ? 64 : 103);
     if (x || y) {
+      actionUntil = -Infinity;
       if (route.length || destination) resetTravel();
       const norm = Math.max(1, Math.hypot(x, y)),
         step = dt * speed;
@@ -975,46 +1027,51 @@ export function startGame(
     plate.clipActor(ctx, position.x, position.y, height / camera.scale, 1000);
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.translate(p.x, p.y);
-    const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, height * 0.26);
-    shade.addColorStop(0, 'rgba(24,19,14,.65)');
-    shade.addColorStop(0.65, 'rgba(24,19,14,.31)');
-    shade.addColorStop(1, 'rgba(24,19,14,0)');
-    ctx.save();
-    ctx.scale(1, 0.33);
-    ctx.fillStyle = shade;
-    ctx.fillRect(-height * 0.26, -height * 0.26, height * 0.52, height * 0.52);
-    ctx.restore();
-    // Identify the player at their feet without enlarging their body.
-    const footRing = Math.max(2, height * 0.25);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, footRing, footRing * 0.43, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(54,61,46,.78)';
-    ctx.lineWidth = clamp(height * 0.075, 1.2, 2.4);
-    ctx.stroke();
-    ctx.strokeStyle = '#e8d69f';
-    ctx.lineWidth = clamp(height * 0.035, 0.7, 1.2);
-    ctx.stroke();
-    const row = dirY < 0 ? 2 : walking ? 1 : 0;
-    const frame = walking
-      ? Math.floor(gait) % 8
-      : row === 2
-        ? 1
-        : Math.floor(time * 2) % 4;
-    if (!drawActorSprite(ctx, actorAtlas, row, frame, height, faceLeft)) {
+    const tending = sceneId === 'outside' && !walking && actionUntil > time;
+    const row = tending ? 6 : dirY < 0 ? 2 : walking ? 1 : 0;
+    const facingLeft = tending
+      ? inspectedHerb[0] < position.x * 0.96
+      : faceLeft;
+    let frame;
+    if (tending) {
+      const elapsed = clamp(
+        time - actionUntil + herbActionDuration,
+        0,
+        herbActionDuration,
+      );
+      frame = Math.min(5, Math.floor(elapsed * 4));
+    } else if (walking) {
+      frame = Math.floor(gait) % 8;
+    } else {
+      frame = row === 2 ? 1 : Math.floor(time * 2) % 4;
+    }
+    if (
+      !drawActorSprite(
+        ctx,
+        actorAtlas,
+        row,
+        frame,
+        height,
+        facingLeft,
+        sceneId,
+        true,
+        roofShade(sceneId, position.x, position.y, 1000),
+      )
+    ) {
       plainSprite(
         ctx,
         height,
         walking ? Math.sin(gait * 0.85) : 0,
         dirY < 0,
-        faceLeft,
+        facingLeft,
       );
     }
     ctx.restore();
   }
   function drawPicture() {
     const top = toScreen({ x: 0, y: 0 });
-    ctx.imageSmoothingEnabled =
-      camera.scale * 1000 * pixelRatio < plate.bitmap.naturalWidth;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'medium';
     ctx.drawImage(
       plate.bitmap,
       top.x,
@@ -1022,6 +1079,15 @@ export function startGame(
       1000 * camera.scale,
       1000 * plate.aspect * camera.scale,
     );
+    if (sceneId === 'outside')
+      outsidePainting.draw(
+        ctx,
+        top,
+        camera.scale,
+        screenW,
+        screenH,
+        pixelRatio,
+      );
   }
   function draw() {
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
@@ -1030,6 +1096,7 @@ export function startGame(
     if (!ready) return;
     drawPicture();
     const origin = toScreen({ x: 0, y: 0 });
+    const detailAt = sceneId === 'outside' ? outsidePainting.sample : null;
     const waterVisible =
       !reducedMotion &&
       drawSceneWater(
@@ -1041,7 +1108,10 @@ export function startGame(
         screenW,
         screenH,
         time,
+        detailAt,
       );
+    const reach = clamp(1 - (actionUntil - time) / herbActionDuration, 0, 1);
+    const herbStroke = actionUntil > time ? Math.sin(Math.PI * reach) ** 2 : 0;
     const lifeBehind = drawLife(
       ctx,
       sceneId,
@@ -1054,6 +1124,9 @@ export function startGame(
       position.y,
       false,
       plate.clipActor,
+      herbStroke,
+      plate.bitmap,
+      detailAt,
     );
     if (marker && (walking || time - marker.start < 1.25))
       markerAt(marker.point, time - marker.start);
@@ -1070,6 +1143,9 @@ export function startGame(
       position.y,
       true,
       plate.clipActor,
+      herbStroke,
+      plate.bitmap,
+      detailAt,
     );
     ambientMotionVisible = waterVisible || lifeBehind || lifeInFront;
     if (transition > 0) {
@@ -1280,6 +1356,7 @@ export function startGame(
   frameId = requestAnimationFrame(tick);
   return {
     go,
+    inspectHerbs,
     enter,
     overview,
     zoom,

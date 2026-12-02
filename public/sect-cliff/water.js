@@ -176,11 +176,17 @@ export function drawSceneWater(
   width,
   height,
   time,
+  detailAt,
 ) {
   const plate = waterPlates[sceneId];
   if (!plate) return false;
   const scale = (1000 * worldScale) / plate.width;
-  const sourceScale = bitmap.naturalWidth / plate.width;
+  const base = {
+    image: bitmap,
+    x: 0,
+    y: 0,
+    scale: bitmap.naturalWidth / plate.width,
+  };
   let visible = false;
   for (const [i, water] of plate.layers.entries()) {
     const { left, top, right, bottom, path, line } = water;
@@ -201,6 +207,7 @@ export function drawSceneWater(
     // Each resets only while transparent. The surrounding cliff is never redrawn.
     const w = right - left + 8,
       h = bottom - top + 8;
+    const source = detailAt?.(left - 4, top - 4, w, h) || base;
     for (let layer = 0; layer < 2; layer++) {
       const p = (phase + layer * 0.5) % 1,
         weight = Math.sin(Math.PI * p) ** 2;
@@ -208,11 +215,11 @@ export function drawSceneWater(
         dy = line ? (p - 0.5) * 3.2 : Math.sin(p * 2 * Math.PI) * 0.38;
       ctx.globalAlpha = weight * (line ? 0.58 : 0.38);
       ctx.drawImage(
-        bitmap,
-        (left - 4) * sourceScale,
-        (top - 4) * sourceScale,
-        w * sourceScale,
-        h * sourceScale,
+        source.image,
+        (left - 4 - source.x) * source.scale,
+        (top - 4 - source.y) * source.scale,
+        w * source.scale,
+        h * source.scale,
         left - 4 + dx,
         top - 4 + dy,
         w,

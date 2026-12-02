@@ -1,4 +1,10 @@
-import { loadActorAtlas, drawActorSprite, standingHeight } from './actors.js';
+import {
+  loadActorAtlas,
+  drawActorSprite,
+  roofShade,
+  standingHeight,
+} from './actors.js';
+import { drawHerb, drawWorkProp, inspectedHerb } from './scene-work.js';
 
 // Feet and patrol endpoints are measured in pixels on each painting.
 // Disciples share the player’s perspective and leave the road open.
@@ -49,8 +55,8 @@ const plates = {
       { at: [535, 331], action: 'talk', female: true },
       { at: [550, 330], action: 'talk', left: true, offset: 2.1 },
       { at: [467, 320], action: 'talk', female: true, offset: 1.1 },
-      { at: [479, 321], action: 'sit', left: true, offset: 1.4 },
-      { at: [500, 326], action: 'sit', female: true, offset: 2.5 },
+      { at: [461.1, 316.8], cup: [465.2, 312.5], offset: 1.4 },
+      { at: [527.4, 320.5], cup: [523, 315.1], female: true, offset: 5.8 },
       { at: [513, 324], action: 'talk', left: true, offset: 0.7 },
       {
         walk: [
@@ -63,33 +69,33 @@ const plates = {
       { at: [216, 322], action: 'talk', left: true, offset: 0.6 },
       { at: [225, 307], action: 'stand', female: true, offset: 1.7 },
       // The two formations face their instructor across the engraved floor.
-      { at: [505, 233], action: 'sword', female: true, offset: 0.7 },
-      { at: [517, 225], action: 'sword', offset: 1.3 },
-      { at: [530, 217], action: 'sword', female: true, offset: 2.1 },
-      { at: [543, 209], action: 'sword', offset: 0.3 },
-      { at: [515, 238], action: 'sword', offset: 2.3 },
-      { at: [527, 231], action: 'sword', female: true, offset: 1.9 },
-      { at: [602, 225], action: 'sword', offset: 3.3 },
-      { at: [668, 232], action: 'sword', left: true, offset: 1.5 },
+      { at: [505, 233], action: 'lesson', female: true, offset: 0.7 },
+      { at: [517, 225], action: 'lesson', offset: 1.3 },
+      { at: [530, 217], action: 'lesson', female: true, offset: 2.1 },
+      { at: [543, 209], action: 'lesson', offset: 0.3 },
+      { at: [515, 238], action: 'lesson', offset: 2.3 },
+      { at: [527, 231], action: 'lesson', female: true, offset: 1.9 },
+      { at: [602, 225], action: 'teach', offset: 3.3 },
+      { at: [668, 232], action: 'lesson', left: true, offset: 1.5 },
       {
         at: [680, 225],
-        action: 'sword',
+        action: 'lesson',
         left: true,
         female: true,
         offset: 0.9,
       },
-      { at: [693, 218], action: 'sword', left: true, offset: 0.1 },
+      { at: [693, 218], action: 'lesson', left: true, offset: 0.1 },
       {
         at: [705, 212],
-        action: 'sword',
+        action: 'lesson',
         left: true,
         female: true,
         offset: 2.7,
       },
-      { at: [686, 236], action: 'sword', left: true, offset: 1.9 },
+      { at: [686, 236], action: 'lesson', left: true, offset: 1.9 },
       {
         at: [698, 228],
-        action: 'sword',
+        action: 'lesson',
         left: true,
         female: true,
         offset: 1.3,
@@ -102,10 +108,43 @@ const plates = {
         offset: 7,
       },
       // Garden duties, north gallery and eastern meditation platform.
-      { at: [331, 217], action: 'plant', offset: 1.7 },
-      { at: [347, 216], action: 'plant', left: true, offset: 2.4 },
-      { at: [349, 225], action: 'plant', female: true, offset: 3.1 },
-      { at: [400, 210], action: 'talk', left: true, offset: 0.2 },
+      // Each pair of root positions is inside a planted bed, beside its footpath.
+      {
+        walk: [
+          [314.5, 216.5],
+          [328.3, 217],
+        ],
+        roots: [
+          [311.7, 219.7],
+          [331.3, 219.6],
+        ],
+        offset: 0.6,
+      },
+      {
+        walk: [
+          [342.25, 217.2],
+          [340.95, 221.3],
+        ],
+        roots: [
+          [345.4, 216.7],
+          [345, 221.5],
+        ],
+        water: true,
+        offset: 3.6,
+      },
+      {
+        walk: [
+          [362.2, 227.45],
+          [370.6, 226.25],
+        ],
+        roots: [
+          [365.4, 229.25],
+          [373.2, 228.8],
+        ],
+        female: true,
+        offset: 5.5,
+      },
+      { at: [400, 209], action: 'talk', left: true, offset: 0.2 },
       {
         walk: [
           [355, 129],
@@ -221,6 +260,10 @@ function pose(person, time, sceneId, width) {
   let [x, y] = person.at || person.walk[0];
   let action = person.action || 'stand';
   let left = person.left || false;
+  let frameTime = t,
+    work = null,
+    tending = null,
+    stroke = 0;
   if (person.walk) {
     const end = person.walk[1];
     const dx = end[0] - x,
@@ -228,7 +271,7 @@ function pose(person, time, sceneId, width) {
     const duration =
       Math.hypot(dx, dy) /
       (standingHeight(sceneId, (y + end[1]) / 2, width) * 0.78);
-    const dwell = 1.8;
+    const dwell = person.roots ? 3.9 : 1.8;
     const cycle = t % ((duration + dwell) * 2);
     const returning = cycle >= duration + dwell;
     const leg = cycle % (duration + dwell);
@@ -238,6 +281,41 @@ function pose(person, time, sceneId, width) {
     y += dy * progress;
     left = (returning ? -dx : dx) < 0;
     if (leg < duration) action = (returning ? -dy : dy) < -3 ? 'back' : 'walk';
+    if (person.roots) {
+      if (leg >= duration) {
+        tending = person.roots[returning ? 0 : 1];
+        left = tending[0] < x;
+        const elapsed = leg - duration;
+        action = 'plant';
+        // Stand up at each end of the kneel. Lower the tool twice per plant.
+        const kneeling = elapsed >= 0.32 && elapsed < dwell - 0.45;
+        stroke = kneeling
+          ? Math.sin((Math.PI * (elapsed - 0.32)) / 1.52) ** 2
+          : 0;
+        frameTime = kneeling ? (stroke < 0.45 ? 0 : 0.75) : 1.0;
+      }
+      work = { kind: person.water ? 'water' : 'hoe', target: tending, stroke };
+    }
+  } else if (person.cup) {
+    action = 'talk';
+    left = person.female ? person.cup[0] > x : person.cup[0] < x;
+    const beat = t % 6.7;
+    const lift = Math.max(
+      0,
+      Math.min(1, (beat - 1.1) / 0.85, (4.5 - beat) / 0.95),
+    );
+    work = {
+      kind: 'tea',
+      target: person.cup,
+      lift: lift * lift * (3 - 2 * lift),
+    };
+  } else if (action === 'lesson' || action === 'teach') {
+    // The instructor demonstrates, then the two lines repeat the same stroke.
+    const beat =
+      (time + (action === 'teach' ? 0 : 3.6 + (person.offset || 0) * 0.1)) %
+      6.8;
+    action = beat < 2.22 ? 'sword' : 'stand';
+    if (action === 'sword') frameTime = beat * 0.77;
   }
   const [row, count, fps] = actions[action];
   return {
@@ -246,7 +324,10 @@ function pose(person, time, sceneId, width) {
     h: standingHeight(sceneId, y, width),
     left,
     row: row + (person.female ? 7 : 0),
-    frame: Math.floor(t * fps) % count,
+    frame: Math.floor(frameTime * fps) % count,
+    tending,
+    stroke,
+    work,
   };
 }
 
@@ -317,6 +398,9 @@ export function createSceneLife(atlas = loadActorAtlas()) {
     playerY,
     foreground = false,
     clipActor,
+    herbStroke = 0,
+    bitmap,
+    detailAt,
   ) {
     const plate = plates[sceneId];
     if (!plate) return false;
@@ -397,7 +481,27 @@ export function createSceneLife(atlas = loadActorAtlas()) {
       lastPlate = plate;
       lastTime = t;
     }
+    if (
+      sceneId === 'outside' &&
+      inspectedHerb[1] > feetY === foreground &&
+      visible(...inspectedHerb, 4, 5)
+    ) {
+      drawHerb(
+        ctx,
+        inspectedHerb,
+        herbStroke,
+        inspectedHerb[0] + 1,
+        bitmap,
+        detailAt,
+      );
+    }
     if (atlas.complete && atlas.naturalWidth) {
+      for (const figure of figures) {
+        const root = figure.tending;
+        if (!root || root[1] > feetY !== foreground || !visible(...root, 4, 5))
+          continue;
+        drawHerb(ctx, root, figure.stroke, figure.x, bitmap, detailAt);
+      }
       for (const figure of figures) {
         const { x, y, h, left: mirror, row, frame } = figure;
         if (y > feetY !== foreground || !visible(x, y - h / 2, h, h)) continue;
@@ -405,12 +509,25 @@ export function createSceneLife(atlas = loadActorAtlas()) {
         ctx.save();
         clipActor?.(ctx, x, y, h, plate.width);
         ctx.translate(x, y);
-        ctx.fillStyle = 'rgba(35,34,40,.25)';
-        ctx.beginPath();
-        ctx.ellipse(0.45, 0.25, h * 0.22, h * 0.071, -0.08, 0, tau);
-        ctx.fill();
-        drawActorSprite(ctx, atlas, row, frame, h, mirror);
+        drawActorSprite(
+          ctx,
+          atlas,
+          row,
+          frame,
+          h,
+          mirror,
+          sceneId,
+          false,
+          roofShade(sceneId, x, y, plate.width),
+        );
         ctx.restore();
+        if (figure.work) {
+          ctx.save();
+          clipActor?.(ctx, x, y, h, plate.width, true);
+          ctx.translate(x, y);
+          drawWorkProp(ctx, figure);
+          ctx.restore();
+        }
       }
     }
     ctx.restore();

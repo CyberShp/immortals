@@ -147,6 +147,16 @@ try {
     ['东廊柱后横向通行', 'east-bridge', [606, 336.6], 'd', 13, [640.1, 336.6]],
     ['临瀑桥桥脊从西向东走', 'falls', [244, 130], 'd', 8, [265, 130]],
     ['竹院西墙外阶梯上行', 'dorm-entry', [780, 343], 'w', 3, [780, 335.1]],
+    ['药庐前沿后排黄花南侧向东走', 'herbs', [316, 216.8], 'd', 8, [337, 216.8]],
+    [
+      '药圃中央粉花前的横埂可以连续走',
+      'herbs',
+      [348, 227],
+      'd',
+      7,
+      [366.4, 227],
+    ],
+    ['粮库台前沿铺地进灶房', 'granary', [381, 208], 'd', 8, [402, 208]],
     ['晨课坪横向穿过铺砖接缝', 'morning', [550, 228], 'd', 14, [586.7, 228]],
   ]) {
     await check(name, async () => {
@@ -168,6 +178,10 @@ try {
     ['东廊前栏外', 'east-bridge', [640, 347]],
     ['临瀑桥桥栏外', 'falls', [250, 136]],
     ['西石桥前栏外', 'west-arch', [291, 322]],
+    ['药圃后排紫花畦', 'herbs', [352, 214]],
+    ['药圃后排银叶畦', 'herbs', [370, 216]],
+    ['药圃后排黄花畦', 'herbs', [335, 212.5]],
+    ['药圃前排阔叶畦', 'herbs', [375, 238]],
     ['膳堂瓦顶', 'hall', [504, 284]],
     ['北崖长廊顶', 'north-gallery', [449, 114]],
     ['东竹院门楼顶', 'dorm-entry', [855, 322]],
@@ -180,6 +194,7 @@ try {
     });
   }
   for (const [label, anchor, start, key, limit, expectedSide] of [
+    ['粮仓石栏', 'granary', [380, 208], 's', 210.2, 'below'],
     ['树池南沿', 'maple-tree', [427, 340], 'w', 335.8, 'above'],
     ['食案南脚', 'hall', [475, 327], 'w', 319.2, 'above'],
     ['丹枫前庭南石栏', 'maple-tree', [426, 340], 's', 345.8, 'below'],
@@ -202,6 +217,29 @@ try {
       assert.ok(Math.abs(y - limit) < 1.8, '提前撞上空地 ' + [x, y]);
     });
   }
+  await check('药圃后排黄花畦的斜沿可滑行，不能踩入种植区', async () => {
+    await spawn('herbs');
+    await clickGround([331, 217.3]);
+    near(await at(), [331, 217.3], '黄花畦南侧');
+    await keys('w', 12);
+    const [x, y] = await at();
+    // Measured ends of the sloping brick plinth on the 960px panorama.
+    const rimY =
+      214.75 + ((x - 321.5) * (216.125 - 214.75)) / (337.375 - 321.5);
+    assert.ok(x >= 321.5 && x <= 337.375, '滑出本段花床 ' + [x, y]);
+    assert.ok(y >= rimY - 0.03 && y <= rimY + 0.15, '未贴住花床外沿 ' + [x, y]);
+  });
+  await check('从仓前点到药圃要绕过石栏一端', async () => {
+    await spawn('granary');
+    await clickGround([389, 208]);
+    near(await at(), [389, 208], '仓前铺地');
+    const samples = await clickGround([372, 226.8], true);
+    near(await at(), [372, 226.8], '下层阔叶畦前石埂');
+    assert.ok(
+      samples.some(([x]) => x < 342 || x > 414),
+      '路线直接穿过仓前栏杆',
+    );
+  });
   await check('从树后点向树前，逐帧绕过树池', async () => {
     await spawn('maple-tree');
     await clickGround([427, 310]);
