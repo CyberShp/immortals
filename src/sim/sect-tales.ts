@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { eventDefinitions } from './catalog';
+import { CONFIG } from './config';
 import type { Resources } from './data';
 import type { World } from './world';
 import { romanceStory } from './romance-story';
@@ -64,6 +66,15 @@ export const sectTalesSchema = z
     }
   });
 
+export interface TaleTravel {
+  discipleId: string;
+  name: string;
+  outside: boolean;
+  stepsUntilReturnEligible: number | null;
+  petitionId: string | null;
+  petitionKind: 'departure' | 'return' | null;
+}
+
 export interface TaleView {
   id: TaleId;
   title: string;
@@ -74,6 +85,7 @@ export interface TaleView {
   chapter?: string;
   text?: string;
   ending?: string;
+  travel?: TaleTravel[];
   choices: {
     id: string;
     label: string;
@@ -95,6 +107,48 @@ function picked(story: TaleDefinition, entry: Decision) {
     (c) => c.id === entry.choiceId,
   )!;
 }
+const returnEvent = eventDefinitions.find((event) => event.id === 'EV_ADV_02')!;
+function travelForDisciple(
+  w: World,
+  d: World['disciples'][number],
+): TaleTravel | undefined {
+  const petition = w.events.find(
+    (e) =>
+      e.roles.A === d.id &&
+      (e.definitionId === 'EV_ADV_01' || e.definitionId === returnEvent.id),
+  );
+  const outside = d.state.awayUntil > 0;
+  if (!outside && !petition) return;
+  const petitionKind = !petition
+    ? null
+    : petition.definitionId === returnEvent.id
+      ? 'return'
+      : 'departure';
+  let stepsUntilReturnEligible: number | null = null;
+  if (outside) {
+    // Meeting the time gates only makes a return eligible for the event queue.
+    // The actor remains away until their own return petition is resolved.
+    const earliestTick = Math.max(
+      d.state.awayUntil,
+      ((returnEvent.trigger.earliestRound ?? 1) - 1) * CONFIG.stepsPerRound + 1,
+      Number(w.flags.lastEvent ?? -CONFIG.scheduler.interval) +
+        CONFIG.scheduler.interval,
+      Number(w.flags['cool:' + returnEvent.id + ':' + d.id] ?? -10000) +
+        returnEvent.cooldown * CONFIG.stepsPerRound,
+    );
+    stepsUntilReturnEligible =
+      petitionKind === 'return' ? 0 : Math.max(0, earliestTick - w.tick);
+  }
+  return {
+    discipleId: d.id,
+    name: d.name,
+    outside,
+    stepsUntilReturnEligible,
+    petitionId: petition?.id ?? null,
+    petitionKind,
+  };
+}
+
 function taleView(w: World, story: TaleDefinition): TaleView {
   const entries = w.sectTales?.[story.id] ?? [];
   const last = entries.at(-1);
@@ -144,12 +198,17 @@ function taleView(w: World, story: TaleDefinition): TaleView {
         }
       : { ...view, hint };
   }
-  const away = cast.find(({ disciple }) => disciple?.state.awayUntil);
-  if (away)
+  const travel = cast.flatMap(({ disciple }) => {
+    const entry = disciple && travelForDisciple(w, disciple);
+    return entry ? [entry] : [];
+  });
+  if (travel.length) view.travel = travel;
+  const away = travel.filter((entry) => entry.outside);
+  if (away.length)
     return {
       ...view,
       status: 'waiting',
-      hint: '等' + away.actor.name + '回山再叙。',
+      hint: '等' + away.map((entry) => entry.name).join('、') + '回山再叙。',
     };
   const remaining = (last?.tick ?? 0) + (previous?.delay ?? 0) - w.tick;
   if (last && remaining > 0)

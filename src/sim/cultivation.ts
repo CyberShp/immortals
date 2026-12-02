@@ -1,4 +1,8 @@
+import { apprenticeshipConflict } from './apprenticeship';
+import { foundationPreparationConflict } from './foundation-preparation';
+import { furnaceDutyConflict } from './furnace-duty';
 import { z } from 'zod';
+import { log as appendLog } from './journal';
 import {
   adoptPendingStoryCompletion,
   personalStoryChoice,
@@ -142,13 +146,6 @@ export function guestEventDefinitions() {
   return GUEST_EVENTS.map((id) => ({ id }));
 }
 
-function appendLog(w: World, text: string) {
-  w.logs.push(
-    `第${Math.max(1, Math.ceil(w.tick / C.stepsPerRound))}季 · ${text}`,
-  );
-  w.logs = w.logs.slice(-C.logLimit);
-}
-
 export function ensureCultivation(w: World): CultivationState {
   if (!w.cultivation) {
     w.cultivation = {
@@ -205,6 +202,21 @@ export function cultivationPaymentHint(w: World, policy: CultivationPolicy) {
   return `${policy}需 ${price} 丹，现有 ${stock} 丹${reserveText}，还缺 ${missing} 丹。`;
 }
 
+export function cultivationEnrollmentProblem(
+  w: World,
+  discipleId: string,
+  policy: CultivationPolicy,
+): string | null {
+  if (policy === '精修') {
+    const occupied =
+      foundationPreparationConflict(w, discipleId) ??
+      furnaceDutyConflict(w, discipleId) ??
+      apprenticeshipConflict(w, discipleId);
+    if (occupied) return occupied;
+  }
+  return canAffordPolicy(w, policy) ? null : cultivationPaymentHint(w, policy);
+}
+
 export function occupiedDiscipleId(w: World) {
   return (
     w.cultivation?.active?.discipleId ?? w.cultivation?.followup?.discipleId
@@ -223,8 +235,9 @@ export function startSeasonCultivation(
   if (w.cultivation?.followup) return '请先为上一季培养选择后续';
   const d = byId(w, discipleId);
   if (!d || d.remainingSeasons <= 0) return '请选择一名在册弟子';
+  const blocked = cultivationEnrollmentProblem(w, discipleId, policy);
+  if (blocked) return blocked;
   const cost = policyCost(policy);
-  if (!canAffordPolicy(w, policy)) return cultivationPaymentHint(w, policy);
   const known = new Set(knownTechniques(w));
   let chosen = technique;
   if (policy === '精修') {
@@ -949,12 +962,36 @@ export function resolveFollowup(
   choice: FollowupChoice,
   policy?: CultivationPolicy,
   technique?: TechniqueId,
+  expected?: Pick<CultivationFollowup, 'discipleId' | 'finishedTick'>,
 ): string | null {
   const state = w.cultivation;
   const followup = state?.followup;
   if (!state || !followup) return '没有待选择的培养后续';
-  adoptPendingStoryCompletion(w);
+  if (
+    expected &&
+    (expected.discipleId !== followup.discipleId ||
+      expected.finishedTick !== followup.finishedTick)
+  )
+    return '这份培养后续已办理，请查看当前回执。';
   const d = byId(w, followup.discipleId);
+  if (!d?.remainingSeasons) {
+    if (choice !== 'return') return '这份培养已不能续办，可将回执收入旧册。';
+    const alreadyRecorded = state.history.some(
+      (entry) =>
+        entry.discipleId === followup.discipleId &&
+        entry.finishedTick === followup.finishedTick,
+    );
+    if (!alreadyRecorded)
+      state.history = [...state.history, { ...followup }].slice(
+        -cfg().historyLimit,
+      );
+    delete state.followup;
+    const archived = `${followup.name}的本季培养回执已收入旧册。`;
+    rememberOutcome(w, archived);
+    appendLog(w, archived);
+    return null;
+  }
+  adoptPendingStoryCompletion(w);
   const g = cfg().guest;
   if (choice === 'adviseEcho') {
     if (echoLockMismatch(state, followup, 'adviseEcho')) return '此项已不可用';
@@ -1268,11 +1305,16 @@ export function biasCultivationChoice(w: World, d: Disciple) {
   );
 }
 
+export function guestTuteeCandidates(w: World) {
+  return living(w).filter((d) => !d.state.awayUntil);
+}
 export function assignGuestTutee(w: World, discipleId: string): string | null {
   const state = w.cultivation;
   if (!state?.guest.needsTuteePick) return '现在无需点拨人选';
-  const d = byId(w, discipleId);
-  if (!d || d.remainingSeasons <= 0) return '请从现有弟子中选择';
+  const d = guestTuteeCandidates(w).find(
+    (candidate) => candidate.id === discipleId,
+  );
+  if (!d) return '请从已在山的弟子中选择，外出门人须等归山。';
   state.guest.tutoredId = d.id;
   state.guest.needsTuteePick = false;
   const remark = tuteeRemark(d);
@@ -1528,14 +1570,13 @@ function switchFollowupOption(w: World, f: CultivationFollowup) {
   else if (!f.technique && known.includes('闲云吐纳法'))
     technique = '闲云吐纳法';
   if (!technique) return undefined;
+  const blocked = cultivationEnrollmentProblem(w, f.discipleId, '精修');
   return {
     id: 'switch' as const,
     label: `转精修《${technique}》（付 ${policyCost('精修')} 丹）`,
     default: false,
-    disabled: !canAffordPolicy(w, '精修'),
-    hint: canAffordPolicy(w, '精修')
-      ? `按精修再付 ${policyCost('精修')} 丹，仍只扶持此人。`
-      : cultivationPaymentHint(w, '精修'),
+    disabled: !!blocked,
+    hint: blocked ?? `按精修再付 ${policyCost('精修')} 丹，仍只扶持此人。`,
     policy: '精修' as const,
     technique,
   };
@@ -1544,15 +1585,15 @@ function switchFollowupOption(w: World, f: CultivationFollowup) {
 function adviseEchoOption(w: World, f: CultivationFollowup) {
   const g = cfg().guest;
   const price = policyCost(f.policy);
-  const affordable = canAffordPolicy(w, f.policy);
+  const blocked = cultivationEnrollmentProblem(w, f.discipleId, f.policy);
   return {
     id: 'adviseEcho' as const,
     label: `按叮嘱再默一遍再修（付 ${price} 丹，${f.name}精力-${g.adviseEchoEnergy}，道心+${g.adviseEchoDrive}）`,
     default: false,
-    disabled: !affordable,
-    hint: affordable
-      ? `按所选方针再付 ${price} 丹，仍只扶持此人；${f.name}精力-${g.adviseEchoEnergy}，道心+${g.adviseEchoDrive}。`
-      : cultivationPaymentHint(w, f.policy),
+    disabled: !!blocked,
+    hint:
+      blocked ??
+      `按所选方针再付 ${price} 丹，仍只扶持此人；${f.name}精力-${g.adviseEchoEnergy}，道心+${g.adviseEchoDrive}。`,
   };
 }
 
@@ -1570,6 +1611,27 @@ function declineEchoOption(f: CultivationFollowup) {
 export function followupChronicle(w: World) {
   const f = w.cultivation?.followup;
   if (!f) return null;
+  const identity = { discipleId: f.discipleId, finishedTick: f.finishedTick };
+  const d = byId(w, f.discipleId);
+  if (!d?.remainingSeasons)
+    return {
+      ...identity,
+      archivedOnly: true,
+      hint: `${f.name}的培养回执待归档`,
+      text: d
+        ? `${f.name}已故。这是门人留下的本季修习记录。`
+        : `${f.name}已不在册，本季修习记录仍在。`,
+      resultText: f.resultText,
+      options: [
+        {
+          id: 'return' as const,
+          label: '将本季培养记入旧册',
+          default: true,
+          disabled: false,
+          hint: '归档后，宗门可以扶持下一位门人。',
+        },
+      ],
+    };
   const guest = w.cultivation?.guest;
   const advise = guest?.adviseEchoTick === f.finishedTick;
   const decline = guest?.declineEchoTick === f.finishedTick;
@@ -1577,12 +1639,15 @@ export function followupChronicle(w: World) {
   const showAdvise = advise && !dirtyBoth;
   const showDecline = decline && !dirtyBoth;
   const switched = switchFollowupOption(w, f);
+  const blocked = cultivationEnrollmentProblem(w, f.discipleId, f.policy);
   const text = showAdvise
     ? `${f.name}睁开眼，裴问舟那句叮嘱还在耳边。`
     : showDecline
       ? `${f.name}睁开眼。客修已谢，入门法只剩闲云。`
       : `${f.name}睁开眼，等你定下一步。`;
   return {
+    ...identity,
+    archivedOnly: false,
     hint: `${f.name}一季培养已满`,
     text,
     resultText: f.resultText,
@@ -1591,10 +1656,10 @@ export function followupChronicle(w: World) {
         id: 'continue' as const,
         label: '再修一季',
         default: false,
-        disabled: !canAffordPolicy(w, f.policy),
-        hint: canAffordPolicy(w, f.policy)
-          ? `按所选方针再付 ${policyCost(f.policy)} 丹，仍只扶持此人。`
-          : cultivationPaymentHint(w, f.policy),
+        disabled: !!blocked,
+        hint:
+          blocked ??
+          `按所选方针再付 ${policyCost(f.policy)} 丹，仍只扶持此人。`,
       },
       ...(switched ? [switched] : []),
       ...(showAdvise ? [adviseEchoOption(w, f)] : []),

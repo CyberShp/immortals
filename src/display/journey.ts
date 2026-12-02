@@ -60,9 +60,11 @@ export function journey(w: World) {
       id: 'story',
       title: '完成一条人物故事',
       why: '选择会影响关系与后续条件，已发生的结果保留在纪事中。',
-      done: storyTracks.some(
-        (t) => w.flags[`done:EV_${t.id}${t.steps}`] !== undefined,
-      ),
+      done:
+        !!w.swordBookClosure ||
+        storyTracks.some(
+          (t) => w.flags[`done:EV_${t.id}${t.steps}`] !== undefined,
+        ),
       action: 'journal',
       target: '',
       hint: `${w.events.length} 条待处理纪事；后续事件需满足人物、关系或时间条件。`,

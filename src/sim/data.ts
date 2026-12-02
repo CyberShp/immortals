@@ -7,6 +7,13 @@ import { traitDefinitions, validate } from './catalog';
 export { traitDefinitions, validate } from './catalog';
 export const traitName = (id: string) =>
   traitDefinitions.find((t) => t.id === id)?.name ?? id;
+export function traitBonus(d: Disciple, key: string) {
+  return d.traits.reduce(
+    (total, id) =>
+      total + (traitDefinitions.find((t) => t.id === id)?.effects[key] ?? 0),
+    0,
+  );
+}
 const nat = z.number().int().nonnegative();
 const bounded = z.number().min(0).max(100);
 export const resourcesSchema = z.object({
@@ -148,3 +155,12 @@ export function loadData(
 export type GameData = ReturnType<typeof loadData>;
 export type Disciple = z.infer<typeof discipleSchema>;
 export type Resources = z.infer<typeof resourcesSchema>;
+
+type Stock = Omit<Resources, 'reputation'>;
+export function storageCapacity(
+  w: Pick<GameData, 'buildings'> & { capacity: Stock },
+  key: keyof Stock,
+) {
+  const hallLevel = w.buildings.find((b) => b.id === 'B_HALL')?.level || 1;
+  return w.capacity[key] * hallLevel;
+}

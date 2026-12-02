@@ -1,9 +1,12 @@
 import { z } from 'zod';
 import { CONFIG as C } from './config';
+import { log } from './journal';
 import {
   buildingSchema,
+  traitBonus as bonus,
   discipleSchema,
   resourcesSchema,
+  storageCapacity,
   type Disciple,
   type GameData,
 } from './data';
@@ -29,11 +32,45 @@ import {
 } from './cultivation';
 import { discipleStoriesSchema, tickDiscipleStories } from './disciple-stories';
 import { sectTalesSchema } from './sect-tales';
+import { vowBreakthroughMood, vowPracticeMultiplier } from './romance-story';
+import {
+  swordBookAftermathTitle,
+  swordBookClosureSchema,
+  swordBookChallengeIssued,
+  swordBookWaitSteps,
+} from './sword-book';
+import {
+  apprenticeshipSchema,
+  recordSharedLesson,
+  rememberApprenticeInjury,
+  seatedForLesson,
+  settleApprenticeship,
+  tryApprenticeSeat,
+} from './apprenticeship';
+import {
+  keepFurnaceSeat,
+  tryFurnaceDuty,
+  recordFurnaceWork,
+  releaseUnavailableFurnaceDuty,
+  furnaceReady,
+  furnaceRestingForStock,
+  furnaceSuccessChance,
+  timeUntilFurnaceSeat,
+} from './furnace-duty';
+import {
+  foundationPreparationAction,
+  foundationPreparationSchema,
+  recordFoundationResolution,
+  tickFoundationPreparation,
+} from './foundation-preparation';
 import {
   mountainAidSchema,
   recordMountainAidPill,
+  settleMountainVisitReservation,
   tickMountainAid,
 } from './mountain-aid';
+export { log };
+
 const nat = z.number().int().nonnegative();
 const pillPolicySchema = z.enum(['usual', 'elder', 'foundation']);
 export type PillPolicy = z.infer<typeof pillPolicySchema>;
@@ -69,13 +106,15 @@ export const worldSchema = z
     pillPolicy: pillPolicySchema.optional(),
     mountainAid: mountainAidSchema.optional(),
     sectTales: sectTalesSchema.optional(),
+    swordBookClosure: swordBookClosureSchema.optional(),
+    foundationPreparation: foundationPreparationSchema.optional(),
+    apprenticeship: apprenticeshipSchema.optional(),
   })
   .superRefine((w, ctx) => {
     const issue = (path: (string | number)[], message: string) =>
       ctx.addIssue({ code: 'custom', path, message });
-    const scale = w.buildings.find((b) => b.id === 'B_HALL')?.level || 1;
     for (const key of ['stone', 'herb', 'pill'] as const)
-      if (w.resources[key] > w.capacity[key] * scale)
+      if (w.resources[key] > storageCapacity(w, key))
         issue(['resources', key], '资源超过仓库上限');
     for (const key of ['disciples', 'buildings', 'events'] as const)
       if (new Set(w[key].map((x) => x.id)).size !== w[key].length)
@@ -88,6 +127,86 @@ export const worldSchema = z
             '故事选择时间超过当前世界时刻',
           );
       });
+    const closure = w.swordBookClosure;
+    if (
+      closure &&
+      (typeof w.flags['done:EV_A1'] !== 'number' ||
+        closure.settledTick < w.flags['done:EV_A1'] + swordBookWaitSteps ||
+        closure.settledTick > w.tick ||
+        closure.firstId === closure.secondId ||
+        closure.firstId !== w.flags['cast:A:A'] ||
+        closure.secondId !== w.flags['cast:A:B'] ||
+        swordBookChallengeIssued(w))
+    )
+      issue(['swordBookClosure'], '落款须在原两门人口角一季后、战书出现前');
+    const heldVisit = w.mountainAid?.reservation;
+    if (
+      heldVisit &&
+      (heldVisit.reservedTick > w.tick ||
+        !w.disciples.some((d) =>
+          d.id === heldVisit.discipleId && d.name === heldVisit.name && d.remainingSeasons > 0
+        ))
+    )
+      issue(['mountainAid', 'reservation'], '候诊须为已在此时登记的在世门人');
+    const priorVisit = w.mountainAid?.lastReceipt?.visit;
+    if (priorVisit?.reservedTick !== undefined && priorVisit.treatedTick > w.tick)
+      issue(['mountainAid', 'lastReceipt', 'visit'], '候诊的履约时刻超过当前世界时刻');
+    const lessons = w.apprenticeship;
+    const current = lessons?.active;
+    if (
+      current &&
+      (current.startTick > w.tick ||
+        current.startTick + C.stepsPerRound <= w.tick ||
+        current.lessons > w.tick - current.startTick)
+    )
+      issue(['apprenticeship', 'active'], '本季授课时间不符');
+    if (lessons?.last && lessons.last.finishedTick > w.tick)
+      issue(['apprenticeship', 'last'], '课程结算晚于当前时间');
+    for (const [i, entry] of (lessons?.lineage ?? []).entries())
+      if (
+        entry.learnedTick > w.tick ||
+        (entry.injury?.failedTick ?? 0) > w.tick ||
+        (entry.use?.tick ?? 0) > w.tick
+      )
+        issue(['apprenticeship', 'lineage', i], '师承日期晚于当前时间');
+    for (const kind of ['active', 'lastReceipt'] as const) {
+      const order = w.mountainAid?.[kind];
+      if (!order?.duty) continue;
+      const end = 'finishedTick' in order ? order.finishedTick : w.tick;
+      if (
+        end > w.tick ||
+        end < order.startedTick ||
+        order.duty.helpers.some(
+          (h) =>
+            h.workSteps > end - order.startedTick ||
+            (h.lastWorkTick === undefined
+              ? h.workSteps !== 0
+              : h.workSteps === 0 ||
+                h.lastWorkTick <= order.startedTick ||
+                h.lastWorkTick > end),
+        ) ||
+        ('finishedTick' in order && order.duty.attendantId !== undefined)
+      ) {
+        issue(
+          ['mountainAid', kind, 'duty'],
+          '值炉工数、交班人与本次药约日期不符',
+        );
+      }
+    }
+    const preparation = w.foundationPreparation;
+    for (const slot of ['active', 'last'] as const) {
+      const assignment = preparation?.[slot];
+      if (!assignment) continue;
+      const at =
+        'finishedTick' in assignment ? assignment.finishedTick : w.tick;
+      if (
+        assignment.startTick > at ||
+        at > w.tick ||
+        at - assignment.startTick > C.stepsPerRound ||
+        assignment.practiceSteps > at - assignment.startTick
+      )
+        issue(['foundationPreparation', slot], '静修日期与已修步数不符');
+    }
     w.buildings.forEach((b, i) => {
       if (!buildings.some((x) => x.id === b.id))
         issue(['buildings', i, 'id'], '未知建筑');
@@ -122,11 +241,6 @@ export const traitEffect = (d: Disciple, key: string, base = 1) =>
   d.traits.reduce(
     (v, id) => v * (traits.find((t) => t.id === id)?.effects[key] ?? 1),
     base,
-  );
-const bonus = (d: Disciple, key: string) =>
-  d.traits.reduce(
-    (v, id) => v + (traits.find((t) => t.id === id)?.effects[key] ?? 0),
-    0,
   );
 export function relationTier(v: number) {
   return v <= -60
@@ -200,10 +314,6 @@ export function createWorld(seed: number, data: GameData): World {
   settleCliffFacilities(w);
   w.disciples.forEach(updateStage);
   return w;
-}
-export function log(w: World, text: string) {
-  w.logs.push(`第${Math.max(1, Math.ceil(w.tick / 30))}季 · ${text}`);
-  w.logs = w.logs.slice(-C.logLimit);
 }
 export function updateStage(d: Disciple) {
   d.stage =
@@ -462,6 +572,7 @@ export function isStoryCast(w: World, d: Disciple): boolean {
   for (const [key, id] of Object.entries(w.flags))
     if (key.startsWith('cast:') && id === d.id) lines.add(key.split(':')[1]);
   return [...lines].some((line) => {
+    if (line === 'A' && w.swordBookClosure) return false;
     const nodes = definitions
       .filter((e) => e.chain === line)
       .sort((a, b) => a.step - b.step);
@@ -489,6 +600,7 @@ export function isStoryCast(w: World, d: Disciple): boolean {
   });
 }
 export function selectRoles(w: World, def: EventDefinition): Roles | null {
+  if (def.chain === 'A' && w.swordBookClosure) return null;
   const busy = new Set(w.events.flatMap((e) => Object.values(e.roles)));
   const slots = Object.entries(def.roles);
   const candidates: { roles: Roles; weight: number }[] = [];
@@ -644,7 +756,10 @@ function schedule(w: World, ctx: StepContext) {
   const event: Pending = {
     id: `${def.id}@${w.tick}`,
     definitionId: def.id,
-    hint: substitute(w, def.hint, roles),
+    hint:
+      def.id === 'EV_A3' && w.flags.swordBookDuelProhibited
+        ? swordBookAftermathTitle
+        : substitute(w, def.hint, roles),
     text: substitute(w, branch?.text ?? def.text, roles),
     createdTick: w.tick,
     options: choices.map((o) => substitute(w, o.label, roles)),
@@ -705,11 +820,12 @@ function breakthrough(
     ctx.onBreakthrough?.(text);
     for (const other of living(w))
       if (other.relations[d.id]?.tags.includes('道侣'))
-        other.needs.mood = clamp(other.needs.mood + 20);
+        other.needs.mood = clamp(other.needs.mood + vowBreakthroughMood);
   } else {
     d.realm.xp = major ? C.xpThreshold[2] * 0.5 : d.realm.xp * 0.7;
     d.needs.mood = clamp(d.needs.mood - 20);
     d.state.injuredUntil = w.tick + (major ? 60 : 30);
+    rememberApprenticeInjury(w, d, true);
     log(w, `${d.name}冲关未成，静养。`);
   }
 }
@@ -838,6 +954,7 @@ const handlers: Record<Effect['type'], (f: Effect, c: EffectContext) => void> =
       } else if (r >= 1 - injury) {
         w.resources.stone += rewardAmount('stone', 10 * multi);
         a.state.injuredUntil = w.tick + 60;
+        rememberApprenticeInjury(w, a, false);
       } else {
         w.resources.stone += rewardAmount('stone', 30 * multi);
         w.resources.herb += rewardAmount('herb', 15 * multi);
@@ -974,6 +1091,11 @@ export function resolveEvent(
     handlers[f.type](f, { w, e, a, b, targets: targets.filter(Boolean), ctx });
   }
   w.flags[`done:${e.definitionId}`] = w.tick;
+  if (
+    e.definitionId === 'EV_A2' &&
+    !option.effects.some((f) => f.type === 'duel')
+  )
+    w.flags.swordBookDuelProhibited = true;
   w.flags[`cool:${e.definitionId}:${e.roles.A ?? 'sect'}`] = w.tick;
   if (
     option.effects.some((f) => f.type === 'retry') &&
@@ -984,6 +1106,17 @@ export function resolveEvent(
   log(w, `${e.hint}：${e.options[optionIndex]}`);
   ctx.onHint?.(e.hint);
   w.events = w.events.filter((x) => x !== e);
+  releaseUnavailableFurnaceDuty(w);
+  settleMountainVisitReservation(w);
+  settleApprenticeship(w);
+  if (w.foundationPreparation) {
+    recordFoundationResolution(
+      w,
+      e,
+      option.effects.some((f) => f.type === 'wait'),
+    );
+    tickFoundationPreparation(w, false);
+  }
   w.disciples.forEach(updateStage);
   capResources(w, ctx.onFull);
   return true;
@@ -1009,9 +1142,8 @@ function jobs(w: World, d: Disciple) {
       });
     if (
       b.id === 'B_ALCHEMY' &&
-      w.resources.herb >= def.output.herbCost &&
-      w.resources.stone >= def.output.stoneCost &&
-      Number(w.flags.alchemyStop ?? 0) <= w.tick
+      !keepFurnaceSeat(w, d) &&
+      furnaceReady(w, 'ordinary')
     )
       slots.push({
         location: '炼丹房',
@@ -1037,6 +1169,17 @@ function jobs(w: World, d: Disciple) {
     .filter((s) => s.capacity > 0)
     .sort((a, b) => b.priority - a.priority);
 }
+function meditationLocation(w: World, d: Disciple) {
+  return bld(w, 'B_MEDIT')?.level &&
+    present(w).filter(
+      (x) =>
+        x.id !== d.id &&
+        x.state.behavior === '修炼' &&
+        x.state.location === '静修室',
+    ).length < 3
+    ? '静修室'
+    : '空地';
+}
 function choose(w: World, d: Disciple) {
   if (
     d.needs.energy < 30 ||
@@ -1047,14 +1190,32 @@ function choose(w: World, d: Disciple) {
     d.state.stepsLeft = 0;
     return;
   }
-  if (d.state.stepsLeft > 0) return;
+  const preparation = foundationPreparationAction(w, d);
+  if (preparation) {
+    d.state.behavior = preparation === 'recover' ? '休息' : '修炼';
+    d.state.location =
+      preparation === 'recover' ? '居舍' : meditationLocation(w, d);
+    d.state.stepsLeft = 1;
+    return;
+  }
+  if (d.state.stepsLeft > 0) {
+    if (
+      d.state.behavior !== '做工' ||
+      d.state.location !== '炼丹房' ||
+      !furnaceRestingForStock(w)
+    )
+      return;
+    d.state.stepsLeft = 0;
+  }
   if (biasCultivationChoice(w, d) && w.cultivation?.active?.policy === '精修') {
     d.state.behavior = '修炼';
-    d.state.location = bld(w, 'B_MEDIT')?.level ? '静修室' : '空地';
+    d.state.location = meditationLocation(w, d);
     d.state.stepsLeft =
       C.durationMin + Math.floor(random(w.rng) * C.durationRange);
     return;
   }
+  if (tryFurnaceDuty(w, d)) return;
+  if (tryApprenticeSeat(w, d)) return;
   const available = jobs(w, d);
   const scores: { behavior: Disciple['state']['behavior']; score: number }[] = [
     {
@@ -1091,18 +1252,13 @@ function choose(w: World, d: Disciple) {
       : 4 + Math.floor(random(w.rng) * 5);
   d.state.location =
     d.state.behavior === '修炼'
-      ? bld(w, 'B_MEDIT')?.level &&
-        present(w).filter(
-          (x) =>
-            x.id !== d.id &&
-            x.state.behavior === '修炼' &&
-            x.state.location === '静修室',
-        ).length < 3
-        ? '静修室'
-        : '空地'
+      ? meditationLocation(w, d)
       : d.state.behavior === '社交'
         ? '松下'
         : (available[0]?.location ?? '采石点');
+  const handover = timeUntilFurnaceSeat(w, d);
+  if (handover !== undefined)
+    d.state.stepsLeft = Math.min(d.state.stepsLeft, handover);
   d.flags.walkUntil = w.tick + 1;
 }
 function socialCoefficient(a: Disciple, b: Disciple) {
@@ -1122,7 +1278,7 @@ function socialCoefficient(a: Disciple, b: Disciple) {
   }
   return value;
 }
-function work(w: World, d: Disciple) {
+function work(w: World, d: Disciple, furnaceShift: { hands: number }) {
   if (d.needs.energy < C.restBelow) return;
   const garden = buildings.find((b) => b.id === 'B_GARDEN')!.output,
     alchemy = buildings.find((b) => b.id === 'B_ALCHEMY')!.output,
@@ -1147,9 +1303,14 @@ function work(w: World, d: Disciple) {
       factor;
     d.flags.gardenWork = Number(d.flags.gardenWork ?? 0) + 1;
   }
-  if (location === '炼丹房' && Number(w.flags.alchemyStop ?? 0) <= w.tick) {
+  if (
+    location === '炼丹房' &&
+    furnaceShift.hands < 2 &&
+    Number(w.flags.alchemyStop ?? 0) <= w.tick
+  ) {
     if (
       !w.flags.alchemySteps &&
+      !furnaceRestingForStock(w) &&
       w.resources.herb >= alchemy.herbCost &&
       w.resources.stone >= alchemy.stoneCost
     ) {
@@ -1158,19 +1319,21 @@ function work(w: World, d: Disciple) {
       w.flags.alchemySteps = alchemy.batchSteps;
     }
     if (Number(w.flags.alchemySteps) > 0) {
+      furnaceShift.hands++;
       w.flags.alchemySteps = Number(w.flags.alchemySteps) - 1;
-      if (w.flags.alchemySteps === 0) {
-        const chance =
-          alchemy.chance +
-          (d.root.elements.includes('火') ? C.elements.火.alchemy : 0) +
-          bonus(d, 'alchemy') +
-          Number(d.flags.nextAlchemy ?? 0);
+      if (w.flags.alchemySteps !== 0) recordFurnaceWork(w, d, false, 0);
+      else {
+        const chance = furnaceSuccessChance(d);
         delete d.flags.nextAlchemy;
         if (random(w.rng) < chance) {
           w.resources.pill += alchemy.pill;
+          recordFurnaceWork(w, d, true, alchemy.pill);
           recordMountainAidPill(w, alchemy.pill);
           w.flags.firstPill ??= w.tick;
-        } else d.flags.alchemyFailed = w.tick;
+        } else {
+          d.flags.alchemyFailed = w.tick;
+          recordFurnaceWork(w, d, true, 0);
+        }
       }
     }
   }
@@ -1180,7 +1343,7 @@ function work(w: World, d: Disciple) {
 }
 export function capResources(w: World, onFull?: () => void) {
   for (const k of ['stone', 'herb', 'pill'] as const) {
-    const max = w.capacity[k] * (bld(w, 'B_HALL')?.level || 1);
+    const max = storageCapacity(w, k);
     if (w.resources[k] > max) onFull?.();
     w.resources[k] = clamp(w.resources[k], 0, max);
   }
@@ -1188,6 +1351,7 @@ export function capResources(w: World, onFull?: () => void) {
 }
 export function step(w: World, ctx: StepContext = {}): World {
   w.tick++;
+  releaseUnavailableFurnaceDuty(w);
   w.resources.stone += C.passiveStone;
   if (!ctx.offline && w.flags.deferredEvents) {
     const deferred = z
@@ -1202,8 +1366,14 @@ export function step(w: World, ctx: StepContext = {}): World {
     recruit(w, 10);
     delete w.flags.recruitAt;
   }
+  // On a handover step the outgoing and incoming workers can each tend the same furnace once.
+  const furnaceShift = { hands: 0 };
+  const courseAttendees: string[] | undefined = w.apprenticeship?.active
+    ? []
+    : undefined;
   for (const d of w.disciples) {
     if (!d.remainingSeasons || d.state.awayUntil) continue;
+    const attending = courseAttendees && seatedForLesson(w, d);
     choose(w, d);
     d.needs.mood -= C.moodDecay * traitEffect(d, 'moodDecay');
     d.needs.drive -= C.driveDecay * traitEffect(d, 'driveDecay');
@@ -1238,6 +1408,8 @@ export function step(w: World, ctx: StepContext = {}): World {
       }
     }
     if (b === '修炼') {
+      if (attending && d.state.location === '静修室')
+        courseAttendees.push(d.id);
       d.needs.drive += 4;
       const peers = present(w).filter(
         (x) =>
@@ -1250,7 +1422,7 @@ export function step(w: World, ctx: StepContext = {}): World {
       for (const peer of peers) {
         const r = relation(d, peer);
         if (d.state.location === '静修室' && r.value >= 60) multiplier *= 1.1;
-        if (r.tags.includes('道侣')) multiplier *= 1.2;
+        if (r.tags.includes('道侣')) multiplier *= vowPracticeMultiplier;
         if (r.tags.includes('宿敌')) multiplier *= 1.1;
         if (
           d.state.location === '静修室' &&
@@ -1281,11 +1453,12 @@ export function step(w: World, ctx: StepContext = {}): World {
       if (ctx.offline && d.realm.major === '炼气' && d.realm.layer === 3)
         d.realm.xp = Math.min(200, d.realm.xp);
     }
-    if (b === '做工') work(w, d);
+    if (b === '做工') work(w, d, furnaceShift);
     for (const k of ['energy', 'mood', 'drive'] as const)
       d.needs[k] = clamp(d.needs[k]);
     d.state.stepsLeft = Math.max(0, d.state.stepsLeft - 1);
   }
+  if (courseAttendees) recordSharedLesson(w, courseAttendees);
   const workers = present(w).filter((d) => d.state.behavior === '做工');
   for (let i = 0; i < workers.length; i++)
     for (let j = i + 1; j < workers.length; j++) {
@@ -1345,6 +1518,8 @@ export function step(w: World, ctx: StepContext = {}): World {
   for (const n of [20, 50])
     if (w.resources.reputation >= n) w.flags[`reputation:${n}`] ??= w.tick;
   tickMountainAid(w);
+  tickFoundationPreparation(w);
+  settleApprenticeship(w, true);
   capResources(w, ctx.onFull);
   return w;
 }

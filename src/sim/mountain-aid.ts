@@ -1,7 +1,13 @@
 import { z } from 'zod';
 import { buildingDefinitions } from './catalog';
 import { CONFIG } from './config';
+import { log } from './journal';
 import type { World } from './world';
+import {
+  furnaceDutySchema,
+  furnaceRestingForStock,
+  releaseUnavailableFurnaceDuty,
+} from './furnace-duty';
 
 const costs = { herb: 30, stone: 20, pill: 2 } as const;
 const resourceNames = { herb: '灵草', stone: '灵石', pill: '丹药' } as const;
@@ -14,6 +20,7 @@ const orderSchema = z
   .object({
     startedTick: tick,
     deadlineTick: tick,
+    duty: furnaceDutySchema.optional(),
     delivered: z.number().int().min(0).lt(requiredPills),
   })
   .refine((order) => order.deadlineTick > order.startedTick);
@@ -23,6 +30,7 @@ const receiptSchema = z
     outcome: z.enum(['completed', 'expired']),
     startedTick: tick,
     finishedTick: tick,
+    duty: furnaceDutySchema.optional(),
     delivered: z.number().int().min(0).max(requiredPills),
     visit: z
       .object({
@@ -30,6 +38,7 @@ const receiptSchema = z
         name: z.string().min(1),
         treatedTick: tick,
         shortenedSteps: z.number().int().min(1).max(durationSteps),
+        reservedTick: tick.optional(),
       })
       .optional(),
   })
@@ -40,7 +49,10 @@ const receiptSchema = z
         (receipt.delivered === requiredPills) &&
       (!receipt.visit ||
         (receipt.outcome === 'completed' &&
-          receipt.visit.treatedTick >= receipt.finishedTick)),
+          receipt.visit.treatedTick >= receipt.finishedTick &&
+          (receipt.visit.reservedTick === undefined ||
+            (receipt.visit.reservedTick >= receipt.finishedTick &&
+              receipt.visit.reservedTick <= receipt.visit.treatedTick)))),
   );
 
 export const mountainAidSchema = z
@@ -48,13 +60,23 @@ export const mountainAidSchema = z
     active: orderSchema.optional(),
     lastReceipt: receiptSchema.optional(),
     visitAvailable: z.boolean(),
+    reservation: z
+      .object({
+        discipleId: z.string().min(1),
+        name: z.string().min(1),
+        reservedTick: tick,
+      })
+      .optional(),
   })
   .refine(
     (state) =>
-      !state.visitAvailable ||
-      (!state.active &&
-        state.lastReceipt?.outcome === 'completed' &&
-        !state.lastReceipt.visit),
+      (!state.visitAvailable ||
+        (!state.active &&
+          state.lastReceipt?.outcome === 'completed' &&
+          !state.lastReceipt.visit)) &&
+      (!state.reservation ||
+        (state.visitAvailable &&
+          state.reservation.reservedTick >= state.lastReceipt!.finishedTick)),
   );
 
 function patientEligible(w: World, d: World['disciples'][number]) {
@@ -65,11 +87,21 @@ function patientEligible(w: World, d: World['disciples'][number]) {
   );
 }
 
+function canWaitForVisit(w: World, d: World['disciples'][number]) {
+  return (
+    d.remainingSeasons > 0 &&
+    !d.state.awayUntil &&
+    d.state.injuredUntil <= w.tick
+  );
+}
+
 function productionHint(w: World) {
   if (!w.buildings.some((b) => b.id === 'B_ALCHEMY' && b.level > 0))
     return '先建炼丹房，弟子才能开炉。';
   const stopped = Number(w.flags.alchemyStop ?? 0) - w.tick;
   if (stopped > 0) return `丹炉停工，还需 ${stopped} 步恢复。`;
+  if (furnaceRestingForStock(w))
+    return '丹仓已满，暂歇新炉。接下药约后可为医馆开炉。';
   const stepsLeft = Number(w.flags.alchemySteps ?? 0);
   const working = w.disciples.some(
     (d) =>
@@ -120,6 +152,13 @@ export function mountainAidView(w: World) {
       ? { ...active, remainingSteps: Math.max(0, active.deadlineTick - w.tick) }
       : null,
     visitAvailable,
+    reservation: state?.reservation ? { ...state.reservation } : null,
+    reservationCandidates:
+      visitAvailable && !state?.reservation
+        ? w.disciples
+            .filter((d) => canWaitForVisit(w, d))
+            .map(({ id, name }) => ({ id, name }))
+        : [],
     eligiblePatients: w.disciples
       .filter((d) => patientEligible(w, d))
       .map((d) => ({
@@ -154,6 +193,13 @@ function finishOrder(w: World, outcome: 'completed' | 'expired') {
     startedTick: order.startedTick,
     finishedTick: w.tick,
     delivered: order.delivered,
+    ...(order.duty
+      ? {
+          duty: {
+            helpers: order.duty.helpers,
+          },
+        }
+      : {}),
   };
   state.visitAvailable = outcome === 'completed';
   delete state.active;
@@ -177,8 +223,50 @@ export function recordMountainAidPill(w: World, produced = 1) {
 
 /** Furnace work on the final step settles before the deadline check. */
 export function tickMountainAid(w: World) {
+  releaseUnavailableFurnaceDuty(w);
   const order = w.mountainAid?.active;
   if (order && w.tick >= order.deadlineTick) finishOrder(w, 'expired');
+  settleMountainVisitReservation(w);
+}
+
+export function reserveMountainVisit(
+  w: World,
+  discipleId: string,
+): string | null {
+  const state = w.mountainAid;
+  if (!state?.visitAvailable) return '尚无可用回诊。';
+  if (state.reservation) return `医者已为${state.reservation.name}候诊。`;
+  const patient = w.disciples.find((d) => d.id === discipleId);
+  if (!patient || !canWaitForVisit(w, patient))
+    return '请选一位在山且无伤的门人候诊。';
+  state.reservation = { discipleId, name: patient.name, reservedTick: w.tick };
+  return null;
+}
+
+export function cancelMountainVisitReservation(
+  w: World,
+  discipleId: string,
+): string | null {
+  const state = w.mountainAid;
+  if (!state?.reservation || state.reservation.discipleId !== discipleId)
+    return '这份候诊安排已经变化。';
+  delete state.reservation;
+  return null;
+}
+
+export function settleMountainVisitReservation(w: World) {
+  const state = w.mountainAid;
+  const held = state?.reservation;
+  if (!held) return;
+  const patient = w.disciples.find(
+    (d) => d.id === held.discipleId && d.name === held.name,
+  );
+  if (!patient?.remainingSeasons) {
+    delete state.reservation;
+    log(w, `${held.name}的候诊已结束，回诊名额交还宗门。`);
+  } else if (patientEligible(w, patient)) {
+    redeemMountainVisit(w, patient.id);
+  }
 }
 
 export function redeemMountainVisit(
@@ -193,6 +281,9 @@ export function redeemMountainVisit(
     receipt.visit
   )
     return '尚无可用回诊。';
+  const held = state.reservation;
+  if (held && held.discipleId !== discipleId)
+    return `这次回诊已留给${held.name}，可先撤回候诊。`;
   const patient = w.disciples.find((d) => d.id === discipleId);
   if (!patient || !patientEligible(w, patient))
     return '请选择一位在山且仍有伤在身的弟子。';
@@ -206,7 +297,12 @@ export function redeemMountainVisit(
     name: patient.name,
     treatedTick: w.tick,
     shortenedSteps,
+    ...(held ? { reservedTick: held.reservedTick } : {}),
   };
+  if (held) {
+    delete state.reservation;
+    log(w, `医者依约为${patient.name}回诊，伤期缩短 ${shortenedSteps} 步。`);
+  }
   state.visitAvailable = false;
   return null;
 }

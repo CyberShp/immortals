@@ -2,12 +2,17 @@ import { CONFIG } from './config';
 import type { World } from './world';
 import type { TaleChoice, TaleDefinition } from './sect-tales';
 
-const cast = [
+export const romanceCast = [
   { id: 'd0', name: '陆青崖' },
   { id: 'd4', name: '钱多多' },
 ];
+export const vowPracticeMultiplier = 1.2;
+export const vowBreakthroughMood = 20;
+export const vowTerms = `两人在同一处修炼时，所得修为多两成。一人突破，另一人的心境最多增加 ${vowBreakthroughMood} 点。`;
 function pair(w: World) {
-  return cast.map((actor) => w.disciples.find((d) => d.id === actor.id)!);
+  return romanceCast.map((actor) =>
+    w.disciples.find((d) => d.id === actor.id)!,
+  );
 }
 function bond(w: World, amount: number, tag?: string) {
   const [lu, qian] = pair(w);
@@ -51,7 +56,7 @@ export const romanceStory: TaleDefinition = {
   premise:
     '本宗弟子钱多多替同门陆青崖记剑风，留音螺却把收剑后的一句私话带回了账房。',
   first: 'shell',
-  cast,
+  cast: romanceCast,
   unlockHint: '第二季起，陆青崖与钱多多都在山时可读。',
   unlocked: (w) => w.tick >= CONFIG.stepsPerRound,
   nodes: {
@@ -137,8 +142,7 @@ export const romanceStory: TaleDefinition = {
           ending: '剑穗系铜钱',
           receipt:
             '钱多多签完字，发现陆青崖给他留的位置比自己大一倍。「我名字笔画没那么多。」陆青崖这次接得很快：「留给你以后添字。」两人各牵着契书的一角走出了主殿。',
-          consequence:
-            '两人关系 +18，结为道侣。以后其中一人突破，另一人也会心喜。',
+          consequence: '两人关系 +18，结为道侣。' + vowTerms,
           unavailable: exclusiveVow,
           effect: (w) => bond(w, 18, '道侣'),
         },

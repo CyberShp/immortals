@@ -1,5 +1,9 @@
 import { resolveDiscipleStory } from '../sim/disciple-stories';
 import { chooseSectTale, getSectTales, talesForDisciple } from '../sim/sect-tales';
+import { taleAftermath } from '../display/tale-aftermath';
+import { getSwordBookClosure, settleSwordBook } from '../sim/sword-book';
+import { getDiscipleRecoveryOptions } from '../sim/disciple-recovery';
+import { useApprenticeBreathing } from '../sim/apprenticeship';
 import {
   journey,
   decisionChanges,
@@ -17,7 +21,8 @@ import {
 } from '../display/cultivation';
 import {
   assignGuestTutee,
-  canAffordPolicy,
+  guestTuteeCandidates,
+  cultivationEnrollmentProblem,
   followupChronicle,
   midSeasonChronicle,
   resolveFollowup,
@@ -40,10 +45,26 @@ import {
   returnNotes,
 } from '../display/sect-affairs';
 import {
+  cancelMountainVisitReservation,
   mountainAidView,
   redeemMountainVisit,
+  reserveMountainVisit,
   startMountainAid,
 } from '../sim/mountain-aid';
+import {
+  cancelFoundationPreparation,
+  getFoundationPreparation,
+  getFoundationPreparationReceipt,
+  getFoundationWait,
+  startFoundationPreparation,
+} from '../sim/foundation-preparation';
+import {
+  assignFurnaceDuty,
+  cancelFurnaceDuty,
+  getFurnaceDuty,
+  getFurnaceStockPolicy,
+  setFurnaceStockPolicy,
+} from '../sim/furnace-duty';
 import {
   accessories,
   artImage,
@@ -52,15 +73,15 @@ import {
   eventIcon,
   installArtFallback,
 } from './art';
+import { rosterRows, relatedEvents, type RosterFilter } from './ui-model';
 import {
-  rosterRows,
-  relatedEvents,
-  type RosterFilter,
-} from './ui-model';
-import { formatAge } from '../display/format';
-import { formatResource, formatLog } from '../display/format';
+  formatAge,
+  formatResource,
+  formatResourceChange,
+  formatLog,
+} from '../display/format';
 import { CONFIG as C } from '../sim/config';
-import { loadData, traitName } from '../sim/data';
+import { loadData, storageCapacity, traitName } from '../sim/data';
 import {
   createWorld,
   resolveEvent,
@@ -81,6 +102,7 @@ import type { Disciple } from '../sim/data';
 import {
   applyOffline,
   computeOffline,
+  mergeUnreadReturns,
   type OfflineSummary,
 } from '../sim/offline';
 import {
@@ -88,12 +110,20 @@ import {
   encodeText,
   IndexedStorage,
   SaveManager,
+  StaleSaveSessionError,
   snapshot,
   migrate,
   type Save,
 } from '../save';
 import { activityPlace, cliffScene } from './sect-cliff';
+import {
+  apprenticeshipLineage,
+  apprenticeshipReturnNote,
+  hasApprenticeshipPage,
+  openApprenticeshipPanel,
+} from './apprenticeship-panel';
 import { FixedLoop } from './loop';
+import { markReturnRead, rememberShownStory, restoreStoryRead, unreadReturn } from './return-receipt';
 import { loadSettings, storeSettings } from './settings';
 const escape = (s: string) =>
   s.replace(
@@ -106,16 +136,28 @@ const escape = (s: string) =>
 const fmt = (n: number) => Math.floor(n).toLocaleString('zh-CN');
 export async function start() {
   const manager = new SaveManager(new IndexedStorage());
+  const saveScope = () => ({ generation: manager.generation, revision: manager.revision });
   const loaded = await manager.load();
   let world = loaded.save?.world ?? createWorld(42, loadData());
+  if (loaded.recovered) {
+    markReturnRead(world.rng.seed, null, manager);
+    rememberShownStory(null, manager);
+  } else {
+    restoreStoryRead(world, manager);
+  }
   let lastSeen = loaded.save?.lastSeen ?? Date.now();
   const settings = loadSettings();
   const urlSpeed = Number(new URLSearchParams(location.search).get('speed'));
   if (urlSpeed >= 1 && urlSpeed <= 300) settings.speed = urlSpeed;
   let hidden = false;
   let child: Window | null = null;
-  let offline: OfflineSummary | null = null;
+  let offline: OfflineSummary | null = unreadReturn(
+    world.rng.seed,
+    loaded.save?.offlineReport,
+    manager,
+  );
   let background = false;
+  let staleSave = false;
   let debugLastSeen = false;
   let debugFrozen = false;
   let progressRevision = 0;
@@ -139,7 +181,7 @@ export async function start() {
         </nav><aside id="journey-hint"><div class="journey-row"><button id="journey-open" aria-label="修行手札"></button><button id="journey-next">查看</button></div></aside>
         <div id="scene-feedback" role="status"></div><div id="scene-narration"></div>
       </section>
-      <div id="disciples"></div><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div></section>
+      <div id="disciples"></div><section id="legacy-panel"><h2>传承录</h2><div id="legacy"></div><section id="apprenticeship-lineage" aria-label="守窍诀师承"></section></section>
       <section id="journal-panel"><h2>山门纪事</h2><div class="actions"><button id="journal-affairs">宗门事务</button><button id="journal-tales" aria-label="山门长卷">山门长卷</button></div><div id="events"></div><ol id="logs"></ol></section>
       <div id="settings-links"><button id="save-open">导出/导入存档</button><button id="story-open">本局故事回顾</button><button id="offline-open">离线纪事</button></div>
     </div></div><div id="cover" tabindex="-1" hidden><header><h1>季度工作台账</h1><span>内部资料 · 工作底稿</span></header><table><thead><tr><th>事项</th><th>负责人</th><th>进度</th><th>备注</th></tr></thead><tbody><tr><td>资料整理</td><td>项目组</td><td>已完成</td><td>归档备查</td></tr><tr><td>季度复核</td><td>综合组</td><td>进行中</td><td>等待反馈</td></tr></tbody></table></div><p id="notice" role="status"></p><dialog id="modal"><button id="close" class="close" aria-label="关闭">×</button><div id="modal-body"></div></dialog>`;
@@ -262,7 +304,7 @@ export async function start() {
         }),
     );
   }
-  function openDetail(id: string) {
+  function openDetail(id: string, fromReturn = false) {
     detailId = id;
     const d = world.disciples.find((d) => d.id === id);
     if (!d) return;
@@ -272,8 +314,36 @@ export async function start() {
     const taleLinks = talesForDisciple(world, id).map(
       (tale) => `<button data-tale-open="${escape(tale.id)}">查看《${escape(tale.title)}》</button>`,
     );
+    const studyLink = hasApprenticeshipPage(world, id)
+      ? '<button id="disciple-apprenticeship">师徒同修</button>'
+      : '';
+    const recovery = getDiscipleRecoveryOptions(world, id);
+    const remaining = Math.max(0, d.state.injuredUntil - world.tick);
+    const name = escape(d.name);
+    const treatments = [];
+    if (recovery?.breathing) {
+      const { teacherName, availableSteps } = recovery.breathing;
+      treatments.push(
+        `<p id="personal-breathing-cost">${escape(teacherName)}亲授，本次可缩短 ${availableSteps} 步。用去${name}本人一生一次的机会。</p>
+        <button id="personal-breathing" aria-describedby="personal-breathing-cost">让${name}使用守窍诀</button>`,
+      );
+    }
+    if (recovery?.visit) {
+      treatments.push(
+        `<p id="personal-visit-cost">本次可缩短 ${recovery.visit.availableSteps} 步。用去全宗共用的一次药约回诊。</p>
+        <button id="personal-visit" aria-describedby="personal-visit-cost">请医者为${name}回诊</button>`,
+      );
+    }
+    const waitingVisit = world.mountainAid?.reservation;
+    if (waitingVisit && waitingVisit.discipleId !== id && remaining > 0)
+      treatments.push(`<p>门中这次回诊已留给${escape(waitingVisit.name)}。掌门可在宗门事务中撤回候诊。</p>`);
+    let care = '';
+    if (waitingVisit?.discipleId === id)
+      care = `<p>医者正为${name}候诊。下次在山带伤时会自动回诊，最多缩短 ${C.stepsPerRound} 步。</p>`;
+    else if (d.remainingSeasons > 0 && !d.state.awayUntil && remaining > 0)
+      care = `<section aria-label="养伤"><h3>养伤</h3><p>${name}余伤 ${remaining} 步。</p>${treatments.join('')}</section>`;
     show(
-      `<h2>门人详情</h2>${article?.outerHTML ?? ''}<div class="actions">${followControl(d)}${taleLinks.join('')}</div><h3>相关纪事</h3><ol>${
+      `<h2>门人详情</h2>${fromReturn && offline ? '<button id="return-to-report">返回离线纪事</button>' : ''}${article?.outerHTML ?? ''}<div class="actions">${followControl(d)}${studyLink}${taleLinks.join('')}</div>${care}${foundationSection(id)}<h3>相关纪事</h3><ol>${
         world.logs
           .filter((l) => l.includes(d.name) || l.includes(d.id))
           .slice(-20)
@@ -285,8 +355,42 @@ export async function start() {
     const placeholder = el('modal-body').querySelector('.portrait');
     if (placeholder) placeholder.outerHTML = portrait(d, 128);
     el('modal-body').dataset.view = 'detail';
+    el('modal-body').dataset.fromReturn = fromReturn ? 'yes' : '';
+    el('modal-body').querySelector('#return-to-report')?.addEventListener('click', showOffline);
     bindDiscipleActions(el('modal-body'));
     bindTaleLinks(el('modal-body'));
+    bindFoundationActions(el('modal-body'));
+    el('modal-body')
+      .querySelector<HTMLButtonElement>('#disciple-apprenticeship')
+      ?.addEventListener('click', () => showApprenticeship(id));
+    const treat = (action: typeof redeemMountainVisit) => {
+      const error = action(world, id);
+      if (error) {
+        notice(error);
+        return render();
+      }
+      el('modal-body')
+        .querySelectorAll<HTMLButtonElement>('[aria-label="养伤"] button')
+        .forEach((button) => { button.disabled = true; });
+      const left = Math.max(0, d.state.injuredUntil - world.tick);
+      void publishProgress().then(() => {
+        const body = el('modal-body');
+        if (!dialog.open || body.dataset.view !== 'detail' || detailId !== id)
+          return;
+        const receipt = document.createElement('p');
+        receipt.setAttribute('role', 'status');
+        receipt.textContent = left
+          ? `${d.name}余伤 ${left} 步。`
+          : `${d.name}已痊愈。`;
+        body.querySelector('h2')?.after(receipt);
+      });
+    };
+    el('modal-body')
+      .querySelector('#personal-breathing')
+      ?.addEventListener('click', () => treat(useApprenticeBreathing));
+    el('modal-body')
+      .querySelector('#personal-visit')
+      ?.addEventListener('click', () => treat(redeemMountainVisit));
   }
   function openRoster() {
     show(
@@ -343,7 +447,7 @@ export async function start() {
   el('journal-open').onclick = () => openPanel('journal-panel');
   el('journal-affairs').onclick = showSectAffairs;
   el('journal-tales').onclick = () => showSectTales();
-  el('legacy-open').onclick = () => openPanel('legacy-panel');
+  el('legacy-open').onclick = openLegacy;
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAll();
   });
@@ -444,22 +548,288 @@ export async function start() {
   }
   function showJourney() {
     const goals = journey(world);
+    const closure = getSwordBookClosure(world);
+    const stories = storyTracks.map((track) => {
+      const chapters = Array.from(
+        { length: track.steps },
+        (_, i) => world.flags[`done:EV_${track.id}${i + 1}`] !== undefined,
+      ).filter(Boolean).length;
+      if (track.id !== 'A' || !closure)
+        return `<p>${escape(track.title)} · 已发生 ${chapters}/${track.steps} 章</p>`;
+      const settled = closure.settledTick !== null;
+      return `<article aria-label="剑与书"><h3>剑与书 · ${settled ? '就此揭过' : escape(closure.firstName) + '与' + escape(closure.secondName)}</h3>
+        <p>${escape(closure.summary)}</p>
+        ${settled ? '' : '<button id="sword-book-review">查看缘由</button>'}</article>`;
+    });
     show(
-      `<p class="eyebrow">修行手札</p><h2>山门近况</h2><p><button id="journey-affairs">宗门事务</button></p><ol class="journey-goals">${goals.map((g) => `<li class="${g.done ? 'complete' : ''}"><strong>${g.done ? '✓ ' : ''}${escape(g.title)}</strong><p>${escape(g.why)}</p><small>${g.done ? '已达成' : escape(g.hint)}</small>${g.done ? '' : `<button data-journey="${g.action}">${g.action === 'roster' ? '安排方针' : '查看纪事'}</button>`}</li>`).join('')}</ol><h3>人物故事</h3>${storyTracks.map((t) => `<p>${t.title} · 已发生 ${Array.from({ length: t.steps }, (_, i) => world.flags[`done:EV_${t.id}${i + 1}`] !== undefined).filter(Boolean).length}/${t.steps} 章</p>`).join('')}<p><button id="open-cultivation">打开一季培养</button></p>`,
+      `<p class="eyebrow">修行手札</p><h2>山门近况</h2><p><button id="journey-affairs">宗门事务</button></p><ol class="journey-goals">${goals.map((g) => `<li class="${g.done ? 'complete' : ''}"><strong>${g.done ? '✓ ' : ''}${escape(g.title)}</strong><p>${escape(g.why)}</p><small>${g.done ? '已达成' : escape(g.hint)}</small>${g.done ? '' : `<button data-journey="${g.action}">${g.action === 'roster' ? '安排方针' : '查看纪事'}</button>`}</li>`).join('')}</ol><h3>人物故事</h3>${stories.join('')}<p><button id="open-cultivation">打开一季培养</button></p>`,
     );
     el('open-cultivation').onclick = showCultivation;
     el('journey-affairs').onclick = showSectAffairs;
     el('modal-body').dataset.view = 'journey';
+    if (closure)
+      el('modal-body')
+        .querySelector<HTMLButtonElement>('#sword-book-review')
+        ?.addEventListener('click', () =>
+          showSwordBook(closure.firstId, closure.secondId),
+        );
     el('modal-body')
       .querySelectorAll<HTMLElement>('[data-journey]')
       .forEach((b) => (b.onclick = () => journeyAction(b.dataset.journey!)));
+  }
+  function showSwordBook(firstId: string, secondId: string) {
+    const closure = getSwordBookClosure(world);
+    if (
+      !closure ||
+      closure.firstId !== firstId ||
+      closure.secondId !== secondId ||
+      closure.settledTick !== null
+    ) {
+      showJourney();
+      return;
+    }
+    show(`<h2>剑与书</h2><h3>${escape(closure.firstName)}与${escape(closure.secondName)}</h3><p>${escape(closure.summary)}</p>
+      <p>掌门若落款，这场争执就此揭过，两人以后不会再为此事下战书。</p>
+      ${closure.blocked && closure.blocked !== closure.summary ? `<p>${escape(closure.blocked)}</p>` : ''}
+      <div class="actions"><button id="sword-book-wait">返回，继续等候</button><button id="sword-book-confirm" ${closure.blocked ? 'disabled' : ''}>确认就此揭过</button></div>`);
+    const body = el('modal-body');
+    body.dataset.view = 'sword-book';
+    body.dataset.first = firstId;
+    body.dataset.second = secondId;
+    el('sword-book-wait').onclick = showJourney;
+    el('sword-book-confirm').onclick = () =>
+      finishAffair(settleSwordBook(world, firstId, secondId));
   }
   function journeyAction(action: string) {
     if (action === 'roster') openRoster();
     else openPanel('journal-panel');
   }
+  function foundationSection(discipleId?: string) {
+    const preparation = getFoundationPreparation(world);
+    const matches = (id: string) => !discipleId || id === discipleId;
+    const active = preparation.active;
+    const last = discipleId
+      ? getFoundationPreparationReceipt(world, discipleId)
+      : preparation.last;
+    const rows: string[] = [];
+    if (active && matches(active.discipleId)) {
+      rows.push(`<p><strong>${escape(active.name)}正在备筑基</strong> · 修为 ${fmt(active.xp)}/${active.targetXp}，
+        已静修 ${active.practiceSteps} 步，余期 ${Math.max(0, active.endTick - world.tick)} 步。</p>
+        <button data-cancel-foundation="${escape(active.discipleId)}">撤回${escape(active.name)}的静修</button>`);
+    }
+    for (const candidate of preparation.candidates) {
+      if (
+        !matches(candidate.discipleId) ||
+        candidate.discipleId === active?.discipleId
+      )
+        continue;
+      const name = escape(candidate.name);
+      rows.push(`<p>${name} · 修为 ${fmt(candidate.xp)}/${candidate.targetXp}${candidate.blocked ? ` · ${escape(candidate.blocked)}` : ''}</p>
+        <button data-start-foundation="${escape(candidate.discipleId)}" ${candidate.blocked ? 'disabled' : ''}>安排${name}备筑基</button>`);
+    }
+    if (last && matches(last.discipleId)) {
+      const wait = getFoundationWait(world, last.discipleId);
+      const related = wait && !wait.petitionId ? wait.involved : null;
+      rows.push(`<p><strong>上次静修 · ${escape(last.name)}</strong></p>
+        <p>${escape(last.result ?? '')} 实修 ${last.practiceSteps} 步，修为 ${fmt(last.startXp)} → ${fmt(last.xp)}。</p>
+        ${related ? `<p>${escape(last.name)}还有一件请示待办。</p><button data-preparation-petition="${escape(related.id)}">查看「${escape(formatLog(related.hint))}」</button>` : ''}
+        ${wait?.otherName ? `<p>眼下是${escape(wait.otherName)}的筑基请示在等掌门决定。</p>` : ''}
+        ${wait?.petitionId ? `<button data-preparation-petition="${escape(wait.petitionId)}">查看${escape(last.name)}的冲关请示</button>` : ''}`);
+    }
+    if (!rows.length) {
+      if (discipleId) return '';
+      rows.push('<p>当前没有炼气三层的在世门人。</p>');
+    }
+    const heading = discipleId ? '<h3>备筑基</h3>' : '<h2>备筑基</h2>';
+    return `<section aria-label="备筑基">${heading}
+      <p>可让一名炼气三层门人停下日常差事，最多静修 ${C.stepsPerRound} 步。精力不足先休息，受伤先养伤。安排时无需付丹，修为足够后另候冲关请示。</p>
+      ${rows.join('')}</section>`;
+  }
+  function bindFoundationActions(container: HTMLElement) {
+    container
+      .querySelectorAll<HTMLButtonElement>('[data-start-foundation]')
+      .forEach((button) => {
+        button.onclick = () =>
+          finishAffair(
+            startFoundationPreparation(world, button.dataset.startFoundation!),
+          );
+      });
+    container
+      .querySelectorAll<HTMLButtonElement>('[data-cancel-foundation]')
+      .forEach((button) => {
+        button.onclick = () =>
+          finishAffair(
+            cancelFoundationPreparation(
+              world,
+              button.dataset.cancelFoundation!,
+            ),
+          );
+      });
+    container
+      .querySelectorAll<HTMLButtonElement>('[data-preparation-petition]')
+      .forEach((button) => {
+        button.onclick = () => {
+          const fromReturn = container.dataset.view === 'detail' && container.dataset.fromReturn === 'yes';
+          eventModal(button.dataset.preparationPetition!, undefined, fromReturn ? detailId ?? undefined : undefined);
+        };
+      });
+  }
+  function foundationReturnNote() {
+    const { active, last } = getFoundationPreparation(world);
+    if (active)
+      return `<p>${escape(active.name)}正在备筑基，实修 ${active.practiceSteps} 步，修为 ${fmt(active.xp)}/${active.targetXp}。</p>`;
+    return last
+      ? `<p>上次静修 · ${escape(last.name)}：${escape(last.result ?? '')} 实修 ${last.practiceSteps} 步。</p>`
+      : '';
+  }
+  function showFoundation() {
+    show(
+      `${foundationSection()}<button id="foundation-back">返回宗门事务</button>`,
+    );
+    el('modal-body').dataset.view = 'foundation';
+    bindFoundationActions(el('modal-body'));
+    el('foundation-back').onclick = showSectAffairs;
+  }
+  function renderApprenticeshipLineage() {
+    const panel = el('apprenticeship-lineage');
+    panel.innerHTML = apprenticeshipLineage(world, escape);
+    panel
+      .querySelectorAll<HTMLButtonElement>('[data-lineage-teacher]')
+      .forEach((button) => {
+        button.onclick = () =>
+          showApprenticeship(button.dataset.lineageTeacher, true);
+      });
+  }
+  function openLegacy() {
+    openPanel('legacy-panel');
+    el('modal-body').dataset.view = 'legacy';
+    renderApprenticeshipLineage();
+  }
+  function showApprenticeship(discipleId?: string, fromLegacy = false) {
+    openApprenticeshipPanel(
+      {
+        world,
+        body: el('modal-body'),
+        escape,
+        show,
+        finish: finishAffair,
+        back: () =>
+          fromLegacy
+            ? openLegacy()
+            : discipleId
+              ? openDetail(discipleId)
+              : showSectAffairs(),
+        backLabel: fromLegacy ? '传承录' : discipleId ? '门人详情' : '宗门事务',
+      },
+      discipleId,
+    );
+    el('modal-body').dataset.fromLegacy = fromLegacy ? 'yes' : '';
+  }
+  function teachingReturnNote() {
+    const note = apprenticeshipReturnNote(world);
+    return note ? `<p>${escape(note)}</p>` : '';
+  }
+  function furnaceWorkRecord(
+    helper: ReturnType<typeof getFurnaceDuty>['helpers'][number],
+  ) {
+    return `${helper.name}实际做工 ${helper.workSteps} 步，收炉 ${helper.batches} 次，成丹 ${helper.pills} 枚`;
+  }
+  function furnaceReturnNote() {
+    const duty = getFurnaceDuty(world);
+    const current = duty.open && duty.helpers.length > 0;
+    const helpers = current
+      ? duty.helpers
+      : mountainAidView(world).lastReceipt?.duty?.helpers;
+    return helpers?.length
+      ? `<p>${current ? '本次' : '上次'}药约值炉 · ${escape(helpers.map(furnaceWorkRecord).join('。'))}。</p>`
+      : '';
+  }
+  function showFurnaceDuty() {
+    const duty = getFurnaceDuty(world);
+    const assigned =
+      duty.attendantId &&
+      world.disciples.find((d) => d.id === duty.attendantId);
+    const cancel = assigned
+      ? `<button data-cancel-furnace="${escape(assigned.id)}">撤下${escape(assigned.name)}</button>`
+      : '';
+    const candidates =
+      duty.open && !duty.attendantId
+        ? duty.candidates.map((candidate) => {
+            const id = escape(candidate.id);
+            const name = escape(candidate.name);
+            const disciple = world.disciples.find((d) => d.id === candidate.id);
+            const place = disciple && activityPlace(disciple);
+            const location = place?.id ? place.message : candidate.location;
+            return `<article data-furnace-candidate="${id}"><p><strong>${name}</strong>${candidate.blocked ? ` · ${escape(candidate.blocked)}` : ''}</p>
+        <p>${escape(location)} · ${escape(candidate.currentWork)}，手上差事余 ${candidate.stepsLeft} 步。此人收炉时约 ${Math.round(candidate.successChance * 100)}% 成丹。</p>
+        <button data-assign-furnace="${id}" ${candidate.blocked ? 'disabled' : ''}>安排${name}值炉</button></article>`;
+          })
+        : [];
+    const work = duty.helpers.map(
+      (helper) => `<li>${escape(furnaceWorkRecord(helper))}。</li>`,
+    );
+    show(`<h2>药约值炉</h2>${duty.status ? `<p>${escape(duty.status)}</p>` : ''}${cancel}${candidates.join('')}
+      ${work.length ? `<h3>值炉记录</h3><ul>${work.join('')}</ul>` : ''}
+      <button id="furnace-back">返回宗门事务</button>`);
+    const body = el('modal-body');
+    body.dataset.view = 'furnace-duty';
+    body
+      .querySelectorAll<HTMLButtonElement>('[data-assign-furnace]')
+      .forEach((button) => {
+        button.onclick = () =>
+          finishAffair(assignFurnaceDuty(world, button.dataset.assignFurnace!));
+      });
+    body
+      .querySelectorAll<HTMLButtonElement>('[data-cancel-furnace]')
+      .forEach((button) => {
+        button.onclick = () =>
+          finishAffair(cancelFurnaceDuty(world, button.dataset.cancelFurnace!));
+      });
+    el('furnace-back').onclick = showSectAffairs;
+  }
+  function showVisitReservation() {
+    const aid = mountainAidView(world);
+    if (!aid.visitAvailable || aid.reservation) return showSectAffairs();
+    const choices = aid.reservationCandidates.map((d) =>
+      `<button data-reserve-visit="${escape(d.id)}">为${escape(d.name)}留回诊</button>`);
+    show(`<h2>点名候诊</h2><p>选一位在山且无伤的门人，把这次药约回诊留给他。下次他在山带伤时，医者自动为他缩短最多 ${aid.durationSteps} 步伤期，掌门离山时也照办。</p>
+      <p>门人外出时医者等他回山。候诊期间其他门人不能用这次回诊；用掉前可以撤回。</p>
+      <div class="actions">${choices.join('') || '<p>当前没有在山且无伤的门人。</p>'}</div><button id="visit-reservation-back">返回宗门事务</button>`);
+    const body = el('modal-body');
+    body.dataset.view = 'reserve-visit';
+    body.querySelectorAll<HTMLButtonElement>('[data-reserve-visit]').forEach((button) => {
+      button.onclick = () =>
+        finishAffair(reserveMountainVisit(world, button.dataset.reserveVisit!));
+    });
+    el('visit-reservation-back').onclick = showSectAffairs;
+  }
+  function showFurnaceStock() {
+    const policy = getFurnaceStockPolicy(world);
+    const notes = [];
+    if (policy.stopStepsLeft > 0)
+      notes.push(`丹房尚需停火 ${policy.stopStepsLeft} 步。`);
+    if (policy.batchStepsLeft > 0)
+      notes.push(`眼下这炉还差 ${policy.batchStepsLeft} 步炉工，已下的药材会继续炼完。`);
+    if (policy.orderActive)
+      notes.push('山下药约正等新丹，丹房照常为医馆排炉。');
+    if (policy.resting)
+      notes.push('丹仓已满，下一班门人另领差事。');
+    show(`<h2>丹房开炉</h2>
+      <p>仓中丹药 ${formatResource(policy.stock, 'pill')} / ${formatResource(policy.capacity, 'pill')} 枚。当前按「${policy.restWhenFull ? '满仓歇炉' : '照常开炉'}」排班。</p>
+      ${notes.map((note) => `<p>${note}</p>`).join('')}
+      <p>满仓歇炉时免开下一炉，省下人手、灵草和灵石。仓里用掉丹药，或宗门承接山下药约，门人便可再接炉。</p>
+      <div class="actions"><button id="furnace-stock-toggle">${policy.restWhenFull ? '恢复照常开炉' : '满仓后歇炉'}</button>
+      <button id="furnace-stock-back">返回宗门事务</button></div>`);
+    el('modal-body').dataset.view = 'furnace-stock';
+    el('furnace-stock-toggle').onclick = () => {
+      setFurnaceStockPolicy(world, !policy.restWhenFull);
+      void publishProgress();
+    };
+    el('furnace-stock-back').onclick = showSectAffairs;
+  }
   function showSectAffairs() {
     const aid = mountainAidView(world);
+    const duty = getFurnaceDuty(world);
     const policy = getPillPolicy(world);
     const policyButtons = (Object.keys(pillPolicyNames) as PillPolicy[])
       .map((id) => `<button data-pill-policy="${id}" aria-pressed="${policy === id}">${pillPolicyNames[id]}</button>`)
@@ -468,6 +838,10 @@ export async function start() {
     let orderActions = '';
     if (!aid.unlocked) {
       lines.push('问衡堂掌理与山下医馆的药约。');
+    } else if (aid.reservation) {
+      const name = escape(aid.reservation.name);
+      lines.push('门人在山带伤时自动回诊，外出则等他回来。');
+      orderActions = `<button data-cancel-visit="${escape(aid.reservation.discipleId)}">撤回${name}的候诊</button>`;
     } else if (aid.visitAvailable) {
       if (aid.eligiblePatients.length) {
         lines.push(`医者可为一名在山门人缩短最多 ${aid.durationSteps} 步伤期。`);
@@ -477,6 +851,8 @@ export async function start() {
       } else {
         lines.push('当前在山门人无人带伤，本次回诊留待日后使用。');
       }
+      if (aid.reservationCandidates.length)
+        orderActions += '<button id="reserve-visit">为门人预留回诊</button>';
     } else if (!aid.active) {
       lines.push(
         `先付灵草 ${aid.costs.herb}、灵石 ${aid.costs.stone}、存丹 ${aid.costs.pill} 枚。在 ${aid.durationSteps} 步内，丹房新炼的前 ${aid.requiredPills} 枚直接交给医馆。`,
@@ -486,22 +862,34 @@ export async function start() {
       orderActions = `<button id="start-mountain-aid" ${aid.startBlockers.length ? 'disabled' : ''}>承接山下药约</button>`;
     }
     if (aid.unlocked && !aid.visitAvailable) lines.push(aid.productionHint);
-    show(`<h2>宗门事务</h2><h3>宗门用丹方针</h3>
+    show(`<h2>宗门事务</h2><div class="actions"><button id="affairs-foundation">备筑基</button><button id="affairs-apprenticeship">师徒同修</button></div>${foundationReturnNote()}<h3>宗门用丹方针</h3>
       <p>当前方针 · ${pillPolicyNames[policy]}。突破与长老传承交由托管时依此办理。掌门可以在纪事里亲自选择其他可行办法。</p>
       <div class="actions" role="group" aria-label="宗门用丹方针">${policyButtons}</div>
-      <p>${pillPolicyDetails[policy]}</p>
+      <p>${pillPolicyDetails[policy]}</p><button id="affairs-furnace-stock">丹房开炉</button>
       <h3>山下药约</h3>${lines.filter(Boolean).map((line) => `<p>${escape(line)}</p>`).join('')}
-      <div class="actions">${orderActions}</div><div class="actions"><button id="affairs-cultivation">打开一季培养</button><button id="affairs-tales" aria-label="山门长卷">山门长卷</button></div>`);
+      <div class="actions">${orderActions}${duty.open || duty.helpers.length ? `<button id="affairs-furnace">${duty.open ? '安排药约值炉' : '查看值炉记录'}</button>` : ''}</div><div class="actions"><button id="affairs-cultivation">打开一季培养</button><button id="affairs-tales" aria-label="山门长卷">山门长卷</button></div>`);
     const body = el('modal-body');
     body.dataset.view = 'affairs';
-    body.querySelectorAll<HTMLButtonElement>('[data-pill-policy]').forEach((button) => {
-      button.onclick = () => {
-        setPillPolicy(world, button.dataset.pillPolicy as PillPolicy);
-        void publishProgress();
-      };
-    });
+    el('affairs-foundation').onclick = showFoundation;
+    el('affairs-apprenticeship').onclick = () => showApprenticeship();
+    el('affairs-furnace-stock').onclick = showFurnaceStock;
+    body
+      .querySelector<HTMLButtonElement>('#affairs-furnace')
+      ?.addEventListener('click', showFurnaceDuty);
+    body
+      .querySelectorAll<HTMLButtonElement>('[data-pill-policy]')
+      .forEach((button) => {
+        button.onclick = () => {
+          setPillPolicy(world, button.dataset.pillPolicy as PillPolicy);
+          void publishProgress();
+        };
+      });
     const start = body.querySelector<HTMLButtonElement>('#start-mountain-aid');
     if (start) start.onclick = () => finishAffair(startMountainAid(world));
+    body.querySelector('#reserve-visit')?.addEventListener('click', showVisitReservation);
+    const cancelVisit = body.querySelector<HTMLButtonElement>('[data-cancel-visit]');
+    if (cancelVisit) cancelVisit.onclick = () =>
+      finishAffair(cancelMountainVisitReservation(world, cancelVisit.dataset.cancelVisit!));
     body.querySelectorAll<HTMLButtonElement>('[data-mountain-patient]').forEach((button) => {
       button.onclick = () => {
         const patient = aid.eligiblePatients.find((p) => p.id === button.dataset.mountainPatient);
@@ -542,14 +930,48 @@ export async function start() {
         return `<li><strong>${escape(item.chapter)}</strong> · 第 ${season} 季
           <p>${escape(item.label)}</p><p>${escape(item.receipt)}</p></li>`;
       });
-      const hint = tale.status === 'ready' || tale.hint === tale.history.at(-1)?.receipt ? '' : tale.hint;
+      const aftermath = tale.ending ? taleAftermath(world, tale.id) : null;
+      const revisit = aftermath
+        ? `<section aria-label="${escape(aftermath.title)}"><h3>${escape(aftermath.title)}</h3>${aftermath.lines.map((line) => `<p>${escape(line)}</p>`).join('')}</section>`
+        : '';
+      const travellers = tale.travel ?? [];
+      const travel = travellers.map((person) => {
+        const name = escape(person.name);
+        const label =
+          person.petitionKind === 'return' ? '回山纪事' : '下山请示';
+        let status = '人在宗门，已请命下山。';
+        if (person.outside) {
+          const wait = person.stepsUntilReturnEligible ?? 0;
+          status =
+            person.petitionKind === 'return'
+              ? '回山纪事已经到了。'
+              : wait > 0
+                ? `正在山外历练，最早再过 ${wait} 步可排回山纪事。`
+                : '仍在山外，正等宗门排出回山纪事。';
+        }
+        const petition = person.petitionId
+          ? `<button data-tale-petition="${escape(person.petitionId)}">查看${name}的${label}</button>`
+          : '';
+        return `<li><p><strong>${name}</strong> · ${status}</p>${petition}</li>`;
+      });
+      const travelExplainsWait = travellers.some(
+        (p) => p.outside && tale.hint === `等${p.name}回山再叙。`,
+      );
+      const hint =
+        tale.status === 'ready' ||
+        travelExplainsWait ||
+        tale.hint === tale.history.at(-1)?.receipt
+          ? ''
+          : tale.hint;
       html = `<button id="all-sect-tales">返回长卷目录</button><h2>${escape(tale.title)}</h2>
         ${tale.history.length === 0 ? `<p>${escape(tale.premise)}</p>` : ''}
         ${tale.chapter ? `<h3>${escape(tale.chapter)}</h3>` : ''}
         ${paragraphs}
         ${hint ? `<p>${escape(hint)}</p>` : ''}
+        ${travel.length ? `<section aria-label="门人行踪"><h3>门人行踪</h3><ul>${travel.join('')}</ul></section>` : ''}
         ${options.length ? `<div class="actions" role="group" aria-label="本章抉择">${options.join('')}</div>` : ''}
         ${tale.ending ? `<h3>${escape(tale.ending)}</h3>` : ''}
+        ${revisit}
         ${history.length ? `<h3>已办回顾</h3><ol aria-label="已办回顾">${history.join('')}</ol>` : ''}`;
     }
     if (samePage && lastTalesHtml === html) return;
@@ -562,6 +984,12 @@ export async function start() {
     bindTaleLinks(body);
     if (tale) {
       el('all-sect-tales').onclick = () => showSectTales();
+      body
+        .querySelectorAll<HTMLButtonElement>('[data-tale-petition]')
+        .forEach((button) => {
+          button.onclick = () =>
+            eventModal(button.dataset.talePetition!, tale.id);
+        });
       const node = tale.nodeId;
       if (node) body.querySelectorAll<HTMLButtonElement>('[data-tale-choice]').forEach((button) => {
         button.onclick = () => {
@@ -597,6 +1025,9 @@ export async function start() {
     const known = usableTechniques(world);
     const startPolicy = defaultStartPolicy(world);
     const living = world.disciples.filter((d) => d.remainingSeasons > 0);
+    const tutees = world.cultivation?.guest.needsTuteePick
+      ? guestTuteeCandidates(world)
+      : [];
     const uniqueStatus = cultivationPanelLines(world);
     const guestEv =
       world.cultivation?.guestEvent ?? world.discipleStories?.pending;
@@ -633,10 +1064,10 @@ export async function start() {
           })
           .join(
             '',
-          )}</div><p>离线不会代为选择。弟子的日常修行和炼丹照常进行。</p></div>`
+          )}</div>${followup.archivedOnly ? '' : '<p>离线不会代为选择。弟子的日常修行和炼丹照常进行。</p>'}</div>`
       : '';
     const pickHtml = world.cultivation?.guest.needsTuteePick
-      ? `<div class="cultivation-pick"><p>请指定一名在山弟子记下。</p><div class="actions">${living
+      ? `<div class="cultivation-pick"><p>${tutees.length ? '请指定一名在山弟子记下。' : '暂无在山弟子，待归山后再选。'}</p><div class="actions">${tutees
           .map((d) => `<button data-tutee="${d.id}">${escape(d.name)}</button>`)
           .join('')}</div></div>`
       : '';
@@ -702,10 +1133,11 @@ export async function start() {
       .querySelectorAll<HTMLButtonElement>('[data-followup]')
       .forEach((b) => {
         b.onclick = () => {
+          if (!followup) return;
           const id = b.dataset.followup;
           const error =
             id === 'adviseEcho' || id === 'declineEcho'
-              ? resolveFollowup(world, id)
+              ? resolveFollowup(world, id, undefined, undefined, followup)
               : id === 'return' || id === 'continue' || id === 'switch'
                 ? resolveFollowup(
                     world,
@@ -716,6 +1148,7 @@ export async function start() {
                     id === 'switch'
                       ? (b.dataset.technique as TechniqueId | undefined)
                       : undefined,
+                    followup,
                   )
                 : '此项已不可用';
           finishAffair(error);
@@ -774,12 +1207,12 @@ export async function start() {
     const refreshForm = () => {
       if (!policy || !afford || !policyBlurb || !submit) return;
       const value = policy.value as CultivationPolicy;
+      const problem = disciple?.value
+        ? cultivationEnrollmentProblem(world, disciple.value, value)
+        : '请先选择在册弟子。';
       policyBlurb.textContent = policyBlurbs[value];
-      afford.textContent = cultivationAffordHint(world, value);
-      submit.disabled =
-        !disciple?.value ||
-        !canAffordPolicy(world, value) ||
-        (value === '精修' && !tech?.value);
+      afford.textContent = problem ?? cultivationAffordHint(world, value);
+      submit.disabled = !!problem || (value === '精修' && !tech?.value);
       if (tech && techBlurb) {
         if (tech.value) techBlurb.textContent = techniqueBlurbs[tech.value as TechniqueId] ?? '';
         else if (known.length) techBlurb.textContent = '精修须选一部功法，温养可留空。';
@@ -811,6 +1244,7 @@ export async function start() {
     else showJourney();
   };
   function render() {
+    if (staleSave) return;
     const goals = journey(world),
       nextGoal = goals.find((g) => !g.done);
     el('journey-open').textContent =
@@ -826,7 +1260,7 @@ export async function start() {
     )
       .map(
         (key, i) =>
-          `<div title="${['灵石', '灵草', '丹药', '声望'][i]}">${icon(`resource-${key === 'reputation' ? 'fame' : key}`, 32, false)}<span class="resource-name">${['灵石', '灵草', '丹药', '声望'][i]}</span><strong>${formatResource(world.resources[key], key)}</strong><small>${` / ${key === 'reputation' ? '∞' : formatResource(world.capacity[key] * (world.buildings.find((b) => b.id === 'B_HALL')?.level ?? 1), key)}`}</small></div>`,
+          `<div title="${['灵石', '灵草', '丹药', '声望'][i]}">${icon(`resource-${key === 'reputation' ? 'fame' : key}`, 32, false)}<span class="resource-name">${['灵石', '灵草', '丹药', '声望'][i]}</span><strong>${formatResource(world.resources[key], key)}</strong><small>${` / ${key === 'reputation' ? '∞' : formatResource(storageCapacity(world, key), key)}`}</small></div>`,
       )
       .join('');
     el('disciples').innerHTML = world.disciples
@@ -884,7 +1318,7 @@ export async function start() {
       world.events
         .map(
           (e) =>
-            `<button data-event="${escape(e.id)}" class="event-hint"><i></i>${escape(e.hint)} <span>展开 →</span></button>`,
+            `<button data-event="${escape(e.id)}" class="event-hint"><i></i>${escape(formatLog(e.hint))} <span>展开 →</span></button>`,
         )
         .join('') +
       (guestEvent
@@ -909,7 +1343,7 @@ export async function start() {
     const compact = el<HTMLButtonElement>('compact-event');
     compact.hidden = unread === 0;
     const nextTale = continuedTales[0];
-    compact.innerHTML = `<i aria-hidden="true"></i><b>${escape(urgent?.hint ?? followup?.hint ?? guestEvent?.hint ?? latest?.hint ?? nextTale?.chapter ?? nextTale?.title ?? '离线纪事待阅')}</b><span>未读 ${unread} · 展开 →</span>`;
+    compact.innerHTML = `<i aria-hidden="true"></i><b>${escape(formatLog(urgent?.hint ?? followup?.hint ?? guestEvent?.hint ?? latest?.hint ?? nextTale?.chapter ?? nextTale?.title ?? '离线纪事待阅'))}</b><span>未读 ${unread} · 展开 →</span>`;
     compact.onclick = () =>
       urgent
         ? eventModal(urgent.id)
@@ -937,31 +1371,70 @@ export async function start() {
       ?.addEventListener('click', showCultivation);
     if (dialog.open && el('modal-body').dataset.view === 'journey')
       showJourney();
+    if (dialog.open && el('modal-body').dataset.view === 'sword-book') {
+      const ids = el('modal-body').dataset;
+      showSwordBook(ids.first!, ids.second!);
+    }
     if (dialog.open && el('modal-body').dataset.view === 'affairs')
       showSectAffairs();
+    if (dialog.open && el('modal-body').dataset.view === 'foundation')
+      showFoundation();
+    if (dialog.open && el('modal-body').dataset.view === 'apprenticeship')
+      showApprenticeship(
+        el('modal-body').dataset.disciple,
+        el('modal-body').dataset.fromLegacy === 'yes',
+      );
+    if (dialog.open && el('modal-body').dataset.view === 'legacy')
+      renderApprenticeshipLineage();
+    if (dialog.open && el('modal-body').dataset.view === 'furnace-duty')
+      showFurnaceDuty();
+    if (dialog.open && el('modal-body').dataset.view === 'furnace-stock')
+      showFurnaceStock();
+    if (dialog.open && el('modal-body').dataset.view === 'offline' && offline)
+      renderCurrentReturnAffairs();
+    if (dialog.open && el('modal-body').dataset.view === 'reserve-visit')
+      showVisitReservation();
     if (dialog.open && el('modal-body').dataset.view === 'tales')
       showSectTales(el('modal-body').dataset.tale, tales);
     if (dialog.open && el('modal-body').dataset.view === 'event')
-      eventModal(el('modal-body').dataset.openEvent!);
+      eventModal(
+        el('modal-body').dataset.openEvent!,
+        el('modal-body').dataset.returnTale || undefined,
+        el('modal-body').dataset.returnDisciple || undefined,
+        el('modal-body').dataset.fromShortReturn === 'yes',
+      );
     if (dialog.open && el('modal-body').dataset.view === 'cultivation')
       renderCultivation(true);
     if (dialog.open && el('modal-body').dataset.view === 'roster') openRoster();
     if (dialog.open && el('modal-body').dataset.view === 'detail' && detailId)
-      openDetail(detailId);
+      openDetail(detailId, el('modal-body').dataset.fromReturn === 'yes');
     title();
     renderChild();
     if (
       world.flags.storyReport &&
       !world.flags.reportRead &&
+      !offline &&
       !dialog.open &&
       innerWidth > 600 &&
       !hidden
     )
       showStory();
   }
-  function eventModal(id: string) {
+  function eventModal(id: string, returnTale?: string, returnDisciple?: string, fromShortReturn = false) {
+    const back = fromShortReturn
+      ? { label: '返回离线纪事', open: showOffline }
+      : returnTale
+      ? { label: '返回本卷', open: () => showSectTales(returnTale) }
+      : returnDisciple
+        ? { label: '返回门人详情', open: () => openDetail(returnDisciple, !!offline) }
+        : null;
     const event = world.events.find((e) => e.id === id);
     if (!event) {
+      if (back) {
+        back.open();
+        notice(fromShortReturn ? '这份请示已办。' : returnTale ? '这份请示已办，门人行踪已更新。' : '这份请示已办，门人近况已更新。');
+        return;
+      }
       if (dialog.open && el('modal-body').dataset.view === 'event') {
         show('<h2>此事已有结果</h2><button id="view-event-journal">查看山门纪事</button>');
         el('view-event-journal').onclick = () => openPanel('journal-panel');
@@ -985,10 +1458,19 @@ export async function start() {
       }
     }
     show(
-      `${actor ? `${portrait(actor, 32)}<strong>${escape(actor.name)}</strong><p>${escape(lifeLine(world, actor.id))}</p>` : ''}<p class="eyebrow">${escape(event.kind)}</p><h2 class="event-title">${icon(eventIcon(event.kind), 64)}${escape(event.hint)}</h2><p>${escape(event.text)}</p>${waitHint ? `<p>${escape(waitHint)}</p>` : ''}<div class="actions">${event.options.map((o, i) => `<button data-choice="${i}" ${optionAvailable(world, event, i) ? '' : 'disabled'}>${escape(o)}${i === automatic ? ' · ★默认' : ''}<small>${formatLog(costText(event.choices[i] ? optionCost(event.choices[i]) : {}))}${optionAvailable(world, event, i) ? '' : ' · 条件或资源不足'}</small></button>`).join('')}</div>`,
+      `${actor ? `${portrait(actor, 32)}<strong>${escape(actor.name)}</strong><p>${escape(lifeLine(world, actor.id))}</p>` : ''}<p class="eyebrow">${escape(event.kind)}</p><h2 class="event-title">${icon(eventIcon(event.kind), 64)}${escape(formatLog(event.hint))}</h2><p>${escape(event.text)}</p>${waitHint ? `<p>${escape(waitHint)}</p>` : ''}<div class="actions">${event.options.map((o, i) => `<button data-choice="${i}" ${optionAvailable(world, event, i) ? '' : 'disabled'}>${escape(o)}${i === automatic ? ' · ★默认' : ''}<small>${formatLog(costText(event.choices[i] ? optionCost(event.choices[i]) : {}))}${optionAvailable(world, event, i) ? '' : ' · 条件或资源不足'}</small></button>`).join('')}</div>`,
     );
     el('modal-body').dataset.view = 'event';
     el('modal-body').dataset.openEvent = id;
+    el('modal-body').dataset.returnTale = returnTale ?? '';
+    el('modal-body').dataset.returnDisciple = returnDisciple ?? '';
+    el('modal-body').dataset.fromShortReturn = fromShortReturn ? 'yes' : '';
+    if (back) {
+      const button = document.createElement('button');
+      button.textContent = back.label;
+      button.onclick = back.open;
+      el('modal-body').append(button);
+    }
     el('modal-body')
       .querySelectorAll<HTMLButtonElement>('[data-choice]')
       .forEach(
@@ -998,24 +1480,26 @@ export async function start() {
               choice = Number(b.dataset.choice);
             const result = resolveEvent(world, id, choice);
             if (!result) {
-              dialog.close();
+              if (back) back.open();
+              else dialog.close();
               render();
               notice('这条纪事已变化，请查看最新状态。');
               return;
             }
             dialog.close();
             show(
-              `<p class="eyebrow">${escape(event.hint)}</p><h2>${escape(event.options[choice])}</h2><ul>${decisionChanges(
+              `<p class="eyebrow">${escape(formatLog(event.hint))}</p><h2>${escape(event.options[choice])}</h2><ul>${decisionChanges(
                 before,
                 world,
               )
                 .map((line) => `<li>${escape(line)}</li>`)
                 .join(
                   '',
-                )}</ul><p>选择与后续记录可在山门纪事查看。</p><button id="outcome-close">继续山中生活</button>`,
+                )}</ul><p>选择与后续记录可在山门纪事查看。</p><button id="outcome-close">${back?.label ?? '继续山中生活'}</button>`,
             );
             el('outcome-close').onclick = () => {
-              dialog.close();
+              if (back) back.open();
+              else dialog.close();
               render();
             };
             render();
@@ -1024,10 +1508,10 @@ export async function start() {
       );
   }
   function showStory() {
-    world.flags.reportRead = true;
+    const closure = getSwordBookClosure(world);
     const lines = ['A', 'B', 'C', 'D'].map(
       (c, i) =>
-        `${['剑与书', '薪火', '冰与酒', '摸鱼仙'][i]}：${world.flags[`done:EV_${c}${c === 'D' ? 2 : 3}`] !== undefined ? '已完成' : '未完成'}`,
+        `${['剑与书', '薪火', '冰与酒', '摸鱼仙'][i]}：${c === 'A' && closure && closure.settledTick !== null ? '就此揭过' : world.flags[`done:EV_${c}${c === 'D' ? 2 : 3}`] !== undefined ? '已完成' : '未完成'}`,
     );
     const latest = world.cultivation?.active ??
       world.cultivation?.followup ?? world.cultivation?.history.at(-1);
@@ -1043,38 +1527,145 @@ export async function start() {
       `<p class="eyebrow">山门卷宗</p><h2>本局故事回顾</h2><ul>${lines.map((t) => `<li>${t}</li>`).join('')}</ul>
       <h3>${latest ? '最近扶持' : '本命弟子（按境界与修为推荐）'} · ${escape(latest?.name ?? favorite?.name ?? '尚无门人')}</h3>
       ${favorite ? `<p class="life-line">${escape(lifeLine(world, favorite.id))}</p><p>${escape(favorite.root.grade)} · ${escape(favorite.realm.major)}${favorite.realm.layer}层 · ${favorite.traits.map((t) => escape(traitName(t))).join('、')}</p>` : ''}
-      ${returnNotes(world).map((note) => `<p>${escape(note)}</p>`).join('')}<p>山门升格，故事继续。</p>`,
+      ${teachingReturnNote()}${foundationReturnNote()}${furnaceReturnNote()}${returnNotes(
+        world,
+      )
+        .map((note) => `<p>${escape(note)}</p>`)
+        .join('')}<p>山门升格，故事继续。</p>`,
     );
+    if (dialog.open && !hidden && !world.flags.reportRead) {
+      world.flags.reportRead = true;
+      const shownIn = saveScope();
+      rememberShownStory(world, shownIn);
+      void persist().then((stored) => {
+        if (stored) rememberShownStory(null, shownIn);
+      });
+    }
   }
   el('story-open').onclick = showStory;
   el('offline-open').onclick = showOffline;
+  function renderCurrentReturnAffairs() {
+    const panel = el('return-current-affairs');
+    const petitions = document.getElementById('return-live-petitions');
+    if (petitions) {
+      const buttons = world.events.map((event) =>
+        `<button data-return-event="${escape(event.id)}">办理「${escape(formatLog(event.hint))}」</button>`);
+      const html = buttons.length
+        ? `<section aria-label="当前待办请示"><h3>当前待办请示</h3><div class="actions">${buttons.join('')}</div></section>`
+        : '';
+      if (petitions.innerHTML !== html) petitions.innerHTML = html;
+    }
+    const followups = getFoundationPreparation(world).receipts.filter(
+      (receipt) => getFoundationWait(world, receipt.discipleId),
+    );
+    const clinic = mountainAidView(world);
+    const actions = followups.map((r) =>
+      `<button data-return-person="${escape(r.discipleId)}">查看${escape(r.name)}的修行</button>`);
+    if (clinic.visitAvailable && !clinic.reservation)
+      for (const patient of clinic.eligiblePatients)
+        actions.push(`<button data-return-person="${escape(patient.id)}">查看${escape(patient.name)}的伤势</button>`);
+    const html = teachingReturnNote() + foundationReturnNote() + furnaceReturnNote() +
+      returnNotes(world).map((note) => `<p>${escape(note)}</p>`).join('') + actions.join('');
+    if (panel.innerHTML !== html) panel.innerHTML = html;
+  }
   function showOffline() {
     if (!offline) return;
     const s = offline;
+    const period = s.visits ? `累计离开 ${s.visits} 次，共` : '离线';
+    const older = s.omittedAssignments
+      ? `<p>更早还有 ${s.omittedAssignments} 条委任回执。</p>`
+      : '';
+    const work = s.assignments?.length
+      ? `<h3>离山前交代的事</h3>${older}<ul>${s.assignments.map((note) => `<li>${escape(note)}</li>`).join('')}</ul>`
+      : '';
+    const events = [...s.relations, ...s.hints].slice(0, 10);
+    const list = events.length
+      ? `<ul>${events.map((t) => `<li>${escape(formatLog(t))}</li>`).join('')}</ul>`
+      : '';
+    const current = '<h3>宗门当前安排</h3><div id="return-current-affairs"></div>';
+    const other = list ? `<details><summary>其余山门纪事（${events.length} 条）</summary>${list}</details>` : '';
+    const warning = [
+      s.clockRollback ? '检测到时钟回拨或无效时间，已跳过相应补算。' : '',
+      s.clamped === 'over7d' ? '每次离山最多结算七天，超出的时段已略过。' : '',
+      s.warehouseFull ? '库房已满，溢出资源已舍弃。' : '',
+    ].join('');
+    const short = s.rounds === 0;
+    const summary = short
+      ? `<p>${(s.visits ?? 1) > 1 ? '这几次离开均' : '此次离开'}未推进一轮，没有离线收益。</p>`
+      : `<p>灵石 ${formatResourceChange(s.resources.stone, 'stone')} · 灵草 ${formatResourceChange(s.resources.herb, 'herb')} · 丹药 ${formatResourceChange(s.resources.pill, 'pill')} · 声望 ${formatResourceChange(s.resources.reputation, 'reputation')}</p>`;
+    const details = short
+      ? `${list ? `<details><summary>回山时已有的请示</summary>${list}</details>` : ''}<div id="return-live-petitions"></div><details><summary>宗门当前安排</summary><div id="return-current-affairs"></div></details>`
+      : (work ? work + current + other : list + current) +
+        '<p>每次离山，门人的年龄最多增长八季。筑基与坐化留待掌门回山。</p>';
     show(
-      `<p class="eyebrow">重返山门</p><h2>离线期间发生的事</h2><p>离线 ${(s.elapsedMs / 3600000).toFixed(2)} 小时，有效 ${(s.effectiveMs / 60000).toFixed(1)} 分钟，共 ${s.rounds} 轮。</p><p>灵石 +${formatResource(s.resources.stone, 'stone')} · 灵草 +${formatResource(s.resources.herb, 'herb')} · 丹药 ${formatResource(s.resources.pill, 'pill')} · 声望 +${formatResource(s.resources.reputation, 'reputation')}</p><p>${s.clockRollback ? '检测到时钟回拨或无效时间，本次未补算。' : ''}${s.clamped === 'over7d' ? '已按七天上限结算。' : ''}${s.warehouseFull ? '库房已满，溢出资源已舍弃。' : ''}</p><ul>${[
-        ...s.relations,
-        ...s.hints,
-      ]
-        .slice(0, 10)
-        .map((t) => `<li>${escape(formatLog(t))}</li>`)
-        .join(
-          '',
-        )}</ul>${returnNotes(world).map((note) => `<p>${escape(note)}</p>`).join('')}<p>离线不筑基、不坐化；年龄最多推进八季。</p><button id="offline-ok">已阅，回山</button>`,
+      `<p class="eyebrow">重返山门</p><h2>${short ? '短暂离山' : '离线期间发生的事'}</h2>
+       <p>${period} ${(s.elapsedMs / 3600000).toFixed(2)} 小时，有效 ${(s.effectiveMs / 60000).toFixed(1)} 分钟，共 ${s.rounds} 轮。</p>
+       ${summary}
+       ${warning ? `<p>${warning}</p>` : ''}
+       ${details}<button id="offline-ok">已阅，回山</button>`,
     );
-    el('offline-ok').onclick = () => {
+    el('modal-body').dataset.view = 'offline';
+    renderCurrentReturnAffairs();
+    if (short) el('return-live-petitions').onclick = (event) => {
+      const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('[data-return-event]');
+      if (button && offline === s) eventModal(button.dataset.returnEvent!, undefined, undefined, true);
+    };
+    el('return-current-affairs').onclick = (event) => {
+      const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('[data-return-person]');
+      if (button && offline) openDetail(button.dataset.returnPerson!, true);
+    };
+    const acknowledge = el<HTMLButtonElement>('offline-ok');
+    acknowledge.onclick = async () => {
+      if (offline !== s) return showOffline();
+      acknowledge.disabled = true;
+      const seenIn = saveScope();
+      const seed = world.rng.seed;
+      markReturnRead(seed, s, seenIn);
       offline = null;
-      dialog.close();
+      if (await persist()) markReturnRead(seed, null, seenIn);
+      if (acknowledge.isConnected) dialog.close();
       render();
     };
   }
+  function downloadSave(save: Save) {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(save, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '模拟仙府存档.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function showChangedSave() {
+    if (staleSave) return;
+    staleSave = true;
+    const local = snapshot(world, background ? lastSeen : Date.now(), offline);
+    const conflict = document.createElement('dialog');
+    conflict.setAttribute('aria-labelledby', 'save-conflict-heading');
+    conflict.innerHTML = `<h2 id="save-conflict-heading">山门存档已有更新</h2>
+      <p>另一个页面已有新进度。这页停在第 ${world.tick} 步，可以单独下载。</p>
+      <div class="actions"><button data-download-old>下载本页存档</button><button data-load-current>读取当前山门</button></div>`;
+    conflict.addEventListener('cancel', (event) => event.preventDefault());
+    conflict.querySelector('[data-download-old]')?.addEventListener('click', () => downloadSave(local));
+    conflict.querySelector('[data-load-current]')?.addEventListener('click', () => window.location.reload());
+    document.body.append(conflict);
+    conflict.showModal();
+  }
   async function persist(backupOverride?: Save) {
+    if (staleSave) return false;
+    const generation = manager.generation;
     try {
-      await manager.write(snapshot(world, lastSeen), backupOverride);
+      await manager.write(snapshot(world, lastSeen, offline), backupOverride);
+      return true;
     } catch (error) {
+      if (error instanceof StaleSaveSessionError) {
+        // An autosave queued behind this tab's own import belongs to its previous world.
+        if (manager.generation === generation) showChangedSave();
+        return false;
+      }
       notice(
         `存档失败：${error instanceof Error ? error.message : String(error)}`,
       );
+      return false;
     }
   }
   async function publishProgress() {
@@ -1083,16 +1674,20 @@ export async function start() {
     if (revision === progressRevision) render();
   }
   function catchUp(backupOverride?: Save) {
+    if (staleSave) return;
     const now = Date.now();
     const time = computeOffline(lastSeen, now);
+    const shortReportOpen = offline?.rounds === 0 && dialog.open &&
+      el('modal-body').dataset.view === 'offline';
     if (time.elapsedMs >= C.stepMs || time.clamped !== 'none') {
-      offline = applyOffline(world, time.rounds, lastSeen, time);
+      const report = applyOffline(world, time.rounds, lastSeen, time);
+      offline = { ...mergeUnreadReturns(offline, report), returnedAt: now };
     }
     lastSeen = now;
     loop.reset();
     previous = performance.now();
     render();
-    if (offline && window.innerWidth > 600) showOffline();
+    if (offline && (window.innerWidth > 600 || shortReportOpen)) showOffline();
     void persist(backupOverride);
   }
   const active = () =>
@@ -1154,19 +1749,9 @@ export async function start() {
     show(
       '<h2>宗门底册</h2><p>导入会替换当前进度；替换前自动备份当前档。</p><div class="actions"><button id="download">下载存档</button><button id="copy">复制文本</button></div><label>选择 JSON 存档<input id="file" type="file" accept=".json,application/json"></label><label>粘贴存档文本<textarea id="save-text" rows="5" placeholder="支持 JSON 或压缩文本"></textarea></label><button id="import">校验并导入</button><p id="save-status" role="status"></p>',
     );
-    const current = () => snapshot(world, background ? lastSeen : Date.now());
-    el('download').onclick = () => {
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(current(), null, 2)], {
-          type: 'application/json',
-        }),
-      );
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '模拟仙府存档.json';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
+    const current = () =>
+      snapshot(world, background ? lastSeen : Date.now(), offline);
+    el('download').onclick = () => downloadSave(current());
     el('copy').onclick = () => {
       void (async () => {
         try {
@@ -1180,21 +1765,31 @@ export async function start() {
         }
       })();
     };
+    let importing = false;
     const importText = async (text: string) => {
+      if (importing) return;
+      importing = true;
       try {
         const previousSave = current();
+        const previousScope = saveScope();
         const incoming = await manager.import(
           await decodeText(text),
           previousSave,
         );
         world = incoming.world;
         lastSeen = incoming.lastSeen;
+        markReturnRead(previousSave.world.rng.seed, null, previousScope);
+        rememberShownStory(null, previousScope);
+        offline = incoming.offlineReport ?? null;
         dialog.close();
         catchUp(previousSave);
         notice('存档已导入，原进度已备份。');
       } catch (error) {
+        if (error instanceof StaleSaveSessionError) return showChangedSave();
         el('save-status').textContent =
           error instanceof Error ? error.message : '导入失败，原存档保留。';
+      } finally {
+        importing = false;
       }
     };
     el('import').onclick = () => {
@@ -1273,6 +1868,7 @@ export async function start() {
       previewSave: (value: unknown) => {
         const incoming = migrate(value);
         world = incoming.world;
+        offline = incoming.offlineReport ?? null;
         lastSeen = Date.now();
         debugFrozen = true;
         render();
@@ -1287,14 +1883,14 @@ export async function start() {
         render();
       },
       save: async () => {
-        await manager.write(snapshot(world, lastSeen));
+        await manager.write(snapshot(world, lastSeen, offline));
       },
       setLastSeen: async (value: number) => {
         debugLastSeen = true;
         lastSeen = value;
-        await manager.write(snapshot(world, lastSeen));
+        await manager.write(snapshot(world, lastSeen, offline));
       },
-      export: () => JSON.stringify(snapshot(world, lastSeen)),
+      export: () => JSON.stringify(snapshot(world, lastSeen, offline)),
       reset: () => {
         world = createWorld(42, loadData());
         lastSeen = Date.now();
@@ -1310,7 +1906,7 @@ export async function start() {
   background = !active();
   let savingStep = false;
   setInterval(async () => {
-    if (savingStep) return;
+    if (savingStep || staleSave) return;
     const now = performance.now();
     const elapsed = now - previous;
     previous = now;

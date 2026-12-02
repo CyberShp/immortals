@@ -35,9 +35,10 @@ export function mountainAidSummary(aid: ReturnType<typeof mountainAidView>) {
   if (!receipt) return progress;
   const outcome = receipt.outcome === 'completed' ? '如约交付' : '到期未足';
   let visit = '本次没有回诊。';
-  if (aid.visitAvailable) visit = '可请医者回诊一次。';
+  if (aid.reservation) visit = `医者在山中为${aid.reservation.name}候诊。`;
+  else if (aid.visitAvailable) visit = '可请医者回诊一次。';
   else if (receipt.visit)
-    visit = `医者为${receipt.visit.name}回诊，伤期缩短 ${receipt.visit.shortenedSteps} 步。`;
+    visit = `医者${receipt.visit.reservedTick === undefined ? '' : '依约'}为${receipt.visit.name}回诊，伤期缩短 ${receipt.visit.shortenedSteps} 步。`;
   else if (receipt.outcome === 'completed') visit = '本次回诊已用。';
   return `${progress}上期药约${outcome}，实交新丹 ${receipt.delivered}/${aid.requiredPills} 枚。${visit}`;
 }

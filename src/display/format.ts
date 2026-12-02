@@ -1,6 +1,13 @@
+import { swordBookAftermathTitle } from '../sim/sword-book';
+
 // Presentation only: never round the simulation or saved values.
 export function formatResource(value: number, key: string) {
   return String(key === 'pill' ? Math.trunc(value) : Number(value.toFixed(1)));
+}
+
+export function formatResourceChange(value: number, key: string) {
+  const displayed = formatResource(value, key);
+  return Number(displayed) > 0 ? `+${displayed}` : displayed;
 }
 
 export function formatResources(values: Record<string, number>) {
@@ -20,6 +27,7 @@ export function formatLog(text: string) {
     声望: 'reputation',
   };
   return text
+    .replace('后山那场比剑有了下文', swordBookAftermathTitle)
     .replace(
       /(灵石|灵草|丹药|声望)(\s*[+−-]?\s*)(\d+(?:\.\d+)?)/g,
       (_, label: string, gap: string, value: string) =>
