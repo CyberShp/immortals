@@ -1,6 +1,8 @@
 # 听磬崖·问衡山庭 v1.0
 
-《模拟仙府》宗门场景的 Blender 建模基线。从 [DESIGN.md](DESIGN.md) 开始。原始素材已逐项展开，可用 SHA256SUMS 校验。
+审阅游戏画面先看[入竹桥头 2.5D 游戏视角](blender/game-view/README.md)。从斜上方可看到行人在同一块石坪左转上阶通往问衡堂，或直行过桥进入修竹院。
+
+《模拟仙府》宗门场景的 Blender 建模基线及设计说明见 [DESIGN.md](DESIGN.md)。原始素材已逐项展开，可用 SHA256SUMS 校验。
 
 [山门礼器设计与动线优先工作流](design/gate-chime-crane/README.md) 收录后续布景的固定机位全景、负磬玄鹤与编磬的玩家近景，以及标有路缘净距的摆位图。
 

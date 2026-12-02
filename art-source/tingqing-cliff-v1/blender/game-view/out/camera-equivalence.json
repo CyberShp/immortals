@@ -1,0 +1,72 @@
+{
+  "pass": true,
+  "reports": {
+    "camera-check.json": {
+      "blend": "fork-gameplay-full.blend",
+      "sha256": "3c94a0455a2c81893178ba89fbaa800addb0963527816a1569a8bfad77b74a28",
+      "external_blend_dependencies": []
+    },
+    "camera-check-linked.json": {
+      "blend": "fork-gameplay.blend",
+      "sha256": "090379f61441ef32ba4fb3c6b685192051d39eb5a637db1e97ecf78fcdc6a261",
+      "external_blend_dependencies": [
+        {
+          "relative_path": "//../../tingqing-cliff-walkable.blend",
+          "resolved": true,
+          "sha256": "18f2818dde1dc8a712a8f15d4df012f6398b367c6163288ea1c3846d454a92bf"
+        }
+      ]
+    }
+  },
+  "compared_frames": 210,
+  "all_recorded_frame_measurements_equal": true,
+  "equal_fields": [
+    "actual_mesh_sightlines",
+    "branches",
+    "camera",
+    "first_failure_per_issue",
+    "floor",
+    "fps",
+    "frames",
+    "issue_frame_ranges",
+    "pass",
+    "saved_workspace",
+    "screen_fit",
+    "tested_frame_interval"
+  ],
+  "different_measurement_fields": [],
+  "summary": {
+    "camera": {
+      "object": "玩家视角 · 正交跟随",
+      "projection": "ORTHO",
+      "scale_target_m": 22,
+      "direction_towards_camera": [
+        0.6226789,
+        -0.6226789,
+        0.4738586
+      ],
+      "elevation_degrees": 28.2851,
+      "maximum_direction_error_degrees": 0.0,
+      "observed_elevation_range_deg": [
+        28.28506,
+        28.28506
+      ],
+      "actual_ortho_scale_range_m": [
+        22.0,
+        22.0
+      ],
+      "maximum_screen_roll_degrees": 3e-06,
+      "minimum_camera_height_above_root_m": 23.3264,
+      "minimum_view_depth_m": 47.091
+    },
+    "body_visibility_per_version": {
+      "head": 210,
+      "chest": 210,
+      "shoulder.L": 210,
+      "shoulder.R": 210
+    },
+    "maximum_stance_offset_m": 1e-06,
+    "fork_position_difference_m": 0.0,
+    "minimum_actor_frame_margin": 0.402508
+  }
+}

@@ -1,5 +1,9 @@
 # 听磬崖 · 问衡山庭
 
+当前游戏画面的首选入口是[入竹桥头 2.5D 游戏视角](game-view/README.md)。可打开[俯视跟随镜头工程](game-view/out/fork-gameplay.blend)，或直接观看[两条路线的游戏视角短片](game-view/out/fork-gameplay.mp4)。
+
+## R1 步行检查场景
+
 《模拟仙府》宗门场景第一轮可行走三维灰盒。打开同目录的 **tingqing-cliff-walkable.blend**。交付文件已在 Blender 4.3.2 中重开、渲染和检查，包含独立网格、材质、灯光、相机和步行时间线。匾额文字已转成网格。
 
 查看[问衡堂南檐 R2 的完整场景与双路线复验](r2/README.md)。同目录的 R1 场景、输入和建模脚本可复现第一轮灰盒。
