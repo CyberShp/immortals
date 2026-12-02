@@ -1,79 +1,124 @@
-import { sceneAsset } from './mountain.js';
+import { loadActorAtlas, drawActorSprite, standingHeight } from './actors.js';
 
-// Locations and heights are measured on the corresponding painted plates, in pixels.
-// These figures belong to the picture. Only the road graph handles player movement.
+// Feet and patrol endpoints are measured in pixels on each painting.
+// Disciples share the player’s perspective and leave the road open.
 const plates = {
   outside: {
     width: 960,
     people: [
+      // Gate court, entrance stairs and the small sparring terrace.
+      { at: [361, 508], action: 'talk', female: true },
+      { at: [371, 510], action: 'talk', left: true, offset: 1.3 },
       {
         walk: [
           [399, 497],
           [474, 496],
         ],
-        height: 14,
         offset: 1,
       },
-      { at: [569, 497], action: 'talk', height: 13, female: true, left: true },
-      { at: [638, 446], action: 'sword', height: 13, offset: 0.7 },
-      {
-        at: [668, 450],
-        action: 'sword',
-        height: 13,
-        female: true,
-        left: true,
-        offset: 1.6,
-      },
+      { at: [504, 508], action: 'stand', female: true, left: true },
       {
         walk: [
-          [462, 331],
-          [502, 328],
+          [422, 378],
+          [438, 372],
         ],
-        height: 12,
+        offset: 4.7,
+      },
+      { at: [649, 447], action: 'sword', offset: 0.7 },
+      { at: [666, 442], action: 'sword', left: true, offset: 2.1 },
+      { at: [691, 449], action: 'sword', female: true, offset: 1.6 },
+      { at: [708, 445], action: 'sword', left: true, offset: 2.7 },
+      // Maple court, the dining tables and the approaches to the western pond.
+      {
+        walk: [
+          [349, 331],
+          [373, 336],
+        ],
+        female: true,
+        offset: 2.3,
+      },
+      { at: [387, 336], action: 'talk', left: true, offset: 1.3 },
+      {
+        walk: [
+          [462, 343],
+          [492, 340],
+        ],
         offset: 4.3,
         female: true,
       },
-      { at: [568, 228], action: 'sword', height: 10.2, offset: 2 },
+      { at: [535, 331], action: 'talk', female: true },
+      { at: [550, 330], action: 'talk', left: true, offset: 2.1 },
+      { at: [467, 320], action: 'talk', female: true, offset: 1.1 },
+      { at: [479, 321], action: 'sit', left: true, offset: 1.4 },
+      { at: [500, 326], action: 'sit', female: true, offset: 2.5 },
+      { at: [513, 324], action: 'talk', left: true, offset: 0.7 },
       {
-        at: [644, 229],
+        walk: [
+          [281, 312.5],
+          [300, 314],
+        ],
+        offset: 3,
+        female: true,
+      },
+      { at: [216, 322], action: 'talk', left: true, offset: 0.6 },
+      { at: [225, 307], action: 'stand', female: true, offset: 1.7 },
+      // The two formations face their instructor across the engraved floor.
+      { at: [505, 233], action: 'sword', female: true, offset: 0.7 },
+      { at: [517, 225], action: 'sword', offset: 1.3 },
+      { at: [530, 217], action: 'sword', female: true, offset: 2.1 },
+      { at: [543, 209], action: 'sword', offset: 0.3 },
+      { at: [515, 238], action: 'sword', offset: 2.3 },
+      { at: [527, 231], action: 'sword', female: true, offset: 1.9 },
+      { at: [602, 225], action: 'sword', offset: 3.3 },
+      { at: [668, 232], action: 'sword', left: true, offset: 1.5 },
+      {
+        at: [680, 225],
         action: 'sword',
-        height: 10.1,
         left: true,
         female: true,
+        offset: 0.9,
+      },
+      { at: [693, 218], action: 'sword', left: true, offset: 0.1 },
+      {
+        at: [705, 212],
+        action: 'sword',
+        left: true,
+        female: true,
+        offset: 2.7,
+      },
+      { at: [686, 236], action: 'sword', left: true, offset: 1.9 },
+      {
+        at: [698, 228],
+        action: 'sword',
+        left: true,
+        female: true,
+        offset: 1.3,
       },
       {
         walk: [
           [655, 182],
           [690, 180],
         ],
-        height: 10,
         offset: 7,
       },
-      { at: [331, 217], action: 'plant', height: 10, offset: 1.7 },
-      {
-        walk: [
-          [280, 312],
-          [300, 314],
-        ],
-        height: 11,
-        offset: 3,
-        female: true,
-      },
+      // Garden duties, north gallery and eastern meditation platform.
+      { at: [331, 217], action: 'plant', offset: 1.7 },
+      { at: [347, 216], action: 'plant', left: true, offset: 2.4 },
+      { at: [349, 225], action: 'plant', female: true, offset: 3.1 },
+      { at: [400, 210], action: 'talk', left: true, offset: 0.2 },
       {
         walk: [
           [355, 129],
           [391, 129],
         ],
-        height: 8,
         offset: 3,
       },
-      { at: [869, 187], action: 'sit', height: 10, left: true },
+      { at: [869, 187], action: 'sit', left: true },
       {
         walk: [
           [787, 346],
           [838, 352],
         ],
-        height: 10.5,
         offset: 2,
         female: true,
       },
@@ -113,11 +158,10 @@ const plates = {
           [157, 207],
           [202, 197],
         ],
-        height: 28,
         female: true,
         offset: 1.8,
       },
-      { at: [342, 162], action: 'sit', height: 26, left: true, offset: 2.7 },
+      { at: [342, 162], action: 'sit', left: true, offset: 2.7 },
     ],
     foliage: [
       [68, 10, 25, 38, 5, true],
@@ -128,13 +172,12 @@ const plates = {
   hall: {
     width: 480,
     people: [
-      { at: [75, 261], action: 'talk', height: 30, offset: 1, left: true },
+      { at: [75, 261], action: 'talk', offset: 1, left: true },
       {
         walk: [
           [213, 201],
           [246, 187],
         ],
-        height: 29,
         female: true,
         offset: 5,
       },
@@ -149,10 +192,9 @@ const plates = {
           [330, 366],
           [432, 358],
         ],
-        height: 34,
         offset: 0.9,
       },
-      { at: [557, 172], action: 'talk', height: 27, female: true, offset: 1.9 },
+      { at: [557, 172], action: 'talk', female: true, offset: 1.9 },
     ],
     foliage: [
       [712, 19, 30, 49, 9],
@@ -174,7 +216,7 @@ const actions = {
 };
 const tau = Math.PI * 2;
 
-function pose(person, time) {
+function pose(person, time, sceneId, width) {
   const t = time + (person.offset || 0);
   let [x, y] = person.at || person.walk[0];
   let action = person.action || 'stand';
@@ -183,7 +225,9 @@ function pose(person, time) {
     const end = person.walk[1];
     const dx = end[0] - x,
       dy = end[1] - y;
-    const duration = Math.hypot(dx, dy) / (person.height * 0.78);
+    const duration =
+      Math.hypot(dx, dy) /
+      (standingHeight(sceneId, (y + end[1]) / 2, width) * 0.78);
     const dwell = 1.8;
     const cycle = t % ((duration + dwell) * 2);
     const returning = cycle >= duration + dwell;
@@ -199,7 +243,7 @@ function pose(person, time) {
   return {
     x,
     y,
-    h: person.height,
+    h: standingHeight(sceneId, y, width),
     left,
     row: row + (person.female ? 7 : 0),
     frame: Math.floor(t * fps) % count,
@@ -255,10 +299,7 @@ function makeWisp() {
   return mask;
 }
 
-export function createSceneLife() {
-  const atlas = new Image();
-  atlas.decoding = 'async';
-  atlas.src = sceneAsset('./assets/life/disciples.webp');
+export function createSceneLife(atlas = loadActorAtlas()) {
   const wisp = makeWisp();
   let lastPlate,
     lastTime,
@@ -275,6 +316,7 @@ export function createSceneLife() {
     reducedMotion,
     playerY,
     foreground = false,
+    clipActor,
   ) {
     const plate = plates[sceneId];
     if (!plate) return false;
@@ -350,7 +392,7 @@ export function createSceneLife() {
 
     if (lastPlate !== plate || lastTime !== t) {
       figures = plate.people
-        .map((person) => pose(person, t))
+        .map((person) => pose(person, t, sceneId, plate.width))
         .sort((a, b) => a.y - b.y);
       lastPlate = plate;
       lastTime = t;
@@ -360,26 +402,14 @@ export function createSceneLife() {
         const { x, y, h, left: mirror, row, frame } = figure;
         if (y > feetY !== foreground || !visible(x, y - h / 2, h, h)) continue;
         moving = true;
-        const cell = h * (sceneId === 'outside' ? 1.12 : 1) * (64 / 50);
         ctx.save();
+        clipActor?.(ctx, x, y, h, plate.width);
         ctx.translate(x, y);
         ctx.fillStyle = 'rgba(35,34,40,.25)';
         ctx.beginPath();
         ctx.ellipse(0.45, 0.25, h * 0.22, h * 0.071, -0.08, 0, tau);
         ctx.fill();
-        if (mirror) ctx.scale(-1, 1);
-        ctx.imageSmoothingEnabled = true;
-        ctx.drawImage(
-          atlas,
-          frame * 64,
-          row * 64,
-          64,
-          64,
-          -cell / 2,
-          -cell * (59 / 64),
-          cell,
-          cell,
-        );
+        drawActorSprite(ctx, atlas, row, frame, h, mirror);
         ctx.restore();
       }
     }

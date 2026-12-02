@@ -1,3 +1,5 @@
+import { clipSceneActors } from './foreground.js';
+import { loadActorAtlas, drawActorSprite, standingHeight } from './actors.js';
 import { drawSceneWater } from './water.js';
 import { createSceneLife } from './life.js';
 
@@ -384,19 +386,6 @@ function makePlate(scene, artwork) {
   const ready = new Promise((resolve) => {
     resolveReady = resolve;
   });
-  const occluders = (scene.occluders || [])
-    .filter((item) => item.points?.length >= 3)
-    .map((item) => {
-      const xs = item.points.map((p) => p[0]),
-        ys = item.points.map((p) => p[1]);
-      return {
-        ...item,
-        left: Math.min(...xs),
-        right: Math.max(...xs),
-        top: Math.min(...ys),
-        bottom: Math.max(...ys),
-      };
-    });
   const plate = {
     scene,
     bitmap,
@@ -404,12 +393,13 @@ function makePlate(scene, artwork) {
     graph: null,
     aspect: 1,
     loaded: false,
-    occluders,
+    clipActor: null,
   };
   bitmap.onload = () => {
     plate.aspect = bitmap.naturalHeight / bitmap.naturalWidth;
     try {
       plate.graph = graphFor(scene, plate.aspect);
+      plate.clipActor = clipSceneActors(scene, plate.aspect);
       plate.loaded = Boolean(plate.graph.links.get(scene.spawn)?.length);
     } catch (error) {
       console.error(error);
@@ -470,10 +460,9 @@ export function startGame(
   { onUpdate = () => {}, onNotice = () => {} } = {},
 ) {
   const ctx = canvas.getContext('2d');
-  const drawLife = createSceneLife();
+  const actorAtlas = loadActorAtlas();
+  const drawLife = createSceneLife(actorAtlas);
   const plates = new Map();
-  const traveler = new Image();
-  traveler.src = artwork.traveler;
   const listeners = new AbortController();
   const listen = (target, type, fn, options) =>
     target.addEventListener(type, fn, { ...options, signal: listeners.signal });
@@ -977,13 +966,14 @@ export function startGame(
     ctx.restore();
   }
   function drawPlayer() {
-    const p = toScreen(position),
-      depth = position.y / (1000 * plate.aspect);
-    const heightWorld =
-      (plate.scene.actorHeight ?? (sceneId === 'outside' ? 11.6 : 68)) *
-      (0.93 + 0.12 * depth);
-    const height = heightWorld * camera.scale;
+    const p = toScreen(position);
+    const height = standingHeight(sceneId, position.y, 1000) * camera.scale;
     ctx.save();
+    const origin = toScreen({ x: 0, y: 0 });
+    ctx.translate(origin.x, origin.y);
+    ctx.scale(camera.scale, camera.scale);
+    plate.clipActor(ctx, position.x, position.y, height / camera.scale, 1000);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     ctx.translate(p.x, p.y);
     const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, height * 0.26);
     shade.addColorStop(0, 'rgba(24,19,14,.65)');
@@ -994,35 +984,23 @@ export function startGame(
     ctx.fillStyle = shade;
     ctx.fillRect(-height * 0.26, -height * 0.26, height * 0.52, height * 0.52);
     ctx.restore();
-    // The painted disciples wear similar robes. A small brass ring identifies the player.
-    const footRing = Math.max(mapMode ? 5 : 4, height * 0.24);
+    // Identify the player at their feet without enlarging their body.
+    const footRing = Math.max(2, height * 0.25);
     ctx.beginPath();
     ctx.ellipse(0, 0, footRing, footRing * 0.43, 0, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(54,61,46,.78)';
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = clamp(height * 0.075, 1.2, 2.4);
     ctx.stroke();
     ctx.strokeStyle = '#e8d69f';
-    ctx.lineWidth = 1.1;
+    ctx.lineWidth = clamp(height * 0.035, 0.7, 1.2);
     ctx.stroke();
-    if (traveler.complete && traveler.naturalWidth) {
-      const sourceSize = traveler.naturalWidth / 8;
-      const row = (walking ? 0 : 2) + (dirY < 0 ? 1 : 0);
-      const frame = walking ? Math.floor(gait) % 8 : Math.floor(time * 3) % 4;
-      const spriteSize = (height * 64) / 48;
-      if (faceLeft) ctx.scale(-1, 1);
-      ctx.imageSmoothingEnabled = spriteSize * pixelRatio < sourceSize;
-      ctx.drawImage(
-        traveler,
-        frame * sourceSize,
-        row * sourceSize,
-        sourceSize,
-        sourceSize,
-        -spriteSize * 0.5,
-        (-spriteSize * 58) / 64,
-        spriteSize,
-        spriteSize,
-      );
-    } else {
+    const row = dirY < 0 ? 2 : walking ? 1 : 0;
+    const frame = walking
+      ? Math.floor(gait) % 8
+      : row === 2
+        ? 1
+        : Math.floor(time * 2) % 4;
+    if (!drawActorSprite(ctx, actorAtlas, row, frame, height, faceLeft)) {
       plainSprite(
         ctx,
         height,
@@ -1032,7 +1010,6 @@ export function startGame(
       );
     }
     ctx.restore();
-    return height;
   }
   function drawPicture() {
     const top = toScreen({ x: 0, y: 0 });
@@ -1045,43 +1022,6 @@ export function startGame(
       1000 * camera.scale,
       1000 * plate.aspect * camera.scale,
     );
-  }
-  function drawFront(height) {
-    const spriteH = (height * 1.34) / camera.scale;
-    const feetY = position.y / plate.aspect;
-    const foot = toScreen(position);
-    for (const item of plate.occluders) {
-      if (
-        feetY >= item.frontY ||
-        position.x + spriteH / 2 < item.left ||
-        position.x - spriteH / 2 > item.right ||
-        feetY + (spriteH * 0.1) / plate.aspect < item.top ||
-        feetY - spriteH / plate.aspect > item.bottom
-      )
-        continue;
-      ctx.save();
-      ctx.beginPath();
-      // Redraw foreground artwork only over the player's sprite and foot ring.
-      // The rest of this roof or tree may share the screen with moving disciples.
-      const radius = Math.max(7, height * 0.72);
-      ctx.rect(
-        foot.x - radius,
-        foot.y - height * 1.35,
-        radius * 2,
-        height * 1.65 + 4,
-      );
-      ctx.clip();
-      ctx.beginPath();
-      for (const [i, [x, y]] of item.points.entries()) {
-        const p = toScreen({ x, y: y * plate.aspect });
-        if (i) ctx.lineTo(p.x, p.y);
-        else ctx.moveTo(p.x, p.y);
-      }
-      ctx.closePath();
-      ctx.clip();
-      drawPicture();
-      ctx.restore();
-    }
   }
   function draw() {
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
@@ -1113,11 +1053,11 @@ export function startGame(
       reducedMotion,
       position.y,
       false,
+      plate.clipActor,
     );
     if (marker && (walking || time - marker.start < 1.25))
       markerAt(marker.point, time - marker.start);
-    const height = drawPlayer();
-    drawFront(height);
+    drawPlayer();
     const lifeInFront = drawLife(
       ctx,
       sceneId,
@@ -1129,6 +1069,7 @@ export function startGame(
       reducedMotion,
       position.y,
       true,
+      plate.clipActor,
     );
     ambientMotionVisible = waterVisible || lifeBehind || lifeInFront;
     if (transition > 0) {

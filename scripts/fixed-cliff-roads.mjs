@@ -68,7 +68,7 @@ try {
     );
     await page.locator('canvas').focus();
   }
-  async function clickGround([x, y]) {
+  async function clickGround([x, y], trace = false) {
     await page.evaluate(() => window.roadGame.overview(true));
     await tick(45);
     const p = await page.evaluate(
@@ -76,7 +76,16 @@ try {
       [x, y],
     );
     await page.mouse.click(p.x, p.y);
-    await tick(200);
+    if (!trace) return tick(200);
+    return page.evaluate(() => {
+      const samples = [];
+      for (let i = 0; i < 200; i++) {
+        window.advanceRoadFrames(1);
+        const [x, y] = window.roadGame.getState().position;
+        samples.push([x * 0.96, y * 0.54]);
+      }
+      return samples;
+    });
   }
   async function keys(key, frames) {
     await page.keyboard.down(key);
@@ -110,6 +119,33 @@ try {
     ['山门西半石阶向前转弯', 'gate', [407, 501], 'w', 8, [407, 480]],
     ['山门东半石阶向前转弯', 'gate', [458, 501], 'w', 8, [458, 480]],
     ['丹枫前庭从两张食案之间向北走', 'hall', [490, 332], 'w', 6, [490, 316.3]],
+    [
+      '枫树北侧枝叶下沿石坪向东走',
+      'maple-tree',
+      [405, 311],
+      'd',
+      14,
+      [441.7, 311],
+    ],
+    ['枫树西侧开阔地向南走', 'maple-tree', [384, 317], 's', 6, [384, 332.7]],
+    [
+      '枫树东侧从树池和食案之间向北走',
+      'maple-tree',
+      [462, 333],
+      'w',
+      6,
+      [462, 317.3],
+    ],
+    [
+      '枫树南侧沿石栏内横过树荫',
+      'maple-tree',
+      [406, 339],
+      'd',
+      14,
+      [442.7, 339],
+    ],
+    ['东廊柱后横向通行', 'east-bridge', [606, 336.6], 'd', 13, [640.1, 336.6]],
+    ['临瀑桥桥脊从西向东走', 'falls', [244, 130], 'd', 8, [265, 130]],
     ['竹院西墙外阶梯上行', 'dorm-entry', [780, 343], 'w', 3, [780, 335.1]],
     ['晨课坪横向穿过铺砖接缝', 'morning', [550, 228], 'd', 14, [586.7, 228]],
   ]) {
@@ -125,6 +161,13 @@ try {
     });
   }
   for (const [label, anchor, forbidden] of [
+    ['丹枫树池中心', 'maple-tree', [426, 328]],
+    ['共膳堂西食案', 'hall', [475, 317.4]],
+    ['共膳堂东食案', 'hall', [515, 320]],
+    ['丹枫南石栏外', 'maple-tree', [425, 351]],
+    ['东廊前栏外', 'east-bridge', [640, 347]],
+    ['临瀑桥桥栏外', 'falls', [250, 136]],
+    ['西石桥前栏外', 'west-arch', [291, 322]],
     ['膳堂瓦顶', 'hall', [504, 284]],
     ['北崖长廊顶', 'north-gallery', [449, 114]],
     ['东竹院门楼顶', 'dorm-entry', [855, 322]],
@@ -136,6 +179,46 @@ try {
       near(await at(), before, '角色应留在原地');
     });
   }
+  for (const [label, anchor, start, key, limit, expectedSide] of [
+    ['树池南沿', 'maple-tree', [427, 340], 'w', 335.8, 'above'],
+    ['食案南脚', 'hall', [475, 327], 'w', 319.2, 'above'],
+    ['丹枫前庭南石栏', 'maple-tree', [426, 340], 's', 345.8, 'below'],
+    ['东廊柱座', 'east-bridge', [615.9, 336.4], 's', 338.8, 'below'],
+    ['东廊两柱间的前栏', 'east-bridge', [620, 336.6], 's', 340.7, 'below'],
+    ['临瀑桥近侧栏杆', 'falls', [251, 129.8], 's', 132.5, 'below'],
+    ['西石桥近侧栏杆', 'west-arch', [291, 313.8], 's', 316.8, 'below'],
+  ]) {
+    await check(label + '挡住连续直行', async () => {
+      await spawn(anchor);
+      await clickGround(start);
+      near(await at(), start, '点击起点');
+      await keys(key, 12);
+      const [x, y] = await at();
+      assert.ok(Math.abs(x - start[0]) < 6, '沿栏滑出测试范围 ' + [x, y]);
+      assert.ok(
+        expectedSide === 'above' ? y >= limit : y <= limit,
+        '穿过边界 ' + [x, y],
+      );
+      assert.ok(Math.abs(y - limit) < 1.8, '提前撞上空地 ' + [x, y]);
+    });
+  }
+  await check('从树后点向树前，逐帧绕过树池', async () => {
+    await spawn('maple-tree');
+    await clickGround([427, 310]);
+    near(await at(), [427, 310], '树后起点');
+    const samples = await clickGround([427, 341], true);
+    near(await at(), [427, 341], '树前终点');
+    assert.ok(
+      samples.some(([x]) => x < 396 || x > 457),
+      '没有绕到树池侧面',
+    );
+    assert.ok(
+      samples.every(
+        ([x, y]) => ((x - 427) / 31) ** 2 + ((y - 327.5) / 8) ** 2 >= 1,
+      ),
+      '路线穿入树池',
+    );
+  });
   await check('北崖下廊不能直接爬上屋顶', async () => {
     await spawn('north-gallery');
     const before = await at();
