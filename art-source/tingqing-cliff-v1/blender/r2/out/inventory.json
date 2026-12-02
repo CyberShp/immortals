@@ -1,0 +1,3536 @@
+{
+  "instances": 3947,
+  "types": 853,
+  "local_origin": [
+    0.6000003814697266,
+    24.649999618530273,
+    15.0
+  ],
+  "groups": {
+    "南檐 · 石础": 12,
+    "南檐 · 檐柱": 6,
+    "南檐 · 柱头铺作": 72,
+    "南檐 · 梁枋": 10,
+    "南门 · 抱框与横披": 7,
+    "梁下雀替": 10,
+    "匾灯挂件": 18,
+    "檩与角梁": 38,
+    "瓦床与望板": 193,
+    "檐椽与翼角扇椽": 168,
+    "戗脊与檐口": 15,
+    "瓦作": 3321,
+    "拱后护壁与压条": 77
+  },
+  "parts": {
+    "barrel_tile": {
+      "name": "覆垄筒瓦",
+      "count": 1357
+    },
+    "door_header": {
+      "name": "南门横披枋",
+      "count": 1
+    },
+    "door_jamb": {
+      "name": "南门抱框",
+      "count": 2
+    },
+    "door_pin": {
+      "name": "八棱门簪",
+      "count": 4
+    },
+    "drip_pan": {
+      "name": "花叶滴水",
+      "count": 102
+    },
+    "east_corner_beam": {
+      "name": "东南角｜老角梁与翘头",
+      "count": 1
+    },
+    "east_corner_finial": {
+      "name": "东南翼｜卷尾戗首",
+      "count": 1
+    },
+    "east_fan_rafters_front_01": {
+      "name": "东南翼｜正面扇椽 01",
+      "count": 1
+    },
+    "east_fan_rafters_front_02": {
+      "name": "东南翼｜正面扇椽 02",
+      "count": 1
+    },
+    "east_fan_rafters_front_03": {
+      "name": "东南翼｜正面扇椽 03",
+      "count": 1
+    },
+    "east_fan_rafters_front_04": {
+      "name": "东南翼｜正面扇椽 04",
+      "count": 1
+    },
+    "east_fan_rafters_front_05": {
+      "name": "东南翼｜正面扇椽 05",
+      "count": 1
+    },
+    "east_fan_rafters_front_06": {
+      "name": "东南翼｜正面扇椽 06",
+      "count": 1
+    },
+    "east_fan_rafters_front_07": {
+      "name": "东南翼｜正面扇椽 07",
+      "count": 1
+    },
+    "east_fan_rafters_front_08": {
+      "name": "东南翼｜正面扇椽 08",
+      "count": 1
+    },
+    "east_fan_rafters_front_09": {
+      "name": "东南翼｜正面扇椽 09",
+      "count": 1
+    },
+    "east_fan_rafters_front_10": {
+      "name": "东南翼｜正面扇椽 10",
+      "count": 1
+    },
+    "east_fan_rafters_front_11": {
+      "name": "东南翼｜正面扇椽 11",
+      "count": 1
+    },
+    "east_fan_rafters_front_12": {
+      "name": "东南翼｜正面扇椽 12",
+      "count": 1
+    },
+    "east_fan_rafters_return_01": {
+      "name": "东南翼｜侧面扇椽 01",
+      "count": 1
+    },
+    "east_fan_rafters_return_02": {
+      "name": "东南翼｜侧面扇椽 02",
+      "count": 1
+    },
+    "east_fan_rafters_return_03": {
+      "name": "东南翼｜侧面扇椽 03",
+      "count": 1
+    },
+    "east_fan_rafters_return_04": {
+      "name": "东南翼｜侧面扇椽 04",
+      "count": 1
+    },
+    "east_fan_rafters_return_05": {
+      "name": "东南翼｜侧面扇椽 05",
+      "count": 1
+    },
+    "east_fan_rafters_return_06": {
+      "name": "东南翼｜侧面扇椽 06",
+      "count": 1
+    },
+    "east_fan_rafters_return_07": {
+      "name": "东南翼｜侧面扇椽 07",
+      "count": 1
+    },
+    "east_fan_rafters_return_08": {
+      "name": "东南翼｜侧面扇椽 08",
+      "count": 1
+    },
+    "east_fan_rafters_return_09": {
+      "name": "东南翼｜侧面扇椽 09",
+      "count": 1
+    },
+    "east_fan_rafters_return_10": {
+      "name": "东南翼｜侧面扇椽 10",
+      "count": 1
+    },
+    "east_fan_rafters_return_11": {
+      "name": "东南翼｜侧面扇椽 11",
+      "count": 1
+    },
+    "east_fan_rafters_return_12": {
+      "name": "东南翼｜侧面扇椽 12",
+      "count": 1
+    },
+    "east_fan_rafters_return_13": {
+      "name": "东南翼｜侧面扇椽 13",
+      "count": 1
+    },
+    "east_fan_rafters_return_14": {
+      "name": "东南翼｜侧面扇椽 14",
+      "count": 1
+    },
+    "east_fan_rafters_return_15": {
+      "name": "东南翼｜侧面扇椽 15",
+      "count": 1
+    },
+    "east_fan_rafters_return_16": {
+      "name": "东南翼｜侧面扇椽 16",
+      "count": 1
+    },
+    "east_fan_rafters_return_17": {
+      "name": "东南翼｜侧面扇椽 17",
+      "count": 1
+    },
+    "east_fan_rafters_return_18": {
+      "name": "东南翼｜侧面扇椽 18",
+      "count": 1
+    },
+    "east_fan_rafters_return_19": {
+      "name": "东南翼｜侧面扇椽 19",
+      "count": 1
+    },
+    "east_fan_rafters_return_20": {
+      "name": "东南翼｜侧面扇椽 20",
+      "count": 1
+    },
+    "east_fan_rafters_return_21": {
+      "name": "东南翼｜侧面扇椽 21",
+      "count": 1
+    },
+    "east_hip_cut_cover_01_59": {
+      "name": "东翼｜裁筒瓦 01排 59",
+      "count": 1
+    },
+    "east_hip_cut_cover_02_58": {
+      "name": "东翼｜裁筒瓦 02排 58",
+      "count": 1
+    },
+    "east_hip_cut_cover_03_57": {
+      "name": "东翼｜裁筒瓦 03排 57",
+      "count": 1
+    },
+    "east_hip_cut_cover_03_58": {
+      "name": "东翼｜裁筒瓦 03排 58",
+      "count": 1
+    },
+    "east_hip_cut_cover_04_57": {
+      "name": "东翼｜裁筒瓦 04排 57",
+      "count": 1
+    },
+    "east_hip_cut_cover_05_56": {
+      "name": "东翼｜裁筒瓦 05排 56",
+      "count": 1
+    },
+    "east_hip_cut_cover_05_57": {
+      "name": "东翼｜裁筒瓦 05排 57",
+      "count": 1
+    },
+    "east_hip_cut_cover_06_56": {
+      "name": "东翼｜裁筒瓦 06排 56",
+      "count": 1
+    },
+    "east_hip_cut_cover_07_55": {
+      "name": "东翼｜裁筒瓦 07排 55",
+      "count": 1
+    },
+    "east_hip_cut_cover_08_55": {
+      "name": "东翼｜裁筒瓦 08排 55",
+      "count": 1
+    },
+    "east_hip_cut_cover_09_54": {
+      "name": "东翼｜裁筒瓦 09排 54",
+      "count": 1
+    },
+    "east_hip_cut_cover_10_54": {
+      "name": "东翼｜裁筒瓦 10排 54",
+      "count": 1
+    },
+    "east_hip_cut_cover_11_53": {
+      "name": "东翼｜裁筒瓦 11排 53",
+      "count": 1
+    },
+    "east_hip_cut_cover_12_52": {
+      "name": "东翼｜裁筒瓦 12排 52",
+      "count": 1
+    },
+    "east_hip_cut_cover_12_53": {
+      "name": "东翼｜裁筒瓦 12排 53",
+      "count": 1
+    },
+    "east_hip_cut_cover_13_52": {
+      "name": "东翼｜裁筒瓦 13排 52",
+      "count": 1
+    },
+    "east_hip_cut_cover_14_51": {
+      "name": "东翼｜裁筒瓦 14排 51",
+      "count": 1
+    },
+    "east_hip_cut_cover_14_52": {
+      "name": "东翼｜裁筒瓦 14排 52",
+      "count": 1
+    },
+    "east_hip_cut_cover_15_51": {
+      "name": "东翼｜裁筒瓦 15排 51",
+      "count": 1
+    },
+    "east_hip_cut_cover_16_50": {
+      "name": "东翼｜裁筒瓦 16排 50",
+      "count": 1
+    },
+    "east_hip_cut_cover_16_51": {
+      "name": "东翼｜裁筒瓦 16排 51",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_42": {
+      "name": "东翼｜裁筒瓦 17排 42",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_43": {
+      "name": "东翼｜裁筒瓦 17排 43",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_44": {
+      "name": "东翼｜裁筒瓦 17排 44",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_45": {
+      "name": "东翼｜裁筒瓦 17排 45",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_46": {
+      "name": "东翼｜裁筒瓦 17排 46",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_47": {
+      "name": "东翼｜裁筒瓦 17排 47",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_48": {
+      "name": "东翼｜裁筒瓦 17排 48",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_49": {
+      "name": "东翼｜裁筒瓦 17排 49",
+      "count": 1
+    },
+    "east_hip_cut_cover_17_50": {
+      "name": "东翼｜裁筒瓦 17排 50",
+      "count": 1
+    },
+    "east_hip_cut_pan_01_42": {
+      "name": "东翼｜裁沟瓦 01排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_01_59": {
+      "name": "东翼｜裁沟瓦 01排 59",
+      "count": 1
+    },
+    "east_hip_cut_pan_01_60": {
+      "name": "东翼｜裁沟瓦 01排 60",
+      "count": 1
+    },
+    "east_hip_cut_pan_02_42": {
+      "name": "东翼｜裁沟瓦 02排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_02_58": {
+      "name": "东翼｜裁沟瓦 02排 58",
+      "count": 1
+    },
+    "east_hip_cut_pan_02_59": {
+      "name": "东翼｜裁沟瓦 02排 59",
+      "count": 1
+    },
+    "east_hip_cut_pan_03_42": {
+      "name": "东翼｜裁沟瓦 03排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_03_58": {
+      "name": "东翼｜裁沟瓦 03排 58",
+      "count": 1
+    },
+    "east_hip_cut_pan_04_42": {
+      "name": "东翼｜裁沟瓦 04排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_04_57": {
+      "name": "东翼｜裁沟瓦 04排 57",
+      "count": 1
+    },
+    "east_hip_cut_pan_04_58": {
+      "name": "东翼｜裁沟瓦 04排 58",
+      "count": 1
+    },
+    "east_hip_cut_pan_05_42": {
+      "name": "东翼｜裁沟瓦 05排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_05_57": {
+      "name": "东翼｜裁沟瓦 05排 57",
+      "count": 1
+    },
+    "east_hip_cut_pan_06_42": {
+      "name": "东翼｜裁沟瓦 06排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_06_56": {
+      "name": "东翼｜裁沟瓦 06排 56",
+      "count": 1
+    },
+    "east_hip_cut_pan_06_57": {
+      "name": "东翼｜裁沟瓦 06排 57",
+      "count": 1
+    },
+    "east_hip_cut_pan_07_42": {
+      "name": "东翼｜裁沟瓦 07排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_07_55": {
+      "name": "东翼｜裁沟瓦 07排 55",
+      "count": 1
+    },
+    "east_hip_cut_pan_07_56": {
+      "name": "东翼｜裁沟瓦 07排 56",
+      "count": 1
+    },
+    "east_hip_cut_pan_08_42": {
+      "name": "东翼｜裁沟瓦 08排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_08_55": {
+      "name": "东翼｜裁沟瓦 08排 55",
+      "count": 1
+    },
+    "east_hip_cut_pan_08_56": {
+      "name": "东翼｜裁沟瓦 08排 56",
+      "count": 1
+    },
+    "east_hip_cut_pan_09_42": {
+      "name": "东翼｜裁沟瓦 09排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_09_54": {
+      "name": "东翼｜裁沟瓦 09排 54",
+      "count": 1
+    },
+    "east_hip_cut_pan_09_55": {
+      "name": "东翼｜裁沟瓦 09排 55",
+      "count": 1
+    },
+    "east_hip_cut_pan_10_42": {
+      "name": "东翼｜裁沟瓦 10排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_10_54": {
+      "name": "东翼｜裁沟瓦 10排 54",
+      "count": 1
+    },
+    "east_hip_cut_pan_10_55": {
+      "name": "东翼｜裁沟瓦 10排 55",
+      "count": 1
+    },
+    "east_hip_cut_pan_11_42": {
+      "name": "东翼｜裁沟瓦 11排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_11_53": {
+      "name": "东翼｜裁沟瓦 11排 53",
+      "count": 1
+    },
+    "east_hip_cut_pan_11_54": {
+      "name": "东翼｜裁沟瓦 11排 54",
+      "count": 1
+    },
+    "east_hip_cut_pan_12_42": {
+      "name": "东翼｜裁沟瓦 12排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_12_53": {
+      "name": "东翼｜裁沟瓦 12排 53",
+      "count": 1
+    },
+    "east_hip_cut_pan_13_42": {
+      "name": "东翼｜裁沟瓦 13排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_13_52": {
+      "name": "东翼｜裁沟瓦 13排 52",
+      "count": 1
+    },
+    "east_hip_cut_pan_13_53": {
+      "name": "东翼｜裁沟瓦 13排 53",
+      "count": 1
+    },
+    "east_hip_cut_pan_14_42": {
+      "name": "东翼｜裁沟瓦 14排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_14_52": {
+      "name": "东翼｜裁沟瓦 14排 52",
+      "count": 1
+    },
+    "east_hip_cut_pan_15_42": {
+      "name": "东翼｜裁沟瓦 15排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_15_51": {
+      "name": "东翼｜裁沟瓦 15排 51",
+      "count": 1
+    },
+    "east_hip_cut_pan_15_52": {
+      "name": "东翼｜裁沟瓦 15排 52",
+      "count": 1
+    },
+    "east_hip_cut_pan_16_42": {
+      "name": "东翼｜裁沟瓦 16排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_16_51": {
+      "name": "东翼｜裁沟瓦 16排 51",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_42": {
+      "name": "东翼｜裁沟瓦 17排 42",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_43": {
+      "name": "东翼｜裁沟瓦 17排 43",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_44": {
+      "name": "东翼｜裁沟瓦 17排 44",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_45": {
+      "name": "东翼｜裁沟瓦 17排 45",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_46": {
+      "name": "东翼｜裁沟瓦 17排 46",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_47": {
+      "name": "东翼｜裁沟瓦 17排 47",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_48": {
+      "name": "东翼｜裁沟瓦 17排 48",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_49": {
+      "name": "东翼｜裁沟瓦 17排 49",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_50": {
+      "name": "东翼｜裁沟瓦 17排 50",
+      "count": 1
+    },
+    "east_hip_cut_pan_17_51": {
+      "name": "东翼｜裁沟瓦 17排 51",
+      "count": 1
+    },
+    "east_hip_fillet": {
+      "name": "东南翼｜戗脊铜线",
+      "count": 1
+    },
+    "east_roof_bed": {
+      "name": "东南翼｜灰背瓦床",
+      "count": 1
+    },
+    "east_roof_boards_01_01": {
+      "name": "东南翼｜望板 01排 01",
+      "count": 1
+    },
+    "east_roof_boards_02_01": {
+      "name": "东南翼｜望板 02排 01",
+      "count": 1
+    },
+    "east_roof_boards_02_02": {
+      "name": "东南翼｜望板 02排 02",
+      "count": 1
+    },
+    "east_roof_boards_03_01": {
+      "name": "东南翼｜望板 03排 01",
+      "count": 1
+    },
+    "east_roof_boards_04_01": {
+      "name": "东南翼｜望板 04排 01",
+      "count": 1
+    },
+    "east_roof_boards_04_02": {
+      "name": "东南翼｜望板 04排 02",
+      "count": 1
+    },
+    "east_roof_boards_05_01": {
+      "name": "东南翼｜望板 05排 01",
+      "count": 1
+    },
+    "east_roof_boards_05_02": {
+      "name": "东南翼｜望板 05排 02",
+      "count": 1
+    },
+    "east_roof_boards_06_01": {
+      "name": "东南翼｜望板 06排 01",
+      "count": 1
+    },
+    "east_roof_boards_06_02": {
+      "name": "东南翼｜望板 06排 02",
+      "count": 1
+    },
+    "east_roof_boards_07_01": {
+      "name": "东南翼｜望板 07排 01",
+      "count": 1
+    },
+    "east_roof_boards_07_02": {
+      "name": "东南翼｜望板 07排 02",
+      "count": 1
+    },
+    "east_roof_boards_08_01": {
+      "name": "东南翼｜望板 08排 01",
+      "count": 1
+    },
+    "east_roof_boards_08_02": {
+      "name": "东南翼｜望板 08排 02",
+      "count": 1
+    },
+    "east_roof_boards_09_01": {
+      "name": "东南翼｜望板 09排 01",
+      "count": 1
+    },
+    "east_roof_boards_09_02": {
+      "name": "东南翼｜望板 09排 02",
+      "count": 1
+    },
+    "east_roof_boards_10_01": {
+      "name": "东南翼｜望板 10排 01",
+      "count": 1
+    },
+    "east_roof_boards_10_02": {
+      "name": "东南翼｜望板 10排 02",
+      "count": 1
+    },
+    "east_roof_boards_11_01": {
+      "name": "东南翼｜望板 11排 01",
+      "count": 1
+    },
+    "east_roof_boards_11_02": {
+      "name": "东南翼｜望板 11排 02",
+      "count": 1
+    },
+    "east_roof_boards_12_01": {
+      "name": "东南翼｜望板 12排 01",
+      "count": 1
+    },
+    "east_roof_boards_12_02": {
+      "name": "东南翼｜望板 12排 02",
+      "count": 1
+    },
+    "east_roof_boards_13_01": {
+      "name": "东南翼｜望板 13排 01",
+      "count": 1
+    },
+    "east_roof_boards_13_02": {
+      "name": "东南翼｜望板 13排 02",
+      "count": 1
+    },
+    "east_roof_boards_14_01": {
+      "name": "东南翼｜望板 14排 01",
+      "count": 1
+    },
+    "east_roof_boards_14_02": {
+      "name": "东南翼｜望板 14排 02",
+      "count": 1
+    },
+    "east_roof_boards_14_03": {
+      "name": "东南翼｜望板 14排 03",
+      "count": 1
+    },
+    "east_roof_boards_15_01": {
+      "name": "东南翼｜望板 15排 01",
+      "count": 1
+    },
+    "east_roof_boards_15_02": {
+      "name": "东南翼｜望板 15排 02",
+      "count": 1
+    },
+    "east_roof_boards_16_01": {
+      "name": "东南翼｜望板 16排 01",
+      "count": 1
+    },
+    "east_roof_boards_16_02": {
+      "name": "东南翼｜望板 16排 02",
+      "count": 1
+    },
+    "east_roof_boards_16_03": {
+      "name": "东南翼｜望板 16排 03",
+      "count": 1
+    },
+    "east_roof_boards_17_01": {
+      "name": "东南翼｜望板 17排 01",
+      "count": 1
+    },
+    "east_roof_boards_17_02": {
+      "name": "东南翼｜望板 17排 02",
+      "count": 1
+    },
+    "east_swept_hip": {
+      "name": "东南翼｜筒脊与合角盖瓦",
+      "count": 1
+    },
+    "eave_purlin": {
+      "name": "檐部圆檩",
+      "count": 10
+    },
+    "frieze_infill_1": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_10": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_12": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_14": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_16": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_18": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_21": {
+      "name": "拱后护壁板",
+      "count": 4
+    },
+    "frieze_infill_24": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_25": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_26": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_27": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_29": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_3": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_31": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_33": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_35": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_37": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_39": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_41": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_43": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_46": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_48": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_5": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_50": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_52": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_54": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_56": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_58": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_60": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_62": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_infill_7": {
+      "name": "拱后护壁板",
+      "count": 1
+    },
+    "frieze_timber_11": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_13": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_15": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_17": {
+      "name": "拼缝压条",
+      "count": 2
+    },
+    "frieze_timber_19": {
+      "name": "拼缝压条",
+      "count": 2
+    },
+    "frieze_timber_2": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_20": {
+      "name": "下沿横槛",
+      "count": 2
+    },
+    "frieze_timber_22": {
+      "name": "拼缝压条",
+      "count": 5
+    },
+    "frieze_timber_23": {
+      "name": "下沿横槛",
+      "count": 1
+    },
+    "frieze_timber_28": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_30": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_32": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_34": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_36": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_38": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_4": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_40": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_42": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_44": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_45": {
+      "name": "下沿横槛",
+      "count": 4
+    },
+    "frieze_timber_47": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_49": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_51": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_53": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_55": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_57": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_59": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_6": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_61": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_63": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_8": {
+      "name": "拼缝压条",
+      "count": 1
+    },
+    "frieze_timber_9": {
+      "name": "下沿横槛",
+      "count": 2
+    },
+    "loop_chain": {
+      "name": "锻铜长环",
+      "count": 16
+    },
+    "new_south_eave_fascia_east_1": {
+      "name": "东翼｜起翘连檐 1",
+      "count": 1
+    },
+    "new_south_eave_fascia_east_2": {
+      "name": "东翼｜起翘连檐 2",
+      "count": 1
+    },
+    "new_south_eave_fascia_south_1": {
+      "name": "南檐｜起翘连檐 1",
+      "count": 1
+    },
+    "new_south_eave_fascia_south_2": {
+      "name": "南檐｜起翘连檐 2",
+      "count": 1
+    },
+    "new_south_eave_fascia_south_3": {
+      "name": "南檐｜起翘连檐 3",
+      "count": 1
+    },
+    "new_south_eave_fascia_south_4": {
+      "name": "南檐｜起翘连檐 4",
+      "count": 1
+    },
+    "new_south_eave_fascia_south_5": {
+      "name": "南檐｜起翘连檐 5",
+      "count": 1
+    },
+    "new_south_eave_fascia_west_1": {
+      "name": "西翼｜起翘连檐 1",
+      "count": 1
+    },
+    "new_south_eave_fascia_west_2": {
+      "name": "西翼｜起翘连檐 2",
+      "count": 1
+    },
+    "pan_tile": {
+      "name": "沟底仰瓦",
+      "count": 1346
+    },
+    "round_rafter": {
+      "name": "圆身檐椽",
+      "count": 55
+    },
+    "round_tile_end": {
+      "name": "八瓣莲纹瓦当",
+      "count": 105
+    },
+    "scroll_spandrel": {
+      "name": "卷云透雕雀替",
+      "count": 10
+    },
+    "sign_spacer": {
+      "name": "挂匾木托",
+      "count": 2
+    },
+    "south_column_through": {
+      "name": "中间檐柱 · 贯通阑额卯",
+      "count": 4
+    },
+    "south_fang_2760": {
+      "name": "双肩阑额 · 柱距 2.76 m",
+      "count": 2
+    },
+    "south_fang_3920": {
+      "name": "双肩阑额 · 柱距 3.92 m",
+      "count": 2
+    },
+    "south_hip_cut_cover_01_05": {
+      "name": "南面｜裁筒瓦 01排 05",
+      "count": 1
+    },
+    "south_hip_cut_cover_01_06": {
+      "name": "南面｜裁筒瓦 01排 06",
+      "count": 1
+    },
+    "south_hip_cut_cover_01_78": {
+      "name": "南面｜裁筒瓦 01排 78",
+      "count": 1
+    },
+    "south_hip_cut_cover_01_79": {
+      "name": "南面｜裁筒瓦 01排 79",
+      "count": 1
+    },
+    "south_hip_cut_cover_02_06": {
+      "name": "南面｜裁筒瓦 02排 06",
+      "count": 1
+    },
+    "south_hip_cut_cover_02_07": {
+      "name": "南面｜裁筒瓦 02排 07",
+      "count": 1
+    },
+    "south_hip_cut_cover_02_77": {
+      "name": "南面｜裁筒瓦 02排 77",
+      "count": 1
+    },
+    "south_hip_cut_cover_02_78": {
+      "name": "南面｜裁筒瓦 02排 78",
+      "count": 1
+    },
+    "south_hip_cut_cover_03_08": {
+      "name": "南面｜裁筒瓦 03排 08",
+      "count": 1
+    },
+    "south_hip_cut_cover_03_09": {
+      "name": "南面｜裁筒瓦 03排 09",
+      "count": 1
+    },
+    "south_hip_cut_cover_03_75": {
+      "name": "南面｜裁筒瓦 03排 75",
+      "count": 1
+    },
+    "south_hip_cut_cover_03_76": {
+      "name": "南面｜裁筒瓦 03排 76",
+      "count": 1
+    },
+    "south_hip_cut_cover_04_09": {
+      "name": "南面｜裁筒瓦 04排 09",
+      "count": 1
+    },
+    "south_hip_cut_cover_04_10": {
+      "name": "南面｜裁筒瓦 04排 10",
+      "count": 1
+    },
+    "south_hip_cut_cover_04_74": {
+      "name": "南面｜裁筒瓦 04排 74",
+      "count": 1
+    },
+    "south_hip_cut_cover_04_75": {
+      "name": "南面｜裁筒瓦 04排 75",
+      "count": 1
+    },
+    "south_hip_cut_cover_05_11": {
+      "name": "南面｜裁筒瓦 05排 11",
+      "count": 1
+    },
+    "south_hip_cut_cover_05_12": {
+      "name": "南面｜裁筒瓦 05排 12",
+      "count": 1
+    },
+    "south_hip_cut_cover_05_72": {
+      "name": "南面｜裁筒瓦 05排 72",
+      "count": 1
+    },
+    "south_hip_cut_cover_05_73": {
+      "name": "南面｜裁筒瓦 05排 73",
+      "count": 1
+    },
+    "south_hip_cut_cover_06_12": {
+      "name": "南面｜裁筒瓦 06排 12",
+      "count": 1
+    },
+    "south_hip_cut_cover_06_13": {
+      "name": "南面｜裁筒瓦 06排 13",
+      "count": 1
+    },
+    "south_hip_cut_cover_06_14": {
+      "name": "南面｜裁筒瓦 06排 14",
+      "count": 1
+    },
+    "south_hip_cut_cover_06_70": {
+      "name": "南面｜裁筒瓦 06排 70",
+      "count": 1
+    },
+    "south_hip_cut_cover_06_71": {
+      "name": "南面｜裁筒瓦 06排 71",
+      "count": 1
+    },
+    "south_hip_cut_cover_06_72": {
+      "name": "南面｜裁筒瓦 06排 72",
+      "count": 1
+    },
+    "south_hip_cut_cover_07_14": {
+      "name": "南面｜裁筒瓦 07排 14",
+      "count": 1
+    },
+    "south_hip_cut_cover_07_15": {
+      "name": "南面｜裁筒瓦 07排 15",
+      "count": 1
+    },
+    "south_hip_cut_cover_07_69": {
+      "name": "南面｜裁筒瓦 07排 69",
+      "count": 1
+    },
+    "south_hip_cut_cover_07_70": {
+      "name": "南面｜裁筒瓦 07排 70",
+      "count": 1
+    },
+    "south_hip_cut_cover_08_15": {
+      "name": "南面｜裁筒瓦 08排 15",
+      "count": 1
+    },
+    "south_hip_cut_cover_08_16": {
+      "name": "南面｜裁筒瓦 08排 16",
+      "count": 1
+    },
+    "south_hip_cut_cover_08_17": {
+      "name": "南面｜裁筒瓦 08排 17",
+      "count": 1
+    },
+    "south_hip_cut_cover_08_67": {
+      "name": "南面｜裁筒瓦 08排 67",
+      "count": 1
+    },
+    "south_hip_cut_cover_08_68": {
+      "name": "南面｜裁筒瓦 08排 68",
+      "count": 1
+    },
+    "south_hip_cut_cover_08_69": {
+      "name": "南面｜裁筒瓦 08排 69",
+      "count": 1
+    },
+    "south_hip_cut_cover_09_17": {
+      "name": "南面｜裁筒瓦 09排 17",
+      "count": 1
+    },
+    "south_hip_cut_cover_09_18": {
+      "name": "南面｜裁筒瓦 09排 18",
+      "count": 1
+    },
+    "south_hip_cut_cover_09_66": {
+      "name": "南面｜裁筒瓦 09排 66",
+      "count": 1
+    },
+    "south_hip_cut_cover_09_67": {
+      "name": "南面｜裁筒瓦 09排 67",
+      "count": 1
+    },
+    "south_hip_cut_cover_10_18": {
+      "name": "南面｜裁筒瓦 10排 18",
+      "count": 1
+    },
+    "south_hip_cut_cover_10_19": {
+      "name": "南面｜裁筒瓦 10排 19",
+      "count": 1
+    },
+    "south_hip_cut_cover_10_20": {
+      "name": "南面｜裁筒瓦 10排 20",
+      "count": 1
+    },
+    "south_hip_cut_cover_10_64": {
+      "name": "南面｜裁筒瓦 10排 64",
+      "count": 1
+    },
+    "south_hip_cut_cover_10_65": {
+      "name": "南面｜裁筒瓦 10排 65",
+      "count": 1
+    },
+    "south_hip_cut_cover_10_66": {
+      "name": "南面｜裁筒瓦 10排 66",
+      "count": 1
+    },
+    "south_hip_cut_cover_11_20": {
+      "name": "南面｜裁筒瓦 11排 20",
+      "count": 1
+    },
+    "south_hip_cut_cover_11_21": {
+      "name": "南面｜裁筒瓦 11排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_11_63": {
+      "name": "南面｜裁筒瓦 11排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_11_64": {
+      "name": "南面｜裁筒瓦 11排 64",
+      "count": 1
+    },
+    "south_hip_cut_cover_12_21": {
+      "name": "南面｜裁筒瓦 12排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_12_63": {
+      "name": "南面｜裁筒瓦 12排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_13_21": {
+      "name": "南面｜裁筒瓦 13排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_13_63": {
+      "name": "南面｜裁筒瓦 13排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_14_21": {
+      "name": "南面｜裁筒瓦 14排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_14_63": {
+      "name": "南面｜裁筒瓦 14排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_15_21": {
+      "name": "南面｜裁筒瓦 15排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_15_63": {
+      "name": "南面｜裁筒瓦 15排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_16_21": {
+      "name": "南面｜裁筒瓦 16排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_16_63": {
+      "name": "南面｜裁筒瓦 16排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_17_21": {
+      "name": "南面｜裁筒瓦 17排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_17_63": {
+      "name": "南面｜裁筒瓦 17排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_18_21": {
+      "name": "南面｜裁筒瓦 18排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_18_63": {
+      "name": "南面｜裁筒瓦 18排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_19_21": {
+      "name": "南面｜裁筒瓦 19排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_19_63": {
+      "name": "南面｜裁筒瓦 19排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_20_21": {
+      "name": "南面｜裁筒瓦 20排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_20_63": {
+      "name": "南面｜裁筒瓦 20排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_21_21": {
+      "name": "南面｜裁筒瓦 21排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_21_63": {
+      "name": "南面｜裁筒瓦 21排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_22_21": {
+      "name": "南面｜裁筒瓦 22排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_22_63": {
+      "name": "南面｜裁筒瓦 22排 63",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_21": {
+      "name": "南面｜裁筒瓦 23排 21",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_22": {
+      "name": "南面｜裁筒瓦 23排 22",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_23": {
+      "name": "南面｜裁筒瓦 23排 23",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_24": {
+      "name": "南面｜裁筒瓦 23排 24",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_25": {
+      "name": "南面｜裁筒瓦 23排 25",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_26": {
+      "name": "南面｜裁筒瓦 23排 26",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_27": {
+      "name": "南面｜裁筒瓦 23排 27",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_28": {
+      "name": "南面｜裁筒瓦 23排 28",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_29": {
+      "name": "南面｜裁筒瓦 23排 29",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_30": {
+      "name": "南面｜裁筒瓦 23排 30",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_31": {
+      "name": "南面｜裁筒瓦 23排 31",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_32": {
+      "name": "南面｜裁筒瓦 23排 32",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_33": {
+      "name": "南面｜裁筒瓦 23排 33",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_34": {
+      "name": "南面｜裁筒瓦 23排 34",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_35": {
+      "name": "南面｜裁筒瓦 23排 35",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_36": {
+      "name": "南面｜裁筒瓦 23排 36",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_37": {
+      "name": "南面｜裁筒瓦 23排 37",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_38": {
+      "name": "南面｜裁筒瓦 23排 38",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_39": {
+      "name": "南面｜裁筒瓦 23排 39",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_40": {
+      "name": "南面｜裁筒瓦 23排 40",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_41": {
+      "name": "南面｜裁筒瓦 23排 41",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_42": {
+      "name": "南面｜裁筒瓦 23排 42",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_43": {
+      "name": "南面｜裁筒瓦 23排 43",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_44": {
+      "name": "南面｜裁筒瓦 23排 44",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_45": {
+      "name": "南面｜裁筒瓦 23排 45",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_46": {
+      "name": "南面｜裁筒瓦 23排 46",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_47": {
+      "name": "南面｜裁筒瓦 23排 47",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_48": {
+      "name": "南面｜裁筒瓦 23排 48",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_49": {
+      "name": "南面｜裁筒瓦 23排 49",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_50": {
+      "name": "南面｜裁筒瓦 23排 50",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_51": {
+      "name": "南面｜裁筒瓦 23排 51",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_52": {
+      "name": "南面｜裁筒瓦 23排 52",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_53": {
+      "name": "南面｜裁筒瓦 23排 53",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_54": {
+      "name": "南面｜裁筒瓦 23排 54",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_55": {
+      "name": "南面｜裁筒瓦 23排 55",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_56": {
+      "name": "南面｜裁筒瓦 23排 56",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_57": {
+      "name": "南面｜裁筒瓦 23排 57",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_58": {
+      "name": "南面｜裁筒瓦 23排 58",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_59": {
+      "name": "南面｜裁筒瓦 23排 59",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_60": {
+      "name": "南面｜裁筒瓦 23排 60",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_61": {
+      "name": "南面｜裁筒瓦 23排 61",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_62": {
+      "name": "南面｜裁筒瓦 23排 62",
+      "count": 1
+    },
+    "south_hip_cut_cover_23_63": {
+      "name": "南面｜裁筒瓦 23排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_01_04": {
+      "name": "南面｜裁沟瓦 01排 04",
+      "count": 1
+    },
+    "south_hip_cut_pan_01_05": {
+      "name": "南面｜裁沟瓦 01排 05",
+      "count": 1
+    },
+    "south_hip_cut_pan_01_06": {
+      "name": "南面｜裁沟瓦 01排 06",
+      "count": 1
+    },
+    "south_hip_cut_pan_01_77": {
+      "name": "南面｜裁沟瓦 01排 77",
+      "count": 1
+    },
+    "south_hip_cut_pan_01_78": {
+      "name": "南面｜裁沟瓦 01排 78",
+      "count": 1
+    },
+    "south_hip_cut_pan_01_79": {
+      "name": "南面｜裁沟瓦 01排 79",
+      "count": 1
+    },
+    "south_hip_cut_pan_02_05": {
+      "name": "南面｜裁沟瓦 02排 05",
+      "count": 1
+    },
+    "south_hip_cut_pan_02_06": {
+      "name": "南面｜裁沟瓦 02排 06",
+      "count": 1
+    },
+    "south_hip_cut_pan_02_07": {
+      "name": "南面｜裁沟瓦 02排 07",
+      "count": 1
+    },
+    "south_hip_cut_pan_02_76": {
+      "name": "南面｜裁沟瓦 02排 76",
+      "count": 1
+    },
+    "south_hip_cut_pan_02_77": {
+      "name": "南面｜裁沟瓦 02排 77",
+      "count": 1
+    },
+    "south_hip_cut_pan_02_78": {
+      "name": "南面｜裁沟瓦 02排 78",
+      "count": 1
+    },
+    "south_hip_cut_pan_03_07": {
+      "name": "南面｜裁沟瓦 03排 07",
+      "count": 1
+    },
+    "south_hip_cut_pan_03_08": {
+      "name": "南面｜裁沟瓦 03排 08",
+      "count": 1
+    },
+    "south_hip_cut_pan_03_09": {
+      "name": "南面｜裁沟瓦 03排 09",
+      "count": 1
+    },
+    "south_hip_cut_pan_03_74": {
+      "name": "南面｜裁沟瓦 03排 74",
+      "count": 1
+    },
+    "south_hip_cut_pan_03_75": {
+      "name": "南面｜裁沟瓦 03排 75",
+      "count": 1
+    },
+    "south_hip_cut_pan_03_76": {
+      "name": "南面｜裁沟瓦 03排 76",
+      "count": 1
+    },
+    "south_hip_cut_pan_04_08": {
+      "name": "南面｜裁沟瓦 04排 08",
+      "count": 1
+    },
+    "south_hip_cut_pan_04_09": {
+      "name": "南面｜裁沟瓦 04排 09",
+      "count": 1
+    },
+    "south_hip_cut_pan_04_10": {
+      "name": "南面｜裁沟瓦 04排 10",
+      "count": 1
+    },
+    "south_hip_cut_pan_04_73": {
+      "name": "南面｜裁沟瓦 04排 73",
+      "count": 1
+    },
+    "south_hip_cut_pan_04_74": {
+      "name": "南面｜裁沟瓦 04排 74",
+      "count": 1
+    },
+    "south_hip_cut_pan_04_75": {
+      "name": "南面｜裁沟瓦 04排 75",
+      "count": 1
+    },
+    "south_hip_cut_pan_05_10": {
+      "name": "南面｜裁沟瓦 05排 10",
+      "count": 1
+    },
+    "south_hip_cut_pan_05_11": {
+      "name": "南面｜裁沟瓦 05排 11",
+      "count": 1
+    },
+    "south_hip_cut_pan_05_12": {
+      "name": "南面｜裁沟瓦 05排 12",
+      "count": 1
+    },
+    "south_hip_cut_pan_05_71": {
+      "name": "南面｜裁沟瓦 05排 71",
+      "count": 1
+    },
+    "south_hip_cut_pan_05_72": {
+      "name": "南面｜裁沟瓦 05排 72",
+      "count": 1
+    },
+    "south_hip_cut_pan_05_73": {
+      "name": "南面｜裁沟瓦 05排 73",
+      "count": 1
+    },
+    "south_hip_cut_pan_06_11": {
+      "name": "南面｜裁沟瓦 06排 11",
+      "count": 1
+    },
+    "south_hip_cut_pan_06_12": {
+      "name": "南面｜裁沟瓦 06排 12",
+      "count": 1
+    },
+    "south_hip_cut_pan_06_13": {
+      "name": "南面｜裁沟瓦 06排 13",
+      "count": 1
+    },
+    "south_hip_cut_pan_06_70": {
+      "name": "南面｜裁沟瓦 06排 70",
+      "count": 1
+    },
+    "south_hip_cut_pan_06_71": {
+      "name": "南面｜裁沟瓦 06排 71",
+      "count": 1
+    },
+    "south_hip_cut_pan_06_72": {
+      "name": "南面｜裁沟瓦 06排 72",
+      "count": 1
+    },
+    "south_hip_cut_pan_07_13": {
+      "name": "南面｜裁沟瓦 07排 13",
+      "count": 1
+    },
+    "south_hip_cut_pan_07_14": {
+      "name": "南面｜裁沟瓦 07排 14",
+      "count": 1
+    },
+    "south_hip_cut_pan_07_15": {
+      "name": "南面｜裁沟瓦 07排 15",
+      "count": 1
+    },
+    "south_hip_cut_pan_07_68": {
+      "name": "南面｜裁沟瓦 07排 68",
+      "count": 1
+    },
+    "south_hip_cut_pan_07_69": {
+      "name": "南面｜裁沟瓦 07排 69",
+      "count": 1
+    },
+    "south_hip_cut_pan_07_70": {
+      "name": "南面｜裁沟瓦 07排 70",
+      "count": 1
+    },
+    "south_hip_cut_pan_08_14": {
+      "name": "南面｜裁沟瓦 08排 14",
+      "count": 1
+    },
+    "south_hip_cut_pan_08_15": {
+      "name": "南面｜裁沟瓦 08排 15",
+      "count": 1
+    },
+    "south_hip_cut_pan_08_16": {
+      "name": "南面｜裁沟瓦 08排 16",
+      "count": 1
+    },
+    "south_hip_cut_pan_08_67": {
+      "name": "南面｜裁沟瓦 08排 67",
+      "count": 1
+    },
+    "south_hip_cut_pan_08_68": {
+      "name": "南面｜裁沟瓦 08排 68",
+      "count": 1
+    },
+    "south_hip_cut_pan_08_69": {
+      "name": "南面｜裁沟瓦 08排 69",
+      "count": 1
+    },
+    "south_hip_cut_pan_09_16": {
+      "name": "南面｜裁沟瓦 09排 16",
+      "count": 1
+    },
+    "south_hip_cut_pan_09_17": {
+      "name": "南面｜裁沟瓦 09排 17",
+      "count": 1
+    },
+    "south_hip_cut_pan_09_18": {
+      "name": "南面｜裁沟瓦 09排 18",
+      "count": 1
+    },
+    "south_hip_cut_pan_09_65": {
+      "name": "南面｜裁沟瓦 09排 65",
+      "count": 1
+    },
+    "south_hip_cut_pan_09_66": {
+      "name": "南面｜裁沟瓦 09排 66",
+      "count": 1
+    },
+    "south_hip_cut_pan_09_67": {
+      "name": "南面｜裁沟瓦 09排 67",
+      "count": 1
+    },
+    "south_hip_cut_pan_10_17": {
+      "name": "南面｜裁沟瓦 10排 17",
+      "count": 1
+    },
+    "south_hip_cut_pan_10_18": {
+      "name": "南面｜裁沟瓦 10排 18",
+      "count": 1
+    },
+    "south_hip_cut_pan_10_19": {
+      "name": "南面｜裁沟瓦 10排 19",
+      "count": 1
+    },
+    "south_hip_cut_pan_10_64": {
+      "name": "南面｜裁沟瓦 10排 64",
+      "count": 1
+    },
+    "south_hip_cut_pan_10_65": {
+      "name": "南面｜裁沟瓦 10排 65",
+      "count": 1
+    },
+    "south_hip_cut_pan_10_66": {
+      "name": "南面｜裁沟瓦 10排 66",
+      "count": 1
+    },
+    "south_hip_cut_pan_11_19": {
+      "name": "南面｜裁沟瓦 11排 19",
+      "count": 1
+    },
+    "south_hip_cut_pan_11_20": {
+      "name": "南面｜裁沟瓦 11排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_11_63": {
+      "name": "南面｜裁沟瓦 11排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_11_64": {
+      "name": "南面｜裁沟瓦 11排 64",
+      "count": 1
+    },
+    "south_hip_cut_pan_12_20": {
+      "name": "南面｜裁沟瓦 12排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_12_63": {
+      "name": "南面｜裁沟瓦 12排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_13_20": {
+      "name": "南面｜裁沟瓦 13排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_13_63": {
+      "name": "南面｜裁沟瓦 13排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_14_20": {
+      "name": "南面｜裁沟瓦 14排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_14_63": {
+      "name": "南面｜裁沟瓦 14排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_15_20": {
+      "name": "南面｜裁沟瓦 15排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_15_63": {
+      "name": "南面｜裁沟瓦 15排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_16_20": {
+      "name": "南面｜裁沟瓦 16排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_16_63": {
+      "name": "南面｜裁沟瓦 16排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_17_20": {
+      "name": "南面｜裁沟瓦 17排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_17_63": {
+      "name": "南面｜裁沟瓦 17排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_18_20": {
+      "name": "南面｜裁沟瓦 18排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_18_63": {
+      "name": "南面｜裁沟瓦 18排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_19_20": {
+      "name": "南面｜裁沟瓦 19排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_19_63": {
+      "name": "南面｜裁沟瓦 19排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_20_20": {
+      "name": "南面｜裁沟瓦 20排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_20_63": {
+      "name": "南面｜裁沟瓦 20排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_21_20": {
+      "name": "南面｜裁沟瓦 21排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_21_63": {
+      "name": "南面｜裁沟瓦 21排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_22_20": {
+      "name": "南面｜裁沟瓦 22排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_22_63": {
+      "name": "南面｜裁沟瓦 22排 63",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_20": {
+      "name": "南面｜裁沟瓦 23排 20",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_21": {
+      "name": "南面｜裁沟瓦 23排 21",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_22": {
+      "name": "南面｜裁沟瓦 23排 22",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_23": {
+      "name": "南面｜裁沟瓦 23排 23",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_24": {
+      "name": "南面｜裁沟瓦 23排 24",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_25": {
+      "name": "南面｜裁沟瓦 23排 25",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_26": {
+      "name": "南面｜裁沟瓦 23排 26",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_27": {
+      "name": "南面｜裁沟瓦 23排 27",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_28": {
+      "name": "南面｜裁沟瓦 23排 28",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_29": {
+      "name": "南面｜裁沟瓦 23排 29",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_30": {
+      "name": "南面｜裁沟瓦 23排 30",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_31": {
+      "name": "南面｜裁沟瓦 23排 31",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_32": {
+      "name": "南面｜裁沟瓦 23排 32",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_33": {
+      "name": "南面｜裁沟瓦 23排 33",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_34": {
+      "name": "南面｜裁沟瓦 23排 34",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_35": {
+      "name": "南面｜裁沟瓦 23排 35",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_36": {
+      "name": "南面｜裁沟瓦 23排 36",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_37": {
+      "name": "南面｜裁沟瓦 23排 37",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_38": {
+      "name": "南面｜裁沟瓦 23排 38",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_39": {
+      "name": "南面｜裁沟瓦 23排 39",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_40": {
+      "name": "南面｜裁沟瓦 23排 40",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_41": {
+      "name": "南面｜裁沟瓦 23排 41",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_42": {
+      "name": "南面｜裁沟瓦 23排 42",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_43": {
+      "name": "南面｜裁沟瓦 23排 43",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_44": {
+      "name": "南面｜裁沟瓦 23排 44",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_45": {
+      "name": "南面｜裁沟瓦 23排 45",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_46": {
+      "name": "南面｜裁沟瓦 23排 46",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_47": {
+      "name": "南面｜裁沟瓦 23排 47",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_48": {
+      "name": "南面｜裁沟瓦 23排 48",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_49": {
+      "name": "南面｜裁沟瓦 23排 49",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_50": {
+      "name": "南面｜裁沟瓦 23排 50",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_51": {
+      "name": "南面｜裁沟瓦 23排 51",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_52": {
+      "name": "南面｜裁沟瓦 23排 52",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_53": {
+      "name": "南面｜裁沟瓦 23排 53",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_54": {
+      "name": "南面｜裁沟瓦 23排 54",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_55": {
+      "name": "南面｜裁沟瓦 23排 55",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_56": {
+      "name": "南面｜裁沟瓦 23排 56",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_57": {
+      "name": "南面｜裁沟瓦 23排 57",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_58": {
+      "name": "南面｜裁沟瓦 23排 58",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_59": {
+      "name": "南面｜裁沟瓦 23排 59",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_60": {
+      "name": "南面｜裁沟瓦 23排 60",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_61": {
+      "name": "南面｜裁沟瓦 23排 61",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_62": {
+      "name": "南面｜裁沟瓦 23排 62",
+      "count": 1
+    },
+    "south_hip_cut_pan_23_63": {
+      "name": "南面｜裁沟瓦 23排 63",
+      "count": 1
+    },
+    "south_link_east_2911": {
+      "name": "正心柱头枋 · 搭接段",
+      "count": 1
+    },
+    "south_link_mid_3380": {
+      "name": "正心柱头枋 · 搭接段",
+      "count": 1
+    },
+    "south_link_mid_3920": {
+      "name": "正心柱头枋 · 搭接段",
+      "count": 2
+    },
+    "south_link_west_3811": {
+      "name": "正心柱头枋 · 搭接段",
+      "count": 1
+    },
+    "south_rafter_seat_front_01": {
+      "name": "前檩｜随升椽枕 01",
+      "count": 1
+    },
+    "south_rafter_seat_front_02": {
+      "name": "前檩｜随升椽枕 02",
+      "count": 1
+    },
+    "south_rafter_seat_front_03": {
+      "name": "前檩｜随升椽枕 03",
+      "count": 1
+    },
+    "south_rafter_seat_front_04": {
+      "name": "前檩｜随升椽枕 04",
+      "count": 1
+    },
+    "south_rafter_seat_front_05": {
+      "name": "前檩｜随升椽枕 05",
+      "count": 1
+    },
+    "south_rafter_seat_front_06": {
+      "name": "前檩｜随升椽枕 06",
+      "count": 1
+    },
+    "south_rafter_seat_front_07": {
+      "name": "前檩｜随升椽枕 07",
+      "count": 1
+    },
+    "south_rafter_seat_front_49": {
+      "name": "前檩｜随升椽枕 49",
+      "count": 1
+    },
+    "south_rafter_seat_front_50": {
+      "name": "前檩｜随升椽枕 50",
+      "count": 1
+    },
+    "south_rafter_seat_front_51": {
+      "name": "前檩｜随升椽枕 51",
+      "count": 1
+    },
+    "south_rafter_seat_front_52": {
+      "name": "前檩｜随升椽枕 52",
+      "count": 1
+    },
+    "south_rafter_seat_front_53": {
+      "name": "前檩｜随升椽枕 53",
+      "count": 1
+    },
+    "south_rafter_seat_front_54": {
+      "name": "前檩｜随升椽枕 54",
+      "count": 1
+    },
+    "south_rafter_seat_front_55": {
+      "name": "前檩｜随升椽枕 55",
+      "count": 1
+    },
+    "south_rafter_seat_rear_01": {
+      "name": "后檩｜随升椽枕 01",
+      "count": 1
+    },
+    "south_rafter_seat_rear_02": {
+      "name": "后檩｜随升椽枕 02",
+      "count": 1
+    },
+    "south_rafter_seat_rear_03": {
+      "name": "后檩｜随升椽枕 03",
+      "count": 1
+    },
+    "south_rafter_seat_rear_04": {
+      "name": "后檩｜随升椽枕 04",
+      "count": 1
+    },
+    "south_rafter_seat_rear_05": {
+      "name": "后檩｜随升椽枕 05",
+      "count": 1
+    },
+    "south_rafter_seat_rear_06": {
+      "name": "后檩｜随升椽枕 06",
+      "count": 1
+    },
+    "south_rafter_seat_rear_50": {
+      "name": "后檩｜随升椽枕 50",
+      "count": 1
+    },
+    "south_rafter_seat_rear_51": {
+      "name": "后檩｜随升椽枕 51",
+      "count": 1
+    },
+    "south_rafter_seat_rear_52": {
+      "name": "后檩｜随升椽枕 52",
+      "count": 1
+    },
+    "south_rafter_seat_rear_53": {
+      "name": "后檩｜随升椽枕 53",
+      "count": 1
+    },
+    "south_rafter_seat_rear_54": {
+      "name": "后檩｜随升椽枕 54",
+      "count": 1
+    },
+    "south_rafter_seat_rear_55": {
+      "name": "后檩｜随升椽枕 55",
+      "count": 1
+    },
+    "south_roof_bed": {
+      "name": "南坡｜灰背瓦床",
+      "count": 1
+    },
+    "south_roof_boards_01_01": {
+      "name": "南坡｜望板 01排 01",
+      "count": 1
+    },
+    "south_roof_boards_01_02": {
+      "name": "南坡｜望板 01排 02",
+      "count": 1
+    },
+    "south_roof_boards_01_03": {
+      "name": "南坡｜望板 01排 03",
+      "count": 1
+    },
+    "south_roof_boards_01_04": {
+      "name": "南坡｜望板 01排 04",
+      "count": 1
+    },
+    "south_roof_boards_02_01": {
+      "name": "南坡｜望板 02排 01",
+      "count": 1
+    },
+    "south_roof_boards_02_02": {
+      "name": "南坡｜望板 02排 02",
+      "count": 1
+    },
+    "south_roof_boards_02_03": {
+      "name": "南坡｜望板 02排 03",
+      "count": 1
+    },
+    "south_roof_boards_02_04": {
+      "name": "南坡｜望板 02排 04",
+      "count": 1
+    },
+    "south_roof_boards_02_05": {
+      "name": "南坡｜望板 02排 05",
+      "count": 1
+    },
+    "south_roof_boards_03_01": {
+      "name": "南坡｜望板 03排 01",
+      "count": 1
+    },
+    "south_roof_boards_03_02": {
+      "name": "南坡｜望板 03排 02",
+      "count": 1
+    },
+    "south_roof_boards_03_03": {
+      "name": "南坡｜望板 03排 03",
+      "count": 1
+    },
+    "south_roof_boards_03_04": {
+      "name": "南坡｜望板 03排 04",
+      "count": 1
+    },
+    "south_roof_boards_04_01": {
+      "name": "南坡｜望板 04排 01",
+      "count": 1
+    },
+    "south_roof_boards_04_02": {
+      "name": "南坡｜望板 04排 02",
+      "count": 1
+    },
+    "south_roof_boards_04_03": {
+      "name": "南坡｜望板 04排 03",
+      "count": 1
+    },
+    "south_roof_boards_04_04": {
+      "name": "南坡｜望板 04排 04",
+      "count": 1
+    },
+    "south_roof_boards_04_05": {
+      "name": "南坡｜望板 04排 05",
+      "count": 1
+    },
+    "south_roof_boards_05_01": {
+      "name": "南坡｜望板 05排 01",
+      "count": 1
+    },
+    "south_roof_boards_05_02": {
+      "name": "南坡｜望板 05排 02",
+      "count": 1
+    },
+    "south_roof_boards_05_03": {
+      "name": "南坡｜望板 05排 03",
+      "count": 1
+    },
+    "south_roof_boards_05_04": {
+      "name": "南坡｜望板 05排 04",
+      "count": 1
+    },
+    "south_roof_boards_06_01": {
+      "name": "南坡｜望板 06排 01",
+      "count": 1
+    },
+    "south_roof_boards_06_02": {
+      "name": "南坡｜望板 06排 02",
+      "count": 1
+    },
+    "south_roof_boards_06_03": {
+      "name": "南坡｜望板 06排 03",
+      "count": 1
+    },
+    "south_roof_boards_06_04": {
+      "name": "南坡｜望板 06排 04",
+      "count": 1
+    },
+    "south_roof_boards_06_05": {
+      "name": "南坡｜望板 06排 05",
+      "count": 1
+    },
+    "south_roof_boards_07_01": {
+      "name": "南坡｜望板 07排 01",
+      "count": 1
+    },
+    "south_roof_boards_07_02": {
+      "name": "南坡｜望板 07排 02",
+      "count": 1
+    },
+    "south_roof_boards_07_03": {
+      "name": "南坡｜望板 07排 03",
+      "count": 1
+    },
+    "south_roof_boards_07_04": {
+      "name": "南坡｜望板 07排 04",
+      "count": 1
+    },
+    "south_roof_boards_08_01": {
+      "name": "南坡｜望板 08排 01",
+      "count": 1
+    },
+    "south_roof_boards_08_02": {
+      "name": "南坡｜望板 08排 02",
+      "count": 1
+    },
+    "south_roof_boards_08_03": {
+      "name": "南坡｜望板 08排 03",
+      "count": 1
+    },
+    "south_roof_boards_08_04": {
+      "name": "南坡｜望板 08排 04",
+      "count": 1
+    },
+    "south_roof_boards_08_05": {
+      "name": "南坡｜望板 08排 05",
+      "count": 1
+    },
+    "south_roof_boards_09_01": {
+      "name": "南坡｜望板 09排 01",
+      "count": 1
+    },
+    "south_roof_boards_09_02": {
+      "name": "南坡｜望板 09排 02",
+      "count": 1
+    },
+    "south_roof_boards_09_03": {
+      "name": "南坡｜望板 09排 03",
+      "count": 1
+    },
+    "south_roof_boards_09_04": {
+      "name": "南坡｜望板 09排 04",
+      "count": 1
+    },
+    "south_roof_boards_10_01": {
+      "name": "南坡｜望板 10排 01",
+      "count": 1
+    },
+    "south_roof_boards_10_02": {
+      "name": "南坡｜望板 10排 02",
+      "count": 1
+    },
+    "south_roof_boards_10_03": {
+      "name": "南坡｜望板 10排 03",
+      "count": 1
+    },
+    "south_roof_boards_10_04": {
+      "name": "南坡｜望板 10排 04",
+      "count": 1
+    },
+    "south_roof_boards_10_05": {
+      "name": "南坡｜望板 10排 05",
+      "count": 1
+    },
+    "south_roof_boards_11_01": {
+      "name": "南坡｜望板 11排 01",
+      "count": 1
+    },
+    "south_roof_boards_11_02": {
+      "name": "南坡｜望板 11排 02",
+      "count": 1
+    },
+    "south_roof_boards_11_03": {
+      "name": "南坡｜望板 11排 03",
+      "count": 1
+    },
+    "south_roof_boards_11_04": {
+      "name": "南坡｜望板 11排 04",
+      "count": 1
+    },
+    "south_roof_boards_12_01": {
+      "name": "南坡｜望板 12排 01",
+      "count": 1
+    },
+    "south_roof_boards_12_02": {
+      "name": "南坡｜望板 12排 02",
+      "count": 1
+    },
+    "south_roof_boards_12_03": {
+      "name": "南坡｜望板 12排 03",
+      "count": 1
+    },
+    "south_roof_boards_12_04": {
+      "name": "南坡｜望板 12排 04",
+      "count": 1
+    },
+    "south_roof_boards_12_05": {
+      "name": "南坡｜望板 12排 05",
+      "count": 1
+    },
+    "south_roof_boards_13_01": {
+      "name": "南坡｜望板 13排 01",
+      "count": 1
+    },
+    "south_roof_boards_13_02": {
+      "name": "南坡｜望板 13排 02",
+      "count": 1
+    },
+    "south_roof_boards_13_03": {
+      "name": "南坡｜望板 13排 03",
+      "count": 1
+    },
+    "south_roof_boards_13_04": {
+      "name": "南坡｜望板 13排 04",
+      "count": 1
+    },
+    "south_roof_boards_14_01": {
+      "name": "南坡｜望板 14排 01",
+      "count": 1
+    },
+    "south_roof_boards_14_02": {
+      "name": "南坡｜望板 14排 02",
+      "count": 1
+    },
+    "south_roof_boards_14_03": {
+      "name": "南坡｜望板 14排 03",
+      "count": 1
+    },
+    "south_roof_boards_14_04": {
+      "name": "南坡｜望板 14排 04",
+      "count": 1
+    },
+    "south_roof_boards_14_05": {
+      "name": "南坡｜望板 14排 05",
+      "count": 1
+    },
+    "south_roof_boards_15_01": {
+      "name": "南坡｜望板 15排 01",
+      "count": 1
+    },
+    "south_roof_boards_15_02": {
+      "name": "南坡｜望板 15排 02",
+      "count": 1
+    },
+    "south_roof_boards_15_03": {
+      "name": "南坡｜望板 15排 03",
+      "count": 1
+    },
+    "south_roof_boards_15_04": {
+      "name": "南坡｜望板 15排 04",
+      "count": 1
+    },
+    "south_roof_boards_16_01": {
+      "name": "南坡｜望板 16排 01",
+      "count": 1
+    },
+    "south_roof_boards_16_02": {
+      "name": "南坡｜望板 16排 02",
+      "count": 1
+    },
+    "south_roof_boards_16_03": {
+      "name": "南坡｜望板 16排 03",
+      "count": 1
+    },
+    "south_roof_boards_16_04": {
+      "name": "南坡｜望板 16排 04",
+      "count": 1
+    },
+    "south_roof_boards_16_05": {
+      "name": "南坡｜望板 16排 05",
+      "count": 1
+    },
+    "south_roof_boards_17_01": {
+      "name": "南坡｜望板 17排 01",
+      "count": 1
+    },
+    "south_roof_boards_17_02": {
+      "name": "南坡｜望板 17排 02",
+      "count": 1
+    },
+    "south_roof_boards_17_03": {
+      "name": "南坡｜望板 17排 03",
+      "count": 1
+    },
+    "south_roof_boards_17_04": {
+      "name": "南坡｜望板 17排 04",
+      "count": 1
+    },
+    "south_roof_boards_17_05": {
+      "name": "南坡｜望板 17排 05",
+      "count": 1
+    },
+    "south_roof_boards_17_06": {
+      "name": "南坡｜望板 17排 06",
+      "count": 1
+    },
+    "south_roof_boards_18_01": {
+      "name": "南坡｜望板 18排 01",
+      "count": 1
+    },
+    "south_roof_boards_18_02": {
+      "name": "南坡｜望板 18排 02",
+      "count": 1
+    },
+    "south_roof_boards_18_03": {
+      "name": "南坡｜望板 18排 03",
+      "count": 1
+    },
+    "south_roof_boards_18_04": {
+      "name": "南坡｜望板 18排 04",
+      "count": 1
+    },
+    "south_roof_boards_18_05": {
+      "name": "南坡｜望板 18排 05",
+      "count": 1
+    },
+    "south_roof_boards_19_01": {
+      "name": "南坡｜望板 19排 01",
+      "count": 1
+    },
+    "south_roof_boards_19_02": {
+      "name": "南坡｜望板 19排 02",
+      "count": 1
+    },
+    "south_roof_boards_19_03": {
+      "name": "南坡｜望板 19排 03",
+      "count": 1
+    },
+    "south_roof_boards_19_04": {
+      "name": "南坡｜望板 19排 04",
+      "count": 1
+    },
+    "south_roof_boards_19_05": {
+      "name": "南坡｜望板 19排 05",
+      "count": 1
+    },
+    "south_roof_boards_19_06": {
+      "name": "南坡｜望板 19排 06",
+      "count": 1
+    },
+    "south_roof_boards_20_01": {
+      "name": "南坡｜望板 20排 01",
+      "count": 1
+    },
+    "south_roof_boards_20_02": {
+      "name": "南坡｜望板 20排 02",
+      "count": 1
+    },
+    "south_roof_boards_20_03": {
+      "name": "南坡｜望板 20排 03",
+      "count": 1
+    },
+    "south_roof_boards_20_04": {
+      "name": "南坡｜望板 20排 04",
+      "count": 1
+    },
+    "south_roof_boards_20_05": {
+      "name": "南坡｜望板 20排 05",
+      "count": 1
+    },
+    "south_roof_boards_20_06": {
+      "name": "南坡｜望板 20排 06",
+      "count": 1
+    },
+    "south_roof_boards_20_07": {
+      "name": "南坡｜望板 20排 07",
+      "count": 1
+    },
+    "south_roof_boards_21_01": {
+      "name": "南坡｜望板 21排 01",
+      "count": 1
+    },
+    "south_roof_boards_21_02": {
+      "name": "南坡｜望板 21排 02",
+      "count": 1
+    },
+    "south_roof_boards_21_03": {
+      "name": "南坡｜望板 21排 03",
+      "count": 1
+    },
+    "south_roof_boards_21_04": {
+      "name": "南坡｜望板 21排 04",
+      "count": 1
+    },
+    "south_roof_boards_21_05": {
+      "name": "南坡｜望板 21排 05",
+      "count": 1
+    },
+    "south_roof_boards_21_06": {
+      "name": "南坡｜望板 21排 06",
+      "count": 1
+    },
+    "south_roof_boards_22_01": {
+      "name": "南坡｜望板 22排 01",
+      "count": 1
+    },
+    "south_roof_boards_22_02": {
+      "name": "南坡｜望板 22排 02",
+      "count": 1
+    },
+    "south_roof_boards_22_03": {
+      "name": "南坡｜望板 22排 03",
+      "count": 1
+    },
+    "south_roof_boards_22_04": {
+      "name": "南坡｜望板 22排 04",
+      "count": 1
+    },
+    "south_roof_boards_22_05": {
+      "name": "南坡｜望板 22排 05",
+      "count": 1
+    },
+    "south_roof_boards_22_06": {
+      "name": "南坡｜望板 22排 06",
+      "count": 1
+    },
+    "south_roof_boards_22_07": {
+      "name": "南坡｜望板 22排 07",
+      "count": 1
+    },
+    "south_roof_boards_23_01": {
+      "name": "南坡｜望板 23排 01",
+      "count": 1
+    },
+    "south_roof_boards_23_02": {
+      "name": "南坡｜望板 23排 02",
+      "count": 1
+    },
+    "south_roof_boards_23_03": {
+      "name": "南坡｜望板 23排 03",
+      "count": 1
+    },
+    "south_roof_boards_23_04": {
+      "name": "南坡｜望板 23排 04",
+      "count": 1
+    },
+    "south_roof_boards_23_05": {
+      "name": "南坡｜望板 23排 05",
+      "count": 1
+    },
+    "south_roof_boards_23_06": {
+      "name": "南坡｜望板 23排 06",
+      "count": 1
+    },
+    "south_roof_boards_24_01": {
+      "name": "南坡｜望板 24排 01",
+      "count": 1
+    },
+    "south_roof_boards_24_02": {
+      "name": "南坡｜望板 24排 02",
+      "count": 1
+    },
+    "south_roof_boards_24_03": {
+      "name": "南坡｜望板 24排 03",
+      "count": 1
+    },
+    "south_roof_boards_24_04": {
+      "name": "南坡｜望板 24排 04",
+      "count": 1
+    },
+    "south_roof_boards_24_05": {
+      "name": "南坡｜望板 24排 05",
+      "count": 1
+    },
+    "south_roof_boards_24_06": {
+      "name": "南坡｜望板 24排 06",
+      "count": 1
+    },
+    "south_roof_boards_24_07": {
+      "name": "南坡｜望板 24排 07",
+      "count": 1
+    },
+    "south_upper_rafters_05": {
+      "name": "南坡｜上段续椽 05",
+      "count": 1
+    },
+    "south_upper_rafters_06": {
+      "name": "南坡｜上段续椽 06",
+      "count": 1
+    },
+    "south_upper_rafters_07": {
+      "name": "南坡｜上段续椽 07",
+      "count": 1
+    },
+    "south_upper_rafters_08": {
+      "name": "南坡｜上段续椽 08",
+      "count": 1
+    },
+    "south_upper_rafters_09": {
+      "name": "南坡｜上段续椽 09",
+      "count": 1
+    },
+    "south_upper_rafters_10": {
+      "name": "南坡｜上段续椽 10",
+      "count": 1
+    },
+    "south_upper_rafters_11": {
+      "name": "南坡｜上段续椽 11",
+      "count": 1
+    },
+    "south_upper_rafters_12": {
+      "name": "南坡｜上段续椽 12",
+      "count": 1
+    },
+    "south_upper_rafters_13": {
+      "name": "南坡｜上段续椽 13",
+      "count": 1
+    },
+    "south_upper_rafters_14": {
+      "name": "南坡｜上段续椽 14",
+      "count": 1
+    },
+    "south_upper_rafters_15": {
+      "name": "南坡｜上段续椽 15",
+      "count": 1
+    },
+    "south_upper_rafters_16": {
+      "name": "南坡｜上段续椽 16",
+      "count": 1
+    },
+    "south_upper_rafters_17": {
+      "name": "南坡｜上段续椽 17",
+      "count": 1
+    },
+    "south_upper_rafters_18": {
+      "name": "南坡｜上段续椽 18",
+      "count": 1
+    },
+    "south_upper_rafters_19": {
+      "name": "南坡｜上段续椽 19",
+      "count": 1
+    },
+    "south_upper_rafters_20": {
+      "name": "南坡｜上段续椽 20",
+      "count": 1
+    },
+    "south_upper_rafters_21": {
+      "name": "南坡｜上段续椽 21",
+      "count": 1
+    },
+    "south_upper_rafters_22": {
+      "name": "南坡｜上段续椽 22",
+      "count": 1
+    },
+    "south_upper_rafters_23": {
+      "name": "南坡｜上段续椽 23",
+      "count": 1
+    },
+    "south_upper_rafters_24": {
+      "name": "南坡｜上段续椽 24",
+      "count": 1
+    },
+    "south_upper_rafters_25": {
+      "name": "南坡｜上段续椽 25",
+      "count": 1
+    },
+    "south_upper_rafters_26": {
+      "name": "南坡｜上段续椽 26",
+      "count": 1
+    },
+    "south_upper_rafters_27": {
+      "name": "南坡｜上段续椽 27",
+      "count": 1
+    },
+    "south_upper_rafters_28": {
+      "name": "南坡｜上段续椽 28",
+      "count": 1
+    },
+    "south_upper_rafters_29": {
+      "name": "南坡｜上段续椽 29",
+      "count": 1
+    },
+    "south_upper_rafters_30": {
+      "name": "南坡｜上段续椽 30",
+      "count": 1
+    },
+    "south_upper_rafters_31": {
+      "name": "南坡｜上段续椽 31",
+      "count": 1
+    },
+    "south_upper_rafters_32": {
+      "name": "南坡｜上段续椽 32",
+      "count": 1
+    },
+    "south_upper_rafters_33": {
+      "name": "南坡｜上段续椽 33",
+      "count": 1
+    },
+    "south_upper_rafters_34": {
+      "name": "南坡｜上段续椽 34",
+      "count": 1
+    },
+    "south_upper_rafters_35": {
+      "name": "南坡｜上段续椽 35",
+      "count": 1
+    },
+    "south_upper_rafters_36": {
+      "name": "南坡｜上段续椽 36",
+      "count": 1
+    },
+    "south_upper_rafters_37": {
+      "name": "南坡｜上段续椽 37",
+      "count": 1
+    },
+    "south_upper_rafters_38": {
+      "name": "南坡｜上段续椽 38",
+      "count": 1
+    },
+    "south_upper_rafters_39": {
+      "name": "南坡｜上段续椽 39",
+      "count": 1
+    },
+    "south_upper_rafters_40": {
+      "name": "南坡｜上段续椽 40",
+      "count": 1
+    },
+    "south_upper_rafters_41": {
+      "name": "南坡｜上段续椽 41",
+      "count": 1
+    },
+    "south_upper_rafters_42": {
+      "name": "南坡｜上段续椽 42",
+      "count": 1
+    },
+    "south_upper_rafters_43": {
+      "name": "南坡｜上段续椽 43",
+      "count": 1
+    },
+    "south_upper_rafters_44": {
+      "name": "南坡｜上段续椽 44",
+      "count": 1
+    },
+    "south_upper_rafters_45": {
+      "name": "南坡｜上段续椽 45",
+      "count": 1
+    },
+    "south_upper_rafters_46": {
+      "name": "南坡｜上段续椽 46",
+      "count": 1
+    },
+    "south_upper_rafters_47": {
+      "name": "南坡｜上段续椽 47",
+      "count": 1
+    },
+    "south_upper_rafters_48": {
+      "name": "南坡｜上段续椽 48",
+      "count": 1
+    },
+    "south_upper_rafters_49": {
+      "name": "南坡｜上段续椽 49",
+      "count": 1
+    },
+    "south_upper_rafters_50": {
+      "name": "南坡｜上段续椽 50",
+      "count": 1
+    },
+    "south_upper_rafters_51": {
+      "name": "南坡｜上段续椽 51",
+      "count": 1
+    },
+    "timber_column": {
+      "name": "收分檐柱 · 内侧卯口",
+      "count": 2
+    },
+    "timber_cross_gong": {
+      "name": "泥道栱 · 上半搭口",
+      "count": 6
+    },
+    "timber_fang": {
+      "name": "阑额 · 双肩梁榫",
+      "count": 1
+    },
+    "timber_foot": {
+      "name": "削角方趺",
+      "count": 6
+    },
+    "timber_huagong": {
+      "name": "华栱 · 双向出跳下搭口",
+      "count": 6
+    },
+    "timber_ludou": {
+      "name": "柱头栌斗 · 十字斗口",
+      "count": 6
+    },
+    "timber_outer_gong": {
+      "name": "厢栱 · 外转承檩",
+      "count": 12
+    },
+    "timber_plinth": {
+      "name": "覆盆柱础",
+      "count": 6
+    },
+    "timber_saddle": {
+      "name": "檩垫木 · 承檩弧口",
+      "count": 12
+    },
+    "timber_sheng": {
+      "name": "升斗 · 顺栱托口",
+      "count": 24
+    },
+    "timber_tuofeng": {
+      "name": "内转短驼峰 · 后檩抬高木",
+      "count": 6
+    },
+    "west_corner_beam": {
+      "name": "西南角｜老角梁与翘头",
+      "count": 1
+    },
+    "west_corner_finial": {
+      "name": "西南翼｜卷尾戗首",
+      "count": 1
+    },
+    "west_fan_rafters_front_01": {
+      "name": "西南翼｜正面扇椽 01",
+      "count": 1
+    },
+    "west_fan_rafters_front_02": {
+      "name": "西南翼｜正面扇椽 02",
+      "count": 1
+    },
+    "west_fan_rafters_front_03": {
+      "name": "西南翼｜正面扇椽 03",
+      "count": 1
+    },
+    "west_fan_rafters_front_04": {
+      "name": "西南翼｜正面扇椽 04",
+      "count": 1
+    },
+    "west_fan_rafters_front_05": {
+      "name": "西南翼｜正面扇椽 05",
+      "count": 1
+    },
+    "west_fan_rafters_front_06": {
+      "name": "西南翼｜正面扇椽 06",
+      "count": 1
+    },
+    "west_fan_rafters_front_07": {
+      "name": "西南翼｜正面扇椽 07",
+      "count": 1
+    },
+    "west_fan_rafters_front_08": {
+      "name": "西南翼｜正面扇椽 08",
+      "count": 1
+    },
+    "west_fan_rafters_front_09": {
+      "name": "西南翼｜正面扇椽 09",
+      "count": 1
+    },
+    "west_fan_rafters_front_10": {
+      "name": "西南翼｜正面扇椽 10",
+      "count": 1
+    },
+    "west_fan_rafters_front_11": {
+      "name": "西南翼｜正面扇椽 11",
+      "count": 1
+    },
+    "west_fan_rafters_front_12": {
+      "name": "西南翼｜正面扇椽 12",
+      "count": 1
+    },
+    "west_fan_rafters_return_01": {
+      "name": "西南翼｜侧面扇椽 01",
+      "count": 1
+    },
+    "west_fan_rafters_return_02": {
+      "name": "西南翼｜侧面扇椽 02",
+      "count": 1
+    },
+    "west_fan_rafters_return_03": {
+      "name": "西南翼｜侧面扇椽 03",
+      "count": 1
+    },
+    "west_fan_rafters_return_04": {
+      "name": "西南翼｜侧面扇椽 04",
+      "count": 1
+    },
+    "west_fan_rafters_return_05": {
+      "name": "西南翼｜侧面扇椽 05",
+      "count": 1
+    },
+    "west_fan_rafters_return_06": {
+      "name": "西南翼｜侧面扇椽 06",
+      "count": 1
+    },
+    "west_fan_rafters_return_07": {
+      "name": "西南翼｜侧面扇椽 07",
+      "count": 1
+    },
+    "west_fan_rafters_return_08": {
+      "name": "西南翼｜侧面扇椽 08",
+      "count": 1
+    },
+    "west_fan_rafters_return_09": {
+      "name": "西南翼｜侧面扇椽 09",
+      "count": 1
+    },
+    "west_fan_rafters_return_10": {
+      "name": "西南翼｜侧面扇椽 10",
+      "count": 1
+    },
+    "west_fan_rafters_return_11": {
+      "name": "西南翼｜侧面扇椽 11",
+      "count": 1
+    },
+    "west_fan_rafters_return_12": {
+      "name": "西南翼｜侧面扇椽 12",
+      "count": 1
+    },
+    "west_fan_rafters_return_13": {
+      "name": "西南翼｜侧面扇椽 13",
+      "count": 1
+    },
+    "west_fan_rafters_return_14": {
+      "name": "西南翼｜侧面扇椽 14",
+      "count": 1
+    },
+    "west_fan_rafters_return_15": {
+      "name": "西南翼｜侧面扇椽 15",
+      "count": 1
+    },
+    "west_fan_rafters_return_16": {
+      "name": "西南翼｜侧面扇椽 16",
+      "count": 1
+    },
+    "west_fan_rafters_return_17": {
+      "name": "西南翼｜侧面扇椽 17",
+      "count": 1
+    },
+    "west_fan_rafters_return_18": {
+      "name": "西南翼｜侧面扇椽 18",
+      "count": 1
+    },
+    "west_fan_rafters_return_19": {
+      "name": "西南翼｜侧面扇椽 19",
+      "count": 1
+    },
+    "west_fan_rafters_return_20": {
+      "name": "西南翼｜侧面扇椽 20",
+      "count": 1
+    },
+    "west_fan_rafters_return_21": {
+      "name": "西南翼｜侧面扇椽 21",
+      "count": 1
+    },
+    "west_hip_cut_cover_01_59": {
+      "name": "西翼｜裁筒瓦 01排 59",
+      "count": 1
+    },
+    "west_hip_cut_cover_02_58": {
+      "name": "西翼｜裁筒瓦 02排 58",
+      "count": 1
+    },
+    "west_hip_cut_cover_03_57": {
+      "name": "西翼｜裁筒瓦 03排 57",
+      "count": 1
+    },
+    "west_hip_cut_cover_03_58": {
+      "name": "西翼｜裁筒瓦 03排 58",
+      "count": 1
+    },
+    "west_hip_cut_cover_04_57": {
+      "name": "西翼｜裁筒瓦 04排 57",
+      "count": 1
+    },
+    "west_hip_cut_cover_05_56": {
+      "name": "西翼｜裁筒瓦 05排 56",
+      "count": 1
+    },
+    "west_hip_cut_cover_05_57": {
+      "name": "西翼｜裁筒瓦 05排 57",
+      "count": 1
+    },
+    "west_hip_cut_cover_06_56": {
+      "name": "西翼｜裁筒瓦 06排 56",
+      "count": 1
+    },
+    "west_hip_cut_cover_07_55": {
+      "name": "西翼｜裁筒瓦 07排 55",
+      "count": 1
+    },
+    "west_hip_cut_cover_08_55": {
+      "name": "西翼｜裁筒瓦 08排 55",
+      "count": 1
+    },
+    "west_hip_cut_cover_09_54": {
+      "name": "西翼｜裁筒瓦 09排 54",
+      "count": 1
+    },
+    "west_hip_cut_cover_10_54": {
+      "name": "西翼｜裁筒瓦 10排 54",
+      "count": 1
+    },
+    "west_hip_cut_cover_11_53": {
+      "name": "西翼｜裁筒瓦 11排 53",
+      "count": 1
+    },
+    "west_hip_cut_cover_12_52": {
+      "name": "西翼｜裁筒瓦 12排 52",
+      "count": 1
+    },
+    "west_hip_cut_cover_12_53": {
+      "name": "西翼｜裁筒瓦 12排 53",
+      "count": 1
+    },
+    "west_hip_cut_cover_13_52": {
+      "name": "西翼｜裁筒瓦 13排 52",
+      "count": 1
+    },
+    "west_hip_cut_cover_14_51": {
+      "name": "西翼｜裁筒瓦 14排 51",
+      "count": 1
+    },
+    "west_hip_cut_cover_14_52": {
+      "name": "西翼｜裁筒瓦 14排 52",
+      "count": 1
+    },
+    "west_hip_cut_cover_15_51": {
+      "name": "西翼｜裁筒瓦 15排 51",
+      "count": 1
+    },
+    "west_hip_cut_cover_16_50": {
+      "name": "西翼｜裁筒瓦 16排 50",
+      "count": 1
+    },
+    "west_hip_cut_cover_16_51": {
+      "name": "西翼｜裁筒瓦 16排 51",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_42": {
+      "name": "西翼｜裁筒瓦 17排 42",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_43": {
+      "name": "西翼｜裁筒瓦 17排 43",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_44": {
+      "name": "西翼｜裁筒瓦 17排 44",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_45": {
+      "name": "西翼｜裁筒瓦 17排 45",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_46": {
+      "name": "西翼｜裁筒瓦 17排 46",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_47": {
+      "name": "西翼｜裁筒瓦 17排 47",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_48": {
+      "name": "西翼｜裁筒瓦 17排 48",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_49": {
+      "name": "西翼｜裁筒瓦 17排 49",
+      "count": 1
+    },
+    "west_hip_cut_cover_17_50": {
+      "name": "西翼｜裁筒瓦 17排 50",
+      "count": 1
+    },
+    "west_hip_cut_pan_01_42": {
+      "name": "西翼｜裁沟瓦 01排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_01_59": {
+      "name": "西翼｜裁沟瓦 01排 59",
+      "count": 1
+    },
+    "west_hip_cut_pan_01_60": {
+      "name": "西翼｜裁沟瓦 01排 60",
+      "count": 1
+    },
+    "west_hip_cut_pan_02_42": {
+      "name": "西翼｜裁沟瓦 02排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_02_58": {
+      "name": "西翼｜裁沟瓦 02排 58",
+      "count": 1
+    },
+    "west_hip_cut_pan_02_59": {
+      "name": "西翼｜裁沟瓦 02排 59",
+      "count": 1
+    },
+    "west_hip_cut_pan_03_42": {
+      "name": "西翼｜裁沟瓦 03排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_03_58": {
+      "name": "西翼｜裁沟瓦 03排 58",
+      "count": 1
+    },
+    "west_hip_cut_pan_04_42": {
+      "name": "西翼｜裁沟瓦 04排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_04_57": {
+      "name": "西翼｜裁沟瓦 04排 57",
+      "count": 1
+    },
+    "west_hip_cut_pan_04_58": {
+      "name": "西翼｜裁沟瓦 04排 58",
+      "count": 1
+    },
+    "west_hip_cut_pan_05_42": {
+      "name": "西翼｜裁沟瓦 05排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_05_57": {
+      "name": "西翼｜裁沟瓦 05排 57",
+      "count": 1
+    },
+    "west_hip_cut_pan_06_42": {
+      "name": "西翼｜裁沟瓦 06排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_06_56": {
+      "name": "西翼｜裁沟瓦 06排 56",
+      "count": 1
+    },
+    "west_hip_cut_pan_06_57": {
+      "name": "西翼｜裁沟瓦 06排 57",
+      "count": 1
+    },
+    "west_hip_cut_pan_07_42": {
+      "name": "西翼｜裁沟瓦 07排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_07_55": {
+      "name": "西翼｜裁沟瓦 07排 55",
+      "count": 1
+    },
+    "west_hip_cut_pan_07_56": {
+      "name": "西翼｜裁沟瓦 07排 56",
+      "count": 1
+    },
+    "west_hip_cut_pan_08_42": {
+      "name": "西翼｜裁沟瓦 08排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_08_55": {
+      "name": "西翼｜裁沟瓦 08排 55",
+      "count": 1
+    },
+    "west_hip_cut_pan_08_56": {
+      "name": "西翼｜裁沟瓦 08排 56",
+      "count": 1
+    },
+    "west_hip_cut_pan_09_42": {
+      "name": "西翼｜裁沟瓦 09排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_09_54": {
+      "name": "西翼｜裁沟瓦 09排 54",
+      "count": 1
+    },
+    "west_hip_cut_pan_09_55": {
+      "name": "西翼｜裁沟瓦 09排 55",
+      "count": 1
+    },
+    "west_hip_cut_pan_10_42": {
+      "name": "西翼｜裁沟瓦 10排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_10_54": {
+      "name": "西翼｜裁沟瓦 10排 54",
+      "count": 1
+    },
+    "west_hip_cut_pan_10_55": {
+      "name": "西翼｜裁沟瓦 10排 55",
+      "count": 1
+    },
+    "west_hip_cut_pan_11_42": {
+      "name": "西翼｜裁沟瓦 11排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_11_53": {
+      "name": "西翼｜裁沟瓦 11排 53",
+      "count": 1
+    },
+    "west_hip_cut_pan_11_54": {
+      "name": "西翼｜裁沟瓦 11排 54",
+      "count": 1
+    },
+    "west_hip_cut_pan_12_42": {
+      "name": "西翼｜裁沟瓦 12排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_12_53": {
+      "name": "西翼｜裁沟瓦 12排 53",
+      "count": 1
+    },
+    "west_hip_cut_pan_13_42": {
+      "name": "西翼｜裁沟瓦 13排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_13_52": {
+      "name": "西翼｜裁沟瓦 13排 52",
+      "count": 1
+    },
+    "west_hip_cut_pan_13_53": {
+      "name": "西翼｜裁沟瓦 13排 53",
+      "count": 1
+    },
+    "west_hip_cut_pan_14_42": {
+      "name": "西翼｜裁沟瓦 14排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_14_52": {
+      "name": "西翼｜裁沟瓦 14排 52",
+      "count": 1
+    },
+    "west_hip_cut_pan_15_42": {
+      "name": "西翼｜裁沟瓦 15排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_15_51": {
+      "name": "西翼｜裁沟瓦 15排 51",
+      "count": 1
+    },
+    "west_hip_cut_pan_15_52": {
+      "name": "西翼｜裁沟瓦 15排 52",
+      "count": 1
+    },
+    "west_hip_cut_pan_16_42": {
+      "name": "西翼｜裁沟瓦 16排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_16_51": {
+      "name": "西翼｜裁沟瓦 16排 51",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_42": {
+      "name": "西翼｜裁沟瓦 17排 42",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_43": {
+      "name": "西翼｜裁沟瓦 17排 43",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_44": {
+      "name": "西翼｜裁沟瓦 17排 44",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_45": {
+      "name": "西翼｜裁沟瓦 17排 45",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_46": {
+      "name": "西翼｜裁沟瓦 17排 46",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_47": {
+      "name": "西翼｜裁沟瓦 17排 47",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_48": {
+      "name": "西翼｜裁沟瓦 17排 48",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_49": {
+      "name": "西翼｜裁沟瓦 17排 49",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_50": {
+      "name": "西翼｜裁沟瓦 17排 50",
+      "count": 1
+    },
+    "west_hip_cut_pan_17_51": {
+      "name": "西翼｜裁沟瓦 17排 51",
+      "count": 1
+    },
+    "west_hip_fillet": {
+      "name": "西南翼｜戗脊铜线",
+      "count": 1
+    },
+    "west_roof_bed": {
+      "name": "西南翼｜灰背瓦床",
+      "count": 1
+    },
+    "west_roof_boards_01_01": {
+      "name": "西南翼｜望板 01排 01",
+      "count": 1
+    },
+    "west_roof_boards_02_01": {
+      "name": "西南翼｜望板 02排 01",
+      "count": 1
+    },
+    "west_roof_boards_02_02": {
+      "name": "西南翼｜望板 02排 02",
+      "count": 1
+    },
+    "west_roof_boards_03_01": {
+      "name": "西南翼｜望板 03排 01",
+      "count": 1
+    },
+    "west_roof_boards_04_01": {
+      "name": "西南翼｜望板 04排 01",
+      "count": 1
+    },
+    "west_roof_boards_04_02": {
+      "name": "西南翼｜望板 04排 02",
+      "count": 1
+    },
+    "west_roof_boards_05_01": {
+      "name": "西南翼｜望板 05排 01",
+      "count": 1
+    },
+    "west_roof_boards_05_02": {
+      "name": "西南翼｜望板 05排 02",
+      "count": 1
+    },
+    "west_roof_boards_06_01": {
+      "name": "西南翼｜望板 06排 01",
+      "count": 1
+    },
+    "west_roof_boards_06_02": {
+      "name": "西南翼｜望板 06排 02",
+      "count": 1
+    },
+    "west_roof_boards_07_01": {
+      "name": "西南翼｜望板 07排 01",
+      "count": 1
+    },
+    "west_roof_boards_07_02": {
+      "name": "西南翼｜望板 07排 02",
+      "count": 1
+    },
+    "west_roof_boards_08_01": {
+      "name": "西南翼｜望板 08排 01",
+      "count": 1
+    },
+    "west_roof_boards_08_02": {
+      "name": "西南翼｜望板 08排 02",
+      "count": 1
+    },
+    "west_roof_boards_09_01": {
+      "name": "西南翼｜望板 09排 01",
+      "count": 1
+    },
+    "west_roof_boards_09_02": {
+      "name": "西南翼｜望板 09排 02",
+      "count": 1
+    },
+    "west_roof_boards_10_01": {
+      "name": "西南翼｜望板 10排 01",
+      "count": 1
+    },
+    "west_roof_boards_10_02": {
+      "name": "西南翼｜望板 10排 02",
+      "count": 1
+    },
+    "west_roof_boards_11_01": {
+      "name": "西南翼｜望板 11排 01",
+      "count": 1
+    },
+    "west_roof_boards_11_02": {
+      "name": "西南翼｜望板 11排 02",
+      "count": 1
+    },
+    "west_roof_boards_12_01": {
+      "name": "西南翼｜望板 12排 01",
+      "count": 1
+    },
+    "west_roof_boards_12_02": {
+      "name": "西南翼｜望板 12排 02",
+      "count": 1
+    },
+    "west_roof_boards_13_01": {
+      "name": "西南翼｜望板 13排 01",
+      "count": 1
+    },
+    "west_roof_boards_13_02": {
+      "name": "西南翼｜望板 13排 02",
+      "count": 1
+    },
+    "west_roof_boards_14_01": {
+      "name": "西南翼｜望板 14排 01",
+      "count": 1
+    },
+    "west_roof_boards_14_02": {
+      "name": "西南翼｜望板 14排 02",
+      "count": 1
+    },
+    "west_roof_boards_14_03": {
+      "name": "西南翼｜望板 14排 03",
+      "count": 1
+    },
+    "west_roof_boards_15_01": {
+      "name": "西南翼｜望板 15排 01",
+      "count": 1
+    },
+    "west_roof_boards_15_02": {
+      "name": "西南翼｜望板 15排 02",
+      "count": 1
+    },
+    "west_roof_boards_16_01": {
+      "name": "西南翼｜望板 16排 01",
+      "count": 1
+    },
+    "west_roof_boards_16_02": {
+      "name": "西南翼｜望板 16排 02",
+      "count": 1
+    },
+    "west_roof_boards_16_03": {
+      "name": "西南翼｜望板 16排 03",
+      "count": 1
+    },
+    "west_roof_boards_17_01": {
+      "name": "西南翼｜望板 17排 01",
+      "count": 1
+    },
+    "west_roof_boards_17_02": {
+      "name": "西南翼｜望板 17排 02",
+      "count": 1
+    },
+    "west_swept_hip": {
+      "name": "西南翼｜筒脊与合角盖瓦",
+      "count": 1
+    }
+  },
+  "retired": {
+    "问衡堂（议事厅） · 覆盆方趺": {
+      "before_faces": 96,
+      "after_faces": 60
+    },
+    "问衡堂（议事厅） · 石鼓础": {
+      "before_faces": 224,
+      "after_faces": 140
+    },
+    "问衡堂（议事厅） · 收分木柱": {
+      "before_faces": 256,
+      "after_faces": 160
+    },
+    "问衡堂（议事厅） · 柱箍": {
+      "before_faces": 224,
+      "after_faces": 140
+    },
+    "问衡堂（议事厅） · 柱头": {
+      "before_faces": 224,
+      "after_faces": 140
+    },
+    "问衡堂（议事厅） · 斗拱栌斗": {
+      "before_faces": 96,
+      "after_faces": 60
+    },
+    "问衡堂（议事厅） · 横拱与出跳": {
+      "before_faces": 192,
+      "after_faces": 120
+    },
+    "问衡堂（议事厅） · 斗耳": {
+      "before_faces": 768,
+      "after_faces": 480
+    },
+    "问衡堂（议事厅） · 横拱与出跳.001": {
+      "before_faces": 192,
+      "after_faces": 120
+    },
+    "问衡堂（议事厅） · 正门外门垛": {
+      "before_faces": 12,
+      "after_faces": 12
+    },
+    "问衡堂（议事厅） · 南门抱框": {
+      "before_faces": 12,
+      "after_faces": 0
+    },
+    "问衡堂（议事厅） · 南门门簪枋": {
+      "before_faces": 6,
+      "after_faces": 0
+    },
+    "问衡堂（议事厅） · 额枋": {
+      "before_faces": 12,
+      "after_faces": 6
+    },
+    "问衡堂（议事厅） · 阑额彩枋": {
+      "before_faces": 12,
+      "after_faces": 6
+    },
+    "问衡堂（议事厅） · 额枋勒线": {
+      "before_faces": 12,
+      "after_faces": 6
+    },
+    "问衡堂（议事厅） · 歇山顶 · 檐椽封板": {
+      "before_faces": 116,
+      "after_faces": 58
+    },
+    "问衡堂（议事厅） · 歇山顶 · 瓦行收口": {
+      "before_faces": 1888,
+      "after_faces": 944
+    },
+    "问衡堂（议事厅） · 歇山顶 · 仰檐": {
+      "before_faces": 1160,
+      "after_faces": 580
+    },
+    "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面": {
+      "before_faces": 1160,
+      "after_faces": 580
+    },
+    "问衡堂（议事厅） · 歇山顶 · 檐口压边": {
+      "before_faces": 704,
+      "after_faces": 352
+    },
+    "问衡堂（议事厅） · 歇山顶 · 瓦垄": {
+      "before_faces": 11284,
+      "after_faces": 5642
+    },
+    "问衡堂（议事厅） · 歇山顶 · 圆瓦当": {
+      "before_faces": 1820,
+      "after_faces": 910
+    },
+    "问衡堂（议事厅） · 歇山顶 · 戗脊": {
+      "before_faces": 264,
+      "after_faces": 132
+    },
+    "问衡堂（议事厅） · 歇山顶 · 飞檐戗首": {
+      "before_faces": 104,
+      "after_faces": 52
+    }
+  }
+}

@@ -1,0 +1,6060 @@
+{
+  "pass": true,
+  "scene": "tingqing-cliff-r2.blend",
+  "blend_sha256": "9ee79d5ddb5444e27ddfbadd622042e168a881b7a7dfb890e976a204df186e40",
+  "units": "m",
+  "hall_southwest_origin_world_m": [
+    0.6,
+    24.65,
+    15.0
+  ],
+  "checks": {
+    "R1_route_suite": {
+      "pass": true,
+      "report": "walk-check.json",
+      "check_walk_sha256": "31a360b67711c75a96d35b4b8b321fd1c27c6e6230c183d58a24d437c116d7c5",
+      "source_world_sha256": "d162ee4ace5fcc7ab9ab6549117490712e5548209ad6904df94ce77533632bf7",
+      "body_height_m": 1.75,
+      "radius_m": 0.32,
+      "method": "Original suite tests tagged floor support and all eligible scene obstacle triangles with body sweeps and overhead rays.",
+      "legs": {
+        "gate-maple-shared-fork": {
+          "pass": true,
+          "stations": 1016,
+          "distance_xy_m": 100.369,
+          "minimum_overhead": {
+            "m": 5.6866,
+            "object": "玉磬山门 · 下弦编绳",
+            "source_uv": [
+              1948.62,
+              2840.95
+            ]
+          },
+          "failure_counts": {}
+        },
+        "left-council-interior": {
+          "pass": true,
+          "stations": 407,
+          "distance_xy_m": 39.802,
+          "minimum_overhead": {
+            "m": 3.15,
+            "object": "南门横披枋 · 001",
+            "source_uv": [
+              2235.0,
+              1045.23
+            ]
+          },
+          "failure_counts": {}
+        },
+        "straight-bamboo-court": {
+          "pass": true,
+          "stations": 437,
+          "distance_xy_m": 43.027,
+          "minimum_overhead": null,
+          "failure_counts": {}
+        }
+      },
+      "cross_sections": {
+        "bridge_midspan": {
+          "pass": true,
+          "source_uv": [
+            2884.0,
+            1675.0
+          ],
+          "offset_step_m": 0.025,
+          "tested_body_diameter_m": 0.64,
+          "reachable_center_band_m": 4.65,
+          "demonstrated_occupied_span_m": 5.29,
+          "left_right_limits": [
+            {
+              "centre_travel_m": 2.325,
+              "first_limit": "入竹桥 · 望柱与透栏"
+            },
+            {
+              "centre_travel_m": 2.325,
+              "first_limit": "入竹桥 · 望柱与透栏"
+            }
+          ]
+        },
+        "council_bent_stair": {
+          "pass": true,
+          "source_uv": [
+            2471.0,
+            1341.5
+          ],
+          "offset_step_m": 0.025,
+          "tested_body_diameter_m": 0.64,
+          "reachable_center_band_m": 2.6,
+          "demonstrated_occupied_span_m": 3.24,
+          "left_right_limits": [
+            {
+              "centre_travel_m": 1.3,
+              "first_limit": "枫庭升堂阶 · 望柱与透栏"
+            },
+            {
+              "centre_travel_m": 1.3,
+              "first_limit": "枫庭升堂阶 · 望柱与透栏"
+            }
+          ]
+        },
+        "council_south_door": {
+          "pass": true,
+          "source_uv": [
+            2235.0,
+            1043.0
+          ],
+          "offset_step_m": 0.025,
+          "tested_body_diameter_m": 0.64,
+          "reachable_center_band_m": 1.75,
+          "demonstrated_occupied_span_m": 2.39,
+          "left_right_limits": [
+            {
+              "centre_travel_m": 0.875,
+              "first_limit": "南门抱框 · 001"
+            },
+            {
+              "centre_travel_m": 0.875,
+              "first_limit": "南门抱框 · 002"
+            }
+          ]
+        }
+      },
+      "fork": {
+        "pass": true,
+        "max_level_difference_m": 0.002,
+        "source_turn_degrees_from_maple_arrival_positive_left": {
+          "north": 88.174,
+          "east": 0.0
+        }
+      }
+    },
+    "entry_route_against_visible_architecture": {
+      "pass": true,
+      "errors": [],
+      "stations": 64,
+      "probes_per_station": 21,
+      "lowest_overhead": {
+        "m": 3.15,
+        "location_m": [
+          8.43,
+          -0.09783
+        ],
+        "object": "door_header"
+      },
+      "hits_on_geometry": {
+        "r2": 584,
+        "retained_R1": 22
+      },
+      "trace": [
+        {
+          "s_m": 33.59613,
+          "local_xy_m": [
+            8.75,
+            -4.406
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 33.69413,
+          "local_xy_m": [
+            8.75,
+            -4.308
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 33.79213,
+          "local_xy_m": [
+            8.75,
+            -4.21
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 33.89013,
+          "local_xy_m": [
+            8.75,
+            -4.112
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 33.98813,
+          "local_xy_m": [
+            8.75,
+            -4.014
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.08613,
+          "local_xy_m": [
+            8.75,
+            -3.916
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.18413,
+          "local_xy_m": [
+            8.75,
+            -3.818
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.28213,
+          "local_xy_m": [
+            8.75,
+            -3.72
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.38013,
+          "local_xy_m": [
+            8.75,
+            -3.622
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.47813,
+          "local_xy_m": [
+            8.75,
+            -3.524
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.57613,
+          "local_xy_m": [
+            8.75,
+            -3.426
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.67413,
+          "local_xy_m": [
+            8.75,
+            -3.328
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.77213,
+          "local_xy_m": [
+            8.75,
+            -3.23
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.87013,
+          "local_xy_m": [
+            8.75,
+            -3.132
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 34.96813,
+          "local_xy_m": [
+            8.75,
+            -3.034
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.06613,
+          "local_xy_m": [
+            8.75,
+            -2.936
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.16413,
+          "local_xy_m": [
+            8.75,
+            -2.838
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.26213,
+          "local_xy_m": [
+            8.75,
+            -2.74
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.36013,
+          "local_xy_m": [
+            8.75,
+            -2.642
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.45813,
+          "local_xy_m": [
+            8.75,
+            -2.544
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.55613,
+          "local_xy_m": [
+            8.75,
+            -2.446
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.65413,
+          "local_xy_m": [
+            8.75,
+            -2.348
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.75213,
+          "local_xy_m": [
+            8.75,
+            -2.25
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.84995,
+          "local_xy_m": [
+            8.75,
+            -2.15217
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 35.94778,
+          "local_xy_m": [
+            8.75,
+            -2.05435
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.04561,
+          "local_xy_m": [
+            8.75,
+            -1.95652
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.14343,
+          "local_xy_m": [
+            8.75,
+            -1.8587
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.24126,
+          "local_xy_m": [
+            8.75,
+            -1.76087
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.33908,
+          "local_xy_m": [
+            8.75,
+            -1.66304
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.43691,
+          "local_xy_m": [
+            8.75,
+            -1.56522
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.53474,
+          "local_xy_m": [
+            8.75,
+            -1.46739
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.63256,
+          "local_xy_m": [
+            8.75,
+            -1.36957
+          ],
+          "min_architectural_headroom_m": null
+        },
+        {
+          "s_m": 36.73039,
+          "local_xy_m": [
+            8.75,
+            -1.27174
+          ],
+          "min_architectural_headroom_m": 5.32282
+        },
+        {
+          "s_m": 36.82821,
+          "local_xy_m": [
+            8.75,
+            -1.17391
+          ],
+          "min_architectural_headroom_m": 5.27155
+        },
+        {
+          "s_m": 36.92604,
+          "local_xy_m": [
+            8.75,
+            -1.07609
+          ],
+          "min_architectural_headroom_m": 5.1362
+        },
+        {
+          "s_m": 37.02387,
+          "local_xy_m": [
+            8.75,
+            -0.97826
+          ],
+          "min_architectural_headroom_m": 5.1355
+        },
+        {
+          "s_m": 37.12169,
+          "local_xy_m": [
+            8.75,
+            -0.88043
+          ],
+          "min_architectural_headroom_m": 5.16322
+        },
+        {
+          "s_m": 37.21952,
+          "local_xy_m": [
+            8.75,
+            -0.78261
+          ],
+          "min_architectural_headroom_m": 5.14561
+        },
+        {
+          "s_m": 37.31734,
+          "local_xy_m": [
+            8.75,
+            -0.68478
+          ],
+          "min_architectural_headroom_m": 4.92924
+        },
+        {
+          "s_m": 37.41517,
+          "local_xy_m": [
+            8.75,
+            -0.58696
+          ],
+          "min_architectural_headroom_m": 3.613
+        },
+        {
+          "s_m": 37.513,
+          "local_xy_m": [
+            8.75,
+            -0.48913
+          ],
+          "min_architectural_headroom_m": 3.54825
+        },
+        {
+          "s_m": 37.61082,
+          "local_xy_m": [
+            8.75,
+            -0.3913
+          ],
+          "min_architectural_headroom_m": 3.195
+        },
+        {
+          "s_m": 37.70865,
+          "local_xy_m": [
+            8.75,
+            -0.29348
+          ],
+          "min_architectural_headroom_m": 3.15
+        },
+        {
+          "s_m": 37.80648,
+          "local_xy_m": [
+            8.75,
+            -0.19565
+          ],
+          "min_architectural_headroom_m": 3.15
+        },
+        {
+          "s_m": 37.9043,
+          "local_xy_m": [
+            8.75,
+            -0.09783
+          ],
+          "min_architectural_headroom_m": 3.15
+        },
+        {
+          "s_m": 38.00213,
+          "local_xy_m": [
+            8.75,
+            0.0
+          ],
+          "min_architectural_headroom_m": 3.168
+        },
+        {
+          "s_m": 38.10213,
+          "local_xy_m": [
+            8.75,
+            0.1
+          ],
+          "min_architectural_headroom_m": 3.1815
+        },
+        {
+          "s_m": 38.20213,
+          "local_xy_m": [
+            8.75,
+            0.2
+          ],
+          "min_architectural_headroom_m": 3.1815
+        },
+        {
+          "s_m": 38.30213,
+          "local_xy_m": [
+            8.75,
+            0.3
+          ],
+          "min_architectural_headroom_m": 3.1815
+        },
+        {
+          "s_m": 38.40213,
+          "local_xy_m": [
+            8.75,
+            0.4
+          ],
+          "min_architectural_headroom_m": 3.1815
+        },
+        {
+          "s_m": 38.50213,
+          "local_xy_m": [
+            8.75,
+            0.5
+          ],
+          "min_architectural_headroom_m": 3.6085
+        },
+        {
+          "s_m": 38.60213,
+          "local_xy_m": [
+            8.75,
+            0.6
+          ],
+          "min_architectural_headroom_m": 3.6085
+        },
+        {
+          "s_m": 38.70213,
+          "local_xy_m": [
+            8.75,
+            0.7
+          ],
+          "min_architectural_headroom_m": 3.6085
+        },
+        {
+          "s_m": 38.80213,
+          "local_xy_m": [
+            8.75,
+            0.8
+          ],
+          "min_architectural_headroom_m": 3.6085
+        },
+        {
+          "s_m": 38.90213,
+          "local_xy_m": [
+            8.75,
+            0.9
+          ],
+          "min_architectural_headroom_m": 3.6085
+        },
+        {
+          "s_m": 39.00213,
+          "local_xy_m": [
+            8.75,
+            1.0
+          ],
+          "min_architectural_headroom_m": 3.6085
+        },
+        {
+          "s_m": 39.10213,
+          "local_xy_m": [
+            8.75,
+            1.1
+          ],
+          "min_architectural_headroom_m": 3.6085
+        },
+        {
+          "s_m": 39.20213,
+          "local_xy_m": [
+            8.75,
+            1.2
+          ],
+          "min_architectural_headroom_m": 5.09884
+        },
+        {
+          "s_m": 39.30213,
+          "local_xy_m": [
+            8.75,
+            1.3
+          ],
+          "min_architectural_headroom_m": 5.10001
+        },
+        {
+          "s_m": 39.40213,
+          "local_xy_m": [
+            8.75,
+            1.4
+          ],
+          "min_architectural_headroom_m": 5.18509
+        },
+        {
+          "s_m": 39.50213,
+          "local_xy_m": [
+            8.75,
+            1.5
+          ],
+          "min_architectural_headroom_m": 5.44518
+        },
+        {
+          "s_m": 39.60213,
+          "local_xy_m": [
+            8.75,
+            1.6
+          ],
+          "min_architectural_headroom_m": 5.47351
+        },
+        {
+          "s_m": 39.70213,
+          "local_xy_m": [
+            8.75,
+            1.7
+          ],
+          "min_architectural_headroom_m": 5.51502
+        },
+        {
+          "s_m": 39.80213,
+          "local_xy_m": [
+            8.75,
+            1.8
+          ],
+          "min_architectural_headroom_m": 5.53699
+        }
+      ]
+    },
+    "doors": {
+      "pass": true,
+      "errors": [],
+      "south_cross_sections": [
+        {
+          "y_z_m": [
+            -0.035,
+            0.38
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            -0.035,
+            1.02
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            -0.035,
+            1.72
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            -0.035,
+            2.65
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            -0.0,
+            0.38
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            -0.0,
+            1.02
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            -0.0,
+            1.72
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            -0.0,
+            2.65
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            0.035,
+            0.38
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            0.035,
+            1.02
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            0.035,
+            1.72
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        },
+        {
+          "y_z_m": [
+            0.035,
+            2.65
+          ],
+          "width_m": 2.4,
+          "hit": [
+            "door_jamb",
+            "door_jamb"
+          ]
+        }
+      ],
+      "south_underside_and_floor": [
+        {
+          "xy_m": [
+            7.7,
+            -0.035
+          ],
+          "reference_floor_z_m": 0.045,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            8.0,
+            -0.035
+          ],
+          "reference_floor_z_m": 0.045,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            8.75,
+            -0.035
+          ],
+          "reference_floor_z_m": 0.045,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            9.5,
+            -0.035
+          ],
+          "reference_floor_z_m": 0.045,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            9.8,
+            -0.035
+          ],
+          "reference_floor_z_m": 0.045,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.15,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            7.7,
+            -0.0
+          ],
+          "reference_floor_z_m": 0.027,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.168,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            8.0,
+            -0.0
+          ],
+          "reference_floor_z_m": 0.027,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.168,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            8.75,
+            -0.0
+          ],
+          "reference_floor_z_m": 0.027,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.168,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            9.5,
+            -0.0
+          ],
+          "reference_floor_z_m": 0.027,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.168,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            9.8,
+            -0.0
+          ],
+          "reference_floor_z_m": 0.027,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.168,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            7.7,
+            0.035
+          ],
+          "reference_floor_z_m": 0.0135,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.1815,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            8.0,
+            0.035
+          ],
+          "reference_floor_z_m": 0.0135,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.1815,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            8.75,
+            0.035
+          ],
+          "reference_floor_z_m": 0.0135,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.1815,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            9.5,
+            0.035
+          ],
+          "reference_floor_z_m": 0.0135,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.1815,
+          "hit": "door_header"
+        },
+        {
+          "xy_m": [
+            9.8,
+            0.035
+          ],
+          "reference_floor_z_m": 0.0135,
+          "underside_z_m": 3.195,
+          "actual_headroom_m": 3.1815,
+          "hit": "door_header"
+        }
+      ],
+      "east_cross_sections": [
+        {
+          "x_z_m": [
+            17.46,
+            0.4
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.46,
+            1.1
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.46,
+            1.7
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.5,
+            0.4
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.5,
+            1.1
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.5,
+            1.7
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.54,
+            0.4
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.54,
+            1.1
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        },
+        {
+          "x_z_m": [
+            17.54,
+            1.7
+          ],
+          "width_m": 1.6,
+          "hit": [
+            "问衡堂（议事厅） · 东门框",
+            "问衡堂（议事厅） · 东门框"
+          ]
+        }
+      ],
+      "five_bay_front_porch_clearances": [
+        {
+          "xy_m": [
+            1.07,
+            -0.28
+          ],
+          "actual_clearance_m": 4.7735,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            1.76,
+            -0.28
+          ],
+          "actual_clearance_m": 4.7735,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            2.45,
+            -0.28
+          ],
+          "actual_clearance_m": 4.7735,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            4.12,
+            -0.28
+          ],
+          "actual_clearance_m": 4.7735,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            5.1,
+            -0.28
+          ],
+          "actual_clearance_m": 4.77351,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            6.08,
+            -0.28
+          ],
+          "actual_clearance_m": 4.77351,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            7.905,
+            -0.28
+          ],
+          "actual_clearance_m": 3.469,
+          "overhead": "问衡堂（议事厅） · 匾额漆板"
+        },
+        {
+          "xy_m": [
+            8.75,
+            -0.28
+          ],
+          "actual_clearance_m": 3.469,
+          "overhead": "问衡堂（议事厅） · 匾额漆板"
+        },
+        {
+          "xy_m": [
+            9.595,
+            -0.28
+          ],
+          "actual_clearance_m": 3.469,
+          "overhead": "问衡堂（议事厅） · 匾额漆板"
+        },
+        {
+          "xy_m": [
+            11.42,
+            -0.28
+          ],
+          "actual_clearance_m": 4.77351,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            12.4,
+            -0.28
+          ],
+          "actual_clearance_m": 4.77351,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            13.38,
+            -0.28
+          ],
+          "actual_clearance_m": 4.77351,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            15.05,
+            -0.28
+          ],
+          "actual_clearance_m": 4.7735,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            15.74,
+            -0.28
+          ],
+          "actual_clearance_m": 4.77351,
+          "overhead": "eave_purlin"
+        },
+        {
+          "xy_m": [
+            16.43,
+            -0.28
+          ],
+          "actual_clearance_m": 4.77351,
+          "overhead": "eave_purlin"
+        }
+      ]
+    },
+    "repeatability_and_duplicates": {
+      "pass": true,
+      "independent_cut_tile_meshes_checked": 411,
+      "cut_tiles_with_open_edges": [],
+      "individually_selectable_objects": {
+        "fan_rafters": 66,
+        "upper_rafters": 47,
+        "roof_boards": 190,
+        "individually_cut_tiles": 411
+      },
+      "individual_pivots_outside_piece_bounds": [],
+      "new_instances": 3947,
+      "new_part_ids": 853,
+      "new_mesh_datablocks": 853,
+      "exact_duplicate_mesh_placements": [],
+      "same_part_id_with_different_meshes": {},
+      "repeated_part_ids": 32,
+      "count_by_part_id": {
+        "barrel_tile": 1357,
+        "door_header": 1,
+        "door_jamb": 2,
+        "door_pin": 4,
+        "drip_pan": 102,
+        "east_corner_beam": 1,
+        "east_corner_finial": 1,
+        "east_fan_rafters_front_01": 1,
+        "east_fan_rafters_front_02": 1,
+        "east_fan_rafters_front_03": 1,
+        "east_fan_rafters_front_04": 1,
+        "east_fan_rafters_front_05": 1,
+        "east_fan_rafters_front_06": 1,
+        "east_fan_rafters_front_07": 1,
+        "east_fan_rafters_front_08": 1,
+        "east_fan_rafters_front_09": 1,
+        "east_fan_rafters_front_10": 1,
+        "east_fan_rafters_front_11": 1,
+        "east_fan_rafters_front_12": 1,
+        "east_fan_rafters_return_01": 1,
+        "east_fan_rafters_return_02": 1,
+        "east_fan_rafters_return_03": 1,
+        "east_fan_rafters_return_04": 1,
+        "east_fan_rafters_return_05": 1,
+        "east_fan_rafters_return_06": 1,
+        "east_fan_rafters_return_07": 1,
+        "east_fan_rafters_return_08": 1,
+        "east_fan_rafters_return_09": 1,
+        "east_fan_rafters_return_10": 1,
+        "east_fan_rafters_return_11": 1,
+        "east_fan_rafters_return_12": 1,
+        "east_fan_rafters_return_13": 1,
+        "east_fan_rafters_return_14": 1,
+        "east_fan_rafters_return_15": 1,
+        "east_fan_rafters_return_16": 1,
+        "east_fan_rafters_return_17": 1,
+        "east_fan_rafters_return_18": 1,
+        "east_fan_rafters_return_19": 1,
+        "east_fan_rafters_return_20": 1,
+        "east_fan_rafters_return_21": 1,
+        "east_hip_cut_cover_01_59": 1,
+        "east_hip_cut_cover_02_58": 1,
+        "east_hip_cut_cover_03_57": 1,
+        "east_hip_cut_cover_03_58": 1,
+        "east_hip_cut_cover_04_57": 1,
+        "east_hip_cut_cover_05_56": 1,
+        "east_hip_cut_cover_05_57": 1,
+        "east_hip_cut_cover_06_56": 1,
+        "east_hip_cut_cover_07_55": 1,
+        "east_hip_cut_cover_08_55": 1,
+        "east_hip_cut_cover_09_54": 1,
+        "east_hip_cut_cover_10_54": 1,
+        "east_hip_cut_cover_11_53": 1,
+        "east_hip_cut_cover_12_52": 1,
+        "east_hip_cut_cover_12_53": 1,
+        "east_hip_cut_cover_13_52": 1,
+        "east_hip_cut_cover_14_51": 1,
+        "east_hip_cut_cover_14_52": 1,
+        "east_hip_cut_cover_15_51": 1,
+        "east_hip_cut_cover_16_50": 1,
+        "east_hip_cut_cover_16_51": 1,
+        "east_hip_cut_cover_17_42": 1,
+        "east_hip_cut_cover_17_43": 1,
+        "east_hip_cut_cover_17_44": 1,
+        "east_hip_cut_cover_17_45": 1,
+        "east_hip_cut_cover_17_46": 1,
+        "east_hip_cut_cover_17_47": 1,
+        "east_hip_cut_cover_17_48": 1,
+        "east_hip_cut_cover_17_49": 1,
+        "east_hip_cut_cover_17_50": 1,
+        "east_hip_cut_pan_01_42": 1,
+        "east_hip_cut_pan_01_59": 1,
+        "east_hip_cut_pan_01_60": 1,
+        "east_hip_cut_pan_02_42": 1,
+        "east_hip_cut_pan_02_58": 1,
+        "east_hip_cut_pan_02_59": 1,
+        "east_hip_cut_pan_03_42": 1,
+        "east_hip_cut_pan_03_58": 1,
+        "east_hip_cut_pan_04_42": 1,
+        "east_hip_cut_pan_04_57": 1,
+        "east_hip_cut_pan_04_58": 1,
+        "east_hip_cut_pan_05_42": 1,
+        "east_hip_cut_pan_05_57": 1,
+        "east_hip_cut_pan_06_42": 1,
+        "east_hip_cut_pan_06_56": 1,
+        "east_hip_cut_pan_06_57": 1,
+        "east_hip_cut_pan_07_42": 1,
+        "east_hip_cut_pan_07_55": 1,
+        "east_hip_cut_pan_07_56": 1,
+        "east_hip_cut_pan_08_42": 1,
+        "east_hip_cut_pan_08_55": 1,
+        "east_hip_cut_pan_08_56": 1,
+        "east_hip_cut_pan_09_42": 1,
+        "east_hip_cut_pan_09_54": 1,
+        "east_hip_cut_pan_09_55": 1,
+        "east_hip_cut_pan_10_42": 1,
+        "east_hip_cut_pan_10_54": 1,
+        "east_hip_cut_pan_10_55": 1,
+        "east_hip_cut_pan_11_42": 1,
+        "east_hip_cut_pan_11_53": 1,
+        "east_hip_cut_pan_11_54": 1,
+        "east_hip_cut_pan_12_42": 1,
+        "east_hip_cut_pan_12_53": 1,
+        "east_hip_cut_pan_13_42": 1,
+        "east_hip_cut_pan_13_52": 1,
+        "east_hip_cut_pan_13_53": 1,
+        "east_hip_cut_pan_14_42": 1,
+        "east_hip_cut_pan_14_52": 1,
+        "east_hip_cut_pan_15_42": 1,
+        "east_hip_cut_pan_15_51": 1,
+        "east_hip_cut_pan_15_52": 1,
+        "east_hip_cut_pan_16_42": 1,
+        "east_hip_cut_pan_16_51": 1,
+        "east_hip_cut_pan_17_42": 1,
+        "east_hip_cut_pan_17_43": 1,
+        "east_hip_cut_pan_17_44": 1,
+        "east_hip_cut_pan_17_45": 1,
+        "east_hip_cut_pan_17_46": 1,
+        "east_hip_cut_pan_17_47": 1,
+        "east_hip_cut_pan_17_48": 1,
+        "east_hip_cut_pan_17_49": 1,
+        "east_hip_cut_pan_17_50": 1,
+        "east_hip_cut_pan_17_51": 1,
+        "east_hip_fillet": 1,
+        "east_roof_bed": 1,
+        "east_roof_boards_01_01": 1,
+        "east_roof_boards_02_01": 1,
+        "east_roof_boards_02_02": 1,
+        "east_roof_boards_03_01": 1,
+        "east_roof_boards_04_01": 1,
+        "east_roof_boards_04_02": 1,
+        "east_roof_boards_05_01": 1,
+        "east_roof_boards_05_02": 1,
+        "east_roof_boards_06_01": 1,
+        "east_roof_boards_06_02": 1,
+        "east_roof_boards_07_01": 1,
+        "east_roof_boards_07_02": 1,
+        "east_roof_boards_08_01": 1,
+        "east_roof_boards_08_02": 1,
+        "east_roof_boards_09_01": 1,
+        "east_roof_boards_09_02": 1,
+        "east_roof_boards_10_01": 1,
+        "east_roof_boards_10_02": 1,
+        "east_roof_boards_11_01": 1,
+        "east_roof_boards_11_02": 1,
+        "east_roof_boards_12_01": 1,
+        "east_roof_boards_12_02": 1,
+        "east_roof_boards_13_01": 1,
+        "east_roof_boards_13_02": 1,
+        "east_roof_boards_14_01": 1,
+        "east_roof_boards_14_02": 1,
+        "east_roof_boards_14_03": 1,
+        "east_roof_boards_15_01": 1,
+        "east_roof_boards_15_02": 1,
+        "east_roof_boards_16_01": 1,
+        "east_roof_boards_16_02": 1,
+        "east_roof_boards_16_03": 1,
+        "east_roof_boards_17_01": 1,
+        "east_roof_boards_17_02": 1,
+        "east_swept_hip": 1,
+        "eave_purlin": 10,
+        "frieze_infill_1": 1,
+        "frieze_infill_10": 1,
+        "frieze_infill_12": 1,
+        "frieze_infill_14": 1,
+        "frieze_infill_16": 1,
+        "frieze_infill_18": 1,
+        "frieze_infill_21": 4,
+        "frieze_infill_24": 1,
+        "frieze_infill_25": 1,
+        "frieze_infill_26": 1,
+        "frieze_infill_27": 1,
+        "frieze_infill_29": 1,
+        "frieze_infill_3": 1,
+        "frieze_infill_31": 1,
+        "frieze_infill_33": 1,
+        "frieze_infill_35": 1,
+        "frieze_infill_37": 1,
+        "frieze_infill_39": 1,
+        "frieze_infill_41": 1,
+        "frieze_infill_43": 1,
+        "frieze_infill_46": 1,
+        "frieze_infill_48": 1,
+        "frieze_infill_5": 1,
+        "frieze_infill_50": 1,
+        "frieze_infill_52": 1,
+        "frieze_infill_54": 1,
+        "frieze_infill_56": 1,
+        "frieze_infill_58": 1,
+        "frieze_infill_60": 1,
+        "frieze_infill_62": 1,
+        "frieze_infill_7": 1,
+        "frieze_timber_11": 1,
+        "frieze_timber_13": 1,
+        "frieze_timber_15": 1,
+        "frieze_timber_17": 2,
+        "frieze_timber_19": 2,
+        "frieze_timber_2": 1,
+        "frieze_timber_20": 2,
+        "frieze_timber_22": 5,
+        "frieze_timber_23": 1,
+        "frieze_timber_28": 1,
+        "frieze_timber_30": 1,
+        "frieze_timber_32": 1,
+        "frieze_timber_34": 1,
+        "frieze_timber_36": 1,
+        "frieze_timber_38": 1,
+        "frieze_timber_4": 1,
+        "frieze_timber_40": 1,
+        "frieze_timber_42": 1,
+        "frieze_timber_44": 1,
+        "frieze_timber_45": 4,
+        "frieze_timber_47": 1,
+        "frieze_timber_49": 1,
+        "frieze_timber_51": 1,
+        "frieze_timber_53": 1,
+        "frieze_timber_55": 1,
+        "frieze_timber_57": 1,
+        "frieze_timber_59": 1,
+        "frieze_timber_6": 1,
+        "frieze_timber_61": 1,
+        "frieze_timber_63": 1,
+        "frieze_timber_8": 1,
+        "frieze_timber_9": 2,
+        "loop_chain": 16,
+        "new_south_eave_fascia_east_1": 1,
+        "new_south_eave_fascia_east_2": 1,
+        "new_south_eave_fascia_south_1": 1,
+        "new_south_eave_fascia_south_2": 1,
+        "new_south_eave_fascia_south_3": 1,
+        "new_south_eave_fascia_south_4": 1,
+        "new_south_eave_fascia_south_5": 1,
+        "new_south_eave_fascia_west_1": 1,
+        "new_south_eave_fascia_west_2": 1,
+        "pan_tile": 1346,
+        "round_rafter": 55,
+        "round_tile_end": 105,
+        "scroll_spandrel": 10,
+        "sign_spacer": 2,
+        "south_column_through": 4,
+        "south_fang_2760": 2,
+        "south_fang_3920": 2,
+        "south_hip_cut_cover_01_05": 1,
+        "south_hip_cut_cover_01_06": 1,
+        "south_hip_cut_cover_01_78": 1,
+        "south_hip_cut_cover_01_79": 1,
+        "south_hip_cut_cover_02_06": 1,
+        "south_hip_cut_cover_02_07": 1,
+        "south_hip_cut_cover_02_77": 1,
+        "south_hip_cut_cover_02_78": 1,
+        "south_hip_cut_cover_03_08": 1,
+        "south_hip_cut_cover_03_09": 1,
+        "south_hip_cut_cover_03_75": 1,
+        "south_hip_cut_cover_03_76": 1,
+        "south_hip_cut_cover_04_09": 1,
+        "south_hip_cut_cover_04_10": 1,
+        "south_hip_cut_cover_04_74": 1,
+        "south_hip_cut_cover_04_75": 1,
+        "south_hip_cut_cover_05_11": 1,
+        "south_hip_cut_cover_05_12": 1,
+        "south_hip_cut_cover_05_72": 1,
+        "south_hip_cut_cover_05_73": 1,
+        "south_hip_cut_cover_06_12": 1,
+        "south_hip_cut_cover_06_13": 1,
+        "south_hip_cut_cover_06_14": 1,
+        "south_hip_cut_cover_06_70": 1,
+        "south_hip_cut_cover_06_71": 1,
+        "south_hip_cut_cover_06_72": 1,
+        "south_hip_cut_cover_07_14": 1,
+        "south_hip_cut_cover_07_15": 1,
+        "south_hip_cut_cover_07_69": 1,
+        "south_hip_cut_cover_07_70": 1,
+        "south_hip_cut_cover_08_15": 1,
+        "south_hip_cut_cover_08_16": 1,
+        "south_hip_cut_cover_08_17": 1,
+        "south_hip_cut_cover_08_67": 1,
+        "south_hip_cut_cover_08_68": 1,
+        "south_hip_cut_cover_08_69": 1,
+        "south_hip_cut_cover_09_17": 1,
+        "south_hip_cut_cover_09_18": 1,
+        "south_hip_cut_cover_09_66": 1,
+        "south_hip_cut_cover_09_67": 1,
+        "south_hip_cut_cover_10_18": 1,
+        "south_hip_cut_cover_10_19": 1,
+        "south_hip_cut_cover_10_20": 1,
+        "south_hip_cut_cover_10_64": 1,
+        "south_hip_cut_cover_10_65": 1,
+        "south_hip_cut_cover_10_66": 1,
+        "south_hip_cut_cover_11_20": 1,
+        "south_hip_cut_cover_11_21": 1,
+        "south_hip_cut_cover_11_63": 1,
+        "south_hip_cut_cover_11_64": 1,
+        "south_hip_cut_cover_12_21": 1,
+        "south_hip_cut_cover_12_63": 1,
+        "south_hip_cut_cover_13_21": 1,
+        "south_hip_cut_cover_13_63": 1,
+        "south_hip_cut_cover_14_21": 1,
+        "south_hip_cut_cover_14_63": 1,
+        "south_hip_cut_cover_15_21": 1,
+        "south_hip_cut_cover_15_63": 1,
+        "south_hip_cut_cover_16_21": 1,
+        "south_hip_cut_cover_16_63": 1,
+        "south_hip_cut_cover_17_21": 1,
+        "south_hip_cut_cover_17_63": 1,
+        "south_hip_cut_cover_18_21": 1,
+        "south_hip_cut_cover_18_63": 1,
+        "south_hip_cut_cover_19_21": 1,
+        "south_hip_cut_cover_19_63": 1,
+        "south_hip_cut_cover_20_21": 1,
+        "south_hip_cut_cover_20_63": 1,
+        "south_hip_cut_cover_21_21": 1,
+        "south_hip_cut_cover_21_63": 1,
+        "south_hip_cut_cover_22_21": 1,
+        "south_hip_cut_cover_22_63": 1,
+        "south_hip_cut_cover_23_21": 1,
+        "south_hip_cut_cover_23_22": 1,
+        "south_hip_cut_cover_23_23": 1,
+        "south_hip_cut_cover_23_24": 1,
+        "south_hip_cut_cover_23_25": 1,
+        "south_hip_cut_cover_23_26": 1,
+        "south_hip_cut_cover_23_27": 1,
+        "south_hip_cut_cover_23_28": 1,
+        "south_hip_cut_cover_23_29": 1,
+        "south_hip_cut_cover_23_30": 1,
+        "south_hip_cut_cover_23_31": 1,
+        "south_hip_cut_cover_23_32": 1,
+        "south_hip_cut_cover_23_33": 1,
+        "south_hip_cut_cover_23_34": 1,
+        "south_hip_cut_cover_23_35": 1,
+        "south_hip_cut_cover_23_36": 1,
+        "south_hip_cut_cover_23_37": 1,
+        "south_hip_cut_cover_23_38": 1,
+        "south_hip_cut_cover_23_39": 1,
+        "south_hip_cut_cover_23_40": 1,
+        "south_hip_cut_cover_23_41": 1,
+        "south_hip_cut_cover_23_42": 1,
+        "south_hip_cut_cover_23_43": 1,
+        "south_hip_cut_cover_23_44": 1,
+        "south_hip_cut_cover_23_45": 1,
+        "south_hip_cut_cover_23_46": 1,
+        "south_hip_cut_cover_23_47": 1,
+        "south_hip_cut_cover_23_48": 1,
+        "south_hip_cut_cover_23_49": 1,
+        "south_hip_cut_cover_23_50": 1,
+        "south_hip_cut_cover_23_51": 1,
+        "south_hip_cut_cover_23_52": 1,
+        "south_hip_cut_cover_23_53": 1,
+        "south_hip_cut_cover_23_54": 1,
+        "south_hip_cut_cover_23_55": 1,
+        "south_hip_cut_cover_23_56": 1,
+        "south_hip_cut_cover_23_57": 1,
+        "south_hip_cut_cover_23_58": 1,
+        "south_hip_cut_cover_23_59": 1,
+        "south_hip_cut_cover_23_60": 1,
+        "south_hip_cut_cover_23_61": 1,
+        "south_hip_cut_cover_23_62": 1,
+        "south_hip_cut_cover_23_63": 1,
+        "south_hip_cut_pan_01_04": 1,
+        "south_hip_cut_pan_01_05": 1,
+        "south_hip_cut_pan_01_06": 1,
+        "south_hip_cut_pan_01_77": 1,
+        "south_hip_cut_pan_01_78": 1,
+        "south_hip_cut_pan_01_79": 1,
+        "south_hip_cut_pan_02_05": 1,
+        "south_hip_cut_pan_02_06": 1,
+        "south_hip_cut_pan_02_07": 1,
+        "south_hip_cut_pan_02_76": 1,
+        "south_hip_cut_pan_02_77": 1,
+        "south_hip_cut_pan_02_78": 1,
+        "south_hip_cut_pan_03_07": 1,
+        "south_hip_cut_pan_03_08": 1,
+        "south_hip_cut_pan_03_09": 1,
+        "south_hip_cut_pan_03_74": 1,
+        "south_hip_cut_pan_03_75": 1,
+        "south_hip_cut_pan_03_76": 1,
+        "south_hip_cut_pan_04_08": 1,
+        "south_hip_cut_pan_04_09": 1,
+        "south_hip_cut_pan_04_10": 1,
+        "south_hip_cut_pan_04_73": 1,
+        "south_hip_cut_pan_04_74": 1,
+        "south_hip_cut_pan_04_75": 1,
+        "south_hip_cut_pan_05_10": 1,
+        "south_hip_cut_pan_05_11": 1,
+        "south_hip_cut_pan_05_12": 1,
+        "south_hip_cut_pan_05_71": 1,
+        "south_hip_cut_pan_05_72": 1,
+        "south_hip_cut_pan_05_73": 1,
+        "south_hip_cut_pan_06_11": 1,
+        "south_hip_cut_pan_06_12": 1,
+        "south_hip_cut_pan_06_13": 1,
+        "south_hip_cut_pan_06_70": 1,
+        "south_hip_cut_pan_06_71": 1,
+        "south_hip_cut_pan_06_72": 1,
+        "south_hip_cut_pan_07_13": 1,
+        "south_hip_cut_pan_07_14": 1,
+        "south_hip_cut_pan_07_15": 1,
+        "south_hip_cut_pan_07_68": 1,
+        "south_hip_cut_pan_07_69": 1,
+        "south_hip_cut_pan_07_70": 1,
+        "south_hip_cut_pan_08_14": 1,
+        "south_hip_cut_pan_08_15": 1,
+        "south_hip_cut_pan_08_16": 1,
+        "south_hip_cut_pan_08_67": 1,
+        "south_hip_cut_pan_08_68": 1,
+        "south_hip_cut_pan_08_69": 1,
+        "south_hip_cut_pan_09_16": 1,
+        "south_hip_cut_pan_09_17": 1,
+        "south_hip_cut_pan_09_18": 1,
+        "south_hip_cut_pan_09_65": 1,
+        "south_hip_cut_pan_09_66": 1,
+        "south_hip_cut_pan_09_67": 1,
+        "south_hip_cut_pan_10_17": 1,
+        "south_hip_cut_pan_10_18": 1,
+        "south_hip_cut_pan_10_19": 1,
+        "south_hip_cut_pan_10_64": 1,
+        "south_hip_cut_pan_10_65": 1,
+        "south_hip_cut_pan_10_66": 1,
+        "south_hip_cut_pan_11_19": 1,
+        "south_hip_cut_pan_11_20": 1,
+        "south_hip_cut_pan_11_63": 1,
+        "south_hip_cut_pan_11_64": 1,
+        "south_hip_cut_pan_12_20": 1,
+        "south_hip_cut_pan_12_63": 1,
+        "south_hip_cut_pan_13_20": 1,
+        "south_hip_cut_pan_13_63": 1,
+        "south_hip_cut_pan_14_20": 1,
+        "south_hip_cut_pan_14_63": 1,
+        "south_hip_cut_pan_15_20": 1,
+        "south_hip_cut_pan_15_63": 1,
+        "south_hip_cut_pan_16_20": 1,
+        "south_hip_cut_pan_16_63": 1,
+        "south_hip_cut_pan_17_20": 1,
+        "south_hip_cut_pan_17_63": 1,
+        "south_hip_cut_pan_18_20": 1,
+        "south_hip_cut_pan_18_63": 1,
+        "south_hip_cut_pan_19_20": 1,
+        "south_hip_cut_pan_19_63": 1,
+        "south_hip_cut_pan_20_20": 1,
+        "south_hip_cut_pan_20_63": 1,
+        "south_hip_cut_pan_21_20": 1,
+        "south_hip_cut_pan_21_63": 1,
+        "south_hip_cut_pan_22_20": 1,
+        "south_hip_cut_pan_22_63": 1,
+        "south_hip_cut_pan_23_20": 1,
+        "south_hip_cut_pan_23_21": 1,
+        "south_hip_cut_pan_23_22": 1,
+        "south_hip_cut_pan_23_23": 1,
+        "south_hip_cut_pan_23_24": 1,
+        "south_hip_cut_pan_23_25": 1,
+        "south_hip_cut_pan_23_26": 1,
+        "south_hip_cut_pan_23_27": 1,
+        "south_hip_cut_pan_23_28": 1,
+        "south_hip_cut_pan_23_29": 1,
+        "south_hip_cut_pan_23_30": 1,
+        "south_hip_cut_pan_23_31": 1,
+        "south_hip_cut_pan_23_32": 1,
+        "south_hip_cut_pan_23_33": 1,
+        "south_hip_cut_pan_23_34": 1,
+        "south_hip_cut_pan_23_35": 1,
+        "south_hip_cut_pan_23_36": 1,
+        "south_hip_cut_pan_23_37": 1,
+        "south_hip_cut_pan_23_38": 1,
+        "south_hip_cut_pan_23_39": 1,
+        "south_hip_cut_pan_23_40": 1,
+        "south_hip_cut_pan_23_41": 1,
+        "south_hip_cut_pan_23_42": 1,
+        "south_hip_cut_pan_23_43": 1,
+        "south_hip_cut_pan_23_44": 1,
+        "south_hip_cut_pan_23_45": 1,
+        "south_hip_cut_pan_23_46": 1,
+        "south_hip_cut_pan_23_47": 1,
+        "south_hip_cut_pan_23_48": 1,
+        "south_hip_cut_pan_23_49": 1,
+        "south_hip_cut_pan_23_50": 1,
+        "south_hip_cut_pan_23_51": 1,
+        "south_hip_cut_pan_23_52": 1,
+        "south_hip_cut_pan_23_53": 1,
+        "south_hip_cut_pan_23_54": 1,
+        "south_hip_cut_pan_23_55": 1,
+        "south_hip_cut_pan_23_56": 1,
+        "south_hip_cut_pan_23_57": 1,
+        "south_hip_cut_pan_23_58": 1,
+        "south_hip_cut_pan_23_59": 1,
+        "south_hip_cut_pan_23_60": 1,
+        "south_hip_cut_pan_23_61": 1,
+        "south_hip_cut_pan_23_62": 1,
+        "south_hip_cut_pan_23_63": 1,
+        "south_link_east_2911": 1,
+        "south_link_mid_3380": 1,
+        "south_link_mid_3920": 2,
+        "south_link_west_3811": 1,
+        "south_rafter_seat_front_01": 1,
+        "south_rafter_seat_front_02": 1,
+        "south_rafter_seat_front_03": 1,
+        "south_rafter_seat_front_04": 1,
+        "south_rafter_seat_front_05": 1,
+        "south_rafter_seat_front_06": 1,
+        "south_rafter_seat_front_07": 1,
+        "south_rafter_seat_front_49": 1,
+        "south_rafter_seat_front_50": 1,
+        "south_rafter_seat_front_51": 1,
+        "south_rafter_seat_front_52": 1,
+        "south_rafter_seat_front_53": 1,
+        "south_rafter_seat_front_54": 1,
+        "south_rafter_seat_front_55": 1,
+        "south_rafter_seat_rear_01": 1,
+        "south_rafter_seat_rear_02": 1,
+        "south_rafter_seat_rear_03": 1,
+        "south_rafter_seat_rear_04": 1,
+        "south_rafter_seat_rear_05": 1,
+        "south_rafter_seat_rear_06": 1,
+        "south_rafter_seat_rear_50": 1,
+        "south_rafter_seat_rear_51": 1,
+        "south_rafter_seat_rear_52": 1,
+        "south_rafter_seat_rear_53": 1,
+        "south_rafter_seat_rear_54": 1,
+        "south_rafter_seat_rear_55": 1,
+        "south_roof_bed": 1,
+        "south_roof_boards_01_01": 1,
+        "south_roof_boards_01_02": 1,
+        "south_roof_boards_01_03": 1,
+        "south_roof_boards_01_04": 1,
+        "south_roof_boards_02_01": 1,
+        "south_roof_boards_02_02": 1,
+        "south_roof_boards_02_03": 1,
+        "south_roof_boards_02_04": 1,
+        "south_roof_boards_02_05": 1,
+        "south_roof_boards_03_01": 1,
+        "south_roof_boards_03_02": 1,
+        "south_roof_boards_03_03": 1,
+        "south_roof_boards_03_04": 1,
+        "south_roof_boards_04_01": 1,
+        "south_roof_boards_04_02": 1,
+        "south_roof_boards_04_03": 1,
+        "south_roof_boards_04_04": 1,
+        "south_roof_boards_04_05": 1,
+        "south_roof_boards_05_01": 1,
+        "south_roof_boards_05_02": 1,
+        "south_roof_boards_05_03": 1,
+        "south_roof_boards_05_04": 1,
+        "south_roof_boards_06_01": 1,
+        "south_roof_boards_06_02": 1,
+        "south_roof_boards_06_03": 1,
+        "south_roof_boards_06_04": 1,
+        "south_roof_boards_06_05": 1,
+        "south_roof_boards_07_01": 1,
+        "south_roof_boards_07_02": 1,
+        "south_roof_boards_07_03": 1,
+        "south_roof_boards_07_04": 1,
+        "south_roof_boards_08_01": 1,
+        "south_roof_boards_08_02": 1,
+        "south_roof_boards_08_03": 1,
+        "south_roof_boards_08_04": 1,
+        "south_roof_boards_08_05": 1,
+        "south_roof_boards_09_01": 1,
+        "south_roof_boards_09_02": 1,
+        "south_roof_boards_09_03": 1,
+        "south_roof_boards_09_04": 1,
+        "south_roof_boards_10_01": 1,
+        "south_roof_boards_10_02": 1,
+        "south_roof_boards_10_03": 1,
+        "south_roof_boards_10_04": 1,
+        "south_roof_boards_10_05": 1,
+        "south_roof_boards_11_01": 1,
+        "south_roof_boards_11_02": 1,
+        "south_roof_boards_11_03": 1,
+        "south_roof_boards_11_04": 1,
+        "south_roof_boards_12_01": 1,
+        "south_roof_boards_12_02": 1,
+        "south_roof_boards_12_03": 1,
+        "south_roof_boards_12_04": 1,
+        "south_roof_boards_12_05": 1,
+        "south_roof_boards_13_01": 1,
+        "south_roof_boards_13_02": 1,
+        "south_roof_boards_13_03": 1,
+        "south_roof_boards_13_04": 1,
+        "south_roof_boards_14_01": 1,
+        "south_roof_boards_14_02": 1,
+        "south_roof_boards_14_03": 1,
+        "south_roof_boards_14_04": 1,
+        "south_roof_boards_14_05": 1,
+        "south_roof_boards_15_01": 1,
+        "south_roof_boards_15_02": 1,
+        "south_roof_boards_15_03": 1,
+        "south_roof_boards_15_04": 1,
+        "south_roof_boards_16_01": 1,
+        "south_roof_boards_16_02": 1,
+        "south_roof_boards_16_03": 1,
+        "south_roof_boards_16_04": 1,
+        "south_roof_boards_16_05": 1,
+        "south_roof_boards_17_01": 1,
+        "south_roof_boards_17_02": 1,
+        "south_roof_boards_17_03": 1,
+        "south_roof_boards_17_04": 1,
+        "south_roof_boards_17_05": 1,
+        "south_roof_boards_17_06": 1,
+        "south_roof_boards_18_01": 1,
+        "south_roof_boards_18_02": 1,
+        "south_roof_boards_18_03": 1,
+        "south_roof_boards_18_04": 1,
+        "south_roof_boards_18_05": 1,
+        "south_roof_boards_19_01": 1,
+        "south_roof_boards_19_02": 1,
+        "south_roof_boards_19_03": 1,
+        "south_roof_boards_19_04": 1,
+        "south_roof_boards_19_05": 1,
+        "south_roof_boards_19_06": 1,
+        "south_roof_boards_20_01": 1,
+        "south_roof_boards_20_02": 1,
+        "south_roof_boards_20_03": 1,
+        "south_roof_boards_20_04": 1,
+        "south_roof_boards_20_05": 1,
+        "south_roof_boards_20_06": 1,
+        "south_roof_boards_20_07": 1,
+        "south_roof_boards_21_01": 1,
+        "south_roof_boards_21_02": 1,
+        "south_roof_boards_21_03": 1,
+        "south_roof_boards_21_04": 1,
+        "south_roof_boards_21_05": 1,
+        "south_roof_boards_21_06": 1,
+        "south_roof_boards_22_01": 1,
+        "south_roof_boards_22_02": 1,
+        "south_roof_boards_22_03": 1,
+        "south_roof_boards_22_04": 1,
+        "south_roof_boards_22_05": 1,
+        "south_roof_boards_22_06": 1,
+        "south_roof_boards_22_07": 1,
+        "south_roof_boards_23_01": 1,
+        "south_roof_boards_23_02": 1,
+        "south_roof_boards_23_03": 1,
+        "south_roof_boards_23_04": 1,
+        "south_roof_boards_23_05": 1,
+        "south_roof_boards_23_06": 1,
+        "south_roof_boards_24_01": 1,
+        "south_roof_boards_24_02": 1,
+        "south_roof_boards_24_03": 1,
+        "south_roof_boards_24_04": 1,
+        "south_roof_boards_24_05": 1,
+        "south_roof_boards_24_06": 1,
+        "south_roof_boards_24_07": 1,
+        "south_upper_rafters_05": 1,
+        "south_upper_rafters_06": 1,
+        "south_upper_rafters_07": 1,
+        "south_upper_rafters_08": 1,
+        "south_upper_rafters_09": 1,
+        "south_upper_rafters_10": 1,
+        "south_upper_rafters_11": 1,
+        "south_upper_rafters_12": 1,
+        "south_upper_rafters_13": 1,
+        "south_upper_rafters_14": 1,
+        "south_upper_rafters_15": 1,
+        "south_upper_rafters_16": 1,
+        "south_upper_rafters_17": 1,
+        "south_upper_rafters_18": 1,
+        "south_upper_rafters_19": 1,
+        "south_upper_rafters_20": 1,
+        "south_upper_rafters_21": 1,
+        "south_upper_rafters_22": 1,
+        "south_upper_rafters_23": 1,
+        "south_upper_rafters_24": 1,
+        "south_upper_rafters_25": 1,
+        "south_upper_rafters_26": 1,
+        "south_upper_rafters_27": 1,
+        "south_upper_rafters_28": 1,
+        "south_upper_rafters_29": 1,
+        "south_upper_rafters_30": 1,
+        "south_upper_rafters_31": 1,
+        "south_upper_rafters_32": 1,
+        "south_upper_rafters_33": 1,
+        "south_upper_rafters_34": 1,
+        "south_upper_rafters_35": 1,
+        "south_upper_rafters_36": 1,
+        "south_upper_rafters_37": 1,
+        "south_upper_rafters_38": 1,
+        "south_upper_rafters_39": 1,
+        "south_upper_rafters_40": 1,
+        "south_upper_rafters_41": 1,
+        "south_upper_rafters_42": 1,
+        "south_upper_rafters_43": 1,
+        "south_upper_rafters_44": 1,
+        "south_upper_rafters_45": 1,
+        "south_upper_rafters_46": 1,
+        "south_upper_rafters_47": 1,
+        "south_upper_rafters_48": 1,
+        "south_upper_rafters_49": 1,
+        "south_upper_rafters_50": 1,
+        "south_upper_rafters_51": 1,
+        "timber_column": 2,
+        "timber_cross_gong": 6,
+        "timber_fang": 1,
+        "timber_foot": 6,
+        "timber_huagong": 6,
+        "timber_ludou": 6,
+        "timber_outer_gong": 12,
+        "timber_plinth": 6,
+        "timber_saddle": 12,
+        "timber_sheng": 24,
+        "timber_tuofeng": 6,
+        "west_corner_beam": 1,
+        "west_corner_finial": 1,
+        "west_fan_rafters_front_01": 1,
+        "west_fan_rafters_front_02": 1,
+        "west_fan_rafters_front_03": 1,
+        "west_fan_rafters_front_04": 1,
+        "west_fan_rafters_front_05": 1,
+        "west_fan_rafters_front_06": 1,
+        "west_fan_rafters_front_07": 1,
+        "west_fan_rafters_front_08": 1,
+        "west_fan_rafters_front_09": 1,
+        "west_fan_rafters_front_10": 1,
+        "west_fan_rafters_front_11": 1,
+        "west_fan_rafters_front_12": 1,
+        "west_fan_rafters_return_01": 1,
+        "west_fan_rafters_return_02": 1,
+        "west_fan_rafters_return_03": 1,
+        "west_fan_rafters_return_04": 1,
+        "west_fan_rafters_return_05": 1,
+        "west_fan_rafters_return_06": 1,
+        "west_fan_rafters_return_07": 1,
+        "west_fan_rafters_return_08": 1,
+        "west_fan_rafters_return_09": 1,
+        "west_fan_rafters_return_10": 1,
+        "west_fan_rafters_return_11": 1,
+        "west_fan_rafters_return_12": 1,
+        "west_fan_rafters_return_13": 1,
+        "west_fan_rafters_return_14": 1,
+        "west_fan_rafters_return_15": 1,
+        "west_fan_rafters_return_16": 1,
+        "west_fan_rafters_return_17": 1,
+        "west_fan_rafters_return_18": 1,
+        "west_fan_rafters_return_19": 1,
+        "west_fan_rafters_return_20": 1,
+        "west_fan_rafters_return_21": 1,
+        "west_hip_cut_cover_01_59": 1,
+        "west_hip_cut_cover_02_58": 1,
+        "west_hip_cut_cover_03_57": 1,
+        "west_hip_cut_cover_03_58": 1,
+        "west_hip_cut_cover_04_57": 1,
+        "west_hip_cut_cover_05_56": 1,
+        "west_hip_cut_cover_05_57": 1,
+        "west_hip_cut_cover_06_56": 1,
+        "west_hip_cut_cover_07_55": 1,
+        "west_hip_cut_cover_08_55": 1,
+        "west_hip_cut_cover_09_54": 1,
+        "west_hip_cut_cover_10_54": 1,
+        "west_hip_cut_cover_11_53": 1,
+        "west_hip_cut_cover_12_52": 1,
+        "west_hip_cut_cover_12_53": 1,
+        "west_hip_cut_cover_13_52": 1,
+        "west_hip_cut_cover_14_51": 1,
+        "west_hip_cut_cover_14_52": 1,
+        "west_hip_cut_cover_15_51": 1,
+        "west_hip_cut_cover_16_50": 1,
+        "west_hip_cut_cover_16_51": 1,
+        "west_hip_cut_cover_17_42": 1,
+        "west_hip_cut_cover_17_43": 1,
+        "west_hip_cut_cover_17_44": 1,
+        "west_hip_cut_cover_17_45": 1,
+        "west_hip_cut_cover_17_46": 1,
+        "west_hip_cut_cover_17_47": 1,
+        "west_hip_cut_cover_17_48": 1,
+        "west_hip_cut_cover_17_49": 1,
+        "west_hip_cut_cover_17_50": 1,
+        "west_hip_cut_pan_01_42": 1,
+        "west_hip_cut_pan_01_59": 1,
+        "west_hip_cut_pan_01_60": 1,
+        "west_hip_cut_pan_02_42": 1,
+        "west_hip_cut_pan_02_58": 1,
+        "west_hip_cut_pan_02_59": 1,
+        "west_hip_cut_pan_03_42": 1,
+        "west_hip_cut_pan_03_58": 1,
+        "west_hip_cut_pan_04_42": 1,
+        "west_hip_cut_pan_04_57": 1,
+        "west_hip_cut_pan_04_58": 1,
+        "west_hip_cut_pan_05_42": 1,
+        "west_hip_cut_pan_05_57": 1,
+        "west_hip_cut_pan_06_42": 1,
+        "west_hip_cut_pan_06_56": 1,
+        "west_hip_cut_pan_06_57": 1,
+        "west_hip_cut_pan_07_42": 1,
+        "west_hip_cut_pan_07_55": 1,
+        "west_hip_cut_pan_07_56": 1,
+        "west_hip_cut_pan_08_42": 1,
+        "west_hip_cut_pan_08_55": 1,
+        "west_hip_cut_pan_08_56": 1,
+        "west_hip_cut_pan_09_42": 1,
+        "west_hip_cut_pan_09_54": 1,
+        "west_hip_cut_pan_09_55": 1,
+        "west_hip_cut_pan_10_42": 1,
+        "west_hip_cut_pan_10_54": 1,
+        "west_hip_cut_pan_10_55": 1,
+        "west_hip_cut_pan_11_42": 1,
+        "west_hip_cut_pan_11_53": 1,
+        "west_hip_cut_pan_11_54": 1,
+        "west_hip_cut_pan_12_42": 1,
+        "west_hip_cut_pan_12_53": 1,
+        "west_hip_cut_pan_13_42": 1,
+        "west_hip_cut_pan_13_52": 1,
+        "west_hip_cut_pan_13_53": 1,
+        "west_hip_cut_pan_14_42": 1,
+        "west_hip_cut_pan_14_52": 1,
+        "west_hip_cut_pan_15_42": 1,
+        "west_hip_cut_pan_15_51": 1,
+        "west_hip_cut_pan_15_52": 1,
+        "west_hip_cut_pan_16_42": 1,
+        "west_hip_cut_pan_16_51": 1,
+        "west_hip_cut_pan_17_42": 1,
+        "west_hip_cut_pan_17_43": 1,
+        "west_hip_cut_pan_17_44": 1,
+        "west_hip_cut_pan_17_45": 1,
+        "west_hip_cut_pan_17_46": 1,
+        "west_hip_cut_pan_17_47": 1,
+        "west_hip_cut_pan_17_48": 1,
+        "west_hip_cut_pan_17_49": 1,
+        "west_hip_cut_pan_17_50": 1,
+        "west_hip_cut_pan_17_51": 1,
+        "west_hip_fillet": 1,
+        "west_roof_bed": 1,
+        "west_roof_boards_01_01": 1,
+        "west_roof_boards_02_01": 1,
+        "west_roof_boards_02_02": 1,
+        "west_roof_boards_03_01": 1,
+        "west_roof_boards_04_01": 1,
+        "west_roof_boards_04_02": 1,
+        "west_roof_boards_05_01": 1,
+        "west_roof_boards_05_02": 1,
+        "west_roof_boards_06_01": 1,
+        "west_roof_boards_06_02": 1,
+        "west_roof_boards_07_01": 1,
+        "west_roof_boards_07_02": 1,
+        "west_roof_boards_08_01": 1,
+        "west_roof_boards_08_02": 1,
+        "west_roof_boards_09_01": 1,
+        "west_roof_boards_09_02": 1,
+        "west_roof_boards_10_01": 1,
+        "west_roof_boards_10_02": 1,
+        "west_roof_boards_11_01": 1,
+        "west_roof_boards_11_02": 1,
+        "west_roof_boards_12_01": 1,
+        "west_roof_boards_12_02": 1,
+        "west_roof_boards_13_01": 1,
+        "west_roof_boards_13_02": 1,
+        "west_roof_boards_14_01": 1,
+        "west_roof_boards_14_02": 1,
+        "west_roof_boards_14_03": 1,
+        "west_roof_boards_15_01": 1,
+        "west_roof_boards_15_02": 1,
+        "west_roof_boards_16_01": 1,
+        "west_roof_boards_16_02": 1,
+        "west_roof_boards_16_03": 1,
+        "west_roof_boards_17_01": 1,
+        "west_roof_boards_17_02": 1,
+        "west_swept_hip": 1
+      }
+    },
+    "column_grid_and_contacts": {
+      "pass": true,
+      "errors": [],
+      "south_axes": [
+        {
+          "x_m": 0.38,
+          "y_m": 0.35,
+          "top_z_m": 4.1,
+          "part": "timber_column"
+        },
+        {
+          "x_m": 3.14,
+          "y_m": 0.35,
+          "top_z_m": 4.1,
+          "part": "south_column_through"
+        },
+        {
+          "x_m": 7.06,
+          "y_m": 0.35,
+          "top_z_m": 4.1,
+          "part": "south_column_through"
+        },
+        {
+          "x_m": 10.44,
+          "y_m": 0.35,
+          "top_z_m": 4.1,
+          "part": "south_column_through"
+        },
+        {
+          "x_m": 14.36,
+          "y_m": 0.35,
+          "top_z_m": 4.1,
+          "part": "south_column_through"
+        },
+        {
+          "x_m": 17.12,
+          "y_m": 0.35,
+          "top_z_m": 4.1,
+          "part": "timber_column"
+        }
+      ],
+      "bearing_count": 84,
+      "bearing_interfaces": [
+        {
+          "upper": "timber_plinth",
+          "lower": "timber_foot",
+          "gap_m": -0.0,
+          "xy_m": [
+            0.168,
+            0.35
+          ]
+        },
+        {
+          "upper": "timber_plinth",
+          "lower": "timber_foot",
+          "gap_m": -0.0,
+          "xy_m": [
+            2.928,
+            0.35
+          ]
+        },
+        {
+          "upper": "timber_plinth",
+          "lower": "timber_foot",
+          "gap_m": -0.0,
+          "xy_m": [
+            6.848,
+            0.35
+          ]
+        },
+        {
+          "upper": "timber_plinth",
+          "lower": "timber_foot",
+          "gap_m": -0.0,
+          "xy_m": [
+            10.228,
+            0.35
+          ]
+        },
+        {
+          "upper": "timber_plinth",
+          "lower": "timber_foot",
+          "gap_m": -0.0,
+          "xy_m": [
+            14.148,
+            0.35
+          ]
+        },
+        {
+          "upper": "timber_plinth",
+          "lower": "timber_foot",
+          "gap_m": -0.0,
+          "xy_m": [
+            16.908,
+            0.35
+          ]
+        },
+        {
+          "upper": "timber_column",
+          "lower": "timber_plinth",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.2272,
+            0.2545
+          ]
+        },
+        {
+          "upper": "south_column_through",
+          "lower": "timber_plinth",
+          "gap_m": 0.0,
+          "xy_m": [
+            2.9872,
+            0.2545
+          ]
+        },
+        {
+          "upper": "south_column_through",
+          "lower": "timber_plinth",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.9072,
+            0.2545
+          ]
+        },
+        {
+          "upper": "south_column_through",
+          "lower": "timber_plinth",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.2872,
+            0.2545
+          ]
+        },
+        {
+          "upper": "south_column_through",
+          "lower": "timber_plinth",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.2072,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_column",
+          "lower": "timber_plinth",
+          "gap_m": 0.0,
+          "xy_m": [
+            16.9672,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_ludou",
+          "lower": "timber_column",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.2845,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_cross_gong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.264,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_huagong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.3148,
+            0.2425
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            -0.13225,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.76675,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.3148,
+            -0.312
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            0.2792,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.06,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_tuofeng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.3148,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_tuofeng",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.317,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            0.2792,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            0.06,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_ludou",
+          "lower": "south_column_through",
+          "gap_m": 0.0,
+          "xy_m": [
+            3.0445,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_cross_gong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            3.024,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_huagong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            3.0748,
+            0.2425
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            2.62775,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            3.52675,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            3.0748,
+            -0.312
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            3.0392,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            2.82,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_tuofeng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            3.0748,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_tuofeng",
+          "gap_m": 0.0,
+          "xy_m": [
+            3.077,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            3.0392,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            2.82,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_ludou",
+          "lower": "south_column_through",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.9645,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_cross_gong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.944,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_huagong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.9948,
+            0.2425
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.54775,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            7.44675,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.9948,
+            -0.312
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            6.9592,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.74,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_tuofeng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.9948,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_tuofeng",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.997,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            6.9592,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            6.74,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_ludou",
+          "lower": "south_column_through",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.3445,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_cross_gong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.324,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_huagong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.3748,
+            0.2425
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            9.92775,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.82675,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.3748,
+            -0.312
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            10.3392,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.12,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_tuofeng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.3748,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_tuofeng",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.377,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            10.3392,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            10.12,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_ludou",
+          "lower": "south_column_through",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.2645,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_cross_gong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.244,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_huagong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.2948,
+            0.2425
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            13.84775,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.74675,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.2948,
+            -0.312
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            14.2592,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.04,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_tuofeng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.2948,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_tuofeng",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.297,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            14.2592,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            14.04,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_ludou",
+          "lower": "timber_column",
+          "gap_m": 0.0,
+          "xy_m": [
+            17.0245,
+            0.2545
+          ]
+        },
+        {
+          "upper": "timber_cross_gong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            17.004,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_huagong",
+          "lower": "timber_ludou",
+          "gap_m": 0.0,
+          "xy_m": [
+            17.0548,
+            0.2425
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            16.60775,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_cross_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            17.50675,
+            0.2864
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            17.0548,
+            -0.312
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            17.0192,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            16.8,
+            -0.3112
+          ]
+        },
+        {
+          "upper": "timber_tuofeng",
+          "lower": "timber_huagong",
+          "gap_m": 0.0,
+          "xy_m": [
+            17.0548,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_sheng",
+          "lower": "timber_tuofeng",
+          "gap_m": 0.0,
+          "xy_m": [
+            17.057,
+            0.8748
+          ]
+        },
+        {
+          "upper": "timber_outer_gong",
+          "lower": "timber_sheng",
+          "gap_m": -0.0,
+          "xy_m": [
+            17.0192,
+            0.8888
+          ]
+        },
+        {
+          "upper": "timber_saddle",
+          "lower": "timber_outer_gong",
+          "gap_m": 0.0,
+          "xy_m": [
+            16.8,
+            0.8888
+          ]
+        }
+      ]
+    },
+    "upper_link_scarfs": {
+      "pass": true,
+      "errors": [],
+      "five_link_segments": 5,
+      "four_scarf_joint_sections": [
+        {
+          "x_m": 3.59,
+          "measurements": [
+            {
+              "dx_m": -0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_west_3811",
+                "south_link_mid_3920"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_west_3811",
+                "south_link_mid_3920"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_west_3811",
+                "south_link_mid_3920"
+              ],
+              "total_depth_m": 0.155
+            }
+          ]
+        },
+        {
+          "x_m": 7.51,
+          "measurements": [
+            {
+              "dx_m": -0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3920",
+                "south_link_mid_3380"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3920",
+                "south_link_mid_3380"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3920",
+                "south_link_mid_3380"
+              ],
+              "total_depth_m": 0.155
+            }
+          ]
+        },
+        {
+          "x_m": 10.89,
+          "measurements": [
+            {
+              "dx_m": -0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3380",
+                "south_link_mid_3920"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3380",
+                "south_link_mid_3920"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3380",
+                "south_link_mid_3920"
+              ],
+              "total_depth_m": 0.155
+            }
+          ]
+        },
+        {
+          "x_m": 14.81,
+          "measurements": [
+            {
+              "dx_m": -0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3920",
+                "south_link_east_2911"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3920",
+                "south_link_east_2911"
+              ],
+              "total_depth_m": 0.155
+            },
+            {
+              "dx_m": 0.06,
+              "gap_m": 0.0,
+              "parts": [
+                "south_link_mid_3920",
+                "south_link_east_2911"
+              ],
+              "total_depth_m": 0.155
+            }
+          ]
+        }
+      ]
+    },
+    "roof_bearings": {
+      "pass": true,
+      "errors": [],
+      "seat_count": 12,
+      "purlin_count": 10,
+      "rafter_count": 55,
+      "seat_to_purlin": [
+        {
+          "seat_xy_m": [
+            0.38,
+            -0.25
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                0.06,
+                -0.25
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            0.38,
+            0.95
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                0.06,
+                0.95
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            3.14,
+            -0.25
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                2.78,
+                -0.25
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                3.18,
+                -0.25
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            3.14,
+            0.95
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                2.78,
+                0.95
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                3.18,
+                0.95
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            7.06,
+            -0.25
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                6.7,
+                -0.25
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                7.1,
+                -0.25
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            7.06,
+            0.95
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                6.7,
+                0.95
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                7.1,
+                0.95
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            10.44,
+            -0.25
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                10.08,
+                -0.25
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                10.48,
+                -0.25
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            10.44,
+            0.95
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                10.08,
+                0.95
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                10.48,
+                0.95
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            14.36,
+            -0.25
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                14.0,
+                -0.25
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                14.4,
+                -0.25
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            14.36,
+            0.95
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                14.0,
+                0.95
+              ]
+            },
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                14.4,
+                0.95
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            17.12,
+            -0.25
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                16.8,
+                -0.25
+              ]
+            }
+          ]
+        },
+        {
+          "seat_xy_m": [
+            17.12,
+            0.95
+          ],
+          "purlin_contacts": [
+            {
+              "gap_m": -0.0,
+              "xy_m": [
+                16.8,
+                0.95
+              ]
+            }
+          ]
+        }
+      ],
+      "rafter_samples": [
+        {
+          "rafter_x_m": 1.73,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_01",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            1.7025,
+            -0.267
+          ]
+        },
+        {
+          "rafter_x_m": 1.73,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_01",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            1.7025,
+            0.8762
+          ]
+        },
+        {
+          "rafter_x_m": 1.99,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_02",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            1.9625,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 1.99,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_02",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            1.9625,
+            0.9685
+          ]
+        },
+        {
+          "rafter_x_m": 2.25,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_03",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            2.2225,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 2.25,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_03",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            2.2225,
+            0.8762
+          ]
+        },
+        {
+          "rafter_x_m": 2.51,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_04",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            2.4825,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 2.51,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_04",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            2.4825,
+            0.8762
+          ]
+        },
+        {
+          "rafter_x_m": 2.77,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_05",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            2.7425,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 2.77,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_05",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            2.7425,
+            0.9685
+          ]
+        },
+        {
+          "rafter_x_m": 3.03,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_06",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            3.0025,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 3.03,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_06",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            3.0025,
+            0.8762
+          ]
+        },
+        {
+          "rafter_x_m": 3.29,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_07",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            3.2625,
+            -0.267
+          ]
+        },
+        {
+          "rafter_x_m": 3.29,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00922,
+          "xy_m": [
+            3.29,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 3.55,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00822,
+          "xy_m": [
+            3.55,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 3.55,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00579,
+          "xy_m": [
+            3.55,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 3.81,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00499,
+          "xy_m": [
+            3.81,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 3.81,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00367,
+          "xy_m": [
+            3.81,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 4.07,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.07,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 4.07,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.07,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 4.33,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.33,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 4.33,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.33,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 4.59,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.59,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 4.59,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.59,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 4.85,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.85,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 4.85,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            4.85,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 5.11,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.11,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 5.11,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.11,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 5.37,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.37,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 5.37,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.37,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 5.63,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.63,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 5.63,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.63,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 5.89,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.89,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 5.89,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            5.89,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 6.15,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.15,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 6.15,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.15,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 6.41,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.41,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 6.41,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.41,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 6.67,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.67,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 6.67,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.67,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 6.93,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.93,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 6.93,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            6.93,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 7.19,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.19,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 7.19,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.19,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 7.45,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.45,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 7.45,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.45,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 7.71,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.71,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 7.71,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.71,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 7.97,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.97,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 7.97,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            7.97,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 8.23,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            8.23,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 8.23,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            8.23,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 8.49,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            8.49,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 8.49,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            8.49,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 8.75,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            8.75,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 8.75,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            8.75,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 9.01,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.01,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 9.01,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.01,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 9.27,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.27,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 9.27,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.27,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 9.53,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.53,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 9.53,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.53,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 9.79,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.79,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 9.79,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            9.79,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 10.05,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.05,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 10.05,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.05,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 10.31,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.31,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 10.31,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.31,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 10.57,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.57,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 10.57,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.57,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 10.83,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.83,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 10.83,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            10.83,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 11.09,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.09,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 11.09,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.09,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 11.35,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.35,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 11.35,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.35,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 11.61,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.61,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 11.61,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.61,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 11.87,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.87,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 11.87,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            11.87,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 12.13,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.13,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 12.13,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.13,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 12.39,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.39,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 12.39,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.39,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 12.65,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.65,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 12.65,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.65,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 12.91,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.91,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 12.91,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            12.91,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 13.17,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            13.17,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 13.17,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            13.17,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 13.43,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            13.43,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 13.43,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00311,
+          "xy_m": [
+            13.43,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 13.69,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00499,
+          "xy_m": [
+            13.69,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 13.69,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00367,
+          "xy_m": [
+            13.69,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 13.95,
+          "purlin_y_m": -0.25,
+          "seat": "direct",
+          "gap_m": 0.00821,
+          "xy_m": [
+            13.95,
+            -0.32
+          ]
+        },
+        {
+          "rafter_x_m": 13.95,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00576,
+          "xy_m": [
+            13.95,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 14.21,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_49",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            14.1825,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 14.21,
+          "purlin_y_m": 0.95,
+          "seat": "direct",
+          "gap_m": 0.00921,
+          "xy_m": [
+            14.21,
+            0.88
+          ]
+        },
+        {
+          "rafter_x_m": 14.47,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_50",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            14.4425,
+            -0.267
+          ]
+        },
+        {
+          "rafter_x_m": 14.47,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_50",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            14.4425,
+            0.8975
+          ]
+        },
+        {
+          "rafter_x_m": 14.73,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_51",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            14.7575,
+            -0.267
+          ]
+        },
+        {
+          "rafter_x_m": 14.73,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_51",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            14.7025,
+            0.8762
+          ]
+        },
+        {
+          "rafter_x_m": 14.99,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_52",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.0175,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 14.99,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_52",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.0175,
+            0.8975
+          ]
+        },
+        {
+          "rafter_x_m": 15.25,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_53",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.2775,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 15.25,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_53",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.2225,
+            0.8762
+          ]
+        },
+        {
+          "rafter_x_m": 15.51,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_54",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.4825,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 15.51,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_54",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.4825,
+            0.8762
+          ]
+        },
+        {
+          "rafter_x_m": 15.77,
+          "purlin_y_m": -0.25,
+          "seat": "south_rafter_seat_front_55",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.7975,
+            -0.3238
+          ]
+        },
+        {
+          "rafter_x_m": 15.77,
+          "purlin_y_m": 0.95,
+          "seat": "south_rafter_seat_rear_55",
+          "upper_gap_m": -0.0009,
+          "lower_gap_m": -0.0004,
+          "xy_m": [
+            15.7975,
+            0.8975
+          ]
+        }
+      ]
+    },
+    "wood_exposure_over_roof": {
+      "pass": true,
+      "tested_rafter_objects": 168,
+      "total_rafter_vertices": 38916,
+      "beneath_roof_plan": 38247,
+      "outside_roof_plan": 669,
+      "vertex_exposures_over_20mm": 0,
+      "max_difference": {
+        "protrusion_m": -0.03022,
+        "xyz_m": [
+          10.05,
+          1.33437,
+          5.65416
+        ],
+        "rafter": "round_rafter",
+        "object": "圆身檐椽 · 033",
+        "roof_bed": "south_roof_bed"
+      },
+      "intermediate_rafter_edge_probes": 55698,
+      "edge_probe_exposures_over_20mm": 0,
+      "maximum_edge_difference": {
+        "protrusion_m": -0.03022,
+        "xyz_m": [
+          10.05,
+          1.22443,
+          5.62301
+        ],
+        "object": "圆身檐椽 · 033",
+        "roof_bed": "south_roof_bed"
+      },
+      "failures_by_part": {}
+    },
+    "roof_corners_and_retained_cut": {
+      "pass": true,
+      "errors": [],
+      "method": "Downward rays on both sides of the R1/R2 seam and three rays across each hip. Upper-surface differences include tile ridges and cappings.",
+      "old_south_roof_remnants": [],
+      "stale_original_column_or_jamb": [],
+      "sections": {
+        "north-cut": {
+          "complete_cross_sections": 55,
+          "max_top_surface_change_m": 0.08956
+        },
+        "west-hip": {
+          "complete_cross_sections": 18,
+          "max_top_surface_change_m": 0.10512
+        },
+        "east-hip": {
+          "complete_cross_sections": 18,
+          "max_top_surface_change_m": 0.10476
+        }
+      },
+      "missing_points": [],
+      "samples": [
+        {
+          "section": "north-cut",
+          "xy_m": [
+            -0.7,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.81033,
+            4.77884
+          ],
+          "top_change_m": 0.03149,
+          "parts": [
+            "west_hip_cut_pan_02_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            -0.35,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.83409,
+            4.81529
+          ],
+          "top_change_m": 0.0188,
+          "parts": [
+            "west_hip_cut_pan_03_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            0.0,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.88578,
+            4.86681
+          ],
+          "top_change_m": 0.01896,
+          "parts": [
+            "west_hip_cut_pan_04_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            0.35,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.95658,
+            4.93108
+          ],
+          "top_change_m": 0.0255,
+          "parts": [
+            "west_hip_cut_pan_06_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            0.7,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.02751,
+            5.00682
+          ],
+          "top_change_m": 0.02069,
+          "parts": [
+            "west_hip_cut_pan_07_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            1.05,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.13273,
+            5.09552
+          ],
+          "top_change_m": 0.03721,
+          "parts": [
+            "west_hip_cut_pan_09_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            1.4,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.21378,
+            5.19423
+          ],
+          "top_change_m": 0.01956,
+          "parts": [
+            "west_hip_cut_pan_10_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            1.75,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.32173,
+            5.30208
+          ],
+          "top_change_m": 0.01965,
+          "parts": [
+            "west_hip_cut_pan_11_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            2.1,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.44786,
+            5.41872
+          ],
+          "top_change_m": 0.02914,
+          "parts": [
+            "west_hip_cut_pan_13_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            2.45,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.56424,
+            5.57935
+          ],
+          "top_change_m": 0.01511,
+          "parts": [
+            "west_hip_cut_pan_14_42",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            2.8,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.71617,
+            5.7271
+          ],
+          "top_change_m": 0.01093,
+          "parts": [
+            "west_hip_cut_pan_16_42",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            3.15,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.84154,
+            5.88442
+          ],
+          "top_change_m": 0.04288,
+          "parts": [
+            "west_hip_cut_pan_17_42",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            3.5,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.95085,
+            7.91322
+          ],
+          "top_change_m": 0.03763,
+          "parts": [
+            "south_hip_cut_cover_23_22",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            3.85,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.965,
+            7.96574
+          ],
+          "top_change_m": 0.00074,
+          "parts": [
+            "south_hip_cut_cover_23_23",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            4.2,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.89496,
+            7.96574
+          ],
+          "top_change_m": 0.07078,
+          "parts": [
+            "south_hip_cut_pan_23_24",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            4.55,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.965,
+            7.95233
+          ],
+          "top_change_m": 0.01268,
+          "parts": [
+            "south_hip_cut_cover_23_26",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            4.9,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.95087,
+            7.87544
+          ],
+          "top_change_m": 0.07543,
+          "parts": [
+            "south_hip_cut_cover_23_27",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            5.25,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.89557,
+            7.87544
+          ],
+          "top_change_m": 0.02013,
+          "parts": [
+            "south_hip_cut_pan_23_28",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            5.6,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.965,
+            7.87544
+          ],
+          "top_change_m": 0.08956,
+          "parts": [
+            "south_hip_cut_cover_23_30",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            5.95,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.91179,
+            7.93926
+          ],
+          "top_change_m": 0.02747,
+          "parts": [
+            "south_hip_cut_pan_23_31",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            6.3,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.89657,
+            7.96574
+          ],
+          "top_change_m": 0.06917,
+          "parts": [
+            "south_hip_cut_pan_23_32",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            6.65,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.93545,
+            7.96574
+          ],
+          "top_change_m": 0.03029,
+          "parts": [
+            "south_hip_cut_pan_23_33",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            7.0,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.9075,
+            7.92628
+          ],
+          "top_change_m": 0.01878,
+          "parts": [
+            "south_hip_cut_pan_23_35",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            7.35,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.8983,
+            7.87544
+          ],
+          "top_change_m": 0.02286,
+          "parts": [
+            "south_hip_cut_pan_23_36",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            7.7,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.94288,
+            7.87544
+          ],
+          "top_change_m": 0.06744,
+          "parts": [
+            "south_hip_cut_pan_23_37",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            8.05,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.90363,
+            7.87544
+          ],
+          "top_change_m": 0.02819,
+          "parts": [
+            "south_hip_cut_pan_23_39",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            8.4,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.90079,
+            7.96531
+          ],
+          "top_change_m": 0.06452,
+          "parts": [
+            "south_hip_cut_pan_23_40",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            8.75,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.95085,
+            7.96574
+          ],
+          "top_change_m": 0.01489,
+          "parts": [
+            "south_hip_cut_pan_23_41",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            9.1,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.90077,
+            7.96531
+          ],
+          "top_change_m": 0.06455,
+          "parts": [
+            "south_hip_cut_pan_23_43",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            9.45,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.90364,
+            7.87544
+          ],
+          "top_change_m": 0.02819,
+          "parts": [
+            "south_hip_cut_pan_23_44",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            9.8,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.94286,
+            7.87544
+          ],
+          "top_change_m": 0.06741,
+          "parts": [
+            "south_hip_cut_pan_23_46",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            10.15,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.89828,
+            7.87544
+          ],
+          "top_change_m": 0.02284,
+          "parts": [
+            "south_hip_cut_pan_23_47",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            10.5,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.90753,
+            7.92628
+          ],
+          "top_change_m": 0.01875,
+          "parts": [
+            "south_hip_cut_pan_23_48",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            10.85,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.93541,
+            7.96574
+          ],
+          "top_change_m": 0.03033,
+          "parts": [
+            "south_hip_cut_pan_23_50",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            11.2,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.89656,
+            7.96574
+          ],
+          "top_change_m": 0.06919,
+          "parts": [
+            "south_hip_cut_pan_23_51",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            11.55,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.91183,
+            7.93926
+          ],
+          "top_change_m": 0.02743,
+          "parts": [
+            "south_hip_cut_pan_23_52",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            11.9,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.965,
+            7.87544
+          ],
+          "top_change_m": 0.08956,
+          "parts": [
+            "south_hip_cut_cover_23_54",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            12.25,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.89556,
+            7.87544
+          ],
+          "top_change_m": 0.02012,
+          "parts": [
+            "south_hip_cut_pan_23_55",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            12.6,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.95086,
+            7.87544
+          ],
+          "top_change_m": 0.07541,
+          "parts": [
+            "south_hip_cut_cover_23_57",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            12.95,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.965,
+            7.95233
+          ],
+          "top_change_m": 0.01267,
+          "parts": [
+            "south_hip_cut_cover_23_58",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            13.3,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.89496,
+            7.96574
+          ],
+          "top_change_m": 0.07078,
+          "parts": [
+            "south_hip_cut_pan_23_59",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            13.65,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.965,
+            7.96574
+          ],
+          "top_change_m": 0.00074,
+          "parts": [
+            "south_hip_cut_cover_23_61",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            14.0,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            7.95087,
+            7.91322
+          ],
+          "top_change_m": 0.03765,
+          "parts": [
+            "south_hip_cut_cover_23_62",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            14.35,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.84153,
+            5.88442
+          ],
+          "top_change_m": 0.04288,
+          "parts": [
+            "east_hip_cut_pan_17_42",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            14.7,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.71617,
+            5.7271
+          ],
+          "top_change_m": 0.01093,
+          "parts": [
+            "east_hip_cut_pan_16_42",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            15.05,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.56425,
+            5.57935
+          ],
+          "top_change_m": 0.0151,
+          "parts": [
+            "east_hip_cut_pan_14_42",
+            "问衡堂（议事厅） · 歇山顶 · 瓦垄"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            15.4,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.44786,
+            5.41872
+          ],
+          "top_change_m": 0.02914,
+          "parts": [
+            "east_hip_cut_pan_13_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            15.75,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.32174,
+            5.30208
+          ],
+          "top_change_m": 0.01966,
+          "parts": [
+            "east_hip_cut_pan_11_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            16.1,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.21379,
+            5.19423
+          ],
+          "top_change_m": 0.01956,
+          "parts": [
+            "east_hip_cut_pan_10_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            16.45,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.13274,
+            5.09552
+          ],
+          "top_change_m": 0.03722,
+          "parts": [
+            "east_hip_cut_pan_09_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            16.8,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            5.02752,
+            5.00682
+          ],
+          "top_change_m": 0.0207,
+          "parts": [
+            "east_hip_cut_pan_07_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            17.15,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.95659,
+            4.93108
+          ],
+          "top_change_m": 0.02551,
+          "parts": [
+            "east_hip_cut_pan_06_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            17.5,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.88579,
+            4.8668
+          ],
+          "top_change_m": 0.01898,
+          "parts": [
+            "east_hip_cut_pan_04_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            17.85,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.8341,
+            4.81528
+          ],
+          "top_change_m": 0.01882,
+          "parts": [
+            "east_hip_cut_pan_03_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "north-cut",
+          "xy_m": [
+            18.2,
+            4.9
+          ],
+          "z_above_each_side_m": [
+            4.81033,
+            4.77883
+          ],
+          "top_change_m": 0.03151,
+          "parts": [
+            "east_hip_cut_pan_02_42",
+            "问衡堂（议事厅） · 歇山顶 · 筒瓦屋面"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            -1.24388,
+            -1.31347
+          ],
+          "z_above_each_side_m": [
+            5.93067,
+            6.21916,
+            5.94921
+          ],
+          "top_change_m": 0.01854,
+          "parts": [
+            "south_hip_cut_cover_01_05",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            -0.97382,
+            -1.11727
+          ],
+          "z_above_each_side_m": [
+            5.95282,
+            6.24227,
+            6.02858
+          ],
+          "top_change_m": 0.07576,
+          "parts": [
+            "south_hip_cut_cover_01_06",
+            "west_hip_fillet",
+            "west_hip_cut_cover_02_58"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            -0.70142,
+            -0.92107
+          ],
+          "z_above_each_side_m": [
+            5.95835,
+            6.23915,
+            5.9856
+          ],
+          "top_change_m": 0.02724,
+          "parts": [
+            "south_hip_cut_cover_02_07",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            -0.42819,
+            -0.72487
+          ],
+          "z_above_each_side_m": [
+            5.9132,
+            6.21676,
+            6.01832
+          ],
+          "top_change_m": 0.10512,
+          "parts": [
+            "west_corner_beam",
+            "west_hip_fillet",
+            "west_hip_cut_cover_04_57"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            -0.15559,
+            -0.52866
+          ],
+          "z_above_each_side_m": [
+            5.88562,
+            6.18136,
+            5.93906
+          ],
+          "top_change_m": 0.05344,
+          "parts": [
+            "south_hip_cut_cover_03_09",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            0.11499,
+            -0.33246
+          ],
+          "z_above_each_side_m": [
+            5.84683,
+            6.13837,
+            5.91961
+          ],
+          "top_change_m": 0.07278,
+          "parts": [
+            "south_hip_cut_pan_04_09",
+            "west_hip_fillet",
+            "west_hip_cut_cover_05_56"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            0.38257,
+            -0.13626
+          ],
+          "z_above_each_side_m": [
+            5.78986,
+            6.09292,
+            5.85977
+          ],
+          "top_change_m": 0.06992,
+          "parts": [
+            "west_corner_beam",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            0.64643,
+            0.05994
+          ],
+          "z_above_each_side_m": [
+            5.76943,
+            6.04903,
+            5.83591
+          ],
+          "top_change_m": 0.06648,
+          "parts": [
+            "south_hip_cut_pan_05_11",
+            "west_hip_fillet",
+            "west_hip_cut_cover_07_55"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            0.90613,
+            0.25615
+          ],
+          "z_above_each_side_m": [
+            5.72382,
+            6.01012,
+            5.78305
+          ],
+          "top_change_m": 0.05923,
+          "parts": [
+            "south_hip_cut_pan_05_12",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            1.16157,
+            0.45235
+          ],
+          "z_above_each_side_m": [
+            5.70707,
+            5.979,
+            5.77007
+          ],
+          "top_change_m": 0.063,
+          "parts": [
+            "south_hip_cut_pan_06_13",
+            "west_hip_fillet",
+            "west_hip_cut_cover_09_54"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            1.41296,
+            0.64855
+          ],
+          "z_above_each_side_m": [
+            5.76036,
+            5.95787,
+            5.73391
+          ],
+          "top_change_m": 0.02644,
+          "parts": [
+            "south_hip_cut_cover_07_14",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            1.66085,
+            0.84476
+          ],
+          "z_above_each_side_m": [
+            5.7479,
+            5.94834,
+            5.741
+          ],
+          "top_change_m": 0.0069,
+          "parts": [
+            "south_hip_cut_cover_07_15",
+            "west_hip_fillet",
+            "west_hip_cut_cover_11_53"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            1.90614,
+            1.04096
+          ],
+          "z_above_each_side_m": [
+            5.77513,
+            5.95137,
+            5.72822
+          ],
+          "top_change_m": 0.04691,
+          "parts": [
+            "south_hip_cut_cover_08_16",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            2.15006,
+            1.23716
+          ],
+          "z_above_each_side_m": [
+            5.77414,
+            5.96724,
+            5.76906
+          ],
+          "top_change_m": 0.00508,
+          "parts": [
+            "south_hip_cut_cover_08_17",
+            "west_hip_fillet",
+            "west_hip_cut_cover_13_52"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            2.39423,
+            1.43336
+          ],
+          "z_above_each_side_m": [
+            5.79251,
+            5.99447,
+            5.77321
+          ],
+          "top_change_m": 0.0193,
+          "parts": [
+            "south_hip_cut_cover_09_18",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            2.64063,
+            1.62957
+          ],
+          "z_above_each_side_m": [
+            5.82803,
+            6.00427,
+            5.81693
+          ],
+          "top_change_m": 0.0111,
+          "parts": [
+            "south_hip_cut_cover_10_19",
+            "west_hip_fillet",
+            "west_hip_cut_cover_15_51"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            2.89147,
+            1.82577
+          ],
+          "z_above_each_side_m": [
+            5.79232,
+            6.02093,
+            5.81422
+          ],
+          "top_change_m": 0.0219,
+          "parts": [
+            "west_swept_hip",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "west-hip",
+          "xy_m": [
+            3.14915,
+            2.02197
+          ],
+          "z_above_each_side_m": [
+            5.81713,
+            6.08579,
+            5.87123
+          ],
+          "top_change_m": 0.05409,
+          "parts": [
+            "south_hip_cut_pan_11_20",
+            "west_hip_fillet",
+            "west_swept_hip"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            18.74387,
+            -1.31347
+          ],
+          "z_above_each_side_m": [
+            5.94921,
+            6.21916,
+            5.93086
+          ],
+          "top_change_m": 0.01835,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_cover_01_79"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            18.47382,
+            -1.11727
+          ],
+          "z_above_each_side_m": [
+            6.0286,
+            6.24227,
+            5.95286
+          ],
+          "top_change_m": 0.07574,
+          "parts": [
+            "east_hip_cut_cover_02_58",
+            "east_hip_fillet",
+            "south_hip_cut_cover_01_78"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            18.20142,
+            -0.92107
+          ],
+          "z_above_each_side_m": [
+            5.9856,
+            6.23915,
+            5.95834
+          ],
+          "top_change_m": 0.02726,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_cover_02_77"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            17.92819,
+            -0.72487
+          ],
+          "z_above_each_side_m": [
+            6.01832,
+            6.21676,
+            5.91356
+          ],
+          "top_change_m": 0.10476,
+          "parts": [
+            "east_hip_cut_cover_04_57",
+            "east_hip_fillet",
+            "east_corner_beam"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            17.65559,
+            -0.52866
+          ],
+          "z_above_each_side_m": [
+            5.93906,
+            6.18136,
+            5.88583
+          ],
+          "top_change_m": 0.05323,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_cover_03_75"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            17.38501,
+            -0.33246
+          ],
+          "z_above_each_side_m": [
+            5.91964,
+            6.13837,
+            5.84691
+          ],
+          "top_change_m": 0.07274,
+          "parts": [
+            "east_hip_cut_cover_05_56",
+            "east_hip_fillet",
+            "south_hip_cut_pan_04_74"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            17.11743,
+            -0.13626
+          ],
+          "z_above_each_side_m": [
+            5.85978,
+            6.09291,
+            5.79021
+          ],
+          "top_change_m": 0.06957,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "east_corner_beam"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            16.85357,
+            0.05994
+          ],
+          "z_above_each_side_m": [
+            5.83596,
+            6.04903,
+            5.76943
+          ],
+          "top_change_m": 0.06653,
+          "parts": [
+            "east_hip_cut_cover_07_55",
+            "east_hip_fillet",
+            "south_hip_cut_pan_05_72"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            16.59387,
+            0.25615
+          ],
+          "z_above_each_side_m": [
+            5.78305,
+            6.01012,
+            5.72378
+          ],
+          "top_change_m": 0.05927,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_pan_05_71"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            16.33843,
+            0.45235
+          ],
+          "z_above_each_side_m": [
+            5.77007,
+            5.97899,
+            5.70707
+          ],
+          "top_change_m": 0.063,
+          "parts": [
+            "east_hip_cut_cover_09_54",
+            "east_hip_fillet",
+            "south_hip_cut_pan_06_70"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            16.08704,
+            0.64855
+          ],
+          "z_above_each_side_m": [
+            5.73391,
+            5.95787,
+            5.76032
+          ],
+          "top_change_m": 0.02641,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_cover_07_70"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            15.83915,
+            0.84476
+          ],
+          "z_above_each_side_m": [
+            5.74101,
+            5.94834,
+            5.74786
+          ],
+          "top_change_m": 0.00684,
+          "parts": [
+            "east_hip_cut_cover_11_53",
+            "east_hip_fillet",
+            "south_hip_cut_cover_07_69"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            15.59386,
+            1.04096
+          ],
+          "z_above_each_side_m": [
+            5.72822,
+            5.95137,
+            5.77513
+          ],
+          "top_change_m": 0.0469,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_cover_08_68"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            15.34994,
+            1.23716
+          ],
+          "z_above_each_side_m": [
+            5.76905,
+            5.96724,
+            5.77411
+          ],
+          "top_change_m": 0.00505,
+          "parts": [
+            "east_hip_cut_cover_13_52",
+            "east_hip_fillet",
+            "south_hip_cut_cover_08_67"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            15.10577,
+            1.43336
+          ],
+          "z_above_each_side_m": [
+            5.77321,
+            5.99447,
+            5.79258
+          ],
+          "top_change_m": 0.01937,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_cover_09_66"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            14.85937,
+            1.62957
+          ],
+          "z_above_each_side_m": [
+            5.81694,
+            6.00427,
+            5.82804
+          ],
+          "top_change_m": 0.0111,
+          "parts": [
+            "east_hip_cut_cover_15_51",
+            "east_hip_fillet",
+            "south_hip_cut_cover_10_65"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            14.60853,
+            1.82577
+          ],
+          "z_above_each_side_m": [
+            5.81422,
+            6.02092,
+            5.79232
+          ],
+          "top_change_m": 0.0219,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "east_swept_hip"
+          ]
+        },
+        {
+          "section": "east-hip",
+          "xy_m": [
+            14.35085,
+            2.02197
+          ],
+          "z_above_each_side_m": [
+            5.87123,
+            6.08579,
+            5.81715
+          ],
+          "top_change_m": 0.05407,
+          "parts": [
+            "east_swept_hip",
+            "east_hip_fillet",
+            "south_hip_cut_pan_11_63"
+          ]
+        }
+      ],
+      "dense_seam_probes": 1945,
+      "uncovered_seam_points": [],
+      "covered_joints_or_eave_overhangs_without_continuous_substrate": [
+        {
+          "xy_m": [
+            -1.17289,
+            -1.41023
+          ],
+          "cover": "south_hip_cut_cover_01_05"
+        },
+        {
+          "xy_m": [
+            -1.17881,
+            -1.40216
+          ],
+          "cover": "west_swept_hip"
+        },
+        {
+          "xy_m": [
+            -1.18472,
+            -1.3941
+          ],
+          "cover": "west_swept_hip"
+        },
+        {
+          "xy_m": [
+            -1.19064,
+            -1.38604
+          ],
+          "cover": "west_swept_hip"
+        },
+        {
+          "xy_m": [
+            -1.19655,
+            -1.37798
+          ],
+          "cover": "west_swept_hip"
+        },
+        {
+          "xy_m": [
+            -1.20247,
+            -1.36991
+          ],
+          "cover": "west_swept_hip"
+        },
+        {
+          "xy_m": [
+            2.15006,
+            1.23716
+          ],
+          "cover": "west_swept_hip"
+        },
+        {
+          "xy_m": [
+            2.39423,
+            1.43336
+          ],
+          "cover": "west_swept_hip"
+        },
+        {
+          "xy_m": [
+            18.70247,
+            -1.36991
+          ],
+          "cover": "east_swept_hip"
+        },
+        {
+          "xy_m": [
+            18.69655,
+            -1.37798
+          ],
+          "cover": "east_swept_hip"
+        },
+        {
+          "xy_m": [
+            18.69064,
+            -1.38604
+          ],
+          "cover": "east_swept_hip"
+        },
+        {
+          "xy_m": [
+            18.68472,
+            -1.3941
+          ],
+          "cover": "east_swept_hip"
+        },
+        {
+          "xy_m": [
+            18.67881,
+            -1.40216
+          ],
+          "cover": "east_swept_hip"
+        },
+        {
+          "xy_m": [
+            18.67289,
+            -1.41023
+          ],
+          "cover": "south_hip_cut_cover_01_79"
+        },
+        {
+          "xy_m": [
+            15.34994,
+            1.23716
+          ],
+          "cover": "east_swept_hip"
+        },
+        {
+          "xy_m": [
+            15.10577,
+            1.43336
+          ],
+          "cover": "east_swept_hip"
+        }
+      ],
+      "uncapped_substrate_points": []
+    }
+  }
+}
