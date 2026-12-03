@@ -114,6 +114,68 @@ try {
     await keys('d', 15);
     near(await at(), [447.7, 481.8], '石阶侧转');
   });
+  await check('山门折返石桥按住 W 能绕过桥弯登上枫坪', async () => {
+    await spawn('gate');
+    await clickGround([378, 387]);
+    near(await at(), [378, 387], '桥弯起点');
+    await keys('w', 60);
+    const [x, y] = await at();
+    assert.ok(x > 474 && y < 353, '上桥后应抵达枫坪 ' + [x, y]);
+  });
+  await check('听泉院东侧石阶从阶脚向上走', async () => {
+    await spawn('wash');
+    await clickGround([232, 319]);
+    near(await at(), [232, 319], '东侧阶脚');
+    await keys('w', 12);
+    const [x, y] = await at();
+    assert.ok(x >= 230 && y <= 293, '未走到上层平台 ' + [x, y]);
+  });
+  await check('晨课坪南沿可向下走再向左走到下山石阶', async () => {
+    await spawn('morning');
+    await clickGround([571, 232]);
+    near(await at(), [571, 232], '剑纹南侧');
+    await keys('s', 4);
+    const south = await at();
+    assert.ok(south[1] > 238, '南侧空地提前挡住 ' + south);
+    await keys('a', 18);
+    assert.ok((await at())[0] < 531, '沿南栏不能向西走 ' + (await at()));
+    await keys('s', 4);
+    assert.ok((await at())[1] > 245, '未下石阶 ' + (await at()));
+  });
+  for (const [key, start, goal] of [
+    ['d', [583, 334.9], 686],
+    ['a', [685, 344.5], 582],
+  ]) {
+    await check('入竹桥沿前栏连续走过整排柱座 ' + key, async () => {
+      await spawn('east-bridge');
+      await clickGround(start);
+      near(await at(), start, '廊桥端点');
+      await keys(key, 52);
+      const [x, y] = await at();
+      assert.ok(key === 'd' ? x >= goal : x <= goal, '被廊柱挡住 ' + [x, y]);
+    });
+  }
+  await check('入竹桥从各柱脚旁边贴栏起步，左右均可通过', async () => {
+    for (const [x, y] of [
+      [599.6, 338.8],
+      [615.9, 339.3],
+      [632.4, 339.9],
+      [648.7, 340.5],
+      [664.7, 341.2],
+    ]) {
+      for (const [key, side] of [
+        ['d', -1],
+        ['a', 1],
+      ]) {
+        const start = [x + side * 4.5, y];
+        await spawn('east-bridge');
+        await clickGround(start);
+        near(await at(), start, '柱旁起点');
+        await keys(key, 6);
+        assert.ok(((await at())[0] - x) * side < -3, '柱脚卡住 ' + x + key);
+      }
+    }
+  });
   // One axis at a time: a click-only arrival would hide a gap across two adjoining surfaces.
   for (const [name, anchor, start, key, frames, end] of [
     ['山门西半石阶向前转弯', 'gate', [407, 501], 'w', 8, [407, 480]],

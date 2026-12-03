@@ -105,15 +105,17 @@ function compilePainting(source, outside) {
     return ids.get(key);
   }
   const edges = [];
+  const uphillEdges = [];
   for (const [breadth, ...line] of source.paths) {
     const road = line.map(nodeId);
     for (let i = 1; i < road.length; i++) {
-      if (road[i - 1] !== road[i])
-        edges.push([
-          road[i - 1],
-          road[i],
-          precision((breadth * 1000) / width, 3),
-        ]);
+      if (road[i - 1] === road[i]) continue;
+      if (source.uphillPaths?.includes(line[0])) uphillEdges.push(edges.length);
+      edges.push([
+        road[i - 1],
+        road[i],
+        precision((breadth * 1000) / width, 3),
+      ]);
     }
   }
   const places = source.spots.map(({ point, ...place }) => ({
@@ -125,6 +127,7 @@ function compilePainting(source, outside) {
     title: source.title,
     nodes,
     edges,
+    uphillEdges,
     places,
     spawn: nodeId(source.spawn),
     speed: source.speed,

@@ -80,8 +80,9 @@ function graphFor(scene, aspect) {
     links.get(b).push(edge);
     return edge;
   }
-  for (const [a, b, width] of scene.edges) {
+  for (const [index, [a, b, width]] of scene.edges.entries()) {
     const road = connect(a, b);
+    road.uphill = scene.uphillEdges?.includes(index);
     road.portals = [a, b];
     road.radius = Math.max(0.3, (width || 14) / 2 - (scene.footRadius ?? 1.5));
     road.neighbors = new Set();
@@ -960,7 +961,31 @@ export function startGame(
         x: position.x + (x / norm) * step,
         y: position.y + (y / norm) * step,
       };
-      const hit = moveFoot(position, wish, currentEdge);
+      // On the switchback, forward follows the ascent around the stone rails.
+      // Explicit sideways input still lets the player steer across the bridge.
+      let guide;
+      if (x === 0 && y < 0 && currentEdge.uphill) {
+        const nearby = localSurfaces(position, currentEdge);
+        guide = [...nearby].find(
+          (edge) =>
+            edge.uphill &&
+            distance(position, edge.end) > 0.02 &&
+            (edge === currentEdge || distance(position, edge.start) <= 0.02),
+        );
+      }
+      const hit = guide
+        ? project(
+            mix(
+              position,
+              guide.end,
+              Math.min(
+                1,
+                (step * Math.min(1, -y)) / distance(position, guide.end),
+              ),
+            ),
+            guide,
+          )
+        : moveFoot(position, wish, currentEdge);
       const moved = distance(position, hit.allowed);
       if (moved > 0.015) {
         orient(hit.allowed.x - position.x, hit.allowed.y - position.y, moved);
