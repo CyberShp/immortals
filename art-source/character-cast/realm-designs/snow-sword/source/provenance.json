@@ -1,0 +1,25 @@
+{
+  "character": "雪后剑坪女剑修",
+  "stage_order": ["base", "snow"],
+  "source": {
+    "base": "../../concepts/雪后剑坪/01-练气.png",
+    "snow": "../../concepts/雪后剑坪/03-金丹.png"
+  },
+  "reference": "outfits.png",
+  "tasks": [
+    {
+      "key": "base",
+      "source_task_id": "01a2418f-b807-79e4-946d-babcd978138c",
+      "model_id": "01a24190-9d23-78df-8329-66cad3b4ef06",
+      "model_version": "v3.1-20260211"
+    },
+    {
+      "key": "snow",
+      "source_task_id": "01a2418f-d331-7d1c-bb96-a425c12072a8",
+      "model_id": "01a24190-d60d-7a96-944b-93b9b3a2b377",
+      "model_version": "v3.1-20260211"
+    }
+  ],
+  "service": "Tripo Studio",
+  "credits_billed": null
+}
