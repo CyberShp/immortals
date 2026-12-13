@@ -239,7 +239,7 @@ export async function verifyWalkDirections(browser, base, cleanScreenshot) {
     await page.waitForFunction(() => window.__mapReady && window.__xianfu);
     const modern = await page.evaluate(() => !!window.__motionDebug?.route);
     // Before builds may carry the QA-only __legacyRoute hook (route setter only,
-    // old facing/animation untouched); see docs/RENDER-BUGFIXES.md.
+    // old facing/animation untouched).
     const legacyRoute =
       !modern && (await page.evaluate(() => !!window.__legacyRoute));
     if (!modern && !legacyRoute) {
