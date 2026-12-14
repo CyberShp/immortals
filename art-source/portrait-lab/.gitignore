@@ -1,0 +1,7 @@
+/node_modules/
+/assets/
+/portraits/
+/rects.json
+/godot/.godot/
+/godot/**/*.import
+/godot/**/*.uid
