@@ -8,6 +8,8 @@
 
 ## 设计与原型
 
+新美术从[全游戏美术设计纲领](docs/design/模拟仙府-美术设计纲领.md)和[第一幕高清像素素材库、动作库与美术工坊](art-source/jiudu/README.md)开始。常态采用 D 高清国风像素，村南吊桥用 B 横向手绘。
+
 游戏规则、提案和验收场景统一维护在 [设计正文](docs/design/README.md)。当前网页运行的是已有的听磬崖行走与宗门原型。新版设计的实现进度见[项目状态](STATUS.md)。
 
 [打开网页原型](https://cybershp.github.io/immortals/) · [查看部署记录](https://github.com/CyberShp/immortals/actions/workflows/deploy.yml)

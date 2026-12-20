@@ -1,0 +1,694 @@
+{
+  "note": "这里按场景登记可复用的样例。动作要在实机中绑定触发条件、脚点和道具交接才能生效。物件需另设位置、遮挡和状态。missing 只列代表性缺项。",
+  "scenes": [
+    {
+      "id": "home",
+      "clips": [
+        "granny.noodles",
+        "granny.dough",
+        "porter.basket",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "steps",
+        "bridge",
+        "railing",
+        "slabs",
+        "wall",
+        "gate",
+        "column",
+        "eaves",
+        "waterwheel",
+        "flume",
+        "water",
+        "red-maple",
+        "kneading-board",
+        "stove",
+        "coins",
+        "bundle",
+        "single-coin",
+        "rolling-pin"
+      ],
+      "missing": [
+        "阿婆翻袖数六文，脚夫停步指路",
+        "灶边烙饼与五级门阶的逐级落脚动作"
+      ]
+    },
+    {
+      "id": "room",
+      "clips": [
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "floorboards",
+        "window",
+        "table",
+        "bench",
+        "kneading-board",
+        "chopsticks",
+        "noodle-bowl",
+        "wheat-bowl"
+      ],
+      "missing": ["主角落座吃面、翻碗看麦穗", "醒面团、倒扣碗与空碗状态"]
+    },
+    {
+      "id": "backyard",
+      "clips": [
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "noodle-rack",
+        "vegetables",
+        "bamboo",
+        "wall",
+        "slabs",
+        "steps"
+      ],
+      "missing": ["取下一把细面、扎棉线、交面", "收面前后架上剩余细面的变化"]
+    },
+    {
+      "id": "bridge",
+      "clips": ["hero.bridge", "hero.bridge-rest", "porter.bridge"],
+      "items": [],
+      "missing": ["脚夫临近时停步让路，试玩仍可错身穿过"]
+    },
+    {
+      "id": "trail",
+      "clips": [
+        "porter.basket",
+        "guest.fan",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": ["pavilion", "dirt", "gourd", "red-sail", "water"],
+      "missing": [
+        "脚夫放担、递水葫芦、指江",
+        "缠红纸的扇柄、亭内石凳和江上云影"
+      ]
+    },
+    {
+      "id": "arrival",
+      "clips": [
+        "host.ledger",
+        "porter.basket",
+        "porter.lift",
+        "herbalist.offer",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "bricks",
+        "noodle-front",
+        "herb-front",
+        "herb-sign",
+        "shed",
+        "sailings",
+        "sacks",
+        "skiff",
+        "medicine-parcel",
+        "oil-ledger",
+        "coins",
+        "ticket",
+        "bundle"
+      ],
+      "missing": [
+        "街口问路和码货动作，帮工招呼、撑渡人移船",
+        "坡口、沿街日程及两家店铺出入口的正式联动"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "clips": [
+        "host.ledger",
+        "boy.serve",
+        "diner.eat",
+        "parent.reach",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw",
+        "hero.bowl",
+        "hero.pay"
+      ],
+      "items": [
+        "window",
+        "floorboards",
+        "stove",
+        "oil-ledger",
+        "bench",
+        "noodle-bowl",
+        "serving-tray",
+        "table",
+        "stool"
+      ],
+      "missing": [
+        "帮工放碗、收手和空手绕桌返回",
+        "有墨圈与六点的账页、竹刀、长桌和带刻名的凳面",
+        "孩子趴窗等船与宴客后刻麦穗"
+      ]
+    },
+    {
+      "id": "depot",
+      "clips": [
+        "herbalist.offer",
+        "porter.lift",
+        "worker.crate",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "floorboards",
+        "herb-cabinet",
+        "medicine-parcel",
+        "receipt-book",
+        "waybill",
+        "sacks",
+        "sealed-crate",
+        "open-crate",
+        "handcart"
+      ],
+      "missing": [
+        "约装卸、验封、盖三家印和签收动作",
+        "未入库的空木板、印章与结清后的收货页"
+      ]
+    },
+    {
+      "id": "port",
+      "clips": [
+        "cook.taste",
+        "boy.serve",
+        "host.ledger",
+        "guest.fan",
+        "diner.eat",
+        "porter.basket",
+        "hero.bow",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw",
+        "hero.bowl",
+        "hero.ladle",
+        "hero.ticket",
+        "hero.pay"
+      ],
+      "items": [
+        "stove",
+        "bench",
+        "noodle-bowl",
+        "serving-tray",
+        "sailings",
+        "ticket",
+        "coin-jar",
+        "coins",
+        "oil-ledger",
+        "purse",
+        "chalk-stove",
+        "single-coin"
+      ],
+      "missing": [
+        "许满仓扶帽、倒钱罐，帮工擦白道",
+        "撤桌、退票接勺的手部接触与看铺客移入后院",
+        "可收起的长桌、转租红纸和擦完白道的湿痕"
+      ]
+    },
+    {
+      "id": "yard",
+      "clips": [
+        "guest.fan",
+        "parent.reach",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw",
+        "child.point"
+      ],
+      "items": ["gate", "wall", "bucket", "child-shoe", "quilt"],
+      "missing": [
+        "孩子趿鞋跟入，母亲洗鞋，灶主带客进院",
+        "带身高刻痕的门框、钥匙、铜壶、转租红纸与半干脚印",
+        "同一院子的日夜布置"
+      ]
+    },
+    {
+      "id": "pier",
+      "clips": [
+        "pilot.hail",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw",
+        "hero.ticket",
+        "sailor.light",
+        "worker.crate"
+      ],
+      "items": [
+        "pier",
+        "gangplank",
+        "bollard",
+        "coil",
+        "skiff",
+        "pole",
+        "ticket",
+        "sailings"
+      ],
+      "missing": [
+        "船伙验退票、翻掌，船家收篙，短工收缆",
+        "风旗、票根和跳板收起后的通路"
+      ]
+    },
+    {
+      "id": "shore-rescue",
+      "clips": [
+        "parent.reach",
+        "child.point",
+        "diner.eat",
+        "hero.bow",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw",
+        "hero.ladle",
+        "hero.heave",
+        "hero.bowl",
+        "worker.crate"
+      ],
+      "items": [
+        "handcart",
+        "sailings",
+        "skiff",
+        "stove",
+        "oil-ledger",
+        "child-shoe",
+        "noodle-bowl",
+        "wheat-bowl",
+        "surge",
+        "driftwood"
+      ],
+      "missing": [
+        "灶主接勺、短工抬轮挪车、孩子跑回母亲身边",
+        "帮工翻碗、描鞋样和撑渡人写价单",
+        "锅底糊痕、泡胀的面、热饼与汤泡饼"
+      ]
+    },
+    {
+      "id": "deck-rescue",
+      "clips": [
+        "lan.pass",
+        "sailor.light",
+        "hero.signal",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw",
+        "hero.receiveLamp",
+        "hero.raiseLamp",
+        "hero.shoe"
+      ],
+      "items": ["deck", "hand-lantern", "child-shoe", "surge", "rope-ladder"],
+      "missing": [
+        "阿澜翻舷下水、湿身归来、倒鞋水和编草蛟",
+        "持灯行走、独立风旗、草蛟、小鱼与汤方"
+      ]
+    },
+    {
+      "id": "tide",
+      "clips": [],
+      "items": [
+        "skiff",
+        "dragon-head",
+        "dragon-back",
+        "dragon-tail",
+        "sail-top",
+        "surge",
+        "pole-splash"
+      ],
+      "missing": [
+        "玄水蛟逆浪托起小渡、越过帆顶再落水的整段过场",
+        "孩子抓紧舷板呼喊",
+        "升降帆顶的相对尺度、浪花分层与水雾遮挡"
+      ]
+    },
+    {
+      "id": "street",
+      "clips": [
+        "porter.lift",
+        "parent.reach",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "bricks",
+        "noodle-front",
+        "herb-front",
+        "herb-sign",
+        "shed",
+        "letter",
+        "waybill",
+        "sealed-crate"
+      ],
+      "missing": [
+        "帮工问换班，撑渡人写三行价单，母子上船离开",
+        "退水后的坡街、夜运卸货点和收讫状态"
+      ]
+    },
+    {
+      "id": "reeds",
+      "clips": [
+        "mother.pole",
+        "family.wave",
+        "porter.lift",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "reeds",
+        "pebbles",
+        "marsh",
+        "water",
+        "steps",
+        "pole",
+        "skiff",
+        "hand-lantern",
+        "sealed-crate",
+        "waybill",
+        "pole-splash",
+        "tide-steps",
+        "fish-trap"
+      ],
+      "missing": [
+        "主角探路、学撑篙、托水尾，帮工核单接货",
+        "有三道刻痕的旧石阶、泥脚印、逆流与断渠",
+        "午渡乘客、试晚潮、装满药箱三种船上布置"
+      ]
+    },
+    {
+      "id": "hills",
+      "clips": [
+        "granny.dough",
+        "granny.noodles",
+        "master.water",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": [
+        "wheat-bowl",
+        "kneading-board",
+        "flour-sack",
+        "letter",
+        "water-yoke",
+        "bucket",
+        "flume",
+        "moss-rock",
+        "stream-rock",
+        "water",
+        "stove"
+      ],
+      "missing": [
+        "主角攥面醒面、挑水、续流收功，阿婆翻碗喝汤",
+        "面盆、水瓢、黏面和面疙瘩",
+        "两片落叶的分流与引水过坎成败"
+      ]
+    },
+    {
+      "id": "years-45",
+      "clips": ["grown.letter", "friend.reply"],
+      "items": [
+        "stove",
+        "kneading-board",
+        "bench",
+        "noodle-bowl",
+        "wheat-bowl",
+        "letter"
+      ],
+      "missing": [
+        "中年主角行走转身、迎客和做面，赶集人捎话",
+        "缺口碗、信匣、鞋样、长桌"
+      ]
+    },
+    {
+      "id": "years-75",
+      "clips": ["pupil.serve"],
+      "items": ["stove", "bench", "noodle-bowl", "serving-tray"],
+      "missing": [
+        "老年主角缓行听锅、递布、落座，徒弟挑面擦灶和收筷",
+        "灶脚白灰与麦穗、抹布、长桌和麦穗面花"
+      ]
+    },
+    {
+      "id": "deck",
+      "clips": [
+        "vendor.doll",
+        "cook.taste",
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": ["deck", "hand-lantern", "rain-idol", "stove", "bench", "coil"],
+      "missing": [
+        "阿澜翻转泥像，许满仓数凳，船伙守钩接筒",
+        "甲板走访、交班与取茶递茶",
+        "船舷、灯架、茶具、船钩、水窗与沿途远岸"
+      ]
+    },
+    {
+      "id": "seaport",
+      "clips": [
+        "hero.walk.n",
+        "hero.idle.n",
+        "hero.walk.ne",
+        "hero.idle.ne",
+        "hero.walk.e",
+        "hero.idle.e",
+        "hero.walk.se",
+        "hero.idle.se",
+        "hero.walk.s",
+        "hero.idle.s",
+        "hero.walk.sw",
+        "hero.idle.sw",
+        "hero.walk.w",
+        "hero.idle.w",
+        "hero.walk.nw",
+        "hero.idle.nw"
+      ],
+      "items": ["pier", "gangplank", "letter", "fish-trap"],
+      "missing": [
+        "主角写信、捎信人收信、引水人翻掌和孩子折草",
+        "鱼摊、干布、草蛟、桅顶长旗与海面晨昏"
+      ]
+    }
+  ]
+}

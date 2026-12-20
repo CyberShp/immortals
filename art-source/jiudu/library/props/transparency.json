@@ -1,0 +1,56 @@
+{
+  "checked": 121,
+  "sprites": 112,
+  "tiles": 9,
+  "spriteTransparentBorder": 4,
+  "report": {
+    "noodles.webp": {
+      "size": [1280, 1280],
+      "items": 16,
+      "minVisiblePixels": 20941,
+      "sha256": "a245ff9d0667c4486fb3db6c1137a8654ceb50fd71c6d39e3754c0568accd5b0"
+    },
+    "market.webp": {
+      "size": [1280, 1280],
+      "items": 16,
+      "minVisiblePixels": 21308,
+      "sha256": "e9bb5d0931a0fea5e27accf87f7c0f2b996b0b742ad76c5994fa0710144ee68a"
+    },
+    "harbor.webp": {
+      "size": [1280, 1280],
+      "items": 16,
+      "minVisiblePixels": 6489,
+      "sha256": "5933a8ab704a2fa5cc445128552232f864874e7198e077293ae70b32f9cc5ebe"
+    },
+    "garden.webp": {
+      "size": [1280, 1280],
+      "items": 16,
+      "minVisiblePixels": 22315,
+      "sha256": "df973008f0ad38077f8e6699be065ad25565d1b055b130e3bfdaa956ebb424f7"
+    },
+    "buildings.webp": {
+      "size": [1280, 1280],
+      "items": 16,
+      "minVisiblePixels": 14605,
+      "sha256": "62d611bf3968b869a483aff89eb5807756bd83fe7d626d18daf6a4d325b059f2"
+    },
+    "story.webp": {
+      "size": [1280, 1280],
+      "items": 16,
+      "minVisiblePixels": 26277,
+      "sha256": "375ca0ee3c315e3d9068a810aa01d5827c74bc8011f6697a4dadfd1bbb35929d"
+    },
+    "ground.webp": {
+      "size": [1272, 1272],
+      "items": 9,
+      "minVisiblePixels": 77284,
+      "sha256": "894cae627732427e70c4e70444d9878bbb9c91a2be30a58e4cd73128b360e2b7"
+    },
+    "tide.webp": {
+      "size": [1280, 1280],
+      "items": 16,
+      "minVisiblePixels": 12227,
+      "sha256": "df5319cc543828bd3b33197ebe493a37be971f9cfe8d6fbb6bafcdb82dc75f95"
+    }
+  }
+}
