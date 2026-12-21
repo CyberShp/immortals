@@ -2,7 +2,7 @@
 
 **新游戏使用 Three.js · 高清国风像素 D 为主，横向手绘 B 为辅**
 
-先看[美术设计纲领与同机位对照](模拟仙府-美术设计纲领.md)，再按[第一幕逐场清单](../../art-source/jiudu/scenes/第一幕清单.md)查人物与物件。从[山村面铺 Three.js 源码与复测](../../art-source/jiudu/three/README.md)开始开发。新场景沿用[素材库、动作库和场景制作流程](../../art-source/jiudu/README.md)。此处 D 指高清国风像素，B 指横向手绘短段。
+先看[美术设计纲领与同机位对照](模拟仙府-美术设计纲领.md)，再按[第一幕逐场清单](https://github.com/CyberShp/immortals/blob/eb28c2fe5ef0a087e00105dbcb23d48e10fb5727/art-source/jiudu/scenes/第一幕清单.md)查人物与物件。从[山村面铺 Three.js 源码与复测](https://github.com/CyberShp/immortals/blob/eb28c2fe5ef0a087e00105dbcb23d48e10fb5727/art-source/jiudu/three/README.md)开始开发。新场景沿用[素材库、动作库和场景制作流程](https://github.com/CyberShp/immortals/blob/eb28c2fe5ef0a087e00105dbcb23d48e10fb5727/art-source/jiudu/README.md)。此处 D 指高清国风像素，B 指横向手绘短段。
 
 **2026 年 12 月 18 日 · 游戏框架与第 49 纪世界设计**
 

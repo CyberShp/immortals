@@ -4,3 +4,7 @@ dist/
 artifacts/
 
 output/
+
+.env*
+!.env.example
+*.log
