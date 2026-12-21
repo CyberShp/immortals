@@ -205,7 +205,7 @@
         "art/jiudu/mountain-shop/play-d/src/bridge.js",
         "art/jiudu/mountain-shop/play-d/src/walk.js"
       ],
-      "casting": "阿婆仅为左端远景人物。试玩中两个行人可错身，桥上没有面铺交互。"
+      "casting": "阿婆仅为左端远景人物。Three.js 试玩中少年和脚夫可停步、让路、错身，桥上没有面铺交互。"
     },
     {
       "id": "trail",

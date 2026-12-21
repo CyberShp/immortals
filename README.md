@@ -8,13 +8,15 @@
 
 ## 设计与原型
 
+**新游戏采用 Three.js。** [山村面铺源码与操作](art-source/jiudu/three/README.md)包含室内外、人物动作与村南吊桥。首次在仓库根目录执行 `npm ci`，再运行 `npm --prefix art-source/jiudu/three run build`。双击 `art-source/jiudu/three/dist/旧渡·山村面铺-ThreeJS.html` 即可离线试玩。
+
 新美术从[全游戏美术设计纲领](docs/design/模拟仙府-美术设计纲领.md)和[第一幕高清像素素材库、动作库与美术工坊](art-source/jiudu/README.md)开始。常态采用 D 高清国风像素，村南吊桥用 B 横向手绘。
 
 游戏规则、提案和验收场景统一维护在 [设计正文](docs/design/README.md)。当前网页运行的是已有的听磬崖行走与宗门原型。新版设计的实现进度见[项目状态](STATUS.md)。
 
 [打开网页原型](https://cybershp.github.io/immortals/) · [查看部署记录](https://github.com/CyberShp/immortals/actions/workflows/deploy.yml)
 
-## 本地运行
+## 本地运行听磬崖原型
 
 使用 Node.js 22.12 或以上版本及 npm。
 
@@ -25,7 +27,7 @@ npm run dev
 
 方向键、WASD 或点击地面可移动，触屏可用摇杆。抵达门口按 E 进入，右上角的「宗门」打开现有面板。
 
-## 验证
+## 验证听磬崖原型
 
 ```sh
 npm run build

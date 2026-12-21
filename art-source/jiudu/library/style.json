@@ -5,7 +5,7 @@
   "D": {
     "name": "高清国风像素 · 固定斜俯视",
     "reference": "reference/D.png",
-    "sample": "reference/home.jpg",
+    "sample": "reference/three-home.webp",
     "projection": "正交街巷，正立面可见，画面上方为远侧",
     "adult": 150,
     "heroCell": [160, 192],
@@ -16,7 +16,7 @@
   "B": {
     "name": "横版手绘 · 限定段落",
     "reference": "reference/B.png",
-    "sample": "reference/bridge.jpg",
+    "sample": "reference/three-bridge.webp",
     "scenes": ["bridge"],
     "parallax": [0.19, 1, 1],
     "controls": "左右、点击、原路返回"

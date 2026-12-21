@@ -6,7 +6,14 @@
       "clips": [
         "granny.noodles",
         "granny.dough",
+        "granny.show",
+        "granny.coins",
         "porter.basket",
+        "porter.point",
+        "hero.bow",
+        "hero.tie",
+        "hero.bag",
+        "hero.leave",
         "hero.walk.n",
         "hero.idle.n",
         "hero.walk.ne",
@@ -44,14 +51,13 @@
         "single-coin",
         "rolling-pin"
       ],
-      "missing": [
-        "阿婆翻袖数六文，脚夫停步指路",
-        "灶边烙饼与五级门阶的逐级落脚动作"
-      ]
+      "missing": ["灶边烙饼", "五级门阶已按高度落脚，暂用平地行走帧"]
     },
     {
       "id": "room",
       "clips": [
+        "hero.bowl",
+        "hero.eat",
         "hero.walk.n",
         "hero.idle.n",
         "hero.walk.ne",
@@ -79,11 +85,13 @@
         "noodle-bowl",
         "wheat-bowl"
       ],
-      "missing": ["主角落座吃面、翻碗看麦穗", "醒面团、倒扣碗与空碗状态"]
+      "missing": ["醒面团与倒扣碗的独立图块"]
     },
     {
       "id": "backyard",
       "clips": [
+        "hero.pick",
+        "hero.tie",
         "hero.walk.n",
         "hero.idle.n",
         "hero.walk.ne",
@@ -109,13 +117,13 @@
         "slabs",
         "steps"
       ],
-      "missing": ["取下一把细面、扎棉线、交面", "收面前后架上剩余细面的变化"]
+      "missing": []
     },
     {
       "id": "bridge",
       "clips": ["hero.bridge", "hero.bridge-rest", "porter.bridge"],
       "items": [],
-      "missing": ["脚夫临近时停步让路，试玩仍可错身穿过"]
+      "missing": []
     },
     {
       "id": "trail",

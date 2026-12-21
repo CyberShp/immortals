@@ -1,10 +1,12 @@
 # 《旧渡》第一幕 · D 版剧情动作
 
-用 [index.json](index.json) 按角色和动作查图。8 张透明无损 WebP，23 种角色形象，32 段动作，160 帧。角色数把主角三个年龄分开算，午渡母子共用一个精灵。山村原有的多方向行走、待机和阿婆搅锅仍走 [demo](../../demo/src/) 的播放器。
+用 [index.json](index.json) 按角色和动作查图。10 张透明无损 WebP，23 种角色形象，40 段动作，200 帧。角色数把主角三个年龄分开算，午渡母子共用一个精灵。八向行走、待机、阿婆搅锅和吊桥动作另计。面铺的 [Three.js 试玩](../../three/README.md) 用 [shared.json](../../three/shared.json) 引用本库的 village、service、noodles 和 farewell。
 
 | 文件     | 从上往下，每行五帧                                 |
 | -------- | -------------------------------------------------- |
 | village  | 阿婆和面、少年抱拳、脚夫搬箱、少年翻掌             |
+| noodles  | 少年取面、扎线交面、坐下吃面看碗、脚夫停步指路     |
+| farewell | 阿婆翻袖数钱、揉面亮团、少年背包袱、背包辞行       |
 | counter  | 帮工端面挪步、灶主翻账、看铺客开扇、短工吃面       |
 | pier     | 短工放箱、船伙举灯、撑渡人下篙、掌柜递药           |
 | crossing | 孩子看脚指物、母亲俯身、小渡船家远望、小贩展示泥像 |
@@ -17,31 +19,18 @@
 
 每格 224 × 192，脚下中心是格内 [112, 166]。用每段的脚锚对齐地面、台阶和甲板。整段只用一个缩放值，关掉平滑。少年站高 150 像素，阿婆 148，戴斗笠的脚夫 130。人物落影由场景画。腿、栏杆、锅沿和桌边要按前后分层。
 
-```js
-// c 为 index.clips 里的一段，image 是相对于 index.json 加载的 c.file。
-function drawCue(ctx, image, c, timeSeconds, footX, footY, scale = 1) {
-  const tick = Math.floor(Math.max(0, timeSeconds) * c.fps);
-  const frame = c.loop ? tick % c.count : Math.min(tick, c.count - 1);
-  ctx.save();
-  ctx.imageSmoothingEnabled = false;
-  ctx.translate(Math.round(footX), Math.round(footY));
-  ctx.scale(scale, scale);
-  ctx.drawImage(
-    image,
-    c.x + frame * c.w,
-    c.y,
-    c.w,
-    c.h,
-    -c.anchor[0],
-    -c.anchor[1],
-    c.w,
-    c.h,
-  );
-  ctx.restore();
-}
-```
+[Three.js 人物绘制](../../three/src/actors.js) 里的 `cel` 以脚点为原点画单帧，`cue` 取图集内指定行和帧。行号和帧号均从 0 开始。取图时用 `x + 帧号 × w` 和 `y` 定位左上角，裁出 `w × h`。要转向就绕脚点镜像。`porter.point` 原图朝左，其他剧情段朝右，以索引的 `facing` 为准。只有 `mother.pole` 可循环。帮工挪步只用于短距离出场。
 
-均为朝右的剧情短动作。只有 `mother.pole` 可循环。帮工挪步只用于短距离出场。切到下一段或跳过剧情时，由剧情状态决定物件归属。以下帧号从 0 算起。
+### 山村面铺的交接
+
+索引的帧率供单段预览。实机用 [互动事件](../../three/src/game.js) 串起几段动作，再按手碰到物件的时刻切换 [场景图层](../../three/src/village.js)。跳过对白时也要把道具交给正确的人或场景。
+
+- 在晒面架前，`hero.pick` 抬手，0.38 秒时架上少一把面。1.19 秒起接 `hero.tie` 的第 0 至 3 帧，保留递出的末帧给灶边的交面事件 `hero.give`。交面时重放整段 `hero.tie`，0.7 秒后阿婆接 `granny.show`。初见时阿婆先演 `granny.dough`，再亮面团。
+- 堂屋先用 `hero.bowl` 端碗，0.48 秒后切到座位，按 `0、1、2、1、2、0、3、4` 播放 `hero.eat`。人物手里有碗时藏起桌上那一只，起身后桌上留下麦穗空碗。导航脚点始终在过道。
+- 辞行时阿婆演 `granny.coins`，少年演 `hero.bag`，1.42 秒后接 `hero.leave`。结束时写入 `packed_bag`，村道和吊桥都显示包袱。
+- 溪上石桥用 D 版 `porter.point` 指路。村南[吊桥](../../three/src/bridge.js)用 B 版 `porter.bridge`，靠近时暂停步态、侧移让路。
+
+### 其他剧情段的交接
 
 - 阿澜递灯到末帧仍持灯。切到 `hero.receiveLamp` 第 2 帧时，阿澜换空手姿势或切镜，避免场上出现两盏灯。再接 `hero.raiseLamp`。船伙举灯属于另一种选择。
 - `hero.shoe` 第 2 帧开始自带小红鞋，收起地上的鞋。孩子左右脚有差异，镜像前核对光脚方向。
@@ -50,8 +39,8 @@ function drawCue(ctx, image, c, timeSeconds, footX, footY, scale = 1) {
 
 ## 继续画下一段
 
-1. 先看 [D 参考](../../reference/D.png) 与 [山村实机](../../demo/play.html)。用现有同一人物的完整站姿锁定发髻、腰带、鞋、身高和朝向。新人物先定正、侧、背面，再画游戏机位。
-2. [prompts](prompts/) 保存本批内置 ImageGen 的实用提示词。用透明背景，每行一个动作，逐格写清手里有什么、何时换手和脚落在哪。两张少年专表的第一张参考取自 village 第二行，第二张参考为 D。years 初稿的透明区出现灰格，另用 years-alpha 做了透明修复。
+1. 先看 [D 参考](../../reference/D.png) 与 [山村实机](../../three/README.md)。用现有同一人物的完整站姿锁定发髻、腰带、鞋、身高和朝向。新人物先定正、侧、背面，再画游戏机位。
+2. [prompts](prompts/) 保存本批内置 ImageGen 的实用提示词。用透明背景，每行一个动作，逐格写清手里有什么、何时换手和脚落在哪。rescue 和 service 的第一张参考取自 village 第二行，第二张参考为 D。noodles 和 farewell 沿用山村面铺原图集、提示词和打包配方，少年统一登记为「主角（15 岁）」。years 初稿的透明区出现灰格，另用 years-alpha 做了透明修复。
 3. 在深浅底上检查头发、脚尖、手和器具最远的一帧。裁切后保留蹲下的高度差。整排等比缩放，脚底对齐，边缘用硬像素，蒸汽和水光可另画。对照 D 版老角色时注意新动作的眼睛与衣褶稍细，转场要复核。
 4. 使用 Node 和已有的 sharp。将新图放在工作目录，文件名只用小写英文、数字和连字符。参照 [recipes.json](recipes.json) 写一张表的配方。每行依次是动作 ID、演员、动作名、最高帧像素高、帧率、可选参数。无特殊需要时省略最后一项，由脚底自动定中心。箱子或撑篙干扰时，用 `centers` 填每一格在整张原图中的脚心横坐标。重新出图时需重测。本批只归档透明成品、提示和配方，重新生成会有差异。
 

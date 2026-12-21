@@ -30,4 +30,5 @@ for (const file of fs
 run('tools/test-demo.cjs');
 run('tools/test-workshop.cjs');
 run('tools/boards.cjs');
+run('three/tests/verify.cjs');
 console.log('旧渡美术库校验通过。请对照 output/qa 和 reference 复核画面。');
