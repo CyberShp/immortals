@@ -66,7 +66,7 @@ test('守潮院与戏棚按先手法后回应索引，不能按原稿的行序�
   assert.match(stage[2].play.join(''), /茶楼.*蹄声/);
 });
 
-test('确认前看得见约期、交还和钱物去向', () => {
+test('确认后的回应保留约期、交还和钱物去向', () => {
   assert.match(families[0].ui.ba[0], /初八/);
   assert.match(families[1].ui.ba[0], /船钱得另筹/);
   assert.match(families[1].ui.ba[1], /初四午前.*货款.*余包/);

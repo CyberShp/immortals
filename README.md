@@ -2,6 +2,8 @@
 
 仓库根目录就是可启动的网页。点「新建游戏」，选上游、港镇或远岛，再认下当地的一户人家。确认两次往事，在十五岁清晨「应一声」后就能走动。名字、性别、样貌、往事可以回头改。想缩短创建流程，点「全凭天意」。
 
+想看动作演出，选「上游」和「灶边的阿婆」。第一回接勺或挑担，第二回留双筷或缝袖口。确认后点「继续」可提前结束这段动作，减动和全凭天意直接显示结果。到清晨后再看看灶边、门口或自己的袖子。
+
 ## Google AI Studio
 
 1. 在 [Build](https://aistudio.google.com/apps) 通过加号选 Import from GitHub，选择 [CyberShp/immortals](https://github.com/CyberShp/immortals) 的 main。

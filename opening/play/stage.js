@@ -3,6 +3,12 @@ import { drawWalker } from '../portrait.js';
 import { clamp } from '../ground.js';
 import { visit } from './visits.js';
 import maps from './paths.json';
+import {
+  doorwayLayer,
+  fittedPad,
+  stitchedCuff,
+  waveSticks,
+} from './keepsakes.js';
 
 const art = import.meta.glob('./*.webp', {
   query: '?url',
@@ -134,18 +140,29 @@ export function createStage(screen, save) {
     }
     zoom = Math.max(w / W, h / H);
   }
-  let hero, staff;
+  let hero, staff, doorway, focusXs;
   function set(loc, away) {
     clear();
     place = loc;
     add(pictures.get(loc.map).img, 0, 0, W, H);
+    const atHome = !away && save.family === 0;
+    doorway = atHome ? add(...doorwayLayer(save)) : null;
     const cast = [loc.npc];
     if (!away && save.family === 6) {
       // 鱼贩和船娘由雾夜的决定带回来，不受眼前手法影响。
       cast.push([loc.x - 122, Math.max(498, loc.y - 15), save.b ? 6 : 10]);
     }
-    staff = cast.map(([x, y, id]) =>
-      Object.assign(add(canvas(224, 205), x - 112, y - 181), { id, foot: y }),
+    // Frame the conversation at the bridge. Granny waves from the doorway
+    // when the player can see it, without pulling the camera away from the porter.
+    focusXs = cast.map(([x]) => x);
+    if (atHome && save.a === 1 && save.b === 0)
+      cast.push([1140, 302, 20, true]);
+    staff = cast.map(([x, y, id, waving = false]) =>
+      Object.assign(add(canvas(224, 205), x - 112, y - 181), {
+        id,
+        foot: y,
+        waving,
+      }),
     );
     hero = add(canvas(224, 205), 0, 0);
     for (const pts of maps[loc.map].front) add(...clipped(loc.map, pts));
@@ -176,8 +193,7 @@ export function createStage(screen, save) {
     // Frame both participants in portrait mode. Ease the camera back onto the
     // player once they walk away. For the tide house include the third person.
     const half = width / zoom / 2;
-    const points = [x, ...staff.map((p) => p.x + 112)];
-    const mid = (Math.min(...points) + Math.max(...points)) / 2;
+    const mid = (Math.min(x, ...focusXs) + Math.max(x, ...focusXs)) / 2;
     const reach = Math.max(0, half - 75);
     const nearby = clamp((410 - Math.abs(x - place.npc[0])) / 140, 0, 1);
     const focus = x + clamp(mid - x, -reach, reach) * nearby;
@@ -186,13 +202,23 @@ export function createStage(screen, save) {
     const stature =
       place.map === 'kitchen' || place.map === 'depot' ? 166 : 150;
     const step = phase === 0 ? -1 : Math.round((phase * 8) / Math.PI) % 16;
-    sprite(hero, x, y, facing + step, (c) =>
-      drawWalker(c, save.look, 0, 0, stature, phase, facing),
-    );
+    sprite(hero, x, y, facing + step, (c) => {
+      drawWalker(c, save.look, 0, 0, stature, phase, facing);
+      if (save.family === 0 && save.b === 1)
+        stitchedCuff(c, step, facing, stature);
+    });
+    const fitted = !!doorway && save.a === 1 && save.b === 1 && save.state.done;
+    if (doorway?.mesh) doorway.mesh.visible = !fitted;
+    const pose = clamp(Math.floor(impact * 6), 0, 4);
     for (const p of staff) {
-      const frame = impact > 0 ? clamp(Math.floor(impact * 6), 0, 4) : 0;
-      const flip = p.x + 112 > x;
-      sprite(p, p.x + 112, p.foot, frame + ':' + flip, (c) => {
+      const frame = p.waving ? 4 : pose;
+      const flip = p.waving || p.x + 112 > x;
+      const t = impact % 4;
+      const swing = p.waving
+        ? Math.round(4 * Math.sin(t * 11) * Math.max(0, 1 - t / 2))
+        : 0;
+      const key = `${frame}:${flip}:${swing}:${fitted}`;
+      sprite(p, p.x + 112, p.foot, key, (c) => {
         if (flip) c.scale(-1, 1);
         c.drawImage(
           pictures.get(atlas(p.id)).img,
@@ -205,6 +231,8 @@ export function createStage(screen, save) {
           224,
           192,
         );
+        if (p.waving) waveSticks(c, swing);
+        if (fitted) fittedPad(c, frame);
       });
     }
     for (const p of planes) {
@@ -228,6 +256,7 @@ export function createStage(screen, save) {
       const scale = (zoom * screen.width) / width;
       flat.setTransform(scale, 0, 0, scale, -ox * scale, -oy * scale);
       for (const p of [...planes].sort((a, b) => a.order - b.order)) {
+        if (p === doorway && fitted) continue;
         flat.imageSmoothingEnabled = p.image instanceof HTMLImageElement;
         flat.drawImage(p.image, p.x, p.y, p.w, p.h);
       }

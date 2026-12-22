@@ -6,7 +6,7 @@ const INK = '#211723',
 const GOLD = '#f1ae53',
   IVORY = '#fff0c6',
   LACQUER = '#732032';
-const skinTones = [
+export const skinTones = [
   ['#ffefd4', '#ffe1c3', '#f7ba96', '#d57e68', '#863f41'],
   ['#ffe3b6', '#ffcf9f', '#ea9c73', '#c26554', '#834242'],
   ['#ffcf94', '#ebb17c', '#d47c58', '#a84e41', '#673039'],
@@ -570,13 +570,31 @@ function sprite(w, height) {
   surface.height = height;
   return surface;
 }
-function pixelGrid(ctx) {
+// Tint the upper hair and clothing only. The face keeps its original palette
+// and every skin and eye detail stays on the artist's native 200 × 200 grid.
+const MOOD_TINT = {
+  river: [5, 3, -3],
+  port: [6, 1, -4],
+  island: [-3, 3, 6],
+  dawn: [7, 4, -2],
+  water: [-2, 3, 4],
+};
+
+function pixelGrid(ctx, mood = null) {
   const { width, height } = ctx.canvas;
   const image = ctx.getImageData(0, 0, width, height);
   const { data } = image;
-  for (let i = 0; i < data.length; i += 4) {
-    data[i + 3] = data[i + 3] < 112 ? 0 : 255;
-    for (let j = 0; j < 3; j++) data[i + j] = Math.round(data[i + j] / 9) * 9;
+  const tint = MOOD_TINT[mood];
+  for (let y = 0; y < height; y++) {
+    const light = Math.min(1, Math.max(0, (Math.abs(y - 94) - 46) / 24));
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      data[i + 3] = data[i + 3] < 112 ? 0 : 255;
+      for (let j = 0; j < 3; j++) {
+        const tone = Math.round(data[i + j] / 9) * 9;
+        data[i + j] = tint ? tone + tint[j] * light : tone;
+      }
+    }
   }
   ctx.putImageData(image, 0, 0);
 }
@@ -602,15 +620,27 @@ function show(ctx, image, x, y, height) {
   ctx.restore();
 }
 
-export function drawPortrait(ctx, look, x, y, height, young = false) {
-  const key = JSON.stringify([look, young]);
-  const image = collect(portraits, key, 12, () => {
+export function getPortraitSprite(look, young = false, mood = null) {
+  const key = JSON.stringify([look, young, mood]);
+  return collect(portraits, key, 20, () => {
     const canvas = sprite(200, 200);
     const brush = canvas.getContext('2d', { willReadFrequently: true });
     portrait(paint(brush, look), young);
-    pixelGrid(brush);
+    pixelGrid(brush, mood);
     return canvas;
   });
+}
+
+export function drawPortrait(
+  ctx,
+  look,
+  x,
+  y,
+  height,
+  young = false,
+  mood = null,
+) {
+  const image = getPortraitSprite(look, young, mood);
   show(ctx, image, x, y, height);
 }
 

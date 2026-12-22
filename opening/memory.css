@@ -1,0 +1,73 @@
+/* Visible targets follow the image below them. Captions stay at the screen edge. */
+.opening .aim {
+  z-index: 1;
+  pointer-events: none;
+}
+.opening .ui {
+  pointer-events: none;
+}
+.opening .ui :is(button, input, .ink, .bottom, .water-canvas, .likeness) {
+  pointer-events: auto;
+}
+.fork-note {
+  position: fixed;
+  z-index: 20;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  padding: 0.6em 1em;
+  color: #fff3d5;
+  background: #291917;
+  border: 1px solid #c1a161;
+  pointer-events: none;
+}
+.prop-art {
+  display: block;
+  width: clamp(64px, 10vw, 154px);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 3px #180f18) drop-shadow(0 0 10px #21101c);
+  pointer-events: none;
+}
+.pin.on .prop-art {
+  filter: drop-shadow(0 1px 1px #311517) drop-shadow(0 0 6px #ffc465);
+}
+.memory-shot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 54% 55% at 50% 53%,
+    #201220aa,
+    #180f18bb 65%,
+    #1e111958
+  );
+}
+.memory-shot canvas {
+  position: absolute;
+  width: min(99vw, 107vh);
+  height: auto;
+  image-rendering: pixelated;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 7px #23131a9c);
+  mask-image: radial-gradient(ellipse 51% 50%, black 55%, transparent 100%);
+}
+@media (orientation: portrait) {
+  .memory-shot canvas {
+    width: 119vw;
+  }
+}
+
+.hanging-tool {
+  position: absolute;
+  top: 27%;
+  left: 11%;
+  height: 22%;
+  width: auto;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 2px #170d17);
+}

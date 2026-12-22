@@ -1,6 +1,16 @@
 import './style.css';
+import './memory.css';
+import { animateMemory, drawGesture, hangTool } from './thread.js';
+import { choices } from './choices.js';
 import { families } from './stories.js';
 import { drawPortrait, drawWalker } from './portrait.js';
+import { createWaterReflection } from './water.js';
+import {
+  sound as rawSound,
+  setAmbience,
+  stopAmbience,
+  setVolume,
+} from './audio.js';
 import { archive } from './archive.js';
 import {
   household,
@@ -23,8 +33,11 @@ import island from './assets/island.webp';
 import sky from './assets/sky.webp';
 
 const app = document.querySelector('#app');
-const lookup = (sel) => app.querySelector(sel);
 const backgrounds = [river, port, island];
+const REGION_AUDIO = ['river', 'port', 'island'];
+const SKIN_SWATCHES = ['#ffe1c3', '#ffcf9f', '#ebb17c', '#bc704d'];
+const HAIR_SWATCHES = ['#242131', '#4a333b', '#754133'];
+
 const settings = {
   volume: 0.27,
   large: false,
@@ -32,10 +45,12 @@ const settings = {
   motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
   subtitles: true,
 };
+
 let disk,
   slots = [],
   storageError = false,
   sessionStore;
+
 function tempStorage() {
   const map = new Map();
   return {
@@ -56,12 +71,14 @@ function tempStorage() {
     },
   };
 }
+
 function beginTemporary() {
   sessionStore = tempStorage();
   reload();
   if (draft) go('wake');
   else begin();
 }
+
 function reload() {
   try {
     disk = archive(sessionStore || window.localStorage);
@@ -71,6 +88,7 @@ function reload() {
     storageError = true;
   }
 }
+
 reload();
 try {
   Object.assign(
@@ -78,35 +96,25 @@ try {
     JSON.parse(localStorage.getItem('journey.settings') || '{}'),
   );
 } catch {}
-let audio;
-function sound(kind = 'click') {
-  try {
-    if (!settings.volume) return;
-    audio ||= new AudioContext();
-    if (audio.state === 'suspended') audio.resume();
-    const t = audio.currentTime;
-    const notes = {
-      click: [494],
-      yes: [392, 587, 784],
-      river: [660, 440],
-      port: [140, 110],
-      island: [330, 294, 392],
-    };
-    (notes[kind] || notes.click).forEach((pitch, i) => {
-      const g = audio.createGain(),
-        o = audio.createOscillator(),
-        time = t + i * 0.1;
-      o.type = 'sine';
-      o.frequency.value = pitch;
-      o.connect(g).connect(audio.destination);
-      g.gain.setValueAtTime(0.001, time);
-      g.gain.linearRampToValueAtTime(0.16 * settings.volume, time + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, time + 0.62);
-      o.start(time);
-      o.stop(time + 0.63);
-    });
-  } catch {}
-}
+setVolume(settings.volume);
+
+// ── State ───────────────────────────────────────────────────────────────────
+
+const doors = [
+  '锅边有张矮凳，刚好够我踩着学抻面。',
+  '爹娘算一天的账，我替他们拨回算珠。',
+  '家里人在山上修行，姐姐提灯来接我。',
+  '这家添一碗，那家添一双筷子。',
+  '白天跟师父认药，夜里守着药炉。',
+  '一家人靠这满栈的瓷碗过活。',
+  '跟师叔守潮，天没亮就得听钟。',
+  '戏班走到哪儿，我和小满就睡到哪儿。',
+  '娘教我补网，先从认线头学起。',
+  '跟爹守铺，来船的日子最忙。',
+  '一家人守着泉眼，夜里轮流听水。',
+  '我和阿芦睡船棚，抬头就能数清补丁。',
+];
+
 let draft,
   page = 'title',
   panel = '',
@@ -114,21 +122,39 @@ let draft,
   quick = false,
   priorFace = false,
   young = false,
-  feature = 'hair';
+  faceDrawer = false;
+
 let nameField = 'name',
   cat = '灵根',
   index = 0,
   showAll = false,
   rerolls = 0,
-  undo,
+  undo = null,
   slotIndex = 0,
   backup = false;
-let cleanup,
+
+let cleanup = null,
   loading = false,
   reply = '',
-  replyNext,
+  replyNext = null,
   notice = '',
+  noticeTimer = null,
   lastTap = 0;
+
+// Persistent stage references (kept alive across preview/trait updates)
+let stageRefs = null;
+let stopGesture;
+let gesture = null;
+let lastPlateKey = '';
+let waterCtrl = null;
+let waterCanvasEl = null;
+
+let soundPlayed = false;
+function sound(kind = 'click') {
+  soundPlayed = true;
+  rawSound(kind);
+}
+
 const randomId = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const safe = (value) =>
   String(value).replace(
@@ -140,10 +166,12 @@ const safe = (value) =>
   );
 const current = () => families[draft?.family];
 const variant = () => current().variants[draft.a * 2 + draft.b];
+const lookup = (sel) => app.querySelector(sel);
+
 const clicks = [];
 function btn(label, fn, cls = '', attrs = '') {
   return (
-    '<button class="' +
+    '<button type="button" class="' +
     cls +
     '" data-do="' +
     (clicks.push(fn) - 1) +
@@ -154,6 +182,7 @@ function btn(label, fn, cls = '', attrs = '') {
     '</button>'
   );
 }
+
 const caption = (text, style = '') =>
   '<div class="caption ' + style + '">' + safe(text) + '</div>';
 const menuLink = (text, fn, selected = false) =>
@@ -166,77 +195,247 @@ const flex = (s, cls = '') => '<div class="flex ' + cls + '">' + s + '</div>';
 const seal = () => '<img class="seal" src="' + logo + '" alt="">';
 const box = (inner, cls = '') =>
   '<div class="ink ' + cls + '">' + inner + '</div>';
+
+function showNotice(msg) {
+  notice = msg;
+  if (noticeTimer) clearTimeout(noticeTimer);
+  if (stageRefs?.toast) {
+    stageRefs.toast.textContent = msg;
+    stageRefs.toast.hidden = !msg;
+  }
+  if (msg) {
+    noticeTimer = setTimeout(() => {
+      notice = '';
+      if (stageRefs?.toast) stageRefs.toast.hidden = true;
+    }, 2800);
+  }
+}
+
+// ── Persistent Stage & Cinematic Camera ─────────────────────────────────────
+
+function ensureStage() {
+  if (stageRefs && app.contains(stageRefs.stage)) return;
+  app.innerHTML =
+    '<div class="stage" aria-hidden="true">' +
+    '<div class="sky" style="background-image:url(' +
+    sky +
+    ')"></div>' +
+    '<div class="art"><div class="camera"><div class="plate"></div></div></div>' +
+    '<div class="vignette"></div>' +
+    '<div class="dust"></div>' +
+    '<div class="veil"></div>' +
+    '</div>' +
+    '<div class="camera aim"></div><div class="ui"></div>' +
+    '<div class="toast" role="alert" hidden></div>';
+  stageRefs = {
+    stage: app.querySelector('.stage'),
+    aim: app.querySelector('.aim'),
+    plate: app.querySelector('.plate'),
+    veil: app.querySelector('.veil'),
+    ui: app.querySelector('.ui'),
+    toast: app.querySelector('.toast'),
+  };
+  lastPlateKey = '';
+}
+
+function flashVeil(mode = 'ink') {
+  if (!settings.motion || !stageRefs?.veil) return;
+  const v = stageRefs.veil;
+  v.className = mode === 'dawn' ? 'veil dawn-flash' : 'veil flash';
+  // Force reflow so transition from flash back to 0 always plays
+  void v.offsetWidth;
+  requestAnimationFrame(() => {
+    v.className = 'veil';
+  });
+}
+
+function getCoords() {
+  if (page === 'region')
+    return [
+      [19, 55],
+      [49, 46],
+      [83, 34],
+    ];
+  if (page === 'family')
+    return [
+      [15, 52],
+      [39, 44],
+      [62, 48],
+      [85, 52],
+    ];
+  if (page === 'a') return positions[draft.family];
+  if (page === 'b')
+    return [
+      [29, 60],
+      [72, 60],
+    ];
+  return [];
+}
+
+function syncBackdrop(transitionMode = null) {
+  ensureStage();
+  if (page === 'title') {
+    if (lastPlateKey !== 'title') {
+      if (lastPlateKey) flashVeil('ink');
+      lastPlateKey = 'title';
+    }
+    syncCamera();
+    return;
+  }
+  const origin = page === 'region' || page === 'family';
+  const slot = origin
+    ? page === 'region'
+      ? 0
+      : draft.region + 1
+    : (draft.family ?? -1) % 4;
+  const uri =
+    origin || draft.family === null ? coast : backgrounds[draft.region];
+  const q = slot === -1 ? 0 : slot;
+  const plateKey = page + ':' + uri + ':' + q;
+
+  if (lastPlateKey && lastPlateKey !== plateKey && transitionMode !== 'none') {
+    flashVeil(transitionMode || (page === 'wake' ? 'dawn' : 'ink'));
+  }
+  stageRefs.plate.style.backgroundImage = 'url(' + uri + ')';
+  stageRefs.plate.style.backgroundPosition =
+    (q % 2 ? 99.5 : 0.5) + '% ' + (q < 2 ? 0.5 : 99.5) + '%';
+  lastPlateKey = plateKey;
+  syncCamera();
+}
+
+function syncCamera() {
+  if (!stageRefs) return;
+  // Both persistent planes inherit the same transform, including during a pan.
+  const cam = app;
+  const focusable =
+    !panel &&
+    !reply &&
+    preview !== null &&
+    ['region', 'family', 'a', 'b'].includes(page);
+  if (!focusable || !settings.motion) {
+    cam.style.setProperty('--cam-ox', '50%');
+    cam.style.setProperty('--cam-oy', '50%');
+    cam.style.setProperty('--cam-tx', '0%');
+    cam.style.setProperty('--cam-ty', '0%');
+    cam.style.setProperty('--cam-s', '1');
+    return;
+  }
+  const coords = getCoords();
+  const pt = coords[preview];
+  if (!pt) return;
+  const [x, y] = pt;
+  const scale = page === 'family' ? 1.09 : page === 'region' ? 1.07 : 1.06;
+  // Gentle nudge so focused doorway/prop moves softly toward center without revealing edges
+  const tx = Math.max(-2.2, Math.min(2.2, (50 - x) * 0.06));
+  const ty = Math.max(-1.8, Math.min(1.8, (50 - y) * 0.05));
+  cam.style.setProperty('--cam-ox', x + '%');
+  cam.style.setProperty('--cam-oy', y + '%');
+  cam.style.setProperty('--cam-tx', tx.toFixed(2) + '%');
+  cam.style.setProperty('--cam-ty', ty.toFixed(2) + '%');
+  cam.style.setProperty('--cam-s', String(scale));
+}
+
+function syncAmbience() {
+  if (page === 'play') {
+    stopAmbience();
+    return;
+  }
+  if (page === 'title') {
+    stopAmbience();
+    return;
+  }
+  if (page === 'region') {
+    setAmbience(preview !== null ? REGION_AUDIO[preview] : 'wind');
+  } else if (page === 'face') {
+    setAmbience('water');
+  } else if (page === 'wake') {
+    setAmbience('dawn');
+  } else if (draft?.region !== null && draft?.region !== undefined) {
+    setAmbience(REGION_AUDIO[draft.region]);
+  }
+}
+
+function stopWater() {
+  if (waterCtrl) {
+    waterCtrl.stop();
+    waterCtrl = null;
+  }
+  waterCanvasEl = null;
+}
+
+// ── Navigation & Flow ───────────────────────────────────────────────────────
+
 function open(which = '') {
-  notice = '';
+  showNotice('');
   panel = which;
   paint();
 }
-function go(p) {
+
+function go(p, transitionMode = null) {
+  const prevPage = page;
+  if (prevPage === 'face' && p !== 'face') stopWater();
   page = p;
-  notice = '';
+  showNotice('');
   panel = '';
   preview = null;
   reply = '';
+  gesture = null;
+  if (p === 'face') faceDrawer = false;
   if (quick && ['a', 'b'].includes(page)) preview = suggest(draft, page);
+  if (p === 'wake' && prevPage !== 'wake') sound('latch');
+  else if (p === 'face' && prevPage !== 'face') sound('water');
+  syncBackdrop(transitionMode);
+  syncAmbience();
   paint();
 }
-function say(text, next) {
+
+function say(text, next, kind = null) {
+  gesture = kind === null ? null : { kind, elapsed: 0, contact: false };
   reply = text;
   replyNext = next;
   preview = null;
+  syncCamera();
   paint();
 }
+
 function home() {
   cleanup?.();
   cleanup = null;
+  stopWater();
+  stopAmbience();
   draft = null;
   loading = false;
+  stageRefs = null;
   reload();
   go('title');
 }
+
 function begin() {
   draft = newLife(randomId());
-  quick = priorFace = young = showAll = false;
+  quick = priorFace = young = showAll = faceDrawer = false;
   undo = null;
   rerolls = 0;
-  go('region');
+  sound('yes');
+  go('region', 'ink');
 }
-function menu() {
-  const latest = slots.find((s) => s.data);
-  return (
-    '<div class="menu">' +
-    seal() +
-    (latest ? menuLink('继续游戏', () => play(latest.data), true) : '') +
-    menuLink(
-      '新建游戏',
-      storageError ? () => open('temporary') : begin,
-      !latest,
-    ) +
-    (slots.length
-      ? menuLink('读取存档', () => {
-          slotIndex = 0;
-          backup = false;
-          open('slots');
-        })
-      : '') +
-    menuLink('游戏设置', () => open('settings')) +
-    (storageError ? btn('存档未读到 · 重试', home, 'warning') : '') +
-    '</div>'
-  );
-}
+
 function back() {
   if (loading) return;
+  sound('back');
   if (panel) {
     open(panel === 'abandon' ? 'pause' : '');
     return;
   }
   if (reply) {
+    gesture = null;
     reply = '';
     paint();
     return;
   }
   if (preview !== null) {
     preview = null;
+    syncCamera();
+    syncAmbience();
     paint();
     return;
   }
@@ -260,10 +459,12 @@ function back() {
   };
   go(prev[page]);
 }
+
 function equipSex(s) {
   draft.look.sex = draft.sex = s;
   if (!draft.made && !draft.locks.hair) draft.look.hair = s === 1 ? 1 : 0;
 }
+
 function fortune(faceFirst = false) {
   quick = true;
   if (faceFirst && draft.family === null) {
@@ -286,30 +487,14 @@ function fortune(faceFirst = false) {
   else if (draft.b === null) go('b');
   else go('wake');
 }
-function control() {
-  return (
-    '<div class="corner">' +
-    btn('‹ 返回', back, 'soft') +
-    '</div><div class="side">' +
-    (['region', 'family'].includes(page)
-      ? btn(
-          '此处随缘',
-          () => {
-            preview = suggest(draft, page);
-            paint();
-          },
-          'soft',
-        )
-      : '') +
-    btn('全凭天意', () => open('fate'), 'soft') +
-    btn('Ⅱ', () => open('pause'), 'soft pause', 'aria-label="暂停"') +
-    '</div>'
-  );
-}
+
 function answer(i) {
   if (preview !== i) {
-    if (page === 'region') sound(['river', 'port', 'island'][i]);
+    if (page === 'region') sound(REGION_AUDIO[i]);
+    else sound('click');
     preview = i;
+    syncCamera();
+    syncAmbience();
     paint();
     return;
   }
@@ -325,15 +510,83 @@ function answer(i) {
     young = false;
     say(current().ui.care, () => go('face'));
   } else {
-    const a = page === 'a';
+    const isA = page === 'a';
     choose(draft, page, i);
-    const next = () => go(a ? 'b' : 'wake');
-    const effect = a ? current().ui.sa[i] : current().ui.ba[i];
+    const next = () => go(isA ? 'b' : 'wake', isA ? 'ink' : 'dawn');
+    const effect = isA ? current().ui.sa[i] : current().ui.ba[i];
     const advance = () =>
-      a && !quick ? say(current().ui.link[i], next) : next();
-    say(effect, advance);
+      isA && !quick ? say(current().ui.link[i], next) : next();
+    say(effect, advance, draft.family === 0 ? (isA ? i : 2 + i) : null);
   }
 }
+
+// ── Views ───────────────────────────────────────────────────────────────────
+
+function menu() {
+  const latest = slots.find((s) => s.data);
+  return (
+    '<div class="menu">' +
+    seal() +
+    (latest ? menuLink('继续游戏', () => play(latest.data), true) : '') +
+    menuLink(
+      '新建游戏',
+      storageError ? () => open('temporary') : begin,
+      !latest,
+    ) +
+    (slots.length
+      ? menuLink('读取存档', () => {
+          slotIndex = 0;
+          backup = false;
+          open('slots');
+        })
+      : '') +
+    menuLink('游戏设置', () => open('settings')) +
+    (storageError ? btn('存档未读到 · 重试', home, 'warning') : '') +
+    '</div>'
+  );
+}
+
+function control() {
+  const scanDoors =
+    !reply && page === 'family'
+      ? btn(
+          '找一找',
+          () => {
+            preview = preview === null ? 0 : (preview + 1) % 4;
+            sound('click');
+            syncCamera();
+            paint();
+          },
+          'soft scan-doors',
+        )
+      : '';
+  const localFate =
+    !reply && ['region', 'family'].includes(page)
+      ? btn(
+          '此处随缘',
+          () => {
+            preview = suggest(draft, page);
+            if (page === 'region') sound(REGION_AUDIO[preview]);
+            else sound('click');
+            syncCamera();
+            syncAmbience();
+            paint();
+          },
+          'soft',
+        )
+      : '';
+  return (
+    '<div class="corner">' +
+    btn('返回', back, 'soft') +
+    '</div><div class="side">' +
+    scanDoors +
+    localFate +
+    btn('全凭天意', () => open('fate'), 'soft') +
+    btn('Ⅱ', () => open('pause'), 'soft pause', 'aria-label="暂停"') +
+    '</div>'
+  );
+}
+
 const positions = [
   [
     [33, 68],
@@ -384,6 +637,7 @@ const positions = [
     [72, 61],
   ],
 ];
+
 function scene() {
   const first = page === 'region',
     fam = page === 'family',
@@ -403,65 +657,60 @@ function scene() {
       ? ''
       : first
         ? [
-            '竹筒满了，咚地叩上青石。',
-            '摇橹人收桨，船舷轻轻挨上木桩。',
-            '白浪退下，碎石滚了一滩。',
+            '竹筒蓄满，咚地叩上青石。',
+            '摇橹收桨，船舷轻轻挨上木桩。',
+            '白浪退开，碎石滚过一滩。',
           ][preview]
         : fam
-          ? families[draft.region * 4 + preview].ui.care
-          : (isA ? u.sa : u.ba)[preview];
+          ? doors[draft.region * 4 + preview]
+          : choices[draft.family][page][preview];
   const prompt = first
-    ? '我最早记得的，是哪儿的水声？'
+    ? '最早记得的，是哪处水声？'
     : fam
       ? families[draft.region * 4].question
       : isA
         ? u.conf
         : u.knot;
   const tag = first
-    ? '家乡'
+    ? '听水'
     : fam
       ? origins[draft.region]
-      : (quick ? origins[draft.region] + ' · ' + current().name + '　' : '') +
+      : (quick ? origins[draft.region] + ' · ' + current().name + ' · ' : '') +
         (isA ? '十三岁' : '再后来');
-  const coords = first
-    ? [
-        [19, 55],
-        [49, 46],
-        [83, 34],
-      ]
-    : fam
-      ? [
-          [14, 53],
-          [38, 43],
-          [61, 48],
-          [85, 53],
-        ]
-      : isA
-        ? positions[draft.family]
-        : [
-            [29, 60],
-            [72, 60],
-          ];
+  const coords = getCoords();
+
   let html =
-    '<div class="poem"><small>' + tag + '</small><h1>' + prompt + '</h1></div>';
-  html +=
+    '<div class="poem"><div class="kicker">' +
+    safe(tag) +
+    '</div><h1>' +
+    safe(prompt) +
+    '</h1></div>';
+
+  stageRefs.aim.innerHTML =
     '<div class="hotspots ' +
     (fam ? 'doors' : '') +
     '">' +
     list
       .map((txt, i) => {
         const on = preview === i;
+        const dim = preview !== null && !on;
         const prop = first || fam ? '' : (isA ? u.props : u.props2)[i];
         const [x, y] = coords[i];
         return btn(
-          '<i></i><span>' +
-            (prop ? '<small>' + prop + '</small>' : '') +
-            txt +
+          (prop && draft.family === 0
+            ? '<canvas class="prop-art" width="200" height="86" aria-hidden="true"></canvas>'
+            : '<i class="mark" aria-hidden="true"></i>') +
+            '<span class="plaque">' +
+            (prop ? '<small>' + safe(prop) + '</small>' : '') +
+            safe(txt) +
             '</span>',
           () => answer(i),
-          'pin' + (on ? ' on' : ''),
+          'pin' +
+            (on ? ' on' : '') +
+            (dim ? ' dim' : '') +
+            (prop && y >= 60 ? ' low' : ''),
           'aria-label="' +
-            txt +
+            safe(txt) +
             '" aria-pressed="' +
             on +
             '" style="--x:' +
@@ -473,6 +722,7 @@ function scene() {
       })
       .join('') +
     '</div>';
+
   let warning = '';
   if (
     preview !== null &&
@@ -483,28 +733,33 @@ function scene() {
       (fam && draft.family !== null && draft.family % 4 !== preview) ||
       (isA && draft.a !== null && draft.a !== preview && draft.b !== null))
   )
-    warning = '改选后重答往事';
+    warning = '改选后，后面的往事会重来';
+
   const hint = fam
-    ? '点一处门前，看谁来接你'
+    ? '哪扇门前有人应你'
     : first
-      ? '轻点水声来处'
-      : '点物件细看';
+      ? '指一处听听'
+      : '选一件拿在手里';
+
   if (preview !== null)
     html +=
       '<div class="bottom">' +
       caption((quick ? '天意 · ' : '') + desc) +
+      (warning ? '<div class="caution">' + warning + '</div>' : '') +
       flex(
-        (warning ? '<small>' + warning + '</small>' : '') +
+        btn(
+          '再看看',
+          () => {
+            preview = null;
+            sound('back');
+            syncCamera();
+            syncAmbience();
+            paint();
+          },
+          'soft',
+        ) +
           btn(
-            '再看看',
-            () => {
-              preview = null;
-              paint();
-            },
-            'soft',
-          ) +
-          btn(
-            first ? '在这里' : fam ? '认下这家' : list[preview],
+            first ? '就在这儿' : fam ? '认下这家' : list[preview],
             () => answer(preview),
             'gold',
             'data-confirm',
@@ -512,158 +767,382 @@ function scene() {
       ) +
       '</div>';
   else html += '<div class="hint">' + hint + '</div>';
+
   if (!first && !fam)
-    html += '<canvas class="self" width="208" height="208"></canvas>';
+    html +=
+      '<div class="self-frame"><canvas class="self" width="208" height="208"></canvas></div>';
   return html;
 }
+
+// ── Minimal Water Reflection Character Creator ("水影照面") ─────────────────
+
 function toggleSex(s) {
+  const wasNull = draft.sex === null;
+  const hair = draft.look.hair;
   equipSex(s);
+  if (!wasNull) draft.look.hair = hair;
   young = false;
-  paint();
+  sound('water');
+  paintFaceControlsOnly(wasNull);
 }
-function face() {
-  const d = draft,
-    k = feature,
-    opts = traits[k],
-    value = d.look[k],
-    locked = !!d.locks[k];
+
+function buildFaceControlsHtml() {
+  const d = draft;
+  const editableParts = Object.keys(traits).filter(
+    (t) => !priorFace || t !== 'trim',
+  );
+
   function memorize() {
     undo = { look: { ...d.look }, locks: { ...d.locks } };
   }
-  function cycle(x) {
-    memorize();
-    d.look[k] = (value + x + opts.length - 1) % (opts.length - 1);
-    d.locks[k] = true;
-    paint();
+
+  function stepTrait(k, delta) {
+    const count = traits[k].length - 1;
+    setTrait(k, (d.look[k] + delta + count) % count);
   }
+
+  function setTrait(k, val) {
+    if (d.look[k] === val && d.locks[k]) return;
+    memorize();
+    d.look[k] = val;
+    d.locks[k] = true;
+    sound('water');
+    paintFaceControlsOnly(false, '红结系好，换貌时保留');
+  }
+
+  function toggleKnot(k) {
+    memorize();
+    d.locks[k] = !d.locks[k];
+    sound('click');
+    paintFaceControlsOnly(
+      false,
+      d.locks[k] ? '红结系好，换貌时保留' : '红结松开，换貌时随缘',
+    );
+  }
+
+  function rerollLook() {
+    const unlocked = editableParts.filter((k) => !d.locks[k]);
+    if (!unlocked.length) {
+      sound('back');
+      paintFaceControlsOnly(false, '已全选定');
+      return;
+    }
+    memorize();
+    appearance(d, ++rerolls);
+    sound('water');
+    paintFaceControlsOnly();
+  }
+
   function finish() {
     d.made = true;
+    sound('yes');
     if (priorFace) {
       fortune();
       return;
     }
     go(d.a === null ? 'a' : d.b === null ? 'b' : 'wake');
   }
-  const parts = Object.keys(traits).filter((t) => !priorFace || t !== 'trim');
-  if (!parts.includes(k)) {
-    feature = 'hair';
-    return face();
+
+  function knotBtn(k) {
+    const tied = !!d.locks[k];
+    return btn(
+      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">' +
+        (tied
+          ? '<path d="M10 10 6 5H3v5l4 2 5-2 5 2 4-2V5h-3l-4 5M11 12l-3 5H5m8-5 2 7h3"/><path fill="currentColor" stroke="#ffd884" d="m12 7 3 3-3 3-3-3z"/>'
+          : '<path d="M2 15h4l4-6 3 1M22 8h-4l-4 6-3-1"/>') +
+        '</svg>',
+      () => toggleKnot(k),
+      'knot' + (tied ? ' tied' : ''),
+      'data-focus="knot-' +
+        k +
+        '" aria-pressed="' +
+        tied +
+        '" aria-label="' +
+        traits[k][0] +
+        (tied ? '已系结，点击松开' : '未系结，点击系结') +
+        '" title="' +
+        (tied ? '已系结 · 点此松开' : '系结保留此项') +
+        '"',
+    );
   }
-  const sex = flex(
-    ['男', '女', '随缘']
-      .map((s, i) =>
-        btn(
-          s,
-          () => toggleSex(i < 2 ? i : suggest(d, 'sex')),
-          d.sex === i ? 'gold' : 'soft',
-        ),
-      )
-      .join(''),
-  );
-  const bust =
-    '<div class="portrait ' +
-    (d.sex === null ? 'unformed' : '') +
-    '"><div class="water"></div><canvas width="416" height="416"></canvas><div class="shine"></div></div>';
-  const age = priorFace
-    ? ''
-    : btn(
-        young ? '看十五岁' : '看当时',
-        () => {
-          young = !young;
-          paint();
-        },
-        'soft',
-      );
-  return (
-    bust +
-    '<div class="likeness">' +
-    (d.sex === null
-      ? '<h1>水里的人，是我。</h1>' + sex
-      : sex +
-        flex(
-          parts
-            .map((p) =>
-              btn(
-                traits[p][0],
-                () => {
-                  feature = p;
-                  paint();
-                },
-                'option' + (feature === p ? ' active' : ''),
-              ),
-            )
-            .join(''),
-          'features',
-        ) +
-        flex(
-          btn('‹', () => cycle(-1), 'circle', 'aria-label="上一个"') +
-            btn(
-              (locked ? '◆ ' : '◇ ') + opts[value + 1],
-              () => {
-                d.locks[k] = !locked;
-                paint();
-              },
-              'value',
-              'aria-label="锁定或解开"',
-            ) +
-            btn('›', () => cycle(1), 'circle', 'aria-label="下一个"'),
-          'dial',
-        ) +
-        '<small>' +
-        (locked ? '已锁定 · 点此项解开' : '点此项锁定') +
-        '</small>' +
-        flex(
+
+  function stepperRow(k) {
+    const opts = traits[k];
+    const val = d.look[k];
+    return (
+      '<div class="trait-row">' +
+      '<span class="trait-label">' +
+      opts[0] +
+      '</span>' +
+      '<div class="stepper">' +
+      btn(
+        '‹',
+        () => stepTrait(k, -1),
+        'step',
+        'aria-label="上一个' + opts[0] + '"',
+      ) +
+      '<span class="step-val">' +
+      opts[val + 1] +
+      '</span>' +
+      btn(
+        '›',
+        () => stepTrait(k, 1),
+        'step',
+        'aria-label="下一个' + opts[0] + '"',
+      ) +
+      '</div>' +
+      knotBtn(k) +
+      '</div>'
+    );
+  }
+
+  function swatchRow(k, colors) {
+    const opts = traits[k];
+    const val = d.look[k];
+    return (
+      '<div class="trait-row">' +
+      '<span class="trait-label">' +
+      opts[0] +
+      '</span>' +
+      '<div class="swatches">' +
+      colors
+        .map((hex, idx) =>
           btn(
-            '随缘换貌',
-            () => {
-              memorize();
-              appearance(d, ++rerolls);
-              paint();
-            },
-            'soft',
-          ) +
-            (undo
-              ? btn(
-                  '撤销',
-                  () => {
-                    d.look = {
-                      ...undo.look,
-                      sex: d.sex,
-                      region: d.look.region,
-                    };
-                    d.locks = undo.locks;
-                    undo = null;
-                    paint();
-                  },
-                  'soft',
-                )
-              : '') +
-            age,
-        ) +
-        flex(btn(priorFace ? '余下随缘' : '就这样', finish, 'gold wide'))) +
+            '',
+            () => setTrait(k, idx),
+            'swatch' + (val === idx ? ' on' : ''),
+            'style="--sw:' +
+              hex +
+              '" aria-label="' +
+              opts[idx + 1] +
+              '" title="' +
+              opts[idx + 1] +
+              '" aria-pressed="' +
+              (val === idx) +
+              '"',
+          ),
+        )
+        .join('') +
+      '</div>' +
+      knotBtn(k) +
+      '</div>'
+    );
+  }
+
+  if (d.sex === null) {
+    return (
+      '<div class="likeness first-ask">' +
+      '<h1>水里有个人</h1>' +
+      flex(
+        btn('男', () => toggleSex(0), 'soft') +
+          btn('女', () => toggleSex(1), 'soft') +
+          btn('随缘', () => toggleSex(suggest(d, 'sex')), 'gold'),
+      ) +
+      '</div>'
+    );
+  }
+
+  // Fine adjustments replace the three core rows instead of extending the panel.
+  const extras = ['color', 'face', 'mark', ...(priorFace ? [] : ['trim'])];
+  function showTrait(k) {
+    faceDrawer = k;
+    sound('click');
+    paintFaceControlsOnly();
+  }
+
+  function revert() {
+    if (!undo) return;
+    d.look = { ...undo.look, sex: d.sex, region: d.look.region };
+    d.locks = undo.locks;
+    undo = null;
+    sound('back');
+    paintFaceControlsOnly();
+  }
+
+  const rows = faceDrawer
+    ? '<div class="fine-tabs">' +
+      extras
+        .map((k) =>
+          btn(
+            traits[k][0],
+            () => showTrait(k),
+            'option' + (k === faceDrawer ? ' active' : ''),
+            'aria-pressed="' + (k === faceDrawer) + '"',
+          ),
+        )
+        .join('') +
+      '</div>' +
+      (faceDrawer === 'color'
+        ? swatchRow('color', HAIR_SWATCHES)
+        : stepperRow(faceDrawer))
+    : stepperRow('hair') +
+      stepperRow('eyes') +
+      swatchRow('skin', SKIN_SWATCHES);
+
+  return (
+    '<div class="likeness">' +
+    '<div class="likeness-head">' +
+    '<div class="seg" role="group" aria-label="男女">' +
+    btn(
+      '男',
+      () => toggleSex(0),
+      d.sex === 0 ? 'on' : '',
+      'aria-pressed="' + (d.sex === 0) + '"',
+    ) +
+    btn(
+      '女',
+      () => toggleSex(1),
+      d.sex === 1 ? 'on' : '',
+      'aria-pressed="' + (d.sex === 1) + '"',
+    ) +
+    btn('随缘', () => toggleSex(suggest(d, 'sex'))) +
     '</div>' +
-    (d.sex !== null
-      ? '<div class="figure"><canvas width="168" height="208"></canvas><small>' +
-        (young ? '当时' : '十五岁') +
-        '</small></div>'
-      : '')
+    '<div class="drawer-toggle">' +
+    btn(
+      faceDrawer ? '收起细调' : '细调',
+      () => showTrait(faceDrawer ? false : extras[0]),
+      'text-btn',
+      'data-focus="drawer" aria-expanded="' + !!faceDrawer + '"',
+    ) +
+    '</div></div>' +
+    '<div class="trait-list">' +
+    rows +
+    '</div>' +
+    '<div class="face-actions">' +
+    btn('随缘换貌', rerollLook, 'soft', 'title="仅换未系朱结之处"') +
+    btn('撤销', revert, 'text-btn', undo ? '' : 'disabled') +
+    btn(priorFace ? '余下随缘' : '就这样', finish, 'gold') +
+    '</div></div>'
   );
 }
+
+function buildFigureColHtml() {
+  const d = draft;
+  if (d.sex === null) return '<div class="figure-col"></div>';
+  return (
+    '<div class="figure-col">' +
+    '<canvas class="walker-canvas" width="168" height="208"></canvas>' +
+    (priorFace
+      ? '<small>十五岁</small>'
+      : btn(
+          young ? '看十五岁' : '看当时',
+          () => {
+            young = !young;
+            sound('water');
+            paintFaceControlsOnly();
+          },
+          'soft age-btn',
+          'data-focus="age"',
+        )) +
+    '</div>'
+  );
+}
+
+function syncFaceCanvases() {
+  if (waterCanvasEl && !waterCtrl) {
+    waterCtrl = createWaterReflection(waterCanvasEl);
+  }
+  if (waterCtrl) {
+    waterCtrl.update({
+      look: draft.look,
+      young: !priorFace && young,
+      unformed: draft.sex === null,
+      region: draft.family === null ? -1 : draft.region,
+      motion: settings.motion,
+    });
+  }
+  const walk = stageRefs?.ui?.querySelector('.walker-canvas');
+  if (walk && draft.sex !== null) {
+    const wctx = walk.getContext('2d');
+    wctx.clearRect(0, 0, walk.width, walk.height);
+    drawWalker(
+      wctx,
+      draft.look,
+      84,
+      198,
+      !priorFace && young ? 148 : 190,
+      0,
+      'down',
+    );
+  }
+}
+
+// Re-render ONLY the controls and standing figure on "face" so the live water canvas never resets!
+function paintFaceControlsOnly(bigRipple = false, hint = '') {
+  if (
+    page !== 'face' ||
+    panel ||
+    !stageRefs?.ui?.querySelector('.face-stage')
+  ) {
+    paint();
+    return;
+  }
+  clicks.length = 0;
+  const stageEl = stageRefs.ui.querySelector('.face-stage');
+  const focusKey = (el) =>
+    el?.dataset.focus || el?.getAttribute('aria-label') || el?.textContent;
+  const focused = focusKey(stageEl.querySelector('button:focus-visible'));
+  const existingControls = stageRefs.ui.querySelector('.corner');
+  if (existingControls) {
+    const cornerWrap = document.createElement('div');
+    cornerWrap.innerHTML = control();
+    const [nextCorner, nextSide] = Array.from(cornerWrap.children);
+    if (nextCorner)
+      stageRefs.ui.querySelector('.corner')?.replaceWith(nextCorner);
+    if (nextSide) stageRefs.ui.querySelector('.side')?.replaceWith(nextSide);
+  }
+  const figWrap = document.createElement('div');
+  figWrap.innerHTML = buildFigureColHtml();
+  stageEl.querySelector('.figure-col')?.replaceWith(figWrap.firstChild);
+
+  const likeWrap = document.createElement('div');
+  likeWrap.innerHTML = buildFaceControlsHtml();
+  stageEl.querySelector('.likeness')?.replaceWith(likeWrap.firstChild);
+
+  const note = stageEl.querySelector('.water-note');
+  if (note) {
+    note.setAttribute('aria-live', 'polite');
+    note.textContent =
+      hint || (draft.sex === null ? '先辨男女，水影自明' : '轻点水面可起涟漪');
+  }
+  if (focused) {
+    const match = [...stageEl.querySelectorAll('button:enabled')].find(
+      (el) => focusKey(el) === focused,
+    );
+    (match || stageEl.querySelector('.drawer-toggle button'))?.focus({
+      preventScroll: true,
+    });
+  }
+  syncFaceCanvases();
+  if (bigRipple && waterCtrl) waterCtrl.ripple(0.5, 0.56, 1.35);
+}
+
+// ── Wake Scene (Fifteen Years Old) ──────────────────────────────────────────
+
 function wake() {
   const { name, nick } = autoName(draft);
   return (
-    '<div class="waking"><canvas class="me" width="416" height="416"></canvas>' +
-    '<div class="call"><small>' +
-    current().day +
-    '清晨　·　' +
-    variant().caller +
-    '</small><h1>' +
+    '<div class="waking">' +
+    '<canvas class="me" width="416" height="416"></canvas>' +
+    '<div class="call">' +
+    '<div class="call-meta">' +
+    '<span>' +
+    safe(current().day) +
+    '清晨</span>' +
+    '<span class="sep" aria-hidden="true">·</span>' +
+    '<span>' +
+    safe(variant().caller) +
+    '</span>' +
+    '</div>' +
+    '<h1>' +
     safe(variant().wake.replace('{name}', nick)) +
-    '</h1></div></div>' +
+    '</h1>' +
+    '</div>' +
+    '</div>' +
     '<div class="bottom">' +
     flex(
       btn(
-        '姓名　' + safe(name),
+        safe(name),
         () => {
           nameField = 'name';
           open('name');
@@ -699,6 +1178,9 @@ function wake() {
     '</div>'
   );
 }
+
+// ── Modal Sheets (Name, Talent, Household, Settings, Saves, Pause, Fate) ───
+
 function namePanel() {
   const values = autoName(draft);
   const isName = nameField === 'name';
@@ -708,13 +1190,14 @@ function namePanel() {
       [...text].length > (isName ? 6 : 4) ||
       /[\u0000-\u001f\u007f]/u.test(text)
     ) {
-      lookup('.name-info').textContent = '太长了，换个短些的称呼吧。';
+      lookup('.name-info').textContent = '字数多了，换短些的吧。';
       return;
     }
     if (text && text !== values[nameField]) {
       draft.typed[nameField] = text;
       if (!isName) draft.typed.full = false;
     }
+    sound('yes');
     open();
   }
   const val = safe(values[nameField]);
@@ -739,7 +1222,7 @@ function namePanel() {
       val +
       '" autocomplete="off" spellcheck="false">' +
       '<small class="name-info">' +
-      (isName ? '一至六字 · 改姓不改亲缘' : '一至四字 · 熟人这样叫你') +
+      (isName ? '名不过六字 · 改姓不改亲缘' : '熟人唤此名 · 不过四字') +
       '</small>' +
       flex(
         (isName
@@ -766,6 +1249,7 @@ function namePanel() {
     'sheet',
   );
 }
+
 function talentPanel() {
   const book =
     cat === '家中'
@@ -799,7 +1283,7 @@ function talentPanel() {
           ? btn('‹', () => step(-1), 'circle', 'aria-label="上一条"')
           : '') +
           '<strong>' +
-          entry[0] +
+          safe(entry[0]) +
           '</strong>' +
           (entries.length > 1
             ? btn('›', () => step(1), 'circle', 'aria-label="下一条"')
@@ -819,25 +1303,30 @@ function talentPanel() {
               'soft',
             )
           : '') +
-          '<small>' +
+          '<span class="page-num">' +
           (index + 1) +
           ' / ' +
           entries.length +
-          '</small>' +
+          '</span>' +
           btn('收起', () => open(), 'gold'),
       ),
     'sheet',
   );
 }
+
 function settingsPanel() {
   function update(key, value) {
     settings[key] = value;
+    if (key === 'volume') {
+      setVolume(value);
+      syncAmbience();
+    }
     try {
       localStorage.setItem('journey.settings', JSON.stringify(settings));
     } catch {
-      notice = '本次设置仅在这里生效。';
+      showNotice('这次改动只在当前页面生效。');
     }
-    sound();
+    sound(key === 'volume' ? 'water' : 'click');
     paint();
   }
   const toggles = [
@@ -851,40 +1340,49 @@ function settingsPanel() {
       flex(
         btn(
           '−',
-          () => update('volume', Math.max(0, settings.volume - 0.1)),
+          () =>
+            update('volume', Math.max(0, +(settings.volume - 0.1).toFixed(2))),
           'circle',
-          'aria-label="减小音量"',
+          'aria-label="减小声音"',
         ) +
           btn(
             settings.volume
-              ? '音量 ' + Math.round(settings.volume * 100)
-              : '静音',
+              ? '声音 ' + Math.round(settings.volume * 100)
+              : '已静音',
             () => update('volume', settings.volume ? 0 : 0.3),
             'value',
           ) +
           btn(
             '＋',
-            () => update('volume', Math.min(1, settings.volume + 0.1)),
+            () =>
+              update(
+                'volume',
+                Math.min(1, +(settings.volume + 0.1).toFixed(2)),
+              ),
             'circle',
-            'aria-label="增加音量"',
+            'aria-label="增大声音"',
           ),
       ) +
-      flex(
-        toggles
-          .map(([k, t]) =>
-            btn(
-              t + (settings[k] ? ' · 开' : ' · 关'),
-              () => update(k, !settings[k]),
-              'option' + (settings[k] ? ' active' : ''),
-            ),
-          )
-          .join(''),
-        'settings-grid',
-      ) +
+      '<div class="settings-grid">' +
+      toggles
+        .map(([k, t]) =>
+          btn(
+            '<span>' +
+              t +
+              '</span><span class="toggle-state">' +
+              (settings[k] ? '开' : '关') +
+              '</span>',
+            () => update(k, !settings[k]),
+            'toggle-btn' + (settings[k] ? ' on' : ''),
+          ),
+        )
+        .join('') +
+      '</div>' +
       flex(btn('收起', () => open(), 'gold')),
     'sheet',
   );
 }
+
 function saves() {
   const item = slots[slotIndex],
     data = backup ? item.backup : item.data;
@@ -896,7 +1394,7 @@ function saves() {
   return box(
     flex(
       btn('‹', () => shift(-1), 'circle', 'aria-label="上一份"') +
-        '<strong>' +
+        '<strong class="page-num">' +
         (slotIndex + 1) +
         ' / ' +
         slots.length +
@@ -915,7 +1413,7 @@ function saves() {
           '<small>' +
           safe(new Date(data.stamp).toLocaleString('zh-CN')) +
           '</small>'
-        : caption('存档损坏')) +
+        : caption('这份存档已损坏')) +
       flex(
         btn('返回', () => open(), 'soft') +
           (item.backup
@@ -933,6 +1431,7 @@ function saves() {
     'sheet',
   );
 }
+
 function overlay() {
   const close = btn('返回', () => open(), 'soft');
   switch (panel) {
@@ -940,7 +1439,7 @@ function overlay() {
       return saves();
     case 'temporary':
       return box(
-        caption('存储不可用。临时试玩仅保留到本页关闭或刷新。') +
+        caption('本地存储暂不可用，临时试玩只保留到关闭页面。') +
           flex(close + btn('临时试玩', beginTemporary, 'gold')),
         'sheet',
       );
@@ -952,16 +1451,15 @@ function overlay() {
       return talentPanel();
     case 'abandon':
       return box(
-        caption('这次还没存档，要离开吗？') +
+        caption('这一世还没落定，要回云海吗？') +
           flex(
-            btn('留在这里', () => open(), 'gold') +
-              btn('放弃本次', home, 'soft'),
+            btn('留在这里', () => open(), 'gold') + btn('回云海', home, 'soft'),
           ),
         'sheet',
       );
     case 'fate':
       return box(
-        caption('只补没定下的。两次往事，仍由你点头。') +
+        caption('只补未定之事，两回往事仍等你点头。') +
           flex(
             (draft.family === null
               ? btn('先定容貌', () => fortune(true), 'soft')
@@ -994,45 +1492,19 @@ function overlay() {
         'sheet',
       );
   }
+  return '';
 }
-function backdrop() {
-  if (page === 'title')
-    return '<div class="sky" style="background-image:url(' + sky + ')"></div>';
-  const origin = page === 'region' || page === 'family';
-  const slot = origin
-    ? page === 'region'
-      ? 0
-      : draft.region + 1
-    : (draft.family ?? -1) % 4;
-  const uri =
-    origin || draft.family === null ? coast : backgrounds[draft.region];
-  const q = slot === -1 ? 0 : slot;
-  return (
-    '<div class="art"><div class="plate" style="background-image:url(' +
-    uri +
-    ');background-position:' +
-    (q % 2 ? 99.5 : 0.5) +
-    '% ' +
-    (q < 2 ? 0.5 : 99.5) +
-    '%"></div></div>'
-  );
-}
+
+// ── Main Render Loop (Preserves Persistent Stage!) ──────────────────────────
+
 function paint() {
   if (page === 'play') return;
+  ensureStage();
   clicks.length = 0;
-  let center = '';
-  if (!loading && !panel) {
-    if (page === 'title') center = menu();
-    else if (reply)
-      center =
-        '<div class="bottom">' +
-        caption(reply) +
-        btn('继续', replyNext, 'gold') +
-        '</div>';
-    else if (page === 'face') center = face();
-    else if (page === 'wake') center = wake();
-    else center = scene();
-  }
+
+  // Stop live water loop if we left the face screen or opened a blocking sheet
+  if (page !== 'face' || panel || loading) stopWater();
+
   app.className =
     'opening ' +
     page +
@@ -1040,55 +1512,150 @@ function paint() {
     (settings.contrast ? ' contrast' : '') +
     (settings.motion ? '' : ' still') +
     (panel ? ' blocked' : '') +
-    (reply ? ' answer' : '');
-  const content =
-    backdrop() +
-    '<div class="shade"></div><div class="dust" aria-hidden="true"></div>';
-  app.innerHTML =
-    content +
-    (loading
-      ? '<div class="wait">' + seal() + '</div>'
-      : panel
-        ? overlay()
-        : (page === 'title' ? '' : control()) + center) +
-    (notice
-      ? '<div class="toast" role="alert">' + safe(notice) + '</div>'
-      : '');
-  for (const c of app.querySelectorAll('.portrait canvas,.me,.self'))
+    (reply ? ' answer' : '') +
+    (!quick && preview !== null ? ' previewing' : '') +
+    (draft?.family === 0 && (page === 'a' || page === 'b') ? ' granny' : '');
+
+  syncBackdrop('none');
+
+  stopGesture?.();
+  stopGesture = null;
+  stageRefs.plate.replaceChildren();
+  if (
+    draft?.family === 0 &&
+    (page === 'b' || (page === 'a' && reply && !gesture))
+  ) {
+    const prop = document.createElement('canvas');
+    prop.className = 'hanging-tool';
+    prop.width = 100;
+    prop.height = 166;
+    hangTool(prop, draft.a);
+    stageRefs.plate.append(prop);
+  }
+  stageRefs.aim.replaceChildren();
+  let html = '';
+  if (loading) {
+    html = '<div class="wait">' + seal() + '</div>';
+  } else if (panel) {
+    html = overlay();
+  } else {
+    const topBar = page === 'title' ? '' : control();
+    if (page === 'title') html = menu();
+    else if (reply)
+      html =
+        topBar +
+        (gesture !== null
+          ? '<div class="memory-shot"><canvas width="360" height="184" aria-hidden="true"></canvas></div>'
+          : '') +
+        '<div class="bottom">' +
+        caption(reply) +
+        btn('继续', replyNext, 'gold next-line') +
+        '</div>';
+    else if (page === 'face') {
+      html =
+        topBar +
+        '<div class="face-stage">' +
+        buildFigureColHtml() +
+        '<div class="water-col">' +
+        '<canvas class="water-canvas" aria-label="水中倒影，轻点可起涟漪"></canvas>' +
+        '<span class="water-note">' +
+        (draft.sex === null ? '先辨男女，水影自明' : '轻点水面可起涟漪') +
+        '</span>' +
+        '</div>' +
+        buildFaceControlsHtml() +
+        '</div>';
+    } else if (page === 'wake') html = topBar + wake();
+    else html = topBar + scene();
+  }
+
+  stageRefs.ui.innerHTML = html;
+  stageRefs.aim.querySelectorAll('.prop-art').forEach((canvas, i) => {
+    drawGesture(canvas, page === 'a' ? i : i + 2, draft.look, 0, true);
+  });
+  const action = lookup('.memory-shot canvas');
+  if (action) {
+    stopGesture = animateMemory(
+      action,
+      gesture,
+      draft.look,
+      settings.motion && !quick,
+      sound,
+    );
+  }
+
+  if (sessionStore) {
+    stageRefs.ui.insertAdjacentHTML(
+      'beforeend',
+      '<span class="temporary">临时试玩</span>',
+    );
+  }
+
+  // Draw pixel portraits with scene-harmonized ambient lighting
+  const mood =
+    page === 'wake'
+      ? 'dawn'
+      : draft?.region === 0
+        ? 'river'
+        : draft?.region === 1
+          ? 'port'
+          : draft?.region === 2
+            ? 'island'
+            : null;
+  for (const c of stageRefs.ui.querySelectorAll('.me,.self')) {
     drawPortrait(
       c.getContext('2d'),
       draft.look,
       c.width / 2,
       c.height,
       c.height,
-      c.classList.contains('self') ? page === 'a' : page === 'face' && young,
+      c.classList.contains('self') ? page === 'a' : false,
+      mood,
     );
-  if (sessionStore)
-    app.insertAdjacentHTML(
-      'beforeend',
-      '<span class="temporary">临时试玩</span>',
-    );
-  const walk = lookup('.figure canvas');
-  if (walk)
-    drawWalker(
-      walk.getContext('2d'),
-      draft.look,
-      84,
-      198,
-      young ? 146 : 190,
-      0,
-      'down',
-    );
+  }
+
+  // Mount live water reflection canvas on face screen
+  if (page === 'face' && !panel && !loading) {
+    waterCanvasEl = stageRefs.ui.querySelector('.water-canvas');
+    if (waterCanvasEl) {
+      waterCanvasEl.addEventListener('click', (ev) => {
+        const rect = waterCanvasEl.getBoundingClientRect();
+        const nx = (ev.clientX - rect.left) / rect.width;
+        const ny = (ev.clientY - rect.top) / rect.height;
+        sound('water');
+        waterCtrl?.ripple(nx, ny, 1.1);
+      });
+    }
+    syncFaceCanvases();
+  }
+
   if (panel === 'name') {
-    lookup('input').focus();
-    lookup('input').select();
+    const inp = lookup('input');
+    inp?.focus();
+    inp?.select();
   }
 }
+
+// ── Launch Playable World ───────────────────────────────────────────────────
+
+// The save button, autosave and 'main menu' share this path. Keep the notice
+// outside the changing scene so it survives returning to the title.
+function announceFork() {
+  document.querySelector('.fork-note')?.remove();
+  const note = document.createElement('div');
+  note.className = 'fork-note';
+  note.setAttribute('role', 'status');
+  note.textContent = '另一页已保存，这份进度已另存。';
+  document.body.append(note);
+  setTimeout(() => note.remove(), 4400);
+}
+
 async function play(saved, create = false) {
   if (loading) return;
   const prev = page;
   loading = true;
-  notice = '';
+  showNotice('');
+  stopWater();
+  stopAmbience();
   paint();
   try {
     const { preparePlay, startPlay } = await import('./play.js');
@@ -1100,7 +1667,7 @@ async function play(saved, create = false) {
         const oldId = saved.id;
         saved.id = Date.now() + '-' + randomId();
         if (disk.write(saved, true)) {
-          window.alert('另一页已保存。此页进度已另存一份。');
+          announceFork();
           return true;
         }
         saved.id = oldId;
@@ -1111,6 +1678,7 @@ async function play(saved, create = false) {
     };
 
     page = 'play';
+    stageRefs = null;
     app.replaceChildren();
     app.className = 'playing';
     cleanup = startPlay(app, saved, { home, persist, sound, settings });
@@ -1127,20 +1695,60 @@ async function play(saved, create = false) {
     console.error(err);
     page = prev;
     loading = false;
-    notice = '场景未能打开，请重试。';
     reload();
+    syncAmbience();
     paint();
+    showNotice('场景未能打开，请重试。');
   }
 }
+
+// ── Unified Pointer, Keyboard & Gamepad Input ───────────────────────────────
+
 app.addEventListener('click', (e) => {
+  if (loading || page === 'play') return;
   const el = e.target.closest('button[data-do]');
-  if (!el || !app.contains(el) || loading || page === 'play') return;
-  const now = performance.now();
-  if (e.detail > 1 && now - lastTap < 290) return;
-  lastTap = now;
-  sound();
-  clicks[Number(el.dataset.do)]?.();
+  if (el && app.contains(el)) {
+    const now = performance.now();
+    // A second touch on the next line is a page turn. Keep the longer
+    // double-click guard on decisions, back, and mouse navigation.
+    const turningPage = e.pointerType === 'touch' && el.matches('.next-line');
+    if (
+      e.detail > 1 &&
+      now - lastTap < (turningPage ? 120 : 260) &&
+      !el.matches('.step, .scan-doors')
+    )
+      return;
+    lastTap = now;
+    soundPlayed = false;
+    clicks[Number(el.dataset.do)]?.();
+    if (!soundPlayed) rawSound('click');
+    return;
+  }
+  // Clicking empty stage cancels active preview cleanly (per design spec)
+  if (
+    !panel &&
+    !reply &&
+    preview !== null &&
+    !e.target.closest('.bottom, .corner, .side, .ink, .water-canvas')
+  ) {
+    preview = null;
+    sound('back');
+    syncCamera();
+    syncAmbience();
+    paint();
+  }
 });
+
+// Subtle wood-tick hover feedback on hotspots (desktop)
+app.addEventListener(
+  'pointerenter',
+  (e) => {
+    if (loading || page === 'play' || panel) return;
+    if (e.target.matches?.('.pin')) sound('hover');
+  },
+  true,
+);
+
 function direction(delta) {
   const list = Array.from(app.querySelectorAll('.pin,button')).filter(
     (e) => !e.disabled,
@@ -1150,8 +1758,13 @@ function direction(delta) {
     currentIndex < 0
       ? lookup('.pin') || list[0]
       : list[(currentIndex + delta + list.length) % list.length];
-  target?.focus({ preventScroll: true });
+  if (target?.classList.contains('pin')) {
+    const index = [...app.querySelectorAll('.pin')].indexOf(target);
+    if (preview !== index) answer(index);
+    app.querySelectorAll('.pin')[index]?.focus({ preventScroll: true });
+  } else target?.focus({ preventScroll: true });
 }
+
 addEventListener('keydown', (e) => {
   if (
     loading ||
@@ -1190,7 +1803,8 @@ addEventListener('keydown', (e) => {
     direction(['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1);
   }
 });
-let last = '';
+
+let lastPad = '';
 function pad() {
   let gamepad;
   try {
@@ -1214,16 +1828,17 @@ function pad() {
                 gamepad.axes.slice(0, 2).some((a) => a > 0.5)
               ? 'ArrowRight'
               : '';
-    if (key && last !== key) {
+    if (key && lastPad !== key) {
       if (key === 'pause' && draft) open(panel ? '' : 'pause');
       else
         document.body.dispatchEvent(
           new KeyboardEvent('keydown', { key, bubbles: true }),
         );
     }
-    last = key;
+    lastPad = key;
   }
   requestAnimationFrame(pad);
 }
+
 paint();
 if ('getGamepads' in navigator) requestAnimationFrame(pad);
