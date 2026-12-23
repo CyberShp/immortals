@@ -146,6 +146,9 @@ let stageRefs = null;
 let stopGesture;
 let gesture = null;
 let lastPlateKey = '';
+let lastPlateBgKey = '';
+let lastToolKey = '';
+let talentCache = null;
 let waterCtrl = null;
 let waterCanvasEl = null;
 
@@ -236,6 +239,8 @@ function ensureStage() {
     toast: app.querySelector('.toast'),
   };
   lastPlateKey = '';
+  lastPlateBgKey = '';
+  lastToolKey = '';
 }
 
 function flashVeil(mode = 'ink') {
@@ -296,9 +301,13 @@ function syncBackdrop(transitionMode = null) {
   if (lastPlateKey && lastPlateKey !== plateKey && transitionMode !== 'none') {
     flashVeil(transitionMode || (page === 'wake' ? 'dawn' : 'ink'));
   }
-  stageRefs.plate.style.backgroundImage = 'url(' + uri + ')';
-  stageRefs.plate.style.backgroundPosition =
-    (q % 2 ? 99.5 : 0.5) + '% ' + (q < 2 ? 0.5 : 99.5) + '%';
+  const bgKey = uri + ':' + q;
+  if (lastPlateBgKey !== bgKey) {
+    stageRefs.plate.style.backgroundImage = 'url(' + uri + ')';
+    stageRefs.plate.style.backgroundPosition =
+      (q % 2 ? 99.5 : 0.5) + '% ' + (q < 2 ? 0.5 : 99.5) + '%';
+    lastPlateBgKey = bgKey;
+  }
   lastPlateKey = plateKey;
   syncCamera();
 }
@@ -404,10 +413,12 @@ function home() {
   stopWater();
   stopAmbience();
   draft = null;
+  talentCache = null;
   loading = false;
   stageRefs = null;
   reload();
   go('title');
+  syncPadLoop();
 }
 
 function begin() {
@@ -1251,10 +1262,15 @@ function namePanel() {
 }
 
 function talentPanel() {
-  const book =
-    cat === '家中'
-      ? { 家中: household(draft).notes }
-      : readings(innate(draft), showAll);
+  const key = `${draft.seed}|${draft.family}|${draft.b}|${showAll ? 1 : 0}`;
+  if (!talentCache || talentCache.key !== key) {
+    talentCache = {
+      key,
+      house: { 家中: household(draft).notes },
+      talent: readings(innate(draft), showAll),
+    };
+  }
+  const book = cat === '家中' ? talentCache.house : talentCache.talent;
   const entries = book[cat];
   const entry = entries[index];
   function step(diff) {
@@ -1520,17 +1536,22 @@ function paint() {
 
   stopGesture?.();
   stopGesture = null;
-  stageRefs.plate.replaceChildren();
-  if (
+  const toolKey =
     draft?.family === 0 &&
     (page === 'b' || (page === 'a' && reply && !gesture))
-  ) {
-    const prop = document.createElement('canvas');
-    prop.className = 'hanging-tool';
-    prop.width = 100;
-    prop.height = 166;
-    hangTool(prop, draft.a);
-    stageRefs.plate.append(prop);
+      ? `${draft.family}:${draft.a}`
+      : '';
+  if (toolKey !== lastToolKey) {
+    stageRefs.plate.replaceChildren();
+    if (toolKey) {
+      const prop = document.createElement('canvas');
+      prop.className = 'hanging-tool';
+      prop.width = 100;
+      prop.height = 166;
+      hangTool(prop, draft.a);
+      stageRefs.plate.append(prop);
+    }
+    lastToolKey = toolKey;
   }
   stageRefs.aim.replaceChildren();
   let html = '';
@@ -1678,6 +1699,7 @@ async function play(saved, create = false) {
     };
 
     page = 'play';
+    stopPadLoop();
     stageRefs = null;
     app.replaceChildren();
     app.className = 'playing';
@@ -1687,6 +1709,7 @@ async function play(saved, create = false) {
       cleanup = null;
       page = prev;
       loading = false;
+      syncPadLoop();
       open('temporary');
       return;
     }
@@ -1697,6 +1720,7 @@ async function play(saved, create = false) {
     loading = false;
     reload();
     syncAmbience();
+    syncPadLoop();
     paint();
     showNotice('场景未能打开，请重试。');
   }
@@ -1805,40 +1829,80 @@ addEventListener('keydown', (e) => {
 });
 
 let lastPad = '';
-function pad() {
-  let gamepad;
+let padRaf = null;
+function hasConnectedGamepad() {
   try {
-    gamepad = navigator.getGamepads?.()?.[0];
+    const pads = navigator.getGamepads?.();
+    if (!pads) return false;
+    for (let i = 0; i < pads.length; i++) if (pads[i]) return true;
+  } catch {}
+  return false;
+}
+function stopPadLoop() {
+  if (padRaf !== null) {
+    cancelAnimationFrame(padRaf);
+    padRaf = null;
+  }
+  lastPad = '';
+}
+function syncPadLoop() {
+  if (page === 'play' || !hasConnectedGamepad()) {
+    stopPadLoop();
+    return;
+  }
+  if (padRaf === null) padRaf = requestAnimationFrame(pad);
+}
+function pad() {
+  padRaf = null;
+  if (page === 'play') return;
+  let pads;
+  try {
+    pads = navigator.getGamepads?.();
   } catch {
     return;
   }
-  if (gamepad && page !== 'play') {
-    const key = gamepad.buttons[0]?.pressed
-      ? 'Enter'
-      : gamepad.buttons[1]?.pressed
-        ? 'Escape'
-        : gamepad.buttons[9]?.pressed
-          ? 'pause'
-          : gamepad.buttons[12]?.pressed ||
-              gamepad.buttons[14]?.pressed ||
-              gamepad.axes.slice(0, 2).some((a) => a < -0.5)
-            ? 'ArrowLeft'
-            : gamepad.buttons[13]?.pressed ||
-                gamepad.buttons[15]?.pressed ||
-                gamepad.axes.slice(0, 2).some((a) => a > 0.5)
-              ? 'ArrowRight'
-              : '';
-    if (key && lastPad !== key) {
-      if (key === 'pause' && draft) open(panel ? '' : 'pause');
-      else
-        document.body.dispatchEvent(
-          new KeyboardEvent('keydown', { key, bubbles: true }),
-        );
+  let gamepad = null;
+  if (pads) {
+    for (let i = 0; i < pads.length; i++) {
+      if (pads[i]) {
+        gamepad = pads[i];
+        break;
+      }
     }
-    lastPad = key;
   }
-  requestAnimationFrame(pad);
+  if (!gamepad) {
+    lastPad = '';
+    return;
+  }
+  const key = gamepad.buttons[0]?.pressed
+    ? 'Enter'
+    : gamepad.buttons[1]?.pressed
+      ? 'Escape'
+      : gamepad.buttons[9]?.pressed
+        ? 'pause'
+        : gamepad.buttons[12]?.pressed ||
+            gamepad.buttons[14]?.pressed ||
+            gamepad.axes.slice(0, 2).some((a) => a < -0.5)
+          ? 'ArrowLeft'
+          : gamepad.buttons[13]?.pressed ||
+              gamepad.buttons[15]?.pressed ||
+              gamepad.axes.slice(0, 2).some((a) => a > 0.5)
+            ? 'ArrowRight'
+            : '';
+  if (key && lastPad !== key) {
+    if (key === 'pause' && draft) open(panel ? '' : 'pause');
+    else
+      document.body.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true }),
+      );
+  }
+  lastPad = key;
+  padRaf = requestAnimationFrame(pad);
 }
 
 paint();
-if ('getGamepads' in navigator) requestAnimationFrame(pad);
+if ('getGamepads' in navigator) {
+  addEventListener('gamepadconnected', syncPadLoop);
+  addEventListener('gamepaddisconnected', syncPadLoop);
+  syncPadLoop();
+}

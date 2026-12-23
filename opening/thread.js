@@ -15,10 +15,24 @@ export function gestureTime(kind) {
   return [2360, 2360, 1840, 1840][kind];
 }
 
+const pathCache = new Map();
+function getPath(d) {
+  let shape = pathCache.get(d);
+  if (shape) {
+    pathCache.delete(d);
+    pathCache.set(d, shape);
+    return shape;
+  }
+  shape = new Path2D(d);
+  if (pathCache.size >= 128) pathCache.delete(pathCache.keys().next().value);
+  pathCache.set(d, shape);
+  return shape;
+}
+
 function brush(c, trim = false) {
   c.lineJoin = c.lineCap = 'round';
   function path(d, fill, stroke = ink, w = 1.5) {
-    const shape = new Path2D(d);
+    const shape = getPath(d);
     if (fill) {
       c.fillStyle = fill;
       c.fill(shape);

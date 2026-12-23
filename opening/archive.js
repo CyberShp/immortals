@@ -1,6 +1,35 @@
 import { traits, household } from './life.js';
 const prefix = 'journey.first.1/';
 const numberIn = (x, n) => Number.isInteger(x) && x >= 0 && x < n;
+const sameHousehold = (a, b) => {
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return false;
+  const keys = Object.keys(a);
+  if (keys.length !== 8) return false;
+  if (
+    a.caregiver !== b.caregiver ||
+    a.relatives !== b.relatives ||
+    a.householdCoins !== b.householdCoins ||
+    a.debt !== b.debt ||
+    a.money !== b.money ||
+    a.teaCost !== b.teaCost ||
+    a.entrusted !== b.entrusted ||
+    !Array.isArray(a.notes) ||
+    a.notes.length !== b.notes.length
+  )
+    return false;
+  for (let i = 0; i < b.notes.length; i++) {
+    const row = a.notes[i],
+      expected = b.notes[i];
+    if (
+      !Array.isArray(row) ||
+      row.length !== 2 ||
+      row[0] !== expected[0] ||
+      row[1] !== expected[1]
+    )
+      return false;
+  }
+  return true;
+};
 const valid = (x, k) =>
   x &&
   x.version === 1 &&
@@ -29,7 +58,7 @@ const valid = (x, k) =>
   numberIn(x.b, 2) &&
   Math.floor(x.family / 4) === x.look.region &&
   (!x.state.rice || (x.family === 0 && x.a === 1)) &&
-  JSON.stringify(x.household) === JSON.stringify(household(x));
+  sameHousehold(x.household, household(x));
 export function archive(storage) {
   const loaded = new WeakMap();
   const parse = (text, id) => {
@@ -73,18 +102,19 @@ export function archive(storage) {
         const old = storage.getItem(key),
           copy = storage.getItem(key + '/last');
         if (create && (old !== null || copy !== null)) return false;
+        const parsedOld = old ? parse(old, data.id) : null;
         if (
           !create &&
           loaded.has(data) &&
           loaded.get(data) !== old &&
-          parse(old, data.id)
+          parsedOld
         ) {
           this.conflict = true;
           return false;
         }
         const text = JSON.stringify({ ...data, stamp: Date.now() });
         if (!parse(text, data.id)) return false;
-        if (old && parse(old, data.id)) put(key + '/last', old, copy);
+        if (parsedOld) put(key + '/last', old, copy);
         put(key, text, old);
         loaded.set(data, text);
         return true;

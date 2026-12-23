@@ -53,7 +53,9 @@ const GLINTS = [
 
 // A low-resolution, faceless silhouette shared by all undecided drafts.
 // Build it once so changing the eventual look can't leak through the water.
+let sharedShadow = null;
 function silhouette() {
+  if (sharedShadow) return sharedShadow;
   const shadow = document.createElement('canvas');
   shadow.width = shadow.height = 50;
   const pen = shadow.getContext('2d');
@@ -61,7 +63,57 @@ function silhouette() {
   pen.globalCompositeOperation = 'source-in';
   pen.fillStyle = '#0c1b23';
   pen.fillRect(0, 0, 50, 50);
+  sharedShadow = shadow;
   return shadow;
+}
+
+function makeBasinLayer(theme) {
+  const layer = document.createElement('canvas');
+  layer.width = layer.height = SIZE;
+  const pen = layer.getContext('2d');
+  pen.fillStyle = theme.deep;
+  pen.fillRect(0, 0, SIZE, SIZE);
+  pen.fillStyle = theme.mid;
+  pen.beginPath();
+  pen.ellipse(CX, CY - 7, 92, 83, 0, 0, Math.PI * 2);
+  pen.fill();
+  pen.fillStyle = theme.edge;
+  pen.beginPath();
+  pen.ellipse(CX - 10, CY - 20, 59, 50, 0, 0, Math.PI * 2);
+  pen.fill();
+  return layer;
+}
+
+function makeRimLayer(theme) {
+  const layer = document.createElement('canvas');
+  layer.width = layer.height = SIZE;
+  const pen = layer.getContext('2d');
+  const ring = (rx, ry, start = 0, end = Math.PI * 2) => {
+    pen.beginPath();
+    pen.ellipse(CX, CY, rx, ry, 0, start, end);
+    pen.stroke();
+  };
+  pen.strokeStyle = '#140b0e';
+  pen.lineWidth = 2;
+  ring(RX, RY);
+  pen.strokeStyle = theme.glint;
+  pen.globalAlpha = 0.38;
+  pen.lineWidth = 1;
+  ring(RX - 2, RY - 2, Math.PI * 1.08, Math.PI * 1.92);
+  pen.strokeStyle = theme.ripple;
+  pen.globalAlpha = 0.22;
+  ring(RX - 2, RY - 2, Math.PI * 0.14, Math.PI * 0.86);
+  return layer;
+}
+
+const themeLayers = new Map();
+function getThemeLayers(theme) {
+  let pair = themeLayers.get(theme);
+  if (!pair) {
+    pair = { base: makeBasinLayer(theme), rim: makeRimLayer(theme) };
+    themeLayers.set(theme, pair);
+  }
+  return pair;
 }
 
 export function createWaterReflection(canvas) {
@@ -69,9 +121,16 @@ export function createWaterReflection(canvas) {
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
 
+  const basinClip = new Path2D();
+  basinClip.ellipse(CX, CY, RX, RY, 0, 0, Math.PI * 2);
+  const calmClip = new Path2D();
+  calmClip.ellipse(115, 109, 53, 53, 0, 0, Math.PI * 2);
+  calmClip.rect(0, 0, SIZE, SIZE);
+
   let raf = null;
   let motion = true;
   let pal = THEMES.still;
+  let layers = getThemeLayers(pal);
   let shadow;
   let sprite;
   const ripples = [];
@@ -98,14 +157,7 @@ export function createWaterReflection(canvas) {
   }
 
   function surface(t) {
-    ctx.fillStyle = pal.deep;
-    ctx.fillRect(0, 0, SIZE, SIZE);
-    ctx.fillStyle = pal.mid;
-    oval(CX, CY - 7, 92, 83);
-    ctx.fill();
-    ctx.fillStyle = pal.edge;
-    oval(CX - 10, CY - 20, 59, 50);
-    ctx.fill();
+    ctx.drawImage(layers.base, 0, 0);
     ctx.fillStyle = pal.deep;
     for (let y = 8; y < SIZE; y += 6) {
       const wave = Math.round(Math.sin(t * 0.9 + y * 0.11) * 4);
@@ -138,9 +190,7 @@ export function createWaterReflection(canvas) {
     ctx.save();
     if (sprite !== shadow) {
       // Leave a calm area around the face, including the larger child pose.
-      oval(115, 109, 53, 53);
-      ctx.rect(0, 0, SIZE, SIZE);
-      ctx.clip('evenodd');
+      ctx.clip(calmClip, 'evenodd');
     }
     ctx.strokeStyle = pal.ripple;
     ctx.lineWidth = 1;
@@ -182,8 +232,7 @@ export function createWaterReflection(canvas) {
     const t = motion ? now / 1000 : 0.6;
     ctx.clearRect(0, 0, SIZE, SIZE);
     ctx.save();
-    oval(CX, CY, RX, RY);
-    ctx.clip();
+    ctx.clip(basinClip);
     surface(t);
     const energy = advanceRipples(now);
     reflection(t, energy);
@@ -198,20 +247,8 @@ export function createWaterReflection(canvas) {
     });
     ctx.restore();
 
-    ctx.strokeStyle = '#140b0e';
-    ctx.lineWidth = 2;
-    oval(CX, CY, RX, RY);
-    ctx.stroke();
-    ctx.strokeStyle = pal.glint;
-    ctx.globalAlpha = 0.38;
-    ctx.lineWidth = 1;
-    oval(CX, CY, RX - 2, RY - 2, Math.PI * 1.08, Math.PI * 1.92);
-    ctx.stroke();
-    ctx.strokeStyle = pal.ripple;
-    ctx.globalAlpha = 0.22;
-    oval(CX, CY, RX - 2, RY - 2, Math.PI * 0.14, Math.PI * 0.86);
-    ctx.stroke();
     ctx.globalAlpha = 1;
+    ctx.drawImage(layers.rim, 0, 0);
     if (motion) raf = requestAnimationFrame(drawFrame);
   }
 
@@ -225,6 +262,7 @@ export function createWaterReflection(canvas) {
     update(next) {
       const previous = sprite;
       pal = THEMES[next.region] || THEMES.still;
+      layers = getThemeLayers(pal);
       motion = next.motion !== false;
       // The live draft mutates in place. The cache resolves each appearance
       // to a distinct, immutable portrait, even when the look object is reused.

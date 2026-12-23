@@ -8,6 +8,23 @@ import { manipulate } from './play/objects.js';
 import './play.css';
 export { preparePlay } from './play/stage.js';
 
+const groundCache = new Map();
+function getGround(mapName) {
+  let g = groundCache.get(mapName);
+  if (!g) {
+    g = new Ground(maps[mapName].zones);
+    groundCache.set(mapName, g);
+  }
+  return g;
+}
+const STATIC_TASK_KINDS = new Set([
+  'board',
+  'tray',
+  'bowl',
+  'paper',
+  'rope',
+  'beat',
+]);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const moveKeys = {
   ArrowLeft: [-1, 0],
@@ -64,7 +81,11 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
   const ui = (name) => host.querySelector('.day-' + name);
   const screen = ui('canvas'),
     controls = ui('controls'),
-    bubble = ui('say');
+    bubble = ui('say'),
+    personEl = ui('person'),
+    destEl = ui('dest'),
+    locationEl = ui('location'),
+    bottomEl = ui('bottom');
   const listeners = new AbortController(),
     keys = new Set();
   const on = (node, type, fn) =>
@@ -87,10 +108,17 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     clock = 0,
     facing = 'down',
     lastGamepad = [],
+    hadGamepad = false,
     padX = 0,
     padY = 0,
     dirty = false;
-  let beatManual = false;
+  let beatManual = false,
+    workEl = null,
+    leftEl = null,
+    rightEl = null,
+    lastTaskPos = -1,
+    lastLow = false;
+  const located = new WeakMap();
   function say(line) {
     bubble.textContent = line || '';
     bubble.hidden = !line;
@@ -114,7 +142,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     keys.clear();
     goal = [];
     intent = null;
-    ui('dest').hidden = true;
+    destEl.hidden = true;
   }
   function store() {
     state.position = { ...p };
@@ -126,7 +154,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
   }
   function place(restore) {
     loc = state.away ? site.away : site.local;
-    ground = new Ground(maps[loc.map].zones);
+    ground = getGround(loc.map);
     p =
       restore && state.position && ground.at(state.position)
         ? { ...state.position }
@@ -138,7 +166,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
           ? 'right'
           : 'left';
     stage.set(loc, !!state.away);
-    ui('location').textContent =
+    locationEl.textContent =
       f.day + ' · ' + (state.away ? site.title : v.spot);
     idle(
       restore && !state.greeted && settings.subtitles !== false
@@ -151,8 +179,12 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     mode = next;
     host.dataset.mode = next;
     stop();
-    ui('person').hidden = next !== 'walk';
-    ui('work')?.remove();
+    personEl.hidden = next !== 'walk';
+    workEl?.remove();
+    workEl = null;
+    leftEl = null;
+    rightEl = null;
+    lastTaskPos = -1;
   }
   function idle(line) {
     changeMode('walk');
@@ -213,7 +245,8 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
           : (e.clientX - r.left) / r.width;
       shiftHand(Math.min(3, 1 + Math.floor(fraction * 3)) - pos);
     };
-    ui('bottom').prepend(canvas);
+    workEl = canvas;
+    bottomEl.prepend(canvas);
     say(act.hint);
     const [left, right] = ways[act.kind];
     buttons(
@@ -222,21 +255,29 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
       ['try', act.verb, tryIt],
       back,
     );
-    drawTask();
+    leftEl = controls.children[0];
+    rightEl = controls.children[1];
+    drawTask(true);
   }
-  function drawTask() {
-    if (mode !== 'work') return;
+  function drawTask(force = false) {
+    if (mode !== 'work' || !workEl) return;
+    const prevPos = pos;
     if (!beatManual && act.kind === 'beat')
       pos = [1, 2, 3, 2][Math.floor(clock * 2) % 4];
+    const anim = settings.motion !== false && !STATIC_TASK_KINDS.has(act.kind);
+    if (!force && !anim && pos === lastTaskPos && pos === prevPos) return;
     manipulate(
-      ui('work'),
+      workEl,
       act,
       pos,
       settings.motion === false ? 0 : clock,
       false,
     );
-    ui('left').disabled = pos === 1;
-    ui('right').disabled = pos === 3;
+    if (lastTaskPos !== pos) {
+      leftEl.disabled = pos === 1;
+      rightEl.disabled = pos === 3;
+      lastTaskPos = pos;
+    }
   }
   function shiftHand(d) {
     beatManual = true;
@@ -251,7 +292,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
       echo: hit ? '对面应了一声。' : '只是自个儿的回声。',
     };
     say(hints[act.kind] || act.hint);
-    drawTask();
+    drawTask(true);
   }
   function tryIt() {
     impactAt = clock;
@@ -267,7 +308,8 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
       width: 200,
       height: 64,
     });
-    ui('bottom').prepend(proof);
+    workEl = proof;
+    bottomEl.prepend(proof);
     manipulate(proof, act, pos, 0, true);
     store();
   }
@@ -280,7 +322,8 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
         'ask',
         '问路程',
         () => {
-          ui('work')?.remove();
+          workEl?.remove();
+          workEl = null;
           say('送给旧渡货棚。下山两天，同行只算一次。');
           buttons(
             [
@@ -385,13 +428,13 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     padX = 0;
     padY = 0;
     if (!pad) {
-      lastGamepad = [];
+      hadGamepad = false;
       return;
     }
-    const pressed = pad.buttons.map((b) => b.pressed);
-    const edge = (i) => lastGamepad.length > 0 && pressed[i] && !lastGamepad[i];
-    const dx = pressed[14] ? -1 : pressed[15] ? 1 : pad.axes[0] || 0;
-    const dy = pressed[12] ? -1 : pressed[13] ? 1 : pad.axes[1] || 0;
+    const btns = pad.buttons;
+    const edge = (i) => hadGamepad && !!btns[i]?.pressed && !lastGamepad[i];
+    const dx = btns[14]?.pressed ? -1 : btns[15]?.pressed ? 1 : pad.axes[0] || 0;
+    const dy = btns[12]?.pressed ? -1 : btns[13]?.pressed ? 1 : pad.axes[1] || 0;
     if (mode === 'walk') {
       padX = Math.abs(dx) > 0.22 ? dx : 0;
       padY = Math.abs(dy) > 0.22 ? dy : 0;
@@ -408,7 +451,9 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
       keyboard(new KeyboardEvent('keydown', { code: 'Escape' }));
     else if (edge(2) && mode === 'walk') go('exit');
     else if (edge(3)) openLog();
-    lastGamepad = pressed;
+    for (let i = 0; i < btns.length; i++) lastGamepad[i] = !!btns[i]?.pressed;
+    lastGamepad.length = btns.length;
+    hadGamepad = true;
   }
   function motion(dt) {
     let vx = padX,
@@ -483,12 +528,17 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
   }
   function locate(button, [x, y]) {
     const [u, v] = stage.project(x, y);
-    button.style.left = Math.round(u) + 'px';
-    button.style.top = Math.round(v) + 'px';
+    const left = Math.round(u) + 'px',
+      top = Math.round(v) + 'px';
+    const prev = located.get(button);
+    if (prev && prev[0] === left && prev[1] === top) return;
+    button.style.left = left;
+    button.style.top = top;
+    located.set(button, [left, top]);
   }
-  let previous = 0;
+  let previous = performance.now();
   function tick(now) {
-    const dt = Math.min(0.05, (now - previous) / 1000);
+    const dt = Math.min(0.05, Math.max(0, (now - previous) / 1000));
     previous = now;
     clock += dt;
     gamepad();
@@ -504,12 +554,16 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     const low =
       (mode === 'work' || mode === 'finished') &&
       stage.project(p.x, p.y)[1] > screen.clientHeight * 0.635;
-    host.classList.toggle('day-high', low);
-    locate(ui('person'), [loc.npc[0], loc.npc[1] - 168]);
-    ui('dest').hidden = !goal.length;
-    if (goal.length) {
+    if (low !== lastLow) {
+      host.classList.toggle('day-high', low);
+      lastLow = low;
+    }
+    if (mode === 'walk') locate(personEl, [loc.npc[0], loc.npc[1] - 168]);
+    const hasGoal = goal.length > 0;
+    if (destEl.hidden === hasGoal) destEl.hidden = !hasGoal;
+    if (hasGoal) {
       const q = goal.at(-1);
-      locate(ui('dest'), [q.x, q.y]);
+      locate(destEl, [q.x, q.y]);
     }
     frameId = requestAnimationFrame(tick);
   }
@@ -536,7 +590,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
   on(window, 'pagehide', () => {
     if (dirty) store();
   });
-  on(ui('person'), 'click', () => go('meet'));
+  on(personEl, 'click', () => go('meet'));
   on(ui('log'), 'click', () => (mode === 'log' ? idle('') : openLog()));
   on(ui('save'), 'click', () => {
     if (store()) say('存好了。');
@@ -545,7 +599,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     if (store()) home();
   });
   place(true);
-  tick(performance.now());
+  tick(previous);
   return () => {
     cancelAnimationFrame(frameId);
     listeners.abort();

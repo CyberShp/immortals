@@ -580,20 +580,36 @@ const MOOD_TINT = {
   water: [-2, 3, 4],
 };
 
+const QUANTIZE = Uint8Array.from(
+  { length: 256 },
+  (_, v) => Math.round(v / 9) * 9,
+);
+const lookKey = (l) =>
+  `${l.sex ?? ''}|${l.region ?? ''}|${l.skin ?? ''}|${l.face ?? ''}|${l.eyes ?? ''}|${l.hair ?? ''}|${l.color ?? ''}|${l.mark ?? ''}|${l.trim ?? ''}`;
+
 function pixelGrid(ctx, mood = null) {
   const { width, height } = ctx.canvas;
   const image = ctx.getImageData(0, 0, width, height);
   const { data } = image;
   const tint = MOOD_TINT[mood];
   for (let y = 0; y < height; y++) {
-    const light = Math.min(1, Math.max(0, (Math.abs(y - 94) - 46) / 24));
+    const light = tint
+      ? Math.min(1, Math.max(0, (Math.abs(y - 94) - 46) / 24))
+      : 0;
+    const tr = tint ? tint[0] * light : 0;
+    const tg = tint ? tint[1] * light : 0;
+    const tb = tint ? tint[2] * light : 0;
+    const row = y * width * 4;
     for (let x = 0; x < width; x++) {
-      const i = (y * width + x) * 4;
-      data[i + 3] = data[i + 3] < 112 ? 0 : 255;
-      for (let j = 0; j < 3; j++) {
-        const tone = Math.round(data[i + j] / 9) * 9;
-        data[i + j] = tint ? tone + tint[j] * light : tone;
+      const i = row + x * 4;
+      if (data[i + 3] < 112) {
+        data[i + 3] = 0;
+        continue;
       }
+      data[i + 3] = 255;
+      data[i] = QUANTIZE[data[i]] + tr;
+      data[i + 1] = QUANTIZE[data[i + 1]] + tg;
+      data[i + 2] = QUANTIZE[data[i + 2]] + tb;
     }
   }
   ctx.putImageData(image, 0, 0);
@@ -621,7 +637,7 @@ function show(ctx, image, x, y, height) {
 }
 
 export function getPortraitSprite(look, young = false, mood = null) {
-  const key = JSON.stringify([look, young, mood]);
+  const key = `${lookKey(look)}|${young ? 1 : 0}|${mood || ''}`;
   return collect(portraits, key, 20, () => {
     const canvas = sprite(200, 200);
     const brush = canvas.getContext('2d', { willReadFrequently: true });
@@ -904,7 +920,7 @@ export function drawWalker(
   const quarter = side && facing.includes('down');
   const frame =
     phase === 0 ? -1 : ((Math.round((phase * 8) / Math.PI) % 16) + 16) % 16;
-  const key = JSON.stringify([look, side, back, quarter, frame]);
+  const key = `${lookKey(look)}|${side ? 1 : 0}|${back ? 1 : 0}|${quarter ? 1 : 0}|${frame}`;
   const image = collect(frames, key, 110, () => {
     const canvas = sprite(124, 140);
     const brush = canvas.getContext('2d', { willReadFrequently: true });

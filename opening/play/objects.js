@@ -21,9 +21,25 @@ export function manipulate(canvas, act, pos, phase, success) {
     c.fillRect(Math.round(a), Math.round(b), w, h);
   }
   function line(a, b, u, v, color, w = 1) {
+    if (b === v) {
+      const start = Math.min(a, u);
+      bar(start, b, Math.abs(u - a) + w, w, color);
+      return;
+    }
+    if (a === u) {
+      const start = Math.min(b, v);
+      bar(a, start, w, Math.abs(v - b) + w, color);
+      return;
+    }
     const d = Math.max(Math.abs(u - a), Math.abs(v - b));
+    c.fillStyle = color;
     for (let i = 0; i <= d; i++)
-      bar(a + ((u - a) * i) / d, b + ((v - b) * i) / d, w, w, color);
+      c.fillRect(
+        Math.round(a + ((u - a) * i) / d),
+        Math.round(b + ((v - b) * i) / d),
+        w,
+        w,
+      );
   }
   function orb(a, b, r, col) {
     for (let i = -r; i <= r; i++) {
