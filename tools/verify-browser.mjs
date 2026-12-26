@@ -1,0 +1,266 @@
+// 真实无头浏览器三视口遮挡预算与无 WebGL2 降级验收脚本。
+// 零新增 package.json 依赖：优先解析当前环境 playwright，缺失时回退本机已有安装。
+import { createServer } from 'node:http';
+import { readFile, stat, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { extname, join, resolve } from 'node:path';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+
+const require = createRequire(import.meta.url);
+let playwright;
+try {
+  playwright = require('playwright');
+} catch {
+  playwright = require('/Users/snowflake/Code/Simulation-web-game/node_modules/playwright');
+}
+
+const DIST = resolve('dist');
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.json': 'application/json',
+};
+
+function startStaticServer() {
+  return new Promise((ok) => {
+    const server = createServer(async (req, res) => {
+      const urlPath = (req.url || '/').split('?')[0];
+      let filePath = join(DIST, urlPath === '/' ? 'index.html' : urlPath);
+      try {
+        const info = await stat(filePath);
+        if (info.isDirectory()) filePath = join(filePath, 'index.html');
+        const body = await readFile(filePath);
+        res.writeHead(200, {
+          'Content-Type': MIME[extname(filePath)] || 'application/octet-stream',
+        });
+        res.end(body);
+      } catch {
+        res.writeHead(404);
+        res.end('Not found');
+      }
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      ok({ server, url: `http://127.0.0.1:${port}/` });
+    });
+  });
+}
+
+async function measureOcclusion(page) {
+  return page.evaluate(() => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const selectors = [
+      '.day-location',
+      '.day-tools',
+      '.day-bottom',
+      '.menu',
+      '.poem',
+      '.bottom',
+      '.corner',
+      '.side',
+      '.face-controls',
+    ];
+    let totalArea = 0;
+    let maxPanelHeightRatio = 0;
+    const rects = [];
+    for (const sel of selectors) {
+      for (const el of document.querySelectorAll(sel)) {
+        const style = getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        const bg = style.backgroundColor;
+        const alphaMatch = bg.match(/rgba?\([^,]+,[^,]+,[^,]+(?:,\s*([\d.]+))?\)/);
+        const alpha = alphaMatch && alphaMatch[1] !== undefined ? parseFloat(alphaMatch[1]) : 1;
+        const isOpaquePlate = alpha >= 0.7 && r.width > vw * 0.25 && r.height > 40;
+        if (isOpaquePlate) {
+          maxPanelHeightRatio = Math.max(maxPanelHeightRatio, r.height / vh);
+        }
+        const x0 = Math.max(0, r.left);
+        const y0 = Math.max(0, r.top);
+        const x1 = Math.min(vw, r.right);
+        const y1 = Math.min(vh, r.bottom);
+        if (x1 > x0 && y1 > y0) {
+          rects.push([x0, y0, x1, y1]);
+          totalArea += (x1 - x0) * (y1 - y0);
+        }
+      }
+    }
+    return {
+      vw,
+      vh,
+      areaRatio: Math.min(1, totalArea / (vw * vh)),
+      maxPanelHeightRatio,
+      count: rects.length,
+    };
+  });
+}
+
+async function runViewport(browser, url, viewport, { disableWebGL2 = false, family = 0 } = {}) {
+  const ctx = await browser.newContext({ viewport });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+  if (disableWebGL2) {
+    await page.addInitScript(() => {
+      const orig = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        if (type === 'webgl2' || type === 'webgl') return null;
+        return orig.call(this, type, ...args);
+      };
+    });
+  }
+
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.menu');
+  const menuStats = await measureOcclusion(page);
+
+  await page.getByRole('button', { name: '新建游戏' }).click();
+  await page.waitForSelector('.hotspots .pin');
+
+  const regionIdx = Math.floor(family / 4);
+  const houseIdx = family % 4;
+  await page.locator('.hotspots .pin').nth(regionIdx).click();
+  await page.locator('.bottom button.gold').click();
+  await page.waitForSelector('.hotspots.doors .pin');
+
+  await page.locator('.hotspots.doors .pin').nth(houseIdx).click();
+  await page.locator('.bottom button.gold').click();
+  await page.waitForSelector('.next-line');
+  await page.locator('.next-line').click();
+
+  await page.waitForSelector('.water-canvas');
+  await page.getByRole('button', { name: '男' }).click();
+  await page.getByRole('button', { name: '就这样' }).click();
+
+  // 第十三岁选择
+  await page.waitForSelector('.hotspots .pin');
+  const propCountA = await page.locator('.prop-art').count();
+  assert.equal(propCountA, 2, `Expected 2 prop previews on step A for family=${family}`);
+  await page.locator('.hotspots .pin').nth(0).click();
+  await page.locator('.bottom button.gold').click();
+  await page.waitForSelector('.memory-shot canvas');
+  await page.locator('.next-line').click();
+  if (await page.locator('.next-line').isVisible()) {
+    await page.locator('.next-line').click();
+  }
+
+  // 第二段往事选择
+  await page.waitForSelector('.hotspots .pin');
+  const propCountB = await page.locator('.prop-art').count();
+  assert.equal(propCountB, 2, `Expected 2 prop previews on step B for family=${family}`);
+  await page.locator('.hotspots .pin').nth(1).click();
+  await page.locator('.bottom button.gold').click();
+  await page.waitForSelector('.memory-shot canvas');
+  await page.locator('.next-line').click();
+
+  // 清晨应声
+  await page.waitForSelector('button:has-text("应一声")');
+  await page.getByRole('button', { name: '应一声' }).click();
+  await page.waitForSelector('.morning .day-canvas');
+  await page.waitForTimeout(300);
+  const playStats = await measureOcclusion(page);
+
+  // 打开行记与试手交互
+  await page.locator('.day-log').click();
+  await page.waitForSelector('.morning[data-mode="log"]');
+  await page.locator('.day-back').click();
+  await page.locator('.day-save').click();
+
+  await page.locator('.day-interact').click();
+  await page.waitForSelector('.morning[data-mode="work"], .morning[data-mode="finished"]', { timeout: 10000 });
+  const workStats = await measureOcclusion(page);
+
+  // 点放弃并返回主菜单
+  await page.locator('.day-back').click();
+  await page.locator('.day-home').click();
+  await page.waitForSelector('.menu');
+
+  assert.equal(errors.length, 0, `Console/Page errors: ${errors.join(' | ')}`);
+  assert.ok(
+    menuStats.areaRatio <= 0.35,
+    `Menu occlusion ${menuStats.areaRatio.toFixed(3)} > 0.35 at ${viewport.width}x${viewport.height}`,
+  );
+  assert.ok(
+    playStats.areaRatio <= 0.35,
+    `Play occlusion ${playStats.areaRatio.toFixed(3)} > 0.35 at ${viewport.width}x${viewport.height}`,
+  );
+  assert.ok(
+    workStats.maxPanelHeightRatio <= 0.7,
+    `Work panel height ${workStats.maxPanelHeightRatio.toFixed(3)} > 0.70 at ${viewport.width}x${viewport.height}`,
+  );
+  await ctx.close();
+  return {
+    viewport: `${viewport.width}x${viewport.height}`,
+    family,
+    disableWebGL2,
+    menuOcclusion: Number(menuStats.areaRatio.toFixed(3)),
+    playOcclusion: Number(playStats.areaRatio.toFixed(3)),
+    workOcclusion: Number(workStats.areaRatio.toFixed(3)),
+    maxPanelHeight: Number(workStats.maxPanelHeightRatio.toFixed(3)),
+  };
+}
+
+async function findExecutablePath() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ].filter(Boolean);
+  for (const c of candidates) {
+    if (existsSync(c)) return c;
+  }
+  const cacheDir = join(homedir(), 'Library/Caches/ms-playwright');
+  if (existsSync(cacheDir)) {
+    const dirs = (await readdir(cacheDir)).filter((d) =>
+      d.startsWith('chromium_headless_shell-'),
+    ).sort().reverse();
+    for (const d of dirs) {
+      const bin = join(
+        cacheDir,
+        d,
+        'chrome-headless-shell-mac-arm64/chrome-headless-shell',
+      );
+      if (existsSync(bin)) return bin;
+    }
+  }
+  return undefined;
+}
+
+const { server, url } = await startStaticServer();
+let browser;
+try {
+  const executablePath = await findExecutablePath();
+  browser = await playwright.chromium.launch({
+    headless: true,
+    ...(executablePath ? { executablePath } : {}),
+  });
+  const reports = [];
+  reports.push(await runViewport(browser, url, { width: 1366, height: 768 }, { family: 0 }));
+  reports.push(await runViewport(browser, url, { width: 390, height: 844 }, { family: 6 }));
+  reports.push(await runViewport(browser, url, { width: 844, height: 390 }, { family: 11 }));
+  reports.push(
+    await runViewport(
+      browser,
+      url,
+      { width: 1366, height: 768 },
+      { family: 6, disableWebGL2: true },
+    ),
+  );
+  console.log('Browser verification passed:');
+  for (const r of reports) {
+    console.log(' ', JSON.stringify(r));
+  }
+} finally {
+  await browser?.close();
+  server.close();
+}
