@@ -5,15 +5,18 @@ const thread = '#d62324';
 const light = '#ff7747';
 
 function paint(c, path, color, edge, weight = 1) {
-  const p = new Path2D(path);
+  const hasPath2D = typeof Path2D === 'function';
+  const p = hasPath2D ? new Path2D(path) : null;
   if (color) {
     c.fillStyle = color;
-    c.fill(p);
+    if (hasPath2D) c.fill(p);
+    else c.fill();
   }
   if (edge) {
     c.strokeStyle = edge;
     c.lineWidth = weight;
-    c.stroke(p);
+    if (hasPath2D) c.stroke(p);
+    else c.stroke();
   }
 }
 
@@ -193,4 +196,187 @@ export function stitchedCuff(c, step, facing, height) {
   paint(c, 'M-6 23L-4 25M-1 22L1 24M4 21L6 23', null, '#ffb26b', 1.5);
   paint(c, 'M-8 24L-10 27L-9 33L-6 27Z', thread, '#831625');
   c.restore();
+}
+
+// ── 守潮院门（family 6）与船棚伙计（family 11）的清晨延续信物 ────────────────
+
+function defaultMakeCanvas(w, h) {
+  return Object.assign(document.createElement('canvas'), {
+    width: w,
+    height: h,
+  });
+}
+
+function drawStringStand(c, done) {
+  // 铜弦水座与茶盏。done 后薄竹片外退一线，水珠落入茶盏。
+  c.fillStyle = '#2d1a2460';
+  c.beginPath();
+  c.ellipse(48, 56, 36, 8, 0, 0, Math.PI * 2);
+  c.fill();
+  paint(c, 'M16 32 H74 V54 H16 Z', '#4c2c27', ink, 2);
+  paint(c, 'M20 34 H70 V40 H20 Z', '#8f5934');
+  for (let i = 0; i < 3; i++) {
+    const sy = 14 + i * 7;
+    paint(c, 'M20 ' + sy + ' H70', null, '#dfa44c', 2);
+  }
+  paint(c, 'M18 10 H24 V44 H18 Z', '#6b3e28', ink, 1.5);
+  paint(c, 'M66 10 H72 V44 H66 Z', '#6b3e28', ink, 1.5);
+  // 垫脚薄竹片
+  const shift = done ? -6 : 0;
+  paint(c, 'M' + (26 + shift) + ' 52 H' + (44 + shift) + ' V57 H' + (26 + shift) + ' Z', '#d7b56b', ink, 1.2);
+  // 茶盏
+  paint(c, 'M74 38 L88 38 L85 52 L77 52 Z', '#e8dfc5', ink, 1.5);
+  paint(c, 'M76 41 H86', null, done ? '#66c7d4' : '#b8945e', 2.4);
+  if (done) {
+    paint(c, 'M80 28 Q83 34 80 39 Q77 34 80 28 Z', '#a2eff5', '#2f7c8a', 1);
+  }
+}
+
+function drawBambooPole(c) {
+  paint(c, 'M26 116 L34 116 L24 8 L16 10 Z', '#6f8b4a', ink, 2);
+  paint(c, 'M20 12 L29 112', null, '#dce48c', 1.6);
+  for (const dy of [32, 62, 92]) {
+    paint(c, 'M18 ' + dy + ' L31 ' + (dy - 1), null, '#384a2a', 2.4);
+  }
+}
+
+function drawFishBasket(c) {
+  c.fillStyle = '#2d1a2460';
+  c.beginPath();
+  c.ellipse(36, 46, 26, 7, 0, 0, Math.PI * 2);
+  c.fill();
+  paint(c, 'M12 44 Q14 14 36 14 Q58 14 60 44 Z', '#9b6a38', ink, 2);
+  paint(c, 'M18 32 H54 M22 22 H50', null, '#e3ba70', 1.5);
+  // 掰成两半冒热气的熟芋头
+  paint(c, 'M30 14 Q36 4 44 12 L42 18 H30 Z', '#f3dfb0', ink, 1.4);
+  paint(c, 'M34 12 L38 16', null, '#c99658', 1.2);
+}
+
+function drawBrokenOar(c) {
+  paint(c, 'M8 24 L68 18 L76 22 L66 28 L8 29 Z', '#8f5936', ink, 1.8);
+  paint(c, 'M12 23 H64', null, '#e0aa69', 1.5);
+  paint(c, 'M68 18 L82 14 M70 26 L84 28', null, '#fff1bf', 1.3);
+  paint(c, 'M4 33 Q42 29 88 34', null, '#9fe4eb', 1.8);
+}
+
+function drawLanternStand(c, done, onStairs) {
+  if (onStairs) {
+    paint(c, 'M22 20 H40 V44 H22 Z', '#ffc85c', ink, 1.8);
+    paint(c, 'M27 23 H35 V40 H27 Z', '#fff4cc');
+    paint(c, 'M18 17 H44 V21 H18 Z', '#6b3b28', ink, 1.5);
+    paint(c, 'M20 44 H42 V48 H20 Z', '#6b3b28', ink, 1.5);
+    return;
+  }
+  // 院门灯架与石柱：done 后移到石柱并塞上木楔，水面只剩一道稳光。
+  paint(c, 'M10 12 H44 V18 H10 Z', '#5e3429', ink, 1.6);
+  paint(c, 'M44 8 H60 V58 H44 Z', '#88919a', ink, 1.8);
+  const lx = done ? 52 : 24;
+  paint(c, 'M' + lx + ' 16 V26', null, '#fff1bf', 1.8);
+  paint(c, 'M' + (lx - 8) + ' 26 H' + (lx + 8) + ' V44 H' + (lx - 8) + ' Z', '#d94d34', ink, 1.6);
+  paint(c, 'M' + (lx - 5) + ' 29 H' + (lx + 5) + ' V41 H' + (lx - 5) + ' Z', '#ffdf85');
+  if (done) {
+    paint(c, 'M42 20 L48 16 L49 23 Z', '#f0bd72', ink, 1);
+  }
+  // 水影：done 前双晃影，done 后单稳光
+  if (done) {
+    paint(c, 'M48 64 H56 V70 H48 Z', '#ffc766');
+  } else {
+    paint(c, 'M12 64 H20 V70 H12 Z', '#ffc766aa');
+    paint(c, 'M28 64 H36 V70 H28 Z', '#ffc766aa');
+  }
+}
+
+function drawPlanksBundle(c, done, hasMallet) {
+  c.fillStyle = '#2d1a2460';
+  c.beginPath();
+  c.ellipse(74, 58, 60, 10, 0, 0, Math.PI * 2);
+  c.fill();
+  for (let i = 0; i < 3; i++) {
+    const px = 14 + i * 40;
+    const isCrack = i === 1;
+    const py = done ? 26 + i * 1 : 28 + (i % 2) * 3;
+    paint(c, 'M' + px + ' ' + py + ' H' + (px + 34) + ' V52 H' + px + ' Z', '#9c663b', ink, 1.8);
+    paint(c, 'M' + (px + 3) + ' ' + (py + 3) + ' H' + (px + 31) + ' V' + (py + 8) + ' H' + (px + 3) + ' Z', '#e4b36a');
+    if (isCrack && done) {
+      paint(c, 'M' + (px + 10) + ' ' + (py + 2) + ' L' + (px + 18) + ' ' + (py + 12) + ' L' + (px + 14) + ' ' + (py + 22), null, ink, 2);
+      paint(c, 'M' + (px + 2) + ' ' + (py + 20) + ' H' + (px + 32), null, '#5a3220', 2);
+    }
+  }
+  // 撬杠或小工具记号
+  if (hasMallet) {
+    paint(c, 'M108 14 L128 14 L128 24 L108 24 Z', '#7b4328', ink, 1.6);
+    paint(c, 'M116 24 H120 V48 H116 Z', '#b0713f', ink, 1.5);
+  } else {
+    paint(c, 'M106 38 L134 30 L136 44 L106 44 Z', '#a87d45', ink, 1.6);
+    paint(c, 'M114 36 V44 M126 32 V44', null, '#4d2b22', 1.5);
+  }
+}
+
+function drawHeightBench(c, done, hasMallet) {
+  c.fillStyle = '#2d1a2460';
+  c.beginPath();
+  c.ellipse(72, 60, 56, 8, 0, 0, Math.PI * 2);
+  c.fill();
+  const dy = done ? 0 : 4;
+  // 旧木柱长横凳与两道并肩量高刻痕
+  paint(c, 'M16 28 L128 ' + (28 + dy) + ' L128 ' + (39 + dy) + ' L16 39 Z', '#965d34', ink, 2);
+  paint(c, 'M20 30 L124 ' + (30 + dy), null, '#e5b76b', 2);
+  paint(c, 'M44 30 V38 M52 30 V38', null, '#fff1bf', 1.5);
+  paint(c, 'M28 39 H40 V58 H28 Z', '#6d3f26', ink, 1.8);
+  paint(c, 'M104 ' + (39 + dy) + ' H116 V' + (54 + dy) + ' H104 Z', '#6d3f26', ink, 1.8);
+  if (done) {
+    paint(c, 'M98 54 L120 49 L121 58 L98 58 Z', '#e8b95f', ink, 1.5);
+  }
+  if (hasMallet) {
+    paint(c, 'M68 18 H84 V26 H68 Z', '#7b4328', ink, 1.4);
+  } else {
+    paint(c, 'M66 20 L88 16 L89 26 L66 26 Z', '#a87d45', ink, 1.4);
+  }
+}
+
+export function householdKeepsakes(save, makeCanvas = defaultMakeCanvas) {
+  const done = !!save.state?.done;
+  const items = [];
+  if (save.family === 6) {
+    if (save.a === 0) {
+      const stand = makeCanvas(96, 68);
+      drawStringStand(stand.getContext('2d'), save.b === 0 && done);
+      items.push({ canvas: stand, x: 576, y: 438, order: 500 });
+    } else {
+      const pole = makeCanvas(56, 124);
+      drawBambooPole(pole.getContext('2d'));
+      items.push({ canvas: pole, x: 1296, y: 264, order: 382 });
+    }
+    if (save.b === 0) {
+      const basket = makeCanvas(72, 54);
+      drawFishBasket(basket.getContext('2d'));
+      items.push(
+        save.a === 0
+          ? { canvas: basket, x: 454, y: 522, order: 564 }
+          : { canvas: basket, x: 1126, y: 462, order: 502 },
+      );
+    } else {
+      const oar = makeCanvas(104, 44);
+      drawBrokenOar(oar.getContext('2d'));
+      items.push({ canvas: oar, x: 1024, y: 236, order: 266 });
+      const lamp = makeCanvas(68, 74);
+      drawLanternStand(lamp.getContext('2d'), done, save.a === 1);
+      items.push(
+        save.a === 0
+          ? { canvas: lamp, x: done ? 1146 : 1112, y: done ? 268 : 274, order: 356 }
+          : { canvas: lamp, x: 1262, y: done ? 306 : 316, order: 384 },
+      );
+    }
+  } else if (save.family === 11) {
+    if (save.b === 0) {
+      const planks = makeCanvas(148, 74);
+      drawPlanksBundle(planks.getContext('2d'), done, save.a === 0);
+      items.push({ canvas: planks, x: 468, y: 618, order: 686 });
+    } else {
+      const bench = makeCanvas(144, 72);
+      drawHeightBench(bench.getContext('2d'), done, save.a === 0);
+      items.push({ canvas: bench, x: 472, y: 620, order: 688 });
+    }
+  }
+  return items;
 }

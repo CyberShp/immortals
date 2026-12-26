@@ -71,3 +71,8 @@
   image-rendering: pixelated;
   filter: drop-shadow(2px 3px 2px #170d17);
 }
+.hanging-tool.tide,
+.hanging-tool.shed {
+  top: 25%;
+  left: 18%;
+}

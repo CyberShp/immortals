@@ -11,12 +11,45 @@ function ease(n) {
 }
 const fabric = ['#fbe2b8', '#d1a27d', '#9e6156', '#733d42', '#492337'];
 
-export function gestureTime(kind) {
-  return [2360, 2360, 1840, 1840][kind];
+export function hasGesture(family) {
+  return family === 0 || family === 6 || family === 11;
 }
+
+export function gestureFor(family, step, choice) {
+  const offset = step === 'a' ? 0 : 2;
+  if (family === 0) return offset + choice;
+  if (family === 6) return 4 + offset + choice;
+  if (family === 11) return 8 + offset + choice;
+  return null;
+}
+
+export function gestureTime(kind) {
+  return [2360, 2360, 1840, 1840, 2280, 2320, 1960, 2120, 2200, 2200, 2000, 1920][
+    kind
+  ];
+}
+
+const CONTACT_RATIO = [
+  0.25, 0.25, 0.78, 0.78, 0.28, 0.3, 0.68, 0.74, 0.32, 0.3, 0.65, 0.72,
+];
+const CONTACT_SOUND = [
+  'water',
+  'wood',
+  'tick',
+  'latch',
+  'drop',
+  'water',
+  'latch',
+  'wood',
+  'wood',
+  'port',
+  'wood',
+  'tick',
+];
 
 const pathCache = new Map();
 function getPath(d) {
+  if (typeof Path2D !== 'function') return d;
   let shape = pathCache.get(d);
   if (shape) {
     pathCache.delete(d);
@@ -33,14 +66,17 @@ function brush(c, trim = false) {
   c.lineJoin = c.lineCap = 'round';
   function path(d, fill, stroke = ink, w = 1.5) {
     const shape = getPath(d);
+    const hasPath2D = typeof Path2D === 'function';
     if (fill) {
       c.fillStyle = fill;
-      c.fill(shape);
+      if (hasPath2D) c.fill(shape);
+      else c.fill();
     }
     if (stroke) {
       c.strokeStyle = stroke;
       c.lineWidth = w;
-      c.stroke(shape);
+      if (hasPath2D) c.stroke(shape);
+      else c.stroke();
     }
   }
   const line = (d, col, w) => path(d, null, col, w);
@@ -217,6 +253,106 @@ function brush(c, trim = false) {
       }
     });
   }
+  function bronzeString(x = 0, vib = 0) {
+    path(
+      'M' +
+        (x - 6) +
+        ' -26 L' +
+        (x + 6) +
+        ' -26 L' +
+        (x + 8) +
+        ' 34 L' +
+        (x - 8) +
+        ' 34 Z',
+      '#59342a',
+      ink,
+      1.8,
+    );
+    line(
+      'M' + x + ' -28 Q' + (x + vib) + ' 4 ' + x + ' 36',
+      '#d99a44',
+      2.4,
+    );
+    line('M' + (x - 1) + ' -24 L' + (x - 1) + ' 32', honey, 0.9);
+  }
+  function poleShaft(length = 110) {
+    path(
+      'M-6 ' +
+        (-length / 2) +
+        ' L6 ' +
+        (-length / 2) +
+        ' L5 ' +
+        (length / 2) +
+        ' L-5 ' +
+        (length / 2) +
+        ' Z',
+      '#698548',
+      ink,
+      1.8,
+    );
+    line(
+      'M-2 ' + (-length / 2 + 4) + ' L-2 ' + (length / 2 - 4),
+      '#d6df8a',
+      1.4,
+    );
+    for (const dy of [-length / 4, 0, length / 4]) {
+      line('M-7 ' + dy + ' H7', '#354829', 2.4);
+      line('M-6 ' + (dy - 1) + ' H6', ivory, 1);
+    }
+  }
+  function handLamp(glow = 1) {
+    dot(0, 8, 22 + 8 * glow, 22 + 8 * glow, '#ffc14733');
+    dot(0, 8, 12 + 4 * glow, 14 + 4 * glow, '#ffc76655');
+    path('M-13 -8 H13 L11 22 H-11 Z', '#3e2324', ink, 2);
+    path('M-9 -4 H9 L8 18 H-8 Z', '#ffdc8a', '#9c5224', 1.4);
+    path('M-4 -2 H4 L3 15 H-3 Z', ivory, null);
+    line('M0 -4 V18 M-9 7 H9', '#5a2e25', 1.6);
+    path('M-15 -11 H15 V-6 H-15 Z', '#6b3b28', ink, 1.8);
+    path('M-13 21 H13 V25 H-13 Z', '#6b3b28', ink, 1.8);
+    line('M-7 -11 Q0 -26 7 -11', '#a58c65', 2.2);
+    line('M0 25 V33', '#d93d32', 2.4);
+  }
+  function carpenterMallet() {
+    path('M-5 -6 L5 -6 L7 52 L-7 52 Z', '#a86939', ink, 1.8);
+    line('M-2 -4 L-2 48', '#f0bd72', 1.4);
+    path('M-28 -26 L28 -26 L30 -2 L-30 -2 Z', '#7d442a', ink, 2);
+    path('M-26 -24 L26 -24 L25 -17 L-25 -17 Z', '#c98849', null);
+    line('M-20 -24 V-4 M20 -24 V-4', '#3d2224', 1.8);
+    line('M-18 -20 H18', honey, 1.1);
+  }
+  function hornTube() {
+    path('M-52 -10 L36 -20 L40 20 L-52 10 Z', '#a87d45', ink, 2);
+    path('M-50 -8 L34 -17 L34 -9 L-50 -2 Z', '#edd087', null);
+    dot(38, 0, 7, 20, '#3a2224');
+    dot(39, 0, 4, 15, '#5b392b');
+    for (const dx of [-38, -14, 14]) {
+      line('M' + dx + ' -13 L' + dx + ' 13', '#492522', 3.4);
+      line('M' + dx + ' -12 L' + dx + ' 12', '#d79e54', 1.5);
+    }
+  }
+  function crowbarTool() {
+    path('M-68 18 L56 -18 L60 -10 L-64 26 Z', '#555d6e', ink, 2);
+    line('M-64 18 L54 -16', '#bcc9d6', 1.6);
+    path('M52 -19 L72 -24 L76 -16 L60 -10 L66 -2 L54 -4 Z', '#768295', ink, 1.8);
+    line('M-66 18 L-74 28 L-60 28', '#3c4352', 3);
+  }
+  function woodWedge(s = 1) {
+    c.save();
+    c.scale(s, s);
+    path('M-34 8 L28 -16 L32 10 L-34 12 Z', '#c98849', ink, 1.8);
+    path('M-26 7 L26 -13 L27 -4 L-16 8 Z', '#ffe09b', null);
+    line('M-6 4 L20 -5 M2 8 L22 2', '#7a4526', 1.2);
+    c.restore();
+  }
+  function bellCord() {
+    path('M-5 -62 H5 V58 H-5 Z', '#9e322e', ink, 1.8);
+    line('M-1 -60 V56', '#f26a4b', 1.6);
+    for (const y of [-36, -12, 12, 36]) {
+      line('M-6 ' + (y - 4) + ' L6 ' + (y + 4), '#ffc766', 1.6);
+    }
+    path('M-12 0 L0 -12 L12 0 L0 12 Z', '#d62324', '#63141f', 2);
+    line('M-7 0 L0 -7 L7 0 L0 7 Z', '#ff9f66', 1.2);
+  }
   return {
     line,
     at,
@@ -229,6 +365,14 @@ function brush(c, trim = false) {
     sticks,
     pinch,
     path,
+    bronzeString,
+    poleShaft,
+    handLamp,
+    carpenterMallet,
+    hornTube,
+    crowbarTool,
+    woodWedge,
+    bellCord,
   };
 }
 
@@ -246,6 +390,14 @@ export function drawGesture(canvas, kind, look, time, preview = false) {
     sticks,
     pinch,
     path,
+    bronzeString,
+    poleShaft,
+    handLamp,
+    carpenterMallet,
+    hornTube,
+    crowbarTool,
+    woodWedge,
+    bellCord,
   } = brush(c, look.trim);
   const s = skinTones[look.skin];
   c.clearRect(0, 0, canvas.width, canvas.height);
@@ -268,6 +420,18 @@ export function drawGesture(canvas, kind, look, time, preview = false) {
         path('M-31 1L-19 -3L2 23L-12 31Z', '#ffe3aa', ink, 3);
         line('M-50 9L-30 36', '#eacb91', 3);
       });
+    if (kind === 4) {
+      bronzeString(-22, 0);
+      bronzeString(0, 2);
+      bronzeString(22, 0);
+    }
+    if (kind === 5) at(0, 0, 0.92, () => poleShaft(96));
+    if (kind === 6) at(0, 0, 0.12, bellCord);
+    if (kind === 7) at(0, -6, -0.05, () => handLamp(0.8));
+    if (kind === 8) at(-6, 8, -0.45, carpenterMallet);
+    if (kind === 9) at(0, 0, -0.14, hornTube);
+    if (kind === 10) at(-4, 0, -0.18, crowbarTool);
+    if (kind === 11) at(0, 2, -0.15, () => woodWedge(1.15));
     c.restore();
     return;
   }
@@ -435,7 +599,7 @@ export function drawGesture(canvas, kind, look, time, preview = false) {
       line('M-16 65q28 7 69 1t36 1', '#fccc75', 2);
       line('M7 70q14 3 27 1', '#ffe7ab', 1.4);
     }
-  } else {
+  } else if (kind === 2 || kind === 3) {
     const tie = kind === 2;
     at(-18, 9, -0.29, () => {
       if (tie) {
@@ -529,14 +693,248 @@ export function drawGesture(canvas, kind, look, time, preview = false) {
         });
       }
     });
+  } else if (kind === 4) {
+    // 守潮院 · 铜弦：水滴沿前两弦爬升，指腹轻按不颤的第三弦。
+    path('M-112 -52 H112 V66 H-112 Z', '#3d2428', ink, 2);
+    path('M-102 -42 H102 V56 H-102 Z', '#5b3430', ink, 1.5);
+    line('M-94 -34 H94 M-94 48 H94', '#c9934c', 2.4);
+    for (let i = 0; i < 3; i++) {
+      const sx = -58 + i * 58;
+      const vib = i < 2 ? Math.sin(t * 28 + i) * (2.6 - i * 0.6) : 0;
+      bronzeString(sx, vib);
+      if (i < 2) {
+        const dropY = 30 - ((t * 68 + i * 24) % 58);
+        dot(sx + vib * 0.5, dropY, 4.5, 6, '#9fe8f2');
+        dot(sx + vib * 0.5 - 1, dropY - 1.5, 2, 2.5, ivory);
+      }
+    }
+    const stillDrop = 24 - 18 * pull;
+    dot(58, stillDrop, 4, 5, '#72c5d4');
+    at(44 - 12 * (1 - reach), 14 + 26 * (1 - reach), -0.62, () => {
+      reachHand(s);
+    });
+    if (hold > 0.4) {
+      c.globalAlpha = 0.72 * (1 - end * 0.4);
+      line('M46 0 Q58 -10 70 0', '#9fe8f2', 1.8);
+      line('M44 10 Q58 2 72 10', '#d9f8ff', 1.4);
+      c.globalAlpha = 1;
+    }
+  } else if (kind === 5) {
+    // 守潮院 · 竹篙：竹篙斜刺入雾水，擦过水下白石弹起水花。
+    path('M-180 20 H180 V92 H-180 Z', '#1d4f5c', null);
+    line('M-180 20 H180', '#70bac4', 2);
+    dot(58, 52, 28, 12, '#cbd9d4');
+    dot(54, 49, 20, 8, '#edf5f0');
+    const plunge = step(0.18, 0.36) * (1 - 0.35 * step(0.36, 0.65));
+    const px = -14 + 44 * plunge;
+    const py = -12 + 34 * plunge;
+    at(px, py, 0.66 - 0.14 * pull, () => {
+      grip(s, hold, false);
+      poleShaft(152);
+      grip(s, hold, true);
+    });
+    if (t >= 0.28) {
+      const r = 10 + 38 * step(0.28, 0.85);
+      c.globalAlpha = Math.max(0, 1 - step(0.3, 0.92));
+      line('M' + (52 - r) + ' 36 Q52 24 ' + (52 + r) + ' 36', '#e2faf5', 2.4);
+      line('M' + (52 - r * 0.6) + ' 42 Q52 34 ' + (52 + r * 0.6) + ' 42', ivory, 1.4);
+      c.globalAlpha = 1;
+    }
+  } else if (kind === 6) {
+    // 守潮院 · 钟绳：拽下红结钟绳，青铜钟沿震开金色声环。
+    const tug = 28 * step(0.45, 0.72) - 10 * end;
+    const sway = Math.sin(t * 22) * (t >= 0.66 ? 5 * (1 - end * 0.5) : 0);
+    at(sway, -52, sway * 0.015, () => {
+      path('M-64 16 Q-58 -36 0 -42 Q58 -36 64 16 Z', '#3e5e52', ink, 2.2);
+      path('M-54 12 Q-46 -26 0 -30 Q46 -26 54 12 Z', '#6b8e73', null);
+      line('M-64 16 H64', honey, 3.2);
+      dot(0, 14, 10, 6, '#e6b85c');
+    });
+    if (t >= 0.66) {
+      for (let i = 0; i < 3; i++) {
+        const wave = ((t - 0.66) * 3.5 + i * 0.34) % 1;
+        c.globalAlpha = 0.72 * (1 - wave);
+        line(
+          'M' + (-68 - wave * 56) + ' -28 Q' + (-82 - wave * 64) + ' -2 ' + (-68 - wave * 56) + ' 24',
+          honey,
+          2.2,
+        );
+        line(
+          'M' + (68 + wave * 56) + ' -28 Q' + (82 + wave * 64) + ' -2 ' + (68 + wave * 56) + ' 24',
+          honey,
+          2.2,
+        );
+      }
+      c.globalAlpha = 1;
+    }
+    at(0, 12 + tug, 0, () => {
+      bellCord();
+      at(-6, 12, -0.35, () => grip(s, hold, true));
+    });
+  } else if (kind === 7) {
+    // 守潮院 · 手灯与断桨：暖光探入浓雾，接触后漂出一截断桨。
+    path('M-180 -92 H180 V92 H-180 Z', '#1a2736', null);
+    for (let i = 0; i < 5; i++) {
+      c.globalAlpha = 0.16 + 0.04 * (i % 2);
+      dot(-110 + i * 62 + Math.sin(t * 2 + i) * 14, -18 + (i % 3) * 18, 56, 20, '#9db4c4');
+    }
+    c.globalAlpha = 1;
+    path('M-180 34 H180 V92 H-180 Z', '#173745', null);
+    const lx = -58 + 38 * step(0.1, 0.55);
+    const ly = -24 + 14 * Math.sin(pull * Math.PI);
+    c.globalAlpha = 0.25 + 0.25 * hold;
+    path('M' + lx + ' ' + ly + ' L165 -20 L165 78 Z', '#ffc766', null);
+    c.globalAlpha = 1;
+    at(lx, ly, Math.sin(t * 5) * 0.08, () => {
+      handLamp(0.7 + 0.5 * hold);
+      at(-4, -18, -0.45, () => grip(s, 1, true));
+    });
+    if (t >= 0.72) {
+      const drift = step(0.72, 1);
+      const ox = 110 - 54 * drift;
+      at(ox, 54 + Math.sin(drift * 6) * 2, -0.18, () => {
+        path('M-46 -6 L16 -4 L22 0 L12 6 L-46 5 Z', '#8f5936', ink, 1.8);
+        line('M-44 -2 H12', '#e0a96b', 1.4);
+        line('M16 -4 L26 -9 M18 3 L28 1', ivory, 1.2);
+      });
+      line('M' + (ox - 48) + ' 62 Q' + ox + ' 56 ' + (ox + 36) + ' 63', '#a6dce3', 1.6);
+    }
+  } else if (kind === 8) {
+    // 船棚 · 小锤：木槌轻敲旧船板拼缝，震出木屑刨花。
+    for (let i = 0; i < 3; i++) {
+      const px = -110 + i * 74;
+      path('M' + px + ' 26 H' + (px + 70) + ' V64 H' + px + ' Z', '#8e5a36', ink, 2);
+      line('M' + (px + 4) + ' 32 H' + (px + 66), '#d99e5b', 2);
+    }
+    line('M-28 28 L-22 44 L-26 58', ink, 2.2);
+    const strike = t < 0.32 ? -0.65 * (1 - step(0.22, 0.32)) : -0.55 * step(0.45, 0.7) * (1 - step(0.7, 0.85));
+    at(-24, 16, strike, () => {
+      carpenterMallet();
+      at(0, 34, -0.25, () => grip(s, hold, true));
+    });
+    if (t >= 0.3) {
+      const burst = step(0.3, 0.82);
+      for (let i = 0; i < 6; i++) {
+        const dx = -24 + (i - 2.5) * (10 + 18 * burst);
+        const dy = 18 - Math.sin(burst * Math.PI) * (18 + (i % 3) * 8);
+        dot(dx, dy, 3, 2, i % 2 ? honey : ivory);
+      }
+    }
+  } else if (kind === 9) {
+    // 船棚 · 竹筒：朝雨雾海湾举筒喊渡，筒口荡开回声弧线。
+    path('M-180 -92 H180 V92 H-180 Z', '#253946', null);
+    for (let i = 0; i < 9; i++) {
+      const rx = -150 + i * 38 + ((t * 60) % 24);
+      const ry = -78 + ((i * 31 + t * 140) % 120);
+      line('M' + rx + ' ' + ry + ' L' + (rx - 8) + ' ' + (ry + 18), '#7ea5b566', 1.4);
+    }
+    const lift = 18 * (1 - reach);
+    at(-32, 6 + lift, -0.14 - 0.08 * hold, () => {
+      grip(s, hold, false);
+      hornTube();
+      grip(s, hold, true);
+    });
+    if (t >= 0.28) {
+      for (let i = 0; i < 3; i++) {
+        const w = ((t - 0.28) * 2.8 + i * 0.33) % 1;
+        c.globalAlpha = 0.8 * (1 - w);
+        line(
+          'M' + (20 + w * 110) + ' ' + (-22 - w * 24) + ' Q' + (44 + w * 124) + ' 0 ' + (20 + w * 110) + ' ' + (22 + w * 24),
+          i % 2 ? ivory : honey,
+          2.6,
+        );
+      }
+      c.globalAlpha = 1;
+    }
+  } else if (kind === 10) {
+    // 船棚 · 撬杠：铁头撬杠卡进刻痕旧板下，起板拔钉。
+    const lift = 22 * step(0.55, 0.9);
+    path('M-128 38 H128 V68 H-128 Z', '#6b4029', ink, 2);
+    at(-4, 24 - lift * 0.65, -0.12 * (lift / 22), () => {
+      path('M-84 -10 H84 V14 H-84 Z', '#9f683c', ink, 2);
+      line('M-76 -4 H76', '#e6b76c', 1.8);
+      line('M-46 -10 V14 M-40 -10 V14', '#4d2b22', 1.4);
+    });
+    line('M-64 ' + (16 - lift * 0.6) + ' L-64 ' + (2 - lift * 0.9), '#353d4a', 3);
+    at(-18, -6 + lift * 0.2, -0.22 - 0.22 * step(0.45, 0.78), () => {
+      crowbarTool();
+      at(-48, 16, -0.28, () => grip(s, hold, true));
+    });
+  } else if (kind === 11) {
+    // 船棚 · 木楔：旧柱长凳腿下塞入杉木楔，敲稳水平。
+    const settle = step(0.68, 0.95);
+    const tilt = (1 - settle) * 0.08;
+    at(0, -18, tilt, () => {
+      path('M-122 -14 H122 V10 H-122 Z', '#8f5934', ink, 2);
+      line('M-114 -8 H114', '#e5b76b', 2);
+      // 两道并肩量高刻痕
+      line('M-66 -12 V8 M-56 -12 V8', ivory, 1.4);
+      path('M-86 10 H-64 V64 H-86 Z', '#6f422a', ink, 1.8);
+      path('M64 10 H86 V56 H64 Z', '#6f422a', ink, 1.8);
+    });
+    line('M-136 52 H136', '#4a302d', 4);
+    const wx = 114 - 40 * step(0.22, 0.76);
+    at(wx, 42, -0.06, () => {
+      woodWedge(0.95);
+      at(26, -2, -0.35, () => grip(s, hold, true));
+    });
+    if (settle > 0.5) {
+      line('M52 46 H98', honey, 2);
+    }
   }
   c.restore();
 }
 
 // The same utensil stays behind when the story cuts to the following winter.
-export function hangTool(canvas, choice) {
+export function hangTool(canvas, choice, family = 0) {
   const c = canvas.getContext('2d');
-  const { at, spoon, pad, line, dot } = brush(c);
+  const {
+    at,
+    spoon,
+    pad,
+    line,
+    dot,
+    bronzeString,
+    poleShaft,
+    carpenterMallet,
+    hornTube,
+  } = brush(c);
+  if (family === 6) {
+    if (choice === 0) {
+      line('M50 12 V30', honey, 2.2);
+      at(50, 74, 0, () => {
+        c.scale(1.1, 1.2);
+        bronzeString(0, 0);
+      });
+    } else {
+      line('M42 18 L60 18', '#d93d32', 2.4);
+      at(50, 86, 0.14, () => {
+        c.scale(1.1, 1.05);
+        poleShaft(118);
+      });
+    }
+    dot(50, 12, 5, 5, ink);
+    dot(50, 11, 3, 2.5, honey);
+    return;
+  }
+  if (family === 11) {
+    if (choice === 0) {
+      line('M50 12 L46 46', '#c98b55', 2.6);
+      at(50, 68, 0.18, () => {
+        c.scale(1.05, 1.05);
+        carpenterMallet();
+      });
+    } else {
+      line('M32 42 L50 12 L68 42', '#d79e54', 2.4);
+      at(50, 72, 1.28, () => {
+        c.scale(0.84, 0.84);
+        hornTube();
+      });
+    }
+    dot(50, 12, 5, 5, ink);
+    dot(50, 11, 3, 2.5, honey);
+    return;
+  }
   if (choice === 0) {
     at(45, 52, 1.73, spoon);
   } else {
@@ -558,10 +956,10 @@ export function advanceGesture(state, elapsed, motion) {
   state.elapsed = motion
     ? Math.max(state.elapsed, Math.min(elapsed, duration))
     : duration;
-  if (state.contact || state.elapsed < duration * (kind < 2 ? 0.25 : 0.78))
+  if (state.contact || state.elapsed < duration * CONTACT_RATIO[kind])
     return null;
   state.contact = true;
-  return motion ? ['water', 'wood', 'tick', 'latch'][kind] : null;
+  return motion ? CONTACT_SOUND[kind] : null;
 }
 
 export function animateMemory(canvas, state, look, motion, sound) {

@@ -17,6 +17,7 @@ import maps from './paths.json';
 import {
   doorwayLayer,
   fittedPad,
+  householdKeepsakes,
   stitchedCuff,
   waveSticks,
 } from './keepsakes.js';
@@ -112,7 +113,10 @@ export function createStage(screen, save) {
     lastOx = NaN,
     lastOy = NaN,
     lastHeroKey = '',
-    lastFitted = null;
+    lastFitted = null,
+    lastDone = null,
+    placeAway = false,
+    keepsakePlanes = [];
   function add(image, x, y, w = image.width, h = image.height) {
     const p = { image, x, y, w, h, order: planes.length, ctx: null };
     if (web) {
@@ -146,6 +150,7 @@ export function createStage(screen, save) {
       }
     planes.length = 0;
     sortedPlanes = [];
+    keepsakePlanes = [];
     dirty = true;
     needsSort = true;
   }
@@ -170,9 +175,18 @@ export function createStage(screen, save) {
   function set(loc, away) {
     clear();
     place = loc;
+    placeAway = !!away;
     add(pictures.get(loc.map).img, 0, 0, W, H);
     const atHome = !away && save.family === 0;
     doorway = atHome ? add(...doorwayLayer(save)) : null;
+    keepsakePlanes =
+      !away && (save.family === 6 || save.family === 11)
+        ? householdKeepsakes(save).map((item) => {
+            const p = add(item.canvas, item.x, item.y);
+            p.fixedOrder = item.order;
+            return p;
+          })
+        : [];
     const cast = [loc.npc];
     if (!away && save.family === 6) {
       // 鱼贩和船娘由雾夜的决定带回来，不受眼前手法影响。
@@ -195,7 +209,7 @@ export function createStage(screen, save) {
     for (let i = 0; i < planes.length; i++) {
       const p = planes[i];
       if (p === hero || staff.includes(p)) continue;
-      p.order = i === 0 ? 0 : p.y + p.h;
+      p.order = p.fixedOrder ?? (i === 0 ? 0 : p.y + p.h);
       if (p.mesh) {
         p.mesh.position.set(p.x + p.w / 2, -p.y - p.h / 2, 0);
         p.mesh.renderOrder = p.order;
@@ -212,6 +226,7 @@ export function createStage(screen, save) {
     lastOy = NaN;
     lastHeroKey = '';
     lastFitted = null;
+    lastDone = !!save.state.done;
     dirty = true;
     needsSort = true;
   }
@@ -280,6 +295,32 @@ export function createStage(screen, save) {
     if (fitted !== lastFitted) {
       if (doorway?.mesh) doorway.mesh.visible = !fitted;
       lastFitted = fitted;
+      changed = true;
+    }
+    const doneNow = !!save.state.done;
+    if (
+      !placeAway &&
+      keepsakePlanes.length &&
+      doneNow !== lastDone
+    ) {
+      const updated = householdKeepsakes(save);
+      keepsakePlanes.forEach((p, idx) => {
+        const next = updated[idx];
+        if (!next) return;
+        const c = p.image.getContext('2d');
+        c.clearRect(0, 0, p.image.width, p.image.height);
+        c.drawImage(next.canvas, 0, 0);
+        p.x = next.x;
+        p.y = next.y;
+        p.order = next.order;
+        if (p.mesh) {
+          p.mesh.position.set(p.x + p.w / 2, -p.y - p.h / 2, 0);
+          p.mesh.renderOrder = p.order;
+        }
+        if (p.tex) p.tex.needsUpdate = true;
+      });
+      lastDone = doneNow;
+      needsSort = true;
       changed = true;
     }
     const pose = clamp(Math.floor(impact * 6), 0, 4);

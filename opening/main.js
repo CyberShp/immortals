@@ -1,6 +1,12 @@
 import './style.css';
 import './memory.css';
-import { animateMemory, drawGesture, hangTool } from './thread.js';
+import {
+  animateMemory,
+  drawGesture,
+  gestureFor,
+  hangTool,
+  hasGesture,
+} from './thread.js';
 import { choices } from './choices.js';
 import { families } from './stories.js';
 import { drawPortrait, drawWalker } from './portrait.js';
@@ -527,7 +533,7 @@ function answer(i) {
     const effect = isA ? current().ui.sa[i] : current().ui.ba[i];
     const advance = () =>
       isA && !quick ? say(current().ui.link[i], next) : next();
-    say(effect, advance, draft.family === 0 ? (isA ? i : 2 + i) : null);
+    say(effect, advance, gestureFor(draft.family, isA ? 'a' : 'b', i));
   }
 }
 
@@ -708,7 +714,7 @@ function scene() {
         const prop = first || fam ? '' : (isA ? u.props : u.props2)[i];
         const [x, y] = coords[i];
         return btn(
-          (prop && draft.family === 0
+          (prop && hasGesture(draft.family)
             ? '<canvas class="prop-art" width="200" height="86" aria-hidden="true"></canvas>'
             : '<i class="mark" aria-hidden="true"></i>') +
             '<span class="plaque">' +
@@ -1530,14 +1536,16 @@ function paint() {
     (panel ? ' blocked' : '') +
     (reply ? ' answer' : '') +
     (!quick && preview !== null ? ' previewing' : '') +
-    (draft?.family === 0 && (page === 'a' || page === 'b') ? ' granny' : '');
+    (hasGesture(draft?.family) && (page === 'a' || page === 'b')
+      ? ' granny'
+      : '');
 
   syncBackdrop('none');
 
   stopGesture?.();
   stopGesture = null;
   const toolKey =
-    draft?.family === 0 &&
+    hasGesture(draft?.family) &&
     (page === 'b' || (page === 'a' && reply && !gesture))
       ? `${draft.family}:${draft.a}`
       : '';
@@ -1545,10 +1553,15 @@ function paint() {
     stageRefs.plate.replaceChildren();
     if (toolKey) {
       const prop = document.createElement('canvas');
-      prop.className = 'hanging-tool';
+      prop.className =
+        draft.family === 6
+          ? 'hanging-tool tide'
+          : draft.family === 11
+            ? 'hanging-tool shed'
+            : 'hanging-tool';
       prop.width = 100;
       prop.height = 166;
-      hangTool(prop, draft.a);
+      hangTool(prop, draft.a, draft.family);
       stageRefs.plate.append(prop);
     }
     lastToolKey = toolKey;
@@ -1591,7 +1604,7 @@ function paint() {
 
   stageRefs.ui.innerHTML = html;
   stageRefs.aim.querySelectorAll('.prop-art').forEach((canvas, i) => {
-    drawGesture(canvas, page === 'a' ? i : i + 2, draft.look, 0, true);
+    drawGesture(canvas, gestureFor(draft.family, page, i), draft.look, 0, true);
   });
   const action = lookup('.memory-shot canvas');
   if (action) {
