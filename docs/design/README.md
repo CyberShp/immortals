@@ -4,6 +4,8 @@
 
 先看[美术设计纲领与同机位对照](模拟仙府-美术设计纲领.md)，再按[第一幕逐场清单](https://github.com/CyberShp/immortals/blob/eb28c2fe5ef0a087e00105dbcb23d48e10fb5727/art-source/jiudu/scenes/第一幕清单.md)查人物与物件。从[山村面铺 Three.js 源码与复测](https://github.com/CyberShp/immortals/blob/eb28c2fe5ef0a087e00105dbcb23d48e10fb5727/art-source/jiudu/three/README.md)开始开发。新场景沿用[素材库、动作库和场景制作流程](https://github.com/CyberShp/immortals/blob/eb28c2fe5ef0a087e00105dbcb23d48e10fb5727/art-source/jiudu/README.md)。此处 D 指高清国风像素，B 指横向手绘短段。
 
+**人物设计**　[阿澜 · 夜航](characters/alan/README.md)　含眸正脸、甲板回眸、头部三视图与全身四视图。
+
 **2026 年 12 月 18 日 · 游戏框架与第 49 纪世界设计**
 
 从[整款游戏框架与核心玩法](模拟仙府-整款游戏框架与核心玩法.md)读起。以下各稿沿用第 43 版，新增提案的确认状态见各篇说明。
