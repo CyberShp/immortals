@@ -236,6 +236,105 @@ async function findExecutablePath() {
   return undefined;
 }
 
+async function runVoyageFlow(browser, url, viewport) {
+  const ctx = await browser.newContext({ viewport });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: '新建游戏' }).click();
+  await page.locator('.hotspots .pin').nth(0).click();
+  await page.locator('.bottom button.gold').click();
+  await page.locator('.hotspots.doors .pin').nth(0).click();
+  await page.locator('.bottom button.gold').click();
+  await page.locator('.next-line').click();
+  await page.getByRole('button', { name: '男' }).click();
+  await page.getByRole('button', { name: '就这样' }).click();
+  await page.locator('.hotspots .pin').nth(0).click();
+  await page.locator('.bottom button.gold').click();
+  await page.locator('.next-line').click();
+  if (await page.locator('.next-line').isVisible()) await page.locator('.next-line').click();
+  await page.locator('.hotspots .pin').nth(0).click();
+  await page.locator('.bottom button.gold').click();
+  await page.locator('.next-line').click();
+  await page.getByRole('button', { name: '应一声' }).click();
+  await page.waitForSelector('.morning .day-canvas');
+
+  // 走去村口折返点
+  await page.locator('.day-path').click();
+  await page.waitForSelector('.morning[data-mode="door"] .day-enter', { timeout: 15000 });
+  await page.locator('.day-enter').click();
+  await page.waitForTimeout(250);
+
+  // 进村南吊桥（B 横向视差）试走再回村口
+  await page.locator('.day-interact').click();
+  await page.waitForSelector('.morning[data-mode="away"]', { timeout: 10000 });
+  await page.getByRole('button', { name: '走吊桥' }).click();
+  await page.waitForSelector('.morning[data-mode="bridge"]', { timeout: 10000 });
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(350);
+  await page.keyboard.up('ArrowRight');
+  const bridgeStats = await measureOcclusion(page);
+  await page.getByRole('button', { name: '回村口' }).click();
+  await page.waitForSelector('.morning[data-mode="walk"]', { timeout: 10000 });
+
+  // 进入旧渡《最后一桌》完整可玩链路
+  await page.locator('.day-interact').click();
+  await page.waitForSelector('.morning[data-mode="away"]', { timeout: 10000 });
+  await page.getByRole('button', { name: '赴旧渡' }).click();
+  await page.getByRole('button', { name: '动身' }).click();
+  await page.waitForSelector('.morning[data-mode="voyage"]', { timeout: 10000 });
+  const portStats = await measureOcclusion(page);
+
+  await page.getByRole('button', { name: '帮送面' }).click();
+  await page.getByRole('button', { name: '定送面' }).click();
+  await page.waitForTimeout(100);
+  const locAfterHelp = await page.locator('.day-location').textContent();
+  assert.match(locAfterHelp, /余4刻/);
+
+  await page.getByRole('button', { name: '登跳板' }).click();
+  await page.getByRole('button', { name: '定登船' }).click();
+  await page.getByRole('button', { name: '开始应对' }).click();
+  await page.waitForTimeout(150);
+  const hazardStats = await measureOcclusion(page);
+
+  await page.getByRole('button', { name: '接手灯' }).click();
+  await page.getByRole('button', { name: '举高灯' }).click();
+  await page.getByRole('button', { name: '交船伙' }).click();
+  await page.getByRole('button', { name: '拾布鞋' }).click();
+  await page.getByRole('button', { name: '收险情' }).click();
+  await page.getByRole('button', { name: '编草蛟' }).click();
+  await page.getByRole('button', { name: '看重访' }).click();
+  const revisitText = await page.locator('.day-say').textContent();
+  assert.match(revisitText, /草蛟认人/);
+
+  // 存档回主菜单再点继续游戏，确认直接续接到《最后一桌》尾声
+  await page.locator('.day-save').click();
+  await page.locator('.day-home').click();
+  await page.waitForSelector('.menu');
+  await page.getByRole('button', { name: '继续游戏' }).click();
+  await page.waitForSelector('.morning[data-mode="voyage"]', { timeout: 10000 });
+  const resumedLoc = await page.locator('.day-location').textContent();
+  assert.match(resumedLoc, /水落/);
+
+  assert.equal(errors.length, 0, `Voyage flow errors: ${errors.join(' | ')}`);
+  assert.ok(bridgeStats.areaRatio <= 0.35, `Bridge occlusion ${bridgeStats.areaRatio}`);
+  assert.ok(portStats.areaRatio <= 0.35, `Port occlusion ${portStats.areaRatio}`);
+  assert.ok(hazardStats.areaRatio <= 0.35, `Hazard occlusion ${hazardStats.areaRatio}`);
+  await ctx.close();
+  return {
+    flow: 'bridge+last-table+resume',
+    viewport: `${viewport.width}x${viewport.height}`,
+    bridgeOcclusion: Number(bridgeStats.areaRatio.toFixed(3)),
+    portOcclusion: Number(portStats.areaRatio.toFixed(3)),
+    hazardOcclusion: Number(hazardStats.areaRatio.toFixed(3)),
+  };
+}
+
 const { server, url } = await startStaticServer();
 let browser;
 try {
@@ -246,16 +345,18 @@ try {
   });
   const reports = [];
   reports.push(await runViewport(browser, url, { width: 1366, height: 768 }, { family: 0 }));
-  reports.push(await runViewport(browser, url, { width: 390, height: 844 }, { family: 6 }));
-  reports.push(await runViewport(browser, url, { width: 844, height: 390 }, { family: 11 }));
+  reports.push(await runViewport(browser, url, { width: 390, height: 844 }, { family: 1 }));
+  reports.push(await runViewport(browser, url, { width: 844, height: 390 }, { family: 4 }));
   reports.push(
     await runViewport(
       browser,
       url,
       { width: 1366, height: 768 },
-      { family: 6, disableWebGL2: true },
+      { family: 8, disableWebGL2: true },
     ),
   );
+  reports.push(await runVoyageFlow(browser, url, { width: 1366, height: 768 }));
+  reports.push(await runVoyageFlow(browser, url, { width: 390, height: 844 }));
   console.log('Browser verification passed:');
   for (const r of reports) {
     console.log(' ', JSON.stringify(r));

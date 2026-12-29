@@ -177,3 +177,43 @@ test('村南吊桥 D↔B 切镜保留包袱状态、零额外扣时、19% 视差
   assert.equal(out.returnedToEntry, false);
   assert.equal(out.extraCostTicks, '0');
 });
+
+test('自定义险情步数（二十秒 1200 步）与实机 UI 文案字数预算', async () => {
+  const s = createLastTableSession(88, { hazardSteps: 1200 });
+  assert.equal(s.getState().hazard.remainingSteps, 1200);
+  s.walkGangplank();
+  s.enterHazardBrief();
+  s.beginHazard();
+  s.advanceHazard(600);
+  assert.equal(s.getState().hazard.remainingSteps, 600);
+  assert.equal(s.getState().hazard.resolved, false);
+  s.advanceHazard(600);
+  assert.equal(s.getState().hazard.remainingSteps, 0);
+  assert.equal(s.getState().hazard.resolved, true);
+
+  const fs = await import('node:fs');
+  const bridgeSrc = fs.readFileSync(
+    new URL('../opening/voyage/bridge-stage.js', import.meta.url),
+    'utf8',
+  );
+  const playSrc = fs.readFileSync(
+    new URL('../opening/voyage/last-table-play.js', import.meta.url),
+    'utf8',
+  );
+  for (const [label, src] of [
+    ['bridge-stage.js', bridgeSrc],
+    ['last-table-play.js', playSrc],
+  ]) {
+    assert.ok(!/import\s*\(/.test(src), `Dynamic import forbidden in ${label}`);
+  }
+  const buttonsMatch = playSrc.match(/buttons:\s*\[([\s\S]*?)\],/);
+  assert.ok(buttonsMatch, 'VOYAGE_UI_LABELS.buttons missing');
+  for (const m of buttonsMatch[1].matchAll(/'([^']+)'/g)) {
+    assert.ok([...m[1]].length <= 6, `Button label > 6 chars: ${m[1]}`);
+  }
+  const notesMatch = playSrc.match(/notes:\s*\[([\s\S]*?)\],/);
+  assert.ok(notesMatch, 'VOYAGE_UI_LABELS.notes missing');
+  for (const m of notesMatch[1].matchAll(/'([^']+)'/g)) {
+    assert.ok([...m[1]].length <= 25, `Note > 25 chars: ${m[1]}`);
+  }
+});

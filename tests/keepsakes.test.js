@@ -33,11 +33,11 @@ function recordCanvas(w, h) {
     ellipse(...args) {
       ops.push(['ellipse', ...args]);
     },
-    fill() {
-      ops.push(['fill', this.fillStyle]);
+    fill(p) {
+      ops.push(['fill', this.fillStyle, p?.d || '']);
     },
-    stroke() {
-      ops.push(['stroke', this.strokeStyle, this.lineWidth]);
+    stroke(p) {
+      ops.push(['stroke', this.strokeStyle, this.lineWidth, p?.d || '']);
     },
   };
   return {
@@ -73,34 +73,48 @@ test('灶边阿婆旧信物与角色局部叠加在无原生 Path2D 时仍正常
   assert.ok(c.ops.length > 20);
 });
 
-test('守潮院门与船棚伙计信物在视口内且不遮挡出生点，完成前后状态变化', () => {
-  for (const family of [6, 11]) {
-    for (const a of [0, 1]) {
-      for (const b of [0, 1]) {
-        const before = householdKeepsakes(
-          { family, a, b, state: { done: false } },
-          recordCanvas,
-        );
-        const after = householdKeepsakes(
-          { family, a, b, state: { done: true } },
-          recordCanvas,
-        );
-        assert.ok(before.length >= 1);
-        assert.equal(before.length, after.length);
+test('全部十二户清晨信物在视口内且不遮挡出生点，完成前后状态变化', () => {
+  const origPath2D = globalThis.Path2D;
+  globalThis.Path2D = class {
+    constructor(d) {
+      this.d = d;
+    }
+  };
+  try {
+    for (let family = 1; family < 12; family++) {
+      for (const a of [0, 1]) {
+        for (const b of [0, 1]) {
+          const before = householdKeepsakes(
+            { family, a, b, state: { done: false } },
+            recordCanvas,
+          );
+          const after = householdKeepsakes(
+            { family, a, b, state: { done: true } },
+            recordCanvas,
+          );
+          assert.ok(before.length >= 1, `missing keepsake for family=${family} a=${a} b=${b}`);
+          assert.equal(before.length, after.length);
 
-        const spawn = visit({ family, a, b, state: {} }).local;
-        for (const item of [...before, ...after]) {
-          assert.ok(item.x >= 0 && item.x + item.canvas.width <= 1672);
-          assert.ok(item.y >= 0 && item.y + item.canvas.height <= 941);
-          // 出生脚点不应压在信物中心
-          const cx = item.x + item.canvas.width / 2;
-          const cy = item.y + item.canvas.height / 2;
-          assert.ok(Math.hypot(cx - spawn.x, cy - spawn.y) > 25);
-        }
+          const spawn = visit({ family, a, b, state: {} }).local;
+          for (const item of [...before, ...after]) {
+            assert.ok(
+              item.x >= 0 && item.x + item.canvas.width <= 1672,
+              `x out of bounds for family=${family} a=${a} b=${b}: ${item.x}`,
+            );
+            assert.ok(
+              item.y >= 0 && item.y + item.canvas.height <= 941,
+              `y out of bounds for family=${family} a=${a} b=${b}: ${item.y}`,
+            );
+            const cx = item.x + item.canvas.width / 2;
+            const cy = item.y + item.canvas.height / 2;
+            assert.ok(
+              Math.hypot(cx - spawn.x, cy - spawn.y) > 25,
+              `keepsake overlaps spawn for family=${family} a=${a} b=${b}`,
+            );
+          }
 
-        const sigBefore = JSON.stringify(before.map((i) => [i.x, i.y, i.canvas.ops]));
-        const sigAfter = JSON.stringify(after.map((i) => [i.x, i.y, i.canvas.ops]));
-        if (family === 11 || (family === 6 && (b === 1 || a === 0))) {
+          const sigBefore = JSON.stringify(before.map((i) => [i.x, i.y, i.canvas.ops]));
+          const sigAfter = JSON.stringify(after.map((i) => [i.x, i.y, i.canvas.ops]));
           assert.notEqual(
             sigBefore,
             sigAfter,
@@ -109,5 +123,7 @@ test('守潮院门与船棚伙计信物在视口内且不遮挡出生点，完�
         }
       }
     }
+  } finally {
+    globalThis.Path2D = origPath2D;
   }
 });

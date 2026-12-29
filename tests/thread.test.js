@@ -79,8 +79,8 @@ test('守潮院门与船棚伙计接入完整八段近景与音效节拍', () =>
   assert.equal(hasGesture(0), true);
   assert.equal(hasGesture(6), true);
   assert.equal(hasGesture(11), true);
-  assert.equal(hasGesture(1), false);
-  assert.equal(gestureFor(1, 'a', 0), null);
+  assert.equal(hasGesture(12), false);
+  assert.equal(gestureFor(12, 'a', 0), null);
 
   const expected = [
     [6, 'a', 0, 4, 0.28, 'drop'],
@@ -122,4 +122,105 @@ test('守潮院门与船棚伙计接入完整八段近景与音效节拍', () =>
       assert.ok(c.ops() > 2, `hangTool missing for family=${family} choice=${choice}`);
     }
   }
+});
+
+test('全部十二户四十八段近景与二十四件挂具映射唯一、节拍合规且正常绘制', () => {
+  const validSounds = new Set([
+    'water',
+    'wood',
+    'tick',
+    'latch',
+    'drop',
+    'click',
+    'river',
+    'port',
+    'island',
+  ]);
+  const seenKinds = new Set();
+  const look = { sex: 1, skin: 2, face: 1, eyes: 2, hair: 1, hairColor: 1, mark: 0, trim: 1 };
+
+  const origDoc = globalThis.document;
+  const origPath2D = globalThis.Path2D;
+  globalThis.Path2D = class {};
+  globalThis.document = {
+    createElement: () => {
+      const c = { width: 150, height: 150 };
+      const ctx = {
+        canvas: c,
+        fillStyle: '',
+        strokeStyle: '',
+        lineWidth: 1,
+        globalAlpha: 1,
+        fillRect() {},
+        clearRect() {},
+        beginPath() {},
+        moveTo() {},
+        lineTo() {},
+        quadraticCurveTo() {},
+        bezierCurveTo() {},
+        closePath() {},
+        rect() {},
+        clip() {},
+        arc() {},
+        ellipse() {},
+        fill() {},
+        stroke() {},
+        save() {},
+        restore() {},
+        translate() {},
+        scale() {},
+        rotate() {},
+        drawImage() {},
+        getImageData: (_x, _y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+        putImageData() {},
+      };
+      c.getContext = () => ctx;
+      return c;
+    },
+  };
+  try {
+    for (let family = 0; family < 12; family++) {
+      assert.equal(hasGesture(family), true, `hasGesture false for ${family}`);
+      for (const step of ['a', 'b']) {
+        for (const choice of [0, 1]) {
+          const kind = gestureFor(family, step, choice);
+          assert.ok(Number.isInteger(kind) && kind >= 0 && kind < 48, `bad kind for ${family}/${step}/${choice}`);
+          assert.equal(seenKinds.has(kind), false, `duplicate kind=${kind}`);
+          seenKinds.add(kind);
+
+          const dur = gestureTime(kind);
+          assert.ok(dur >= 1500 && dur <= 3000, `unexpected duration ${dur} for kind=${kind}`);
+
+          const st = { kind, elapsed: 0, contact: false };
+          assert.equal(advanceGesture(st, 50, true), null);
+          const cue = advanceGesture(st, dur * 0.85, true);
+          assert.ok(validSounds.has(cue), `invalid cue ${cue} for kind=${kind}`);
+          assert.equal(advanceGesture(st, dur + 100, true), null);
+
+          const still = { kind, elapsed: 10, contact: false };
+          assert.equal(advanceGesture(still, 10, false), null);
+          assert.equal(still.elapsed, dur);
+
+          const pCanvas = mockCanvas(200, 86);
+          drawGesture(pCanvas, kind, look, 0, true);
+          assert.ok(pCanvas.ops() >= 2, `preview missing for kind=${kind}`);
+
+          const aCanvas = mockCanvas(360, 184);
+          drawGesture(aCanvas, kind, look, dur * 0.85, false);
+          assert.ok(aCanvas.ops() >= 4, `animation missing for kind=${kind}`);
+        }
+      }
+      for (const choice of [0, 1]) {
+        const hCanvas = mockCanvas(100, 166);
+        hangTool(hCanvas, choice, family);
+        assert.ok(hCanvas.ops() >= 2, `hangTool missing for family=${family} choice=${choice}`);
+      }
+    }
+  } finally {
+    globalThis.document = origDoc;
+    globalThis.Path2D = origPath2D;
+  }
+  assert.equal(seenKinds.size, 48);
+  assert.equal(hasGesture(-1), false);
+  assert.equal(hasGesture(12), false);
 });
