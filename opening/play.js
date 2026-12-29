@@ -5,6 +5,8 @@ import { createStage } from './play/stage.js';
 import { visit } from './play/visits.js';
 import { craft } from './play/acts.js';
 import { manipulate } from './play/objects.js';
+import { mountBridgeStage } from './voyage/bridge-stage.js';
+import { mountLastTablePlay } from './voyage/last-table-play.js';
 import './play.css';
 export { preparePlay } from './play/stage.js';
 
@@ -117,7 +119,9 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     leftEl = null,
     rightEl = null,
     lastTaskPos = -1,
-    lastLow = false;
+    lastLow = false,
+    subCleanup = null,
+    inSubScene = false;
   const located = new WeakMap();
   function say(line) {
     bubble.textContent = line || '';
@@ -216,11 +220,74 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     );
     controls.children[logAt].setAttribute('aria-pressed', 'true');
   }
+  function pauseMorning() {
+    inSubScene = true;
+    stop();
+    cancelAnimationFrame(frameId);
+  }
+  function resumeMorning(line = '') {
+    inSubScene = false;
+    el.replaceChildren(host);
+    place(false);
+    if (line) say(line);
+    previous = performance.now();
+    frameId = requestAnimationFrame(tick);
+  }
+  function openBridge() {
+    pauseMorning();
+    mountBridgeStage(el, save, {
+      sound,
+      settings,
+      onReturn: () => {
+        subCleanup = null;
+        resumeMorning('从村南吊桥回到村口。');
+      },
+    })
+      .then((stopSub) => {
+        if (inSubScene) subCleanup = stopSub;
+        else stopSub?.();
+      })
+      .catch(() => resumeMorning('未能载入吊桥画面。'));
+  }
+  function openVoyage() {
+    pauseMorning();
+    mountLastTablePlay(el, save, {
+      persist,
+      home,
+      sound,
+      settings,
+      onReturnMorning: () => {
+        subCleanup = null;
+        resumeMorning('回到十五岁清晨。');
+      },
+    })
+      .then((stopSub) => {
+        if (inSubScene) subCleanup = stopSub;
+        else stopSub?.();
+      })
+      .catch(() => resumeMorning('未能载入旧渡画面。'));
+  }
+  function askVoyage() {
+    changeMode('voyage');
+    say('赴旧渡申初渡口，距收板余八刻。');
+    buttons(
+      ['try', '动身', openVoyage],
+      ['back', '留在此处', () => idle('')],
+    );
+  }
   function meet() {
     facing = p.x < loc.npc[0] ? 'right' : 'left';
     if (state.away) {
       state.heard = true;
-      idle(site.news);
+      changeMode('away');
+      say(site.news);
+      const opts = [];
+      if (Math.floor(family / 4) === 0) {
+        opts.push(['interact', '走吊桥', openBridge]);
+      }
+      opts.push(['try', '赴旧渡', askVoyage]);
+      opts.push(['back', '留在此处', () => idle('')]);
+      buttons(...opts);
       store();
       return;
     }
@@ -538,6 +605,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
   }
   let previous = performance.now();
   function tick(now) {
+    if (inSubScene) return;
     const dt = Math.min(0.05, Math.max(0, (now - previous) / 1000));
     previous = now;
     clock += dt;
@@ -598,9 +666,16 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
   on(ui('home'), 'click', () => {
     if (store()) home();
   });
-  place(true);
-  tick(previous);
+  if (state.voyage?.active) {
+    openVoyage();
+  } else {
+    place(true);
+    tick(previous);
+  }
   return () => {
+    inSubScene = true;
+    subCleanup?.();
+    subCleanup = null;
     cancelAnimationFrame(frameId);
     listeners.abort();
     stage.destroy();

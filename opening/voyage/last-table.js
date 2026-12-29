@@ -9,10 +9,16 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-export function createLastTableSession(seed = 49) {
+export function createLastTableSession(
+  seed = 49,
+  { hazardSteps = DEFAULT_HAZARD_STEPS } = {},
+) {
   const clock = createVoyageClock({ seed });
   let reqSeq = 0;
   const nextReq = (prefix) => `${prefix}#${++reqSeq}`;
+  const initialHazardSteps = Number.isInteger(hazardSteps) && hazardSteps > 0
+    ? hazardSteps
+    : DEFAULT_HAZARD_STEPS;
 
   let model = {
     lifeId: 1,
@@ -33,7 +39,7 @@ export function createLastTableSession(seed = 49) {
     // 断瀑同源救险状态
     hazard: {
       id: 'first-voyage-falls',
-      remainingSteps: DEFAULT_HAZARD_STEPS,
+      remainingSteps: initialHazardSteps,
       lampHolder: 'none', // 'none' | 'player' | 'crew'
       lampRaised: false,
       bubblesReplied: false,
