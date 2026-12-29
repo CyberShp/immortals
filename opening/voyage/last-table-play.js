@@ -53,6 +53,9 @@ export const VOYAGE_UI_LABELS = {
     '编成草蛟，错话与编法同源。',
     '记下水下石阶，重访可指泊位。',
     '听阿澜讲那晚，记听说非亲历。',
+    '已恢复险情，点继续恢复计时。',
+    '三十年后：犹记那晚灶上面曾煮糊。',
+    '三十年后：守住末桌，灶上面香如初。',
   ],
 };
 
@@ -77,16 +80,51 @@ function makeLayer(w, h, x, y, order, drawFn) {
 
 function buildPortLayers(st) {
   if (st.tablesCleared >= 2) return [];
+  // 摆在长桌真实木桌面（x: 742, y: 364）上，圆润青花瓷碗 + 热面 + 竹筷 + 热气丝
   return [
-    makeLayer(112, 48, 728, 434, 520, (c) => {
-      for (const bx of [22, 68]) {
+    makeLayer(148, 44, 742, 364, 412, (c) => {
+      for (const bx of [36, 98]) {
+        c.fillStyle = '#28162844';
+        c.beginPath();
+        c.ellipse(bx, 31, 18, 5, 0, 0, Math.PI * 2);
+        c.fill();
         c.fillStyle = '#efe2c0';
-        c.fillRect(bx, 18, 28, 16);
-        c.fillStyle = '#281628';
         c.strokeStyle = '#281628';
-        c.strokeRect(bx, 18, 28, 16);
-        c.fillStyle = '#ffc766';
-        c.fillRect(bx + 4, 21, 20, 4);
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(bx - 16, 18);
+        c.lineTo(bx + 16, 18);
+        c.quadraticCurveTo(bx + 14, 33, bx, 33);
+        c.quadraticCurveTo(bx - 14, 33, bx - 16, 18);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.fillStyle = '#3a6f9c';
+        c.fillRect(bx - 13, 21, 26, 2.5);
+        c.fillStyle = '#d9a44a';
+        c.beginPath();
+        c.ellipse(bx, 18, 13, 4, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = '#fff1bf';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(bx - 7, 17);
+        c.quadraticCurveTo(bx, 15, bx + 7, 18);
+        c.stroke();
+        // 竹筷
+        c.strokeStyle = '#b0713f';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(bx + 4, 17);
+        c.lineTo(bx + 20, 12);
+        c.stroke();
+        // 轻烟
+        c.strokeStyle = '#fff4dfaa';
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.moveTo(bx - 4, 12);
+        c.quadraticCurveTo(bx - 8, 6, bx - 2, 2);
+        c.stroke();
       }
     }),
   ];
@@ -97,14 +135,30 @@ function buildHazardLayers(st) {
     const items = [];
     if (!st.hazard.shoePicked) {
       items.push(
-        makeLayer(64, 42, 610, 290, 340, (c) => {
-          c.fillStyle = '#4a302d';
-          c.fillRect(16, 16, 28, 12);
-          c.fillStyle = '#e5b76b';
-          c.fillRect(18, 14, 18, 5);
-          c.strokeStyle = '#a6dce3';
+        makeLayer(68, 44, 610, 290, 340, (c) => {
+          c.strokeStyle = '#a6dce3cc';
           c.lineWidth = 2;
-          c.strokeRect(10, 26, 40, 4);
+          c.beginPath();
+          c.ellipse(34, 28, 24, 6, 0, 0, Math.PI * 2);
+          c.stroke();
+          // 布鞋鞋底与帮面
+          c.fillStyle = '#efe2c0';
+          c.strokeStyle = '#281628';
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.ellipse(34, 24, 15, 5, -0.15, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.fillStyle = '#3b4f66';
+          c.beginPath();
+          c.moveTo(20, 24);
+          c.quadraticCurveTo(22, 13, 36, 14);
+          c.lineTo(44, 21);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          c.fillStyle = '#e5b76b';
+          c.fillRect(25, 16, 10, 2);
         }),
       );
     }
@@ -112,38 +166,114 @@ function buildHazardLayers(st) {
       const lx = st.hazard.lampHolder === 'crew' ? 1040 : 880;
       const ly = st.hazard.lampRaised ? 340 : 410;
       items.push(
-        makeLayer(54, 62, lx, ly, 490, (c) => {
+        makeLayer(58, 68, lx, ly, 490, (c) => {
           c.fillStyle = '#ffc76655';
           c.beginPath();
-          c.arc(27, 30, 22, 0, Math.PI * 2);
+          c.arc(29, 34, 24, 0, Math.PI * 2);
           c.fill();
           c.fillStyle = '#ffdc8a';
-          c.fillRect(17, 16, 20, 26);
-          c.strokeStyle = '#6b3b28';
-          c.lineWidth = 3;
-          c.strokeRect(17, 16, 20, 26);
+          c.strokeStyle = '#5e3124';
+          c.lineWidth = 2.4;
+          c.fillRect(18, 18, 22, 28);
+          c.strokeRect(18, 18, 22, 28);
+          c.fillStyle = '#fff6d6';
+          c.fillRect(24, 22, 10, 20);
+          c.fillStyle = '#6b3b28';
+          c.fillRect(15, 14, 28, 5);
+          c.fillRect(16, 46, 26, 4);
+          c.beginPath();
+          c.moveTo(22, 14);
+          c.quadraticCurveTo(29, 4, 36, 14);
+          c.stroke();
+          c.strokeStyle = '#d62324';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(29, 50);
+          c.lineTo(29, 60);
+          c.stroke();
         }),
       );
     }
     return items;
   }
-  // 留岸堵路木板车与面糊焦烟
-  const cx = st.hazard.cartCleared ? 655 : 815;
-  const cy = st.hazard.cartCleared ? 555 : 520;
+  // 留岸堵路木板车（双轮辐条、长车辕、木格挡板与麻袋货箱）
+  const cx = st.hazard.cartCleared ? 618 : 792;
+  const cy = st.hazard.cartCleared ? 536 : 492;
   const items = [
-    makeLayer(118, 72, cx, cy, cy + 72, (c) => {
+    makeLayer(136, 86, cx, cy, cy + 78, (c) => {
       c.fillStyle = '#2d1a2460';
       c.beginPath();
-      c.ellipse(59, 60, 48, 8, 0, 0, Math.PI * 2);
+      c.ellipse(68, 70, 54, 9, 0, 0, Math.PI * 2);
       c.fill();
+      // 车辕
+      c.strokeStyle = '#281628';
+      c.lineWidth = 7;
+      c.beginPath();
+      c.moveTo(10, 48);
+      c.lineTo(42, 42);
+      c.moveTo(10, 62);
+      c.lineTo(42, 54);
+      c.stroke();
+      c.strokeStyle = '#9c6238';
+      c.lineWidth = 4;
+      c.stroke();
+      // 后轮
+      const drawWheel = (wx, wy) => {
+        c.fillStyle = '#5c3822';
+        c.strokeStyle = '#281628';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.arc(wx, wy, 15, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.strokeStyle = '#c99352';
+        c.lineWidth = 2;
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 4;
+          c.beginPath();
+          c.moveTo(wx - Math.cos(a) * 12, wy - Math.sin(a) * 12);
+          c.lineTo(wx + Math.cos(a) * 12, wy + Math.sin(a) * 12);
+          c.stroke();
+        }
+        c.fillStyle = '#e5b76b';
+        c.beginPath();
+        c.arc(wx, wy, 3.5, 0, Math.PI * 2);
+        c.fill();
+      };
+      drawWheel(56, 62);
+      // 车板与木格栏
       c.fillStyle = '#8f5934';
-      c.fillRect(16, 18, 82, 32);
       c.strokeStyle = '#281628';
       c.lineWidth = 2;
-      c.strokeRect(16, 18, 82, 32);
-      c.fillStyle = '#4f3526';
-      c.fillRect(28, 46, 14, 16);
-      c.fillRect(72, 46, 14, 16);
+      c.fillRect(34, 34, 86, 24);
+      c.strokeRect(34, 34, 86, 24);
+      c.fillStyle = '#d9a45c';
+      c.fillRect(36, 36, 82, 4);
+      for (let i = 0; i < 4; i++) {
+        c.strokeStyle = '#4a2b1c';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(48 + i * 20, 34);
+        c.lineTo(48 + i * 20, 58);
+        c.stroke();
+      }
+      // 麻袋与木货箱
+      c.fillStyle = '#c4a46a';
+      c.strokeStyle = '#281628';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.ellipse(62, 27, 20, 12, -0.08, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#b07b42';
+      c.fillRect(82, 14, 30, 22);
+      c.strokeRect(82, 14, 30, 22);
+      c.strokeStyle = '#e5b76b';
+      c.beginPath();
+      c.moveTo(82, 22);
+      c.lineTo(112, 22);
+      c.stroke();
+      drawWheel(104, 62);
     }),
   ];
   if (st.hazard.noodlesBurned) {
@@ -187,12 +317,29 @@ export async function mountLastTablePlay(
   });
   let phase = 'port';
   let confirmAction = null;
+  let paused = false;
+  let resumedHint = '';
   if (save.state?.voyage?.session) {
     try {
       session.restore(save.state.voyage.session);
       phase = save.state.voyage.phase || 'port';
-      if (phase === 'hazard' && session.clock.inspect().mode !== 'hazard_live') {
-        phase = session.getState().hazard.resolved ? 'epilogue' : 'brief';
+      if (phase === 'hazard') {
+        if (session.getState().hazard.resolved) {
+          phase = 'epilogue';
+        } else {
+          const clkMode = session.clock.inspect().mode;
+          if (clkMode === 'paused') session.clock.resume();
+          const afterResume = session.clock.inspect().mode;
+          if (afterResume === 'observe') {
+            session.enterHazardBrief();
+            session.beginHazard();
+          } else if (afterResume === 'hazard_brief') {
+            session.beginHazard();
+          }
+          session.clock.pause();
+          paused = true;
+          resumedHint = '已恢复险情，点继续恢复计时。';
+        }
       }
     } catch {
       phase = 'port';
@@ -236,7 +383,6 @@ export async function mountLastTablePlay(
   let closed = false;
   let frameId = 0;
   let acc = 0;
-  let paused = false;
 
   function syncSave(active = true) {
     save.state.voyage = {
@@ -431,8 +577,8 @@ export async function mountLastTablePlay(
           ]);
         }
       } else {
-        btns.push(
-          [
+        if (st.tablesCleared === 0) {
+          btns.push([
             'interact',
             '守夜灶',
             () => {
@@ -442,19 +588,19 @@ export async function mountLastTablePlay(
               syncSave();
               renderControls();
             },
-          ],
-          [
-            'path',
-            '目送船',
-            () => {
-              session.watchDeparture();
-              phase = 'brief';
-              applyScene(false);
-              syncSave();
-              renderControls();
-            },
-          ],
-        );
+          ]);
+        }
+        btns.push([
+          'path',
+          '目送船',
+          () => {
+            session.watchDeparture();
+            phase = 'brief';
+            applyScene(false);
+            syncSave();
+            renderControls();
+          },
+        ]);
       }
       if (!sayEl.textContent) say('申初收板，余八刻可先查再定。');
       setButtons(btns);
@@ -673,7 +819,11 @@ export async function mountLastTablePlay(
               ? '三十年后：可凭石阶指认泊位。'
               : rev.heardFromAlanOnly
                 ? '三十年后：只知听说，非亲历。'
-                : '三十年后：各走一路，旧事渐远。';
+                : rev.noodlesBurned
+                  ? '三十年后：犹记那晚灶上面曾煮糊。'
+                  : rev.tendedStoveGood
+                    ? '三十年后：守住末桌，灶上面香如初。'
+                    : '三十年后：各走一路，旧事渐远。';
           say(line);
         },
       ],
@@ -730,13 +880,27 @@ export async function mountLastTablePlay(
     let moving = false;
     if (dist > 0) {
       const pace = 260 * dt;
-      const next =
-        goal.length && dist <= pace
-          ? goal.shift()
-          : { x: p.x + (vx * pace) / dist, y: p.y + (vy * pace) / dist };
-      if (ground.at(next)) {
-        p = next;
+      if (goal.length && dist <= pace) {
+        p = goal.shift();
         moving = true;
+      } else {
+        const dx = (vx * pace) / dist;
+        const dy = (vy * pace) / dist;
+        const tries = [
+          [dx, dy],
+          [dx, 0],
+          [0, dy],
+        ];
+        for (const [mx, my] of tries) {
+          const next = { x: p.x + mx, y: p.y + my };
+          if ((mx || my) && ground.at(next)) {
+            p = next;
+            moving = true;
+            break;
+          }
+        }
+      }
+      if (moving) {
         facing =
           Math.abs(vx) > Math.abs(vy) * 1.5
             ? vx > 0
@@ -788,6 +952,7 @@ export async function mountLastTablePlay(
 
   applyScene(false);
   renderControls();
+  if (resumedHint) say(resumedHint);
   syncSave(true);
   frameId = requestAnimationFrame(tick);
 

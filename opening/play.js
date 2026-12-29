@@ -234,6 +234,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     frameId = requestAnimationFrame(tick);
   }
   function openBridge() {
+    if (inSubScene) return;
     pauseMorning();
     mountBridgeStage(el, save, {
       sound,
@@ -250,6 +251,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
       .catch(() => resumeMorning('未能载入吊桥画面。'));
   }
   function openVoyage() {
+    if (inSubScene) return;
     pauseMorning();
     mountLastTablePlay(el, save, {
       persist,
@@ -271,7 +273,14 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     changeMode('voyage');
     say('赴旧渡申初渡口，距收板余八刻。');
     buttons(
-      ['try', '动身', openVoyage],
+      [
+        'try',
+        '动身',
+        () => {
+          delete state.voyage;
+          openVoyage();
+        },
+      ],
       ['back', '留在此处', () => idle('')],
     );
   }
@@ -453,6 +462,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     }
   }
   function keyboard(e) {
+    if (inSubScene) return;
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Escape') {
       if (mode === 'walk') openLog();
@@ -485,6 +495,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
     e.preventDefault();
   }
   function gamepad() {
+    if (inSubScene) return;
     let pads;
     try {
       pads = navigator.getGamepads?.();
@@ -656,6 +667,7 @@ export function startPlay(el, save, { persist, home, sound, settings = {} }) {
   on(window, 'keyup', (e) => keys.delete(e.code));
   on(window, 'blur', () => keys.clear());
   on(window, 'pagehide', () => {
+    if (inSubScene) return;
     if (dirty) store();
   });
   on(personEl, 'click', () => go('meet'));

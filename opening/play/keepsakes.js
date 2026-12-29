@@ -347,11 +347,11 @@ export function householdKeepsakes(save, makeCanvas = defaultMakeCanvas) {
     if (save.a === 0) {
       const stand = makeCanvas(96, 68);
       drawStringStand(stand.getContext('2d'), save.b === 0 && done);
-      items.push({ canvas: stand, x: 576, y: 438, order: 500 });
+      items.push({ canvas: stand, x: 486, y: 434, order: 492 });
     } else {
       const pole = makeCanvas(56, 124);
       drawBambooPole(pole.getContext('2d'));
-      items.push({ canvas: pole, x: 1296, y: 264, order: 382 });
+      items.push({ canvas: pole, x: 1408, y: 252, order: 376 });
     }
     if (save.b === 0) {
       const basket = makeCanvas(72, 54);
@@ -370,7 +370,7 @@ export function householdKeepsakes(save, makeCanvas = defaultMakeCanvas) {
       items.push(
         save.a === 0
           ? { canvas: lamp, x: done ? 1146 : 1112, y: done ? 268 : 274, order: 356 }
-          : { canvas: lamp, x: 1262, y: done ? 306 : 316, order: 384 },
+          : { canvas: lamp, x: 1126, y: done ? 268 : 282, order: 352 },
       );
     }
   } else if (save.family === 11) {

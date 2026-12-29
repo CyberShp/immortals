@@ -1,6 +1,6 @@
 // B 横向手绘 · 村南吊桥可玩实机场景。
 // 沿用 bridge-view.js 的 1672x941 逻辑坐标系、19% 远山视差与脚夫避让规则，
-// 使用纯 Canvas 2D 绘制以兼容所有环境（含禁用 WebGL2）。
+// 使用纯 Canvas 2D 绘制以兼容所有环境（含禁用 WebGL2），并支持窄屏水平镜头跟随。
 import { drawWalker } from '../portrait.js';
 import { stitchedCuff } from '../play/keepsakes.js';
 import { decodePlayAssets, getPlayImage } from '../play/stage.js';
@@ -72,24 +72,37 @@ export async function mountBridgeStage(
   let foot = 0;
   let lastX = bridge.state().x;
   let warnedEnd = false;
+  let walkedOut = false;
   let lastW = 0;
   let lastH = 0;
   let scale = 1;
-  let offX = 0;
+  let camOffX = 0;
   let offY = 0;
 
   function fit() {
     const w = screen.clientWidth || BRIDGE_VIEW_W;
     const h = screen.clientHeight || BRIDGE_VIEW_H;
-    if (w === lastW && h === lastH) return;
-    lastW = w;
-    lastH = h;
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.65);
-    screen.width = Math.round(w * ratio);
-    screen.height = Math.round(h * ratio);
-    scale = Math.max(w / BRIDGE_VIEW_W, h / BRIDGE_VIEW_H);
-    offX = (w - BRIDGE_VIEW_W * scale) / 2;
-    offY = (h - BRIDGE_VIEW_H * scale) / 2;
+    if (w !== lastW || h !== lastH) {
+      lastW = w;
+      lastH = h;
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.65);
+      screen.width = Math.round(w * ratio);
+      screen.height = Math.round(h * ratio);
+      scale = Math.max(w / BRIDGE_VIEW_W, h / BRIDGE_VIEW_H);
+      offY = (h - BRIDGE_VIEW_H * scale) / 2;
+    }
+  }
+
+  function updateCamX(st) {
+    const w = lastW || BRIDGE_VIEW_W;
+    const contentW = BRIDGE_VIEW_W * scale;
+    if (contentW <= w) {
+      camOffX = (w - contentW) / 2;
+      return;
+    }
+    const heroStageX = st.layers.foreground.tx + st.x * st.layers.zoom;
+    const desired = w * 0.5 - heroStageX * scale;
+    camOffX = Math.max(w - contentW, Math.min(0, desired));
   }
 
   function finish() {
@@ -102,7 +115,6 @@ export async function mountBridgeStage(
   }
 
   function drawSkyAndMountains(farTx, farTy, zoom) {
-    // 暮色青碧天空渐变
     const grad = ctx.createLinearGradient(0, 0, 0, BRIDGE_VIEW_H);
     grad.addColorStop(0, '#5a8f9a');
     grad.addColorStop(0.45, '#b8d1c9');
@@ -117,17 +129,28 @@ export async function mountBridgeStage(
 
     ctx.fillStyle = '#6c9798';
     ctx.beginPath();
-    ctx.moveTo(-200, 650);
-    ctx.lineTo(180, 320);
+    ctx.moveTo(-220, 660);
+    ctx.lineTo(180, 310);
     ctx.lineTo(480, 460);
     ctx.lineTo(860, 220);
     ctx.lineTo(1260, 410);
-    ctx.lineTo(1560, 280);
+    ctx.lineTo(1560, 270);
     ctx.lineTo(1920, 620);
     ctx.lineTo(1920, 960);
-    ctx.lineTo(-200, 960);
+    ctx.lineTo(-220, 960);
     ctx.closePath();
     ctx.fill();
+
+    // 山脊亮雾轮廓
+    ctx.strokeStyle = '#d2e6e088';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(180, 310);
+    ctx.lineTo(480, 460);
+    ctx.lineTo(860, 220);
+    ctx.lineTo(1260, 410);
+    ctx.lineTo(1560, 270);
+    ctx.stroke();
 
     // 瀑布水雾
     ctx.fillStyle = '#d7efea88';
@@ -138,17 +161,31 @@ export async function mountBridgeStage(
       ctx.fillRect(826 + ((i * 7) % 18), 340 + p * 360, 4, 24);
     }
 
+    // 远山飞鸟
+    ctx.strokeStyle = '#34474a';
+    ctx.lineWidth = 2.2;
+    for (let i = 0; i < 4; i++) {
+      const bx = 1360 - ((clock * 18 + i * 110) % 920);
+      const by = 180 + Math.sin(i * 2) * 24;
+      const flap = settings.motion === false ? 0 : Math.sin(clock * 4 + i) * 4;
+      ctx.beginPath();
+      ctx.moveTo(bx - 10, by - flap);
+      ctx.quadraticCurveTo(bx - 4, by - 5, bx, by);
+      ctx.quadraticCurveTo(bx + 4, by - 5, bx + 10, by - flap);
+      ctx.stroke();
+    }
+
     // 中层秋林山脊
     ctx.fillStyle = '#3d6361';
     ctx.beginPath();
-    ctx.moveTo(-200, 740);
-    ctx.lineTo(240, 500);
+    ctx.moveTo(-220, 740);
+    ctx.lineTo(240, 495);
     ctx.lineTo(660, 610);
-    ctx.lineTo(1060, 490);
-    ctx.lineTo(1480, 590);
+    ctx.lineTo(1060, 485);
+    ctx.lineTo(1480, 588);
     ctx.lineTo(1920, 520);
     ctx.lineTo(1920, 980);
-    ctx.lineTo(-200, 980);
+    ctx.lineTo(-220, 980);
     ctx.closePath();
     ctx.fill();
 
@@ -164,30 +201,83 @@ export async function mountBridgeStage(
     ctx.restore();
   }
 
+  function drawPier(x, topY, w) {
+    ctx.fillStyle = '#5c5b59';
+    ctx.fillRect(x, topY, w, BRIDGE_VIEW_H - topY + 80);
+    ctx.strokeStyle = '#2f292b';
+    ctx.lineWidth = 2;
+    for (let row = topY + 28; row < BRIDGE_VIEW_H + 40; row += 34) {
+      ctx.beginPath();
+      ctx.moveTo(x, row);
+      ctx.lineTo(x + w, row);
+      ctx.stroke();
+      const offset = ((row / 34) | 0) % 2 ? 28 : 0;
+      for (let col = x + offset; col < x + w; col += 56) {
+        ctx.beginPath();
+        ctx.moveTo(col, row);
+        ctx.lineTo(col, row + 34);
+        ctx.stroke();
+      }
+    }
+    // 桥头石帽
+    ctx.fillStyle = '#9c968b';
+    ctx.fillRect(x - 6, topY - 8, w + 12, 22);
+    ctx.fillStyle = '#cbc3b4';
+    ctx.fillRect(x - 4, topY - 6, w + 8, 6);
+  }
+
+  function drawMapleCanopy(cx, cy, r) {
+    const shades = ['#7a251c', '#b83c18', '#e06724'];
+    shades.forEach((col, i) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.ellipse(cx + i * 10 - 10, cy - i * 8, r - i * 8, r * 0.65 - i * 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
   function drawBridgeAndActors(st) {
     const { zoom, foreground } = st.layers;
     ctx.save();
     ctx.translate(foreground.tx, foreground.ty);
     ctx.scale(zoom, zoom);
 
-    // 悬索主缆（后侧）
+    // 桥头红枫树冠
+    drawMapleCanopy(180, 320, 128);
+    drawMapleCanopy(1680, 310, 118);
+
+    // 后侧悬索主缆
     ctx.strokeStyle = '#3b241d';
     ctx.lineWidth = 6;
     ctx.beginPath();
-    for (let x = 350; x <= 1610; x += 40) {
+    for (let x = 350; x <= 1610; x += 36) {
       const y = deckY(x) - 86;
       if (x === 350) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
-    // 两岸石墩
-    ctx.fillStyle = '#6f6c68';
-    ctx.fillRect(0, 446, 396, 510);
-    ctx.fillRect(1564, 412, 240, 540);
-    ctx.fillStyle = '#a89f92';
-    ctx.fillRect(360, 420, 38, 160);
-    ctx.fillRect(1564, 386, 38, 170);
+    // 竖向麻绳吊索
+    ctx.strokeStyle = '#73533a';
+    ctx.lineWidth = 2;
+    for (let x = BRIDGE_START + 20; x <= BRIDGE_START + BRIDGE_SPAN - 20; x += 52) {
+      const y = deckY(x);
+      ctx.beginPath();
+      ctx.moveTo(x, y - 86);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+
+    // 两岸石墩与木桩
+    drawPier(0, 446, 396);
+    drawPier(1564, 412, 240);
+    ctx.fillStyle = '#5e3424';
+    ctx.strokeStyle = '#281628';
+    ctx.lineWidth = 2;
+    ctx.fillRect(356, 398, 28, 178);
+    ctx.strokeRect(356, 398, 28, 178);
+    ctx.fillRect(1566, 368, 28, 184);
+    ctx.strokeRect(1566, 368, 28, 184);
 
     // 桥面木板（沿 deckY 曲线逐块铺设）
     for (let x = BRIDGE_START; x <= BRIDGE_START + BRIDGE_SPAN; x += 26) {
@@ -229,7 +319,7 @@ export async function mountBridgeStage(
     }
     ctx.restore();
 
-    // 近侧吊桥扶绳（覆盖在人物前形成遮挡）
+    // 近侧吊桥扶绳（覆盖在人物前形成真实遮挡）
     ctx.strokeStyle = '#281628';
     ctx.lineWidth = 8;
     ctx.beginPath();
@@ -276,6 +366,12 @@ export async function mountBridgeStage(
       lastX = st.x;
     }
 
+    if (st.t > 0.08) walkedOut = true;
+    if (walkedOut && st.t <= 0.01 && dir < 0) {
+      finish();
+      return;
+    }
+
     if (st.t >= 0.96 && !warnedEnd) {
       sayEl.textContent = BRIDGE_UI.endHint;
       warnedEnd = true;
@@ -284,8 +380,9 @@ export async function mountBridgeStage(
       warnedEnd = false;
     }
 
+    updateCamX(st);
     const ratio = screen.width / (lastW || BRIDGE_VIEW_W);
-    ctx.setTransform(ratio * scale, 0, 0, ratio * scale, ratio * offX, ratio * offY);
+    ctx.setTransform(ratio * scale, 0, 0, ratio * scale, ratio * camOffX, ratio * offY);
     drawSkyAndMountains(
       st.layers.farMountains.tx,
       st.layers.farMountains.ty,
@@ -299,7 +396,7 @@ export async function mountBridgeStage(
   on(screen, 'pointerdown', (e) => {
     if (e.button !== 0 || !e.isPrimary) return;
     const r = screen.getBoundingClientRect();
-    const wx = (e.clientX - r.left - offX) / scale;
+    const wx = (e.clientX - r.left - camOffX) / scale;
     const st = bridge.state();
     const worldX = (wx - st.layers.foreground.tx) / st.layers.zoom;
     bridge.setTargetX(worldX);

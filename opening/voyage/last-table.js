@@ -184,6 +184,9 @@ export function createLastTableSession(
     const cost = Math.min(6, model.remainingKe);
     if (cost <= 0) return { accepted: false, reason: 'no_time_left' };
     return spendKe(cost, requestId, () => {
+      if (model.tablesCleared > 0) {
+        return { accepted: false, reason: 'tables_already_cleared' };
+      }
       model.stoveKeeper = 'player';
       model.missedBoat = true;
       return {
@@ -381,6 +384,11 @@ export function createLastTableSession(
       canPointSubmergedBerth: model.records.learnedSubmergedSteps,
       heardFromAlanOnly:
         model.records.heardFromAlan && !model.records.witnessedAboard,
+      tendedStoveGood:
+        !model.boarded &&
+        model.stoveKeeper !== 'mancang' &&
+        !model.hazard.noodlesBurned,
+      noodlesBurned: !!model.hazard.noodlesBurned,
     };
   }
 

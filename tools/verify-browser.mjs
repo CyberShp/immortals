@@ -270,25 +270,30 @@ async function runVoyageFlow(browser, url, viewport) {
   await page.locator('.day-enter').click();
   await page.waitForTimeout(250);
 
-  // 进村南吊桥（B 横向视差）试走再回村口
+  // 进村南吊桥（B 横向视差）向右走再向左走回左端自动出桥
   await page.locator('.day-interact').click();
   await page.waitForSelector('.morning[data-mode="away"]', { timeout: 10000 });
   await page.getByRole('button', { name: '走吊桥' }).click();
   await page.waitForSelector('.morning[data-mode="bridge"]', { timeout: 10000 });
   await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(450);
   await page.keyboard.up('ArrowRight');
   const bridgeStats = await measureOcclusion(page);
-  await page.getByRole('button', { name: '回村口' }).click();
+  await page.keyboard.down('ArrowLeft');
   await page.waitForSelector('.morning[data-mode="walk"]', { timeout: 10000 });
+  await page.keyboard.up('ArrowLeft');
 
-  // 进入旧渡《最后一桌》完整可玩链路
+  // 进入旧渡《最后一桌》完整可玩链路（含暂停读档恢复与按键防穿透）
   await page.locator('.day-interact').click();
   await page.waitForSelector('.morning[data-mode="away"]', { timeout: 10000 });
   await page.getByRole('button', { name: '赴旧渡' }).click();
   await page.getByRole('button', { name: '动身' }).click();
   await page.waitForSelector('.morning[data-mode="voyage"]', { timeout: 10000 });
   const portStats = await measureOcclusion(page);
+
+  await page.keyboard.press('KeyJ'); // 确认不会穿透打开后台清晨行记
+  await page.waitForTimeout(80);
+  assert.equal(await page.locator('.morning[data-mode="voyage"]').count(), 1);
 
   await page.getByRole('button', { name: '帮送面' }).click();
   await page.getByRole('button', { name: '定送面' }).click();
@@ -302,6 +307,17 @@ async function runVoyageFlow(browser, url, viewport) {
   await page.waitForTimeout(150);
   const hazardStats = await measureOcclusion(page);
 
+  // 险情中途暂停 -> 存档 -> 回主菜单 -> 继续游戏 -> 恢复仍处于暂停态 -> 点继续正常推进
+  await page.getByRole('button', { name: '暂停' }).click();
+  await page.locator('.day-save').click();
+  await page.locator('.day-home').click();
+  await page.waitForSelector('.menu');
+  await page.getByRole('button', { name: '继续游戏' }).click();
+  await page.waitForSelector('.morning[data-mode="voyage"]', { timeout: 10000 });
+  const resumedHint = await page.locator('.day-say').textContent();
+  assert.match(resumedHint, /已恢复险情/);
+  await page.getByRole('button', { name: '继续' }).click();
+
   await page.getByRole('button', { name: '接手灯' }).click();
   await page.getByRole('button', { name: '举高灯' }).click();
   await page.getByRole('button', { name: '交船伙' }).click();
@@ -311,6 +327,26 @@ async function runVoyageFlow(browser, url, viewport) {
   await page.getByRole('button', { name: '看重访' }).click();
   const revisitText = await page.locator('.day-say').textContent();
   assert.match(revisitText, /草蛟认人/);
+
+  // 回清晨后角色仍在村口（state.away=true），直接互动再次进入《最后一桌》并验证重置为全新余8刻
+  await page.getByRole('button', { name: '回清晨' }).click();
+  await page.waitForSelector('.morning[data-mode="walk"]', { timeout: 10000 });
+  await page.locator('.day-interact').click();
+  await page.waitForSelector('.morning[data-mode="away"]', { timeout: 10000 });
+  await page.getByRole('button', { name: '赴旧渡' }).click();
+  await page.getByRole('button', { name: '动身' }).click();
+  await page.waitForSelector('.morning[data-mode="voyage"]', { timeout: 10000 });
+  assert.match(await page.locator('.day-location').textContent(), /余8刻/);
+  await page.getByRole('button', { name: '去退票' }).click();
+  await page.getByRole('button', { name: '定退票' }).click();
+  await page.getByRole('button', { name: '守夜灶' }).click();
+  await page.getByRole('button', { name: '开始应对' }).click();
+  await page.getByRole('button', { name: '先交锅' }).click();
+  await page.getByRole('button', { name: '亲挪车' }).click();
+  assert.match(await page.locator('.day-say').textContent(), /面未糊/);
+  await page.getByRole('button', { name: '收险情' }).click();
+  await page.getByRole('button', { name: '看重访' }).click();
+  assert.match(await page.locator('.day-say').textContent(), /守住末桌/);
 
   // 存档回主菜单再点继续游戏，确认直接续接到《最后一桌》尾声
   await page.locator('.day-save').click();

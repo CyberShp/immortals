@@ -41,6 +41,14 @@ test('八刻余量：帮一轮登船余三刻；退票守锅误船且撤桌不�
   assert.equal(dusk.tendStoveUntilDusk().accepted, true);
   assert.equal(dusk.getState().remainingKe, 0);
   assert.equal(dusk.getState().missedBoat, true);
+
+  // 撤两桌送面后退票，不能再接灶守夜
+  const clearedThenRefund = createLastTableSession(104);
+  assert.equal(clearedThenRefund.helpRound().accepted, true);
+  assert.equal(clearedThenRefund.refundTicket().accepted, true);
+  const blocked = clearedThenRefund.tendStoveUntilDusk();
+  assert.equal(blocked.accepted, false);
+  assert.equal(blocked.reason, 'tables_already_cleared');
 });
 
 test('读信停表不耗时间，请求按 ID 幂等去重', () => {
@@ -118,7 +126,19 @@ test('断瀑险情中途存读档与连续推进结果一致，并区分听说�
   shore.beginHazard();
   const move = shore.playerMoveCart();
   assert.equal(move.noodlesBurned, true);
+  assert.equal(shore.projectRevisit().noodlesBurned, true);
   shore.finishHazard();
+
+  const goodShore = createLastTableSession(67);
+  goodShore.refundTicket();
+  goodShore.tendStoveUntilDusk();
+  goodShore.enterHazardBrief();
+  goodShore.beginHazard();
+  goodShore.handoverStove('helper');
+  const goodMove = goodShore.playerMoveCart();
+  assert.equal(goodMove.noodlesBurned, false);
+  assert.equal(goodShore.projectRevisit().tendedStoveGood, true);
+  assert.equal(goodShore.projectRevisit().noodlesBurned, false);
 
   const beforeStory = shore.snapshot();
   shore.hearAlanStory();

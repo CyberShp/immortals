@@ -107,9 +107,20 @@ test('全部十二户清晨信物在视口内且不遮挡出生点，完成前�
             );
             const cx = item.x + item.canvas.width / 2;
             const cy = item.y + item.canvas.height / 2;
+            const dSpawn = Math.hypot(cx - spawn.x, cy - spawn.y);
+            const dNpc = Math.hypot(cx - spawn.npc[0], cy - (spawn.npc[1] - 40));
+            const dExit = Math.hypot(cx - spawn.exit[0], cy - spawn.exit[1]);
             assert.ok(
-              Math.hypot(cx - spawn.x, cy - spawn.y) > 25,
-              `keepsake overlaps spawn for family=${family} a=${a} b=${b}`,
+              dSpawn >= 55,
+              `keepsake too close to spawn (${Math.round(dSpawn)}) for family=${family} a=${a} b=${b}`,
+            );
+            assert.ok(
+              dNpc >= 55,
+              `keepsake too close to NPC (${Math.round(dNpc)}) for family=${family} a=${a} b=${b}`,
+            );
+            assert.ok(
+              dExit >= 45,
+              `keepsake too close to exit (${Math.round(dExit)}) for family=${family} a=${a} b=${b}`,
             );
           }
 
