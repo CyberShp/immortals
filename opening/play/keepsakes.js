@@ -1,5 +1,7 @@
 // Entry uses the same 1672 × 941 foot grid as the road and doorway.
 // The two hand-held details below are local to their actor's sprite.
+import { extraHouseholdKeepsakes } from './keepsakes-extra.js';
+
 const ink = '#2a161e';
 const thread = '#d62324';
 const light = '#ff7747';
@@ -240,7 +242,7 @@ function drawBambooPole(c) {
   }
 }
 
-function drawFishBasket(c) {
+function drawFishBasket(c, done = false) {
   c.fillStyle = '#2d1a2460';
   c.beginPath();
   c.ellipse(36, 46, 26, 7, 0, 0, Math.PI * 2);
@@ -250,6 +252,10 @@ function drawFishBasket(c) {
   // 掰成两半冒热气的熟芋头
   paint(c, 'M30 14 Q36 4 44 12 L42 18 H30 Z', '#f3dfb0', ink, 1.4);
   paint(c, 'M34 12 L38 16', null, '#c99658', 1.2);
+  if (done) {
+    // 探沟后捞起的旧网片搭在筐边
+    paint(c, 'M46 28 Q60 22 64 42 H48 Z', '#4d97b0', ink, 1.4);
+  }
 }
 
 function drawBrokenOar(c) {
@@ -349,11 +355,11 @@ export function householdKeepsakes(save, makeCanvas = defaultMakeCanvas) {
     }
     if (save.b === 0) {
       const basket = makeCanvas(72, 54);
-      drawFishBasket(basket.getContext('2d'));
+      drawFishBasket(basket.getContext('2d'), save.a === 1 && done);
       items.push(
         save.a === 0
           ? { canvas: basket, x: 454, y: 522, order: 564 }
-          : { canvas: basket, x: 1126, y: 462, order: 502 },
+          : { canvas: basket, x: done ? 1142 : 1126, y: 462, order: 502 },
       );
     } else {
       const oar = makeCanvas(104, 44);
@@ -377,6 +383,8 @@ export function householdKeepsakes(save, makeCanvas = defaultMakeCanvas) {
       drawHeightBench(bench.getContext('2d'), done, save.a === 0);
       items.push({ canvas: bench, x: 472, y: 620, order: 688 });
     }
+  } else if (save.family !== 0) {
+    return extraHouseholdKeepsakes(save, makeCanvas, paint);
   }
   return items;
 }

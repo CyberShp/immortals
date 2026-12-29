@@ -1553,12 +1553,7 @@ function paint() {
     stageRefs.plate.replaceChildren();
     if (toolKey) {
       const prop = document.createElement('canvas');
-      prop.className =
-        draft.family === 6
-          ? 'hanging-tool tide'
-          : draft.family === 11
-            ? 'hanging-tool shed'
-            : 'hanging-tool';
+      prop.className = `hanging-tool fam-${draft.family}`;
       prop.width = 100;
       prop.height = 166;
       hangTool(prop, draft.a, draft.family);

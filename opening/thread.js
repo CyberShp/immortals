@@ -1,6 +1,11 @@
 // 独立前景，原画始终静止。握点在 (0,0)，手、袖、绳和工具共用接触点。
 // 切镜时只读已确认的决定；动画时间不写入人物或存档。
 import { skinTones, getPortraitSprite } from './portrait.js';
+import {
+  drawExtraGesture,
+  extraFamilyIndex,
+  hangExtraTool,
+} from './gestures-extra.js';
 
 const ink = '#281628',
   honey = '#ffc766',
@@ -12,7 +17,7 @@ function ease(n) {
 const fabric = ['#fbe2b8', '#d1a27d', '#9e6156', '#733d42', '#492337'];
 
 export function hasGesture(family) {
-  return family === 0 || family === 6 || family === 11;
+  return Number.isInteger(family) && family >= 0 && family < 12;
 }
 
 export function gestureFor(family, step, choice) {
@@ -20,31 +25,57 @@ export function gestureFor(family, step, choice) {
   if (family === 0) return offset + choice;
   if (family === 6) return 4 + offset + choice;
   if (family === 11) return 8 + offset + choice;
+  const idx = extraFamilyIndex(family);
+  if (idx >= 0) return 12 + idx * 4 + offset + choice;
   return null;
 }
 
+const GESTURE_TIMES = [
+  2360, 2360, 1840, 1840, // 0: 阿婆家
+  2280, 2320, 1960, 2120, // 6: 守潮院门
+  2200, 2200, 2000, 1920, // 11: 船棚伙计
+  2160, 2200, 1960, 2040, // 1: 茶铺
+  2200, 2200, 1960, 1960, // 2: 山上家人
+  2200, 2160, 1960, 2040, // 3: 百家饭
+  2120, 2160, 2000, 1960, // 4: 药铺
+  2240, 2200, 1920, 2000, // 5: 碗行
+  2160, 2200, 1960, 2000, // 7: 戏棚
+  2200, 2120, 1960, 2080, // 8: 补网
+  2160, 2200, 2000, 1960, // 9: 看铺
+  2160, 2120, 1960, 2040, // 10: 守泉
+];
+
 export function gestureTime(kind) {
-  return [2360, 2360, 1840, 1840, 2280, 2320, 1960, 2120, 2200, 2200, 2000, 1920][
-    kind
-  ];
+  return GESTURE_TIMES[kind] ?? 2000;
 }
 
 const CONTACT_RATIO = [
-  0.25, 0.25, 0.78, 0.78, 0.28, 0.3, 0.68, 0.74, 0.32, 0.3, 0.65, 0.72,
+  0.25, 0.25, 0.78, 0.78, // 0
+  0.28, 0.3, 0.68, 0.74, // 6
+  0.32, 0.3, 0.65, 0.72, // 11
+  0.3, 0.32, 0.7, 0.72, // 1
+  0.28, 0.3, 0.68, 0.72, // 2
+  0.32, 0.3, 0.7, 0.72, // 3
+  0.28, 0.3, 0.7, 0.74, // 4
+  0.3, 0.32, 0.7, 0.72, // 5
+  0.28, 0.3, 0.68, 0.72, // 7
+  0.3, 0.28, 0.7, 0.72, // 8
+  0.3, 0.32, 0.7, 0.72, // 9
+  0.28, 0.3, 0.7, 0.74, // 10
 ];
 const CONTACT_SOUND = [
-  'water',
-  'wood',
-  'tick',
-  'latch',
-  'drop',
-  'water',
-  'latch',
-  'wood',
-  'wood',
-  'port',
-  'wood',
-  'tick',
+  'water', 'wood', 'tick', 'latch', // 0
+  'drop', 'water', 'latch', 'wood', // 6
+  'wood', 'port', 'wood', 'tick', // 11
+  'tick', 'wood', 'click', 'tick', // 1
+  'drop', 'wood', 'latch', 'wood', // 2
+  'wood', 'latch', 'tick', 'click', // 3
+  'wood', 'latch', 'tick', 'click', // 4
+  'drop', 'wood', 'latch', 'tick', // 5
+  'tick', 'wood', 'click', 'latch', // 7
+  'water', 'tick', 'wood', 'island', // 8
+  'wood', 'water', 'latch', 'tick', // 9
+  'water', 'tick', 'latch', 'wood', // 10
 ];
 
 const pathCache = new Map();
@@ -409,6 +440,19 @@ export function drawGesture(canvas, kind, look, time, preview = false) {
     end = step(0.78, 1);
   c.save();
   c.translate(canvas.width / 2, canvas.height / 2);
+  if (kind >= 12) {
+    drawExtraGesture(
+      c,
+      { path, line, at, dot, thread, reachHand, grip, skin: s },
+      kind,
+      look,
+      t,
+      step,
+      preview,
+    );
+    c.restore();
+    return;
+  }
   if (preview) {
     c.scale(0.88, 0.88);
     if (kind === 0) at(-15, 0, 0.32, spoon);
@@ -898,7 +942,12 @@ export function hangTool(canvas, choice, family = 0) {
     poleShaft,
     carpenterMallet,
     hornTube,
+    path,
   } = brush(c);
+  if (extraFamilyIndex(family) >= 0) {
+    hangExtraTool(c, { path, line, at, dot }, family, choice);
+    return;
+  }
   if (family === 6) {
     if (choice === 0) {
       line('M50 12 V30', honey, 2.2);

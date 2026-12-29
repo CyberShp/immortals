@@ -71,8 +71,46 @@
   image-rendering: pixelated;
   filter: drop-shadow(2px 3px 2px #170d17);
 }
+.hanging-tool.fam-1 {
+  top: 24%;
+  left: 12%;
+}
+.hanging-tool.fam-2 {
+  top: 24%;
+  left: 64%;
+}
+.hanging-tool.fam-3 {
+  top: 26%;
+  left: 16%;
+}
+.hanging-tool.fam-4 {
+  top: 26%;
+  left: 13%;
+}
+.hanging-tool.fam-5 {
+  top: 22%;
+  left: 33%;
+}
+.hanging-tool.fam-6,
 .hanging-tool.tide,
+.hanging-tool.fam-11,
 .hanging-tool.shed {
   top: 25%;
   left: 18%;
+}
+.hanging-tool.fam-7 {
+  top: 28%;
+  left: 13%;
+}
+.hanging-tool.fam-8 {
+  top: 38%;
+  left: 86%;
+}
+.hanging-tool.fam-9 {
+  top: 25%;
+  left: 61%;
+}
+.hanging-tool.fam-10 {
+  top: 26%;
+  left: 76%;
 }

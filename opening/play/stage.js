@@ -50,11 +50,17 @@ async function decode(key) {
   }
   return pictures.get(key).ready;
 }
+export async function decodePlayAssets(keys) {
+  await Promise.all(keys.map(decode));
+}
+export function getPlayImage(key) {
+  return pictures.get(key)?.img || null;
+}
 export async function preparePlay(save) {
   const { local, away } = visit(save);
   const ids = [local.map, away.map, atlas(local.npc[2]), atlas(away.npc[2])];
   if (save.family === 6) ids.push('crossing-cast', 'pier-cast');
-  await Promise.all(ids.map(decode));
+  await decodePlayAssets(ids);
 }
 const canvas = (w, h) =>
   Object.assign(document.createElement('canvas'), { width: w, height: h });
@@ -151,6 +157,7 @@ export function createStage(screen, save) {
     planes.length = 0;
     sortedPlanes = [];
     keepsakePlanes = [];
+    customPlanes = [];
     dirty = true;
     needsSort = true;
   }
@@ -180,7 +187,7 @@ export function createStage(screen, save) {
     const atHome = !away && save.family === 0;
     doorway = atHome ? add(...doorwayLayer(save)) : null;
     keepsakePlanes =
-      !away && (save.family === 6 || save.family === 11)
+      !away && save.family !== 0
         ? householdKeepsakes(save).map((item) => {
             const p = add(item.canvas, item.x, item.y);
             p.fixedOrder = item.order;
@@ -380,9 +387,35 @@ export function createStage(screen, save) {
       }
     }
   }
+  let customPlanes = [];
+  function setCustomLayers(items = []) {
+    for (const p of customPlanes) {
+      if (p.mesh) {
+        p.mesh.geometry.dispose();
+        p.mesh.material.dispose();
+        p.tex.dispose();
+        scene.remove(p.mesh);
+      }
+      const idx = planes.indexOf(p);
+      if (idx >= 0) planes.splice(idx, 1);
+    }
+    customPlanes = items.map((item) => {
+      const p = add(item.canvas, item.x, item.y);
+      p.order = item.order ?? item.y + item.canvas.height;
+      p.fixedOrder = p.order;
+      if (p.mesh) {
+        p.mesh.position.set(p.x + p.w / 2, -p.y - p.h / 2, 0);
+        p.mesh.renderOrder = p.order;
+      }
+      return p;
+    });
+    needsSort = true;
+    dirty = true;
+  }
   return {
     set,
     render,
+    setCustomLayers,
     project: (x, y) => [(x - ox) * zoom, (y - oy) * zoom],
     unproject: (x, y) => [x / zoom + ox, y / zoom + oy],
     destroy() {
