@@ -1,0 +1,121 @@
+{
+  "noodle-rack": {
+    "file": "noodles.webp",
+    "x": 340,
+    "y": 44,
+    "w": 279,
+    "h": 232
+  },
+  "table": {
+    "file": "noodles.webp",
+    "x": 27,
+    "y": 365,
+    "w": 265,
+    "h": 230
+  },
+  "stool": {
+    "file": "noodles.webp",
+    "x": 394,
+    "y": 393,
+    "w": 172,
+    "h": 173
+  },
+  "noodle-bowl": {
+    "file": "noodles.webp",
+    "x": 46,
+    "y": 708,
+    "w": 227,
+    "h": 183
+  },
+  "steamer": {
+    "file": "noodles.webp",
+    "x": 682,
+    "y": 1015,
+    "w": 236,
+    "h": 209
+  },
+  "herb-jar": {
+    "file": "market.webp",
+    "x": 376,
+    "y": 42,
+    "w": 208,
+    "h": 236
+  },
+  "herb-tray": {
+    "file": "market.webp",
+    "x": 986,
+    "y": 68,
+    "w": 268,
+    "h": 184
+  },
+  "medicine-parcel": {
+    "file": "market.webp",
+    "x": 34,
+    "y": 379,
+    "w": 252,
+    "h": 202
+  },
+  "open-ledger": {
+    "file": "market.webp",
+    "x": 974,
+    "y": 376,
+    "w": 292,
+    "h": 208
+  },
+  "handcart": {
+    "file": "market.webp",
+    "x": 976,
+    "y": 703,
+    "w": 287,
+    "h": 194
+  },
+  "sealed-crate": {
+    "file": "harbor.webp",
+    "x": 32,
+    "y": 679,
+    "w": 255,
+    "h": 241
+  },
+  "barrel": {
+    "file": "harbor.webp",
+    "x": 1007,
+    "y": 667,
+    "w": 225,
+    "h": 265
+  },
+  "gong": {
+    "file": "harbor.webp",
+    "x": 341,
+    "y": 987,
+    "w": 278,
+    "h": 266
+  },
+  "coins": {
+    "file": "story.webp",
+    "x": 346,
+    "y": 45,
+    "w": 268,
+    "h": 230
+  },
+  "wheat-bowl": {
+    "file": "story.webp",
+    "x": 675,
+    "y": 58,
+    "w": 250,
+    "h": 204
+  },
+  "letter": {
+    "file": "story.webp",
+    "x": 986,
+    "y": 380,
+    "w": 268,
+    "h": 200
+  },
+  "medicine-bottle": {
+    "file": "story.webp",
+    "x": 1030,
+    "y": 674,
+    "w": 179,
+    "h": 252
+  }
+}

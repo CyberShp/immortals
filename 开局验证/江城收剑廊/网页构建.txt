@@ -1,0 +1,18 @@
+
+> chapter1-demo@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 75 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    3.15 kB │ gzip:   1.19 kB
+dist/assets/engine-B78axj2_.css    3.36 kB │ gzip:   1.29 kB
+dist/assets/ui-Bc_S0LT4.css       92.45 kB │ gzip:  18.05 kB
+dist/assets/index-DUNp9uY-.js     37.93 kB │ gzip:  14.47 kB
+dist/assets/ui-DOjKLEq7.js       148.99 kB │ gzip:  46.97 kB
+dist/assets/engine-DWEu-_fW.js   213.79 kB │ gzip:  78.63 kB
+dist/assets/quests-CUW-WpUn.js   408.83 kB │ gzip: 129.91 kB
+dist/assets/three-BV6qfrIt.js    466.36 kB │ gzip: 116.11 kB
+✓ built in 10.45s

@@ -1,0 +1,47 @@
+.ui-epilogue.departing .ui-epilogue__card {
+  visibility: hidden;
+  pointer-events: none;
+}
+.departure {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  isolation: isolate;
+}
+.departure-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #091616;
+  position: absolute;
+  inset: 0;
+}
+.departure-line {
+  position: absolute;
+  bottom: calc(50% - min(40.2vh, 22.61vw));
+  margin: 0;
+  color: #fff6d4;
+  letter-spacing: 0.14em;
+  font: 600 clamp(16px, 2.12vw, 34px)/1.4 var(--writing);
+  text-shadow:
+    0 2px 3px #000,
+    0 1px 9px #001712;
+}
+.departure-skip {
+  color: #fff8e4;
+  font: 500 16px var(--writing);
+  background: #142420ce;
+  padding: 0.55em 1.05em;
+  border: 1px solid #fcdfa899;
+  border-radius: 3px;
+  position: absolute;
+  right: 2.2%;
+  top: 3.5%;
+}
+.departure-skip:hover {
+  background: #752319;
+}

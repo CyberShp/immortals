@@ -1,0 +1,180 @@
+.gust-layer,
+.gust-tools {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gust-tools {
+  font-family: 'Songti SC', 'Noto Serif SC', STSong, serif;
+  font-weight: 600;
+  container-type: inline-size;
+}
+.gust-tools [hidden],
+.gust-tools[hidden] {
+  display: none !important;
+}
+.gust-tools button {
+  cursor: pointer;
+  color: #ffedc4;
+  font: inherit;
+  letter-spacing: 0.09em;
+  pointer-events: auto;
+  white-space: nowrap;
+  border: 1px solid #d6b36d;
+  border-radius: 3px;
+  background: linear-gradient(110deg, #203935fa, #122120fa);
+  padding: 0.47em 1em;
+  box-shadow:
+    0 2px 6px #1e0a0560,
+    inset 0 0 0 2px #121917,
+    inset 0 0 0 3px #b7ab7359;
+  transition:
+    color 0.14s,
+    background 0.14s;
+}
+.gust-tools button:is(:hover, :focus-visible) {
+  background: #79432c;
+  color: white;
+  border-color: #ffe0a5;
+  outline: 2px solid #ffe5af;
+  outline-offset: 2px;
+}
+.gust-tools .gust-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transform: translate(-50%, -50%);
+  background: #2c211bde;
+  font-size: clamp(13px, 1.23cqw, 21px);
+  padding: 0.28em 0.65em;
+  line-height: 1.4;
+  text-shadow: 0 1px 2px black;
+}
+.gust-pin:before {
+  content: '';
+  width: 0.52em;
+  height: 0.52em;
+  transform: rotate(45deg);
+  background: #ffda80;
+  box-shadow: 0 0 6px #ffbd4e;
+}
+.gust-pin:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  height: 9px;
+  width: 1px;
+  background: #ffdf80;
+}
+.gust-pin[data-near='true']:before {
+  content: 'E';
+  transform: none;
+  background: none;
+  box-shadow: none;
+  width: auto;
+  height: auto;
+  color: #f9e7a8;
+}
+.gust-tools .gust-pin[data-alert='true'] {
+  background: linear-gradient(110deg, #ae4426, #762f20);
+}
+.gust-tools .gust-choices {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+  align-items: center;
+  font-size: clamp(14px, 1.42cqw, 23px);
+  width: 100%;
+}
+.gust-voice {
+  padding: 0.5em 2.4em;
+  color: #fff2d2;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 4px #120600;
+  white-space: nowrap;
+  background: linear-gradient(90deg, transparent, #141812ef 12%, #161b1bf7 85%, transparent);
+  border-image: linear-gradient(90deg, transparent, #efc87d, transparent) 1;
+  border-block: 1px solid;
+}
+.gust-options {
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  justify-content: center;
+}
+.gust-tools .gust-primary {
+  background: linear-gradient(130deg, #a64a31, #6c221b);
+}
+.gust-options kbd {
+  font:
+    500 0.72em Georgia,
+    serif;
+  display: inline-block;
+  color: #f3d595;
+  border: 1px solid #e6bf795e;
+  border-radius: 2px;
+  padding: 0.1em 0.28em;
+  margin-right: 0.6em;
+}
+.gust-tools .gust-exit {
+  background: #211e18e3;
+  color: #e7dad0;
+  border-color: #90775a;
+  font-size: 0.9em;
+}
+.gust-tools button:disabled {
+  pointer-events: none;
+  filter: saturate(0.28);
+}
+body.gust-active .ui-hud[data-busy='false'] .ui-prompts,
+body.gust-active .ui-hud[data-busy='false'] .ui-hud__hotbar,
+body.gust-active .ui-hud[data-busy='false'] .ui-hud__tracker-wrap {
+  display: none !important;
+}
+@container (max-width:900px) {
+  .gust-options kbd {
+    display: none;
+  }
+  .gust-tools button {
+    padding: 0.42em 0.7em;
+  }
+  .gust-voice {
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+.gust-tools .gust-pin[data-near='false']:not(:hover, :focus-visible) {
+  font-size: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  padding: 0;
+  background: #36231aef;
+  box-shadow:
+    0 0 0 3px #21140e7a,
+    0 0 13px #ffcd60;
+}
+.gust-tools .gust-pin[data-near='false']:not(:hover, :focus-visible)::before {
+  width: 7px;
+  height: 7px;
+  margin: auto;
+}
+.gust-tools .gust-pin[data-near='false'][data-alert='true']:not(:hover, :focus-visible) {
+  background: #9d341b;
+}
+.gust-tools .gust-pin[data-near='false']:not(:hover, :focus-visible)::after {
+  inset: -10px;
+  width: auto;
+  height: auto;
+  background: none;
+}

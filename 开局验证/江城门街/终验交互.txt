@@ -1,0 +1,10 @@
+ridge
+walk ridge-villa
+port
+walk port-cargo
+north
+walk north-market
+inner
+sluice
+sluice pin 20.095693779904366
+PASS

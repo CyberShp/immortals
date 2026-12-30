@@ -1,0 +1,6 @@
+
+> chapter1-demo@1.0.0 offline
+> node tools/build-offline.mjs --tour
+
+[offline] Built output/第一章试玩.html (70.07 MB total, 75 public assets / 51.56 MB raw, manifest v7)
+[STATIC AUDIT PASSED] manifest, DAG boundaries, forbidden terms, grounded props (纲领§3), and offline bundle verified.

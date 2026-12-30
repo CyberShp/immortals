@@ -1,0 +1,41 @@
+{
+  "baseline": 95139,
+  "previous": 1988118,
+  "city": {
+    "reachable": 101594,
+    "isolated": 0
+  },
+  "west": {
+    "reachable": 152261,
+    "isolated": 0
+  },
+  "inner": {
+    "reachable": 554335,
+    "isolated": 0
+  },
+  "south": 808190,
+  "expansion": {
+    "north": {
+      "reachable": 369871,
+      "isolated": 0
+    },
+    "heights": {
+      "reachable": 394112,
+      "isolated": 0
+    },
+    "port": {
+      "reachable": 426230,
+      "isolated": 0
+    },
+    "sluice": {
+      "reachable": 481770,
+      "isolated": 0
+    },
+    "ridge": {
+      "reachable": 530320,
+      "isolated": 0
+    }
+  },
+  "combined": 3010493,
+  "ratio": 1.5142426153779605
+}

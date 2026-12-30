@@ -1,0 +1,6 @@
+江城故事路线实机记录摘录
+WebGL2
+menu → home → desk → court → memory → gesture → teacher → folio → book → duel → teach → result → street → gate → open → pier → resumed → boatman → deck → deck-fight → after-fight0 → sail → final → free-roam
+经巷道过哨，面棚烧焦，药包散落。与船家交谈后上船，经历甲板战斗，达成「轻舟初渡」。结局后回到渡口自由行走。
+界面取样 24 次，两项比例最大值为 29.5% 和 61.7%。
+FINISHED

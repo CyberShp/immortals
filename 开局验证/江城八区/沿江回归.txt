@@ -1,0 +1,2 @@
+PASS atlas, three streets to port, fog and Escape without save changes
+PASS 江城漫游.html canvas2d

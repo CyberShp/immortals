@@ -1,0 +1,325 @@
+{
+  "packId": "69e9312b21b8d4713b8ebc372b37760032cb37f2358670e3c0f1ac8eb00d5e8d",
+  "renderer": "webgl2",
+  "routes": [
+    {
+      "scene": "tea-house",
+      "tag": "tea",
+      "ids": [
+        "west-tea",
+        "inner-east-tea",
+        "inner-west-tea",
+        "east-tea"
+      ]
+    },
+    {
+      "scene": "craft-lane",
+      "tag": "quay",
+      "ids": [
+        "west-quay",
+        "inner-east-quay",
+        "inner-west-quay",
+        "east-quay"
+      ]
+    }
+  ],
+  "sites": {
+    "inner": [
+      "inner-sword",
+      "inner-tower",
+      "inner-herb",
+      "inner-stele",
+      "inner-forge",
+      "inner-ferry"
+    ],
+    "west": [
+      "west-gate",
+      "west-sword",
+      "west-ward",
+      "west-lamps"
+    ]
+  },
+  "cases": [
+    {
+      "case": "preview",
+      "steps": [
+        {
+          "id": "west-tea",
+          "dest": "inner-east-tea",
+          "wide": false
+        },
+        {
+          "id": "inner-west-quay",
+          "dest": "east-quay",
+          "wide": false
+        },
+        {
+          "id": "Escape",
+          "dest": "inner-west-quay",
+          "wide": false
+        },
+        {
+          "id": "Escape",
+          "dest": "west-tea",
+          "wide": false
+        }
+      ],
+      "refused": [],
+      "storage": "identical"
+    },
+    {
+      "case": "newgame",
+      "open": [],
+      "turns": 0,
+      "steps": [],
+      "refused": [
+        "west-tea",
+        "west-quay"
+      ],
+      "storage": "identical"
+    },
+    {
+      "case": "unvisited",
+      "open": [],
+      "turns": 0,
+      "steps": [],
+      "refused": [
+        "west-tea",
+        "west-quay"
+      ],
+      "storage": "identical"
+    },
+    {
+      "case": "onlyTea",
+      "open": [
+        "west-tea"
+      ],
+      "innerGates": [
+        "inner-east-tea",
+        "inner-west-quay",
+        "inner-west-tea"
+      ],
+      "turns": 0,
+      "steps": [
+        {
+          "id": "west-tea",
+          "dest": "inner-east-tea",
+          "wide": true
+        },
+        {
+          "id": "inner-west-quay",
+          "dest": "east-quay",
+          "wide": true
+        },
+        {
+          "id": "Escape",
+          "dest": "inner-west-quay",
+          "wide": true
+        },
+        {
+          "id": "Escape",
+          "dest": "west-tea",
+          "wide": true
+        }
+      ],
+      "refused": [
+        "west-quay",
+        "inner-east-quay"
+      ],
+      "storage": "identical"
+    },
+    {
+      "case": "teaStreet",
+      "open": [
+        "west-tea"
+      ],
+      "innerGates": [
+        "inner-east-tea",
+        "inner-west-quay",
+        "inner-west-tea"
+      ],
+      "turns": 0,
+      "steps": [
+        {
+          "id": "west-tea",
+          "dest": "inner-east-tea",
+          "wide": true
+        },
+        {
+          "id": "inner-west-quay",
+          "dest": "east-quay",
+          "wide": true
+        },
+        {
+          "id": "east-quay",
+          "dest": "inner-west-quay",
+          "wide": false
+        },
+        {
+          "id": "inner-east-tea",
+          "dest": "west-tea",
+          "wide": false
+        }
+      ],
+      "refused": [
+        "west-quay",
+        "inner-east-quay"
+      ],
+      "storage": "identical"
+    },
+    {
+      "case": "both",
+      "open": [
+        "west-quay",
+        "west-tea"
+      ],
+      "innerGates": [
+        "inner-east-quay",
+        "inner-east-tea",
+        "inner-west-quay",
+        "inner-west-tea"
+      ],
+      "turns": 0,
+      "steps": [
+        {
+          "id": "west-quay",
+          "dest": "inner-east-quay",
+          "wide": false
+        },
+        {
+          "id": "inner-west-quay",
+          "dest": "east-quay",
+          "wide": false
+        },
+        {
+          "id": "east-tea",
+          "dest": "inner-west-tea",
+          "wide": true
+        },
+        {
+          "id": "inner-east-tea",
+          "dest": "west-tea",
+          "wide": true
+        }
+      ],
+      "refused": [],
+      "storage": "identical"
+    },
+    {
+      "case": "bothStreet",
+      "open": [
+        "west-quay",
+        "west-tea"
+      ],
+      "innerGates": [
+        "inner-east-quay",
+        "inner-east-tea",
+        "inner-west-quay",
+        "inner-west-tea"
+      ],
+      "turns": 0,
+      "steps": [
+        {
+          "id": "west-tea",
+          "dest": "inner-east-tea",
+          "wide": true
+        },
+        {
+          "id": "inner-west-tea",
+          "dest": "east-tea",
+          "wide": true
+        },
+        {
+          "id": "east-quay",
+          "dest": "inner-west-quay",
+          "wide": false
+        },
+        {
+          "id": "inner-east-quay",
+          "dest": "west-quay",
+          "wide": false
+        }
+      ],
+      "refused": [],
+      "storage": "identical"
+    },
+    {
+      "case": "onlyQuay",
+      "open": [
+        "west-quay"
+      ],
+      "innerGates": [
+        "inner-east-quay",
+        "inner-west-quay",
+        "inner-west-tea"
+      ],
+      "turns": 0,
+      "steps": [
+        {
+          "id": "west-quay",
+          "dest": "inner-east-quay",
+          "wide": false
+        },
+        {
+          "id": "inner-west-tea",
+          "dest": "east-tea",
+          "wide": false
+        },
+        {
+          "id": "Escape",
+          "dest": "inner-west-tea",
+          "wide": false
+        },
+        {
+          "id": "Escape",
+          "dest": "west-quay",
+          "wide": false
+        }
+      ],
+      "refused": [
+        "west-tea",
+        "inner-east-tea"
+      ],
+      "storage": "identical"
+    },
+    {
+      "case": "quayStreet",
+      "open": [
+        "west-quay"
+      ],
+      "innerGates": [
+        "inner-east-quay",
+        "inner-west-quay",
+        "inner-west-tea"
+      ],
+      "turns": 0,
+      "steps": [
+        {
+          "id": "west-quay",
+          "dest": "inner-east-quay",
+          "wide": false
+        },
+        {
+          "id": "inner-west-tea",
+          "dest": "east-tea",
+          "wide": false
+        },
+        {
+          "id": "east-tea",
+          "dest": "inner-west-tea",
+          "wide": true
+        },
+        {
+          "id": "inner-east-quay",
+          "dest": "west-quay",
+          "wide": true
+        }
+      ],
+      "refused": [
+        "west-tea",
+        "inner-east-tea"
+      ],
+      "storage": "identical"
+    }
+  ]
+}

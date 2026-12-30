@@ -1,0 +1,33 @@
+{
+  "baseline": 95139,
+  "previous": 801202,
+  "city": {
+    "reachable": 100916,
+    "isolated": 0
+  },
+  "west": {
+    "reachable": 151311,
+    "isolated": 0
+  },
+  "inner": {
+    "reachable": 554335,
+    "isolated": 0
+  },
+  "south": 806562,
+  "expansion": {
+    "north": {
+      "reachable": 369721,
+      "isolated": 0
+    },
+    "heights": {
+      "reachable": 393234,
+      "isolated": 0
+    },
+    "port": {
+      "reachable": 418601,
+      "isolated": 0
+    }
+  },
+  "combined": 1988118,
+  "ratio": 2.48141916770053
+}

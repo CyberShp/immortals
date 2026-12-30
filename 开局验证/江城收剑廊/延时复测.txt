@@ -1,0 +1,18 @@
+离线版收剑廊延时复测摘录
+
+首次 WebGL2 试走在前往内城客埠时等待超时。复测时将抵达等待上限设为 120 秒，保留镜头、原地折返和游戏进度检查。
+此处摘录复测脚本的关键条件，省略浏览器启动和运行环境。完整验收结果见同目录的离线WebGL.txt。
+
+{ label: 'arrival at ' + district + '/' + id, timeout: 120000 }, [district, id],
+{ label: (overview ? 'overview ' : 'follow camera ') + label, timeout: 15000 }, overview,
+assert.ok(Number.isFinite(x) && Number.isFinite(y), id);
+assert.deepEqual(await waitAt(district, id), start, id + ' must return to the same foot position');
+assert.deepEqual(await waitAt(from, gate, overview), start, 'cross back to ' + gate);
+assert.deepEqual(await waitAt(to, destination, overview), far, 'repeat entrance to ' + destination);
+assert.deepEqual(await waitAt('inner', west), innerStart, 'escape to ' + west);
+assert.deepEqual(await waitAt('city', cityGate), cityStart, 'escape to ' + cityGate);
+assert.deepEqual(await b.evaluate(progress), initial, 'inner or west visits changed the game');
+assert.deepEqual(new Set(route), new Set(WORLD_SCENE_IDS));
+assert.deepEqual(await b.evaluate(progress), initial, 'city visits changed the game');
+assert.equal(external, false);
+assert.deepEqual(b.getErrors(), { consoleErrors: [], pageErrors: [], networkFailures: [] });

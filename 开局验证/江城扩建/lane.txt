@@ -1,0 +1,6 @@
+验收摘录
+package c0f539f569c640a513ad9f2681740644a9fed97119e14066c7980cc4e2a8e1c8
+renderer canvas2d
+PASS {"case":"onlyTea","gate":"tea","exit":"Escape","site":"west-dye","changedFields":0}
+PASS {"case":"onlyQuay","gate":"quay","exit":"e","site":"west-bridge","changedFields":0}
+complete, no page errors or network

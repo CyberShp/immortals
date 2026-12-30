@@ -1,0 +1,70 @@
+{
+  "batch": "P2B - 4 Hero Sword-Finger Cast Sprite Sheets",
+  "note": "All 4 cast winners verified: pure 90-deg right profile, empty two-finger Daoist sword-seal (no sword, no magic glow), grounded boots for bamboo forms, tucked mid-air posture for snow forms, high-crown updo + magnolia hairpin + brown eyes locked on Female Snow Cast, zero watermarks.",
+  "sheets": {
+    "male-bamboo-cast": {
+      "target_webp": "../../第一章试玩/public/assets/actors/male-bamboo-cast.webp",
+      "cast_peak_png": "p2_cast/locked_male_bamboo_cast.png",
+      "idle_png": "refs/ref_male_bamboo.png",
+      "palette_anchor_png": "p1/locked_male_bamboo_run.png",
+      "target_texel_h": 56,
+      "aerial": false
+    },
+    "female-bamboo-cast": {
+      "target_webp": "../../第一章试玩/public/assets/actors/female-bamboo-cast.webp",
+      "cast_peak_png": "p2_cast/locked_female_bamboo_cast.png",
+      "idle_png": "refs/ref_female_bamboo.png",
+      "palette_anchor_png": "p1/locked_female_bamboo_run.png",
+      "target_texel_h": 56,
+      "aerial": false,
+      "qa_checks": "strict dark-teal gold-trimmed boots grounded, horizontal two-finger sword seal, zero watermark (#0 rejected for BILIN watermark)"
+    },
+    "male-snowrobe-cast": {
+      "target_webp": "../../第一章试玩/public/assets/actors/male-snowrobe-cast.webp",
+      "cast_peak_png": "p2_cast/locked_male_snow_cast.png",
+      "hover_mp4": "p2_anim/locked_male_snow_flight.mp4",
+      "hover_idle_png": "p1/locked_male_snow_flight.png",
+      "hover_frames_idle": [
+        29,
+        31,
+        33,
+        35,
+        37,
+        39
+      ],
+      "hover_frames_recover": [
+        61,
+        63,
+        65,
+        67
+      ],
+      "palette_anchor_png": "p1/locked_male_snow_flight.png",
+      "target_texel_h": 56,
+      "aerial": true
+    },
+    "female-snowrobe-cast": {
+      "target_webp": "../../第一章试玩/public/assets/actors/female-snowrobe-cast.webp",
+      "cast_peak_png": "p2_cast/locked_female_snow_cast.png",
+      "hover_mp4": "p2_anim/locked_female_snow_flight.mp4",
+      "hover_idle_png": "p1/locked_female_snow_flight.png",
+      "hover_frames_idle": [
+        91,
+        93,
+        95,
+        98,
+        100,
+        102
+      ],
+      "hover_frames_recover": [
+        4,
+        6,
+        8,
+        11
+      ],
+      "palette_anchor_png": "p1/locked_female_snow_flight.png",
+      "target_texel_h": 56,
+      "aerial": true,
+      "qa_checks": "strict high-crown updo + white magnolia + jade hairpin + warm brown eyes + tucked bare feet"
+    }
+  }
+}

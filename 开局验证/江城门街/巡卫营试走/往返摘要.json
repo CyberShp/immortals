@@ -1,0 +1,75 @@
+{
+  "pictures": 32,
+  "legs": 26,
+  "samples": 649,
+  "errors": [],
+  "东营门": {
+    "through": "横向",
+    "band": [
+      831,
+      902
+    ],
+    "samples": 29,
+    "min": 635.32,
+    "max": 642.72,
+    "back": [
+      549,
+      655
+    ]
+  },
+  "北营门": {
+    "through": "纵向",
+    "band": [
+      497,
+      577
+    ],
+    "samples": 36,
+    "min": 383.67,
+    "max": 386.38,
+    "back": [
+      549,
+      655
+    ]
+  },
+  "南营门": {
+    "through": "纵向",
+    "band": [
+      687,
+      805
+    ],
+    "samples": 47,
+    "min": 549,
+    "max": 551,
+    "back": [
+      549,
+      655
+    ]
+  },
+  "views": [
+    {
+      "shot": "27-南门返校场",
+      "zoom": 1.24,
+      "activity": null
+    },
+    {
+      "shot": "28-看换防",
+      "zoom": 1.55,
+      "activity": "ridge-camp"
+    },
+    {
+      "shot": "29-换防队列",
+      "zoom": 1.55,
+      "activity": "ridge-camp"
+    },
+    {
+      "shot": "30-换防行进",
+      "zoom": 1.55,
+      "activity": "ridge-camp"
+    },
+    {
+      "shot": "31-看完换防",
+      "zoom": 1.24,
+      "activity": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+PASS canvas2d #inner
+PASS 内城 6 gates 6 places
+PASS canvas2d #north
+PASS 北郭 6 gates 5 places
+PASS north-stage 旧岁坊戏坪
+PASS north-cart 老宅角门
+PASS north-herbs 收药分舵
+PASS north-school 蒙学堂
+PASS north-market 北街面棚
+PASS north-heights-west ↔ heights-north-west
+PASS 上坊 2 gates 5 places
+PASS heights-estate 世家祖宅
+PASS heights-spring 合租泉院
+PASS heights-market 坡市
+PASS heights-side 家宅角门
+PASS heights-bell 更钟亭
+PASS heights-north-east ↔ north-heights-east
+PASS north-inner-tower ↔ inner-north-tower
+PASS inner-east-tea ↔ west-tea
+PASS 东城 4 gates 16 places
+PASS city-north-school ↔ north-city-school
+PASS north-city-home ↔ city-north-home
+PASS west-quay ↔ inner-east-quay
+PASS inner-north-herb ↔ north-inner-herb
+PASS north-inner-herb ↔ inner-north-herb
+PASS inner-west-tea ↔ east-tea
+PASS 西郭 4 gates 4 places
+PASS west-port-road ↔ port-west-road
+PASS 关厢 2 gates 6 places
+PASS port-dispatch 传讯分舵
+PASS port-stable 车马歇场
+PASS port-cargo 重货埠
+PASS port-forge 炼器分舵
+PASS port-trial 试器场
+PASS port-yard 灵舟船坞
+PASS port-west-dock ↔ west-port-dock
+PASS east-quay ↔ inner-west-quay
+PASS canvas2d 6 districts, 2 circuits, 12 pairs, 16 lookouts, 34 shots

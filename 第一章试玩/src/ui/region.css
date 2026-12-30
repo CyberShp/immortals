@@ -1,0 +1,576 @@
+/* The landscape fills the same letterboxed stage as the local scenes. */
+#app:has(.region:not([hidden])) :is(#ui-root, .gust-tools, .gust-layer) {
+  display: none;
+}
+.region {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  color: #fff4d3;
+  font-family: 'Kaiti SC', STKaiti, KaiTi, 'Songti SC', serif;
+  container-type: inline-size;
+  user-select: none;
+  touch-action: none;
+  isolation: isolate;
+  --lacquer: linear-gradient(140deg, rgba(18, 43, 43, 0.97), rgba(11, 25, 32, 0.94));
+  --gold: #f6d390;
+}
+.region[hidden],
+.region [hidden] {
+  display: none !important;
+}
+.region button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  touch-action: manipulation;
+}
+.region button:focus-visible {
+  outline: 2px solid #fff0b7;
+  outline-offset: 3px;
+}
+.region .view-edge {
+  box-shadow: inset 0 0 5cqw #06142252;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.region .stamp,
+.region .options,
+.region .notice,
+.region .action {
+  font-size: clamp(14px, 1.32cqw, 30px);
+  font-weight: 600;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  z-index: 3;
+  border: 1px solid #e8bf77;
+  padding: 0.58em 0.85em;
+  background: var(--lacquer);
+  text-shadow: 0 1px 3px #130c0b;
+  box-shadow:
+    0 3px 10px #06101a75,
+    inset 0 0 0 2px #0c1a21,
+    inset 0 0 0 3px #dab6795c;
+  border-radius: 3px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.region .stamp {
+  top: 2.1%;
+  left: 1.4%;
+  gap: 0.65em;
+  pointer-events: none;
+}
+.region .stamp b {
+  font-size: 1.25em;
+  letter-spacing: 0.09em;
+  color: #ffe2a0;
+}
+.region .stamp span {
+  border-left: 1px solid #e8bf7788;
+  padding-left: 0.8em;
+  font-size: 0.85em;
+}
+.region .options {
+  top: 2.1%;
+  right: 1.4%;
+  padding: 0.28em 0.3em;
+}
+.region .options button {
+  padding: 0.45em 0.68em;
+  min-height: 30px;
+}
+.region .options button + button {
+  border-left: 1px solid #d0b4755c;
+}
+.region .options button:hover,
+.region .options button[aria-pressed='true'] {
+  color: var(--gold);
+  background: #59654c70;
+}
+.region kbd {
+  font:
+    500 0.74em/1.2 Georgia,
+    serif;
+  color: #ffdf96;
+  margin-left: 0.45em;
+  letter-spacing: 0;
+}
+.region .notice {
+  bottom: 2.35%;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 0.8em;
+  background: linear-gradient(90deg, #0c2024d9, #0c2328f2, #0c2024d9);
+  pointer-events: none;
+}
+.region .action {
+  bottom: 2.35%;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 0.65em;
+  padding: 0.34em 0.44em 0.34em 0.85em;
+}
+.region .action strong {
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+.region .action small {
+  font-size: 0.92em;
+  font-weight: 500;
+  color: #fff0ce;
+}
+.region .action button {
+  padding: 0.35em 0.8em;
+  border: 1px solid #d7b178;
+  border-radius: 2px;
+  background: linear-gradient(#af472b, #782518);
+}
+.region .action button:hover {
+  background: #b1391c;
+}
+.region .mark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: max(30px, 2.8cqw);
+  height: max(30px, 2.8cqw);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+.region .mark::before {
+  content: '';
+  display: block;
+  width: clamp(8px, 0.71cqw, 16px);
+  aspect-ratio: 1;
+  opacity: 0.76;
+  background: #ffe79d;
+  transform: rotate(45deg);
+  border: 1px solid #3c2113;
+  box-shadow:
+    0 0 0 1px #ffeda7,
+    inset 0 0 0 1px #8b552b,
+    0 0 8px 2px #3b1e0e;
+}
+.region .mark[data-here='true']::before {
+  background: #fff5de;
+  box-shadow:
+    0 0 0 2px #923624,
+    inset 0 0 0 2px #c13d24,
+    0 0 6px #31140a;
+}
+.region .mark span {
+  display: none;
+  position: absolute;
+  bottom: 85%;
+  padding: 0.27em 0.62em;
+  color: #fff0bd;
+  font:
+    600 clamp(14px, 1.24cqw, 25px)/1.18 'Kaiti SC',
+    STKaiti,
+    KaiTi,
+    'Songti SC',
+    serif;
+  background: var(--lacquer);
+  border: 1px solid #edcb84;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #0d0b08;
+  box-shadow: 0 2px 5px #120d0b80;
+  border-radius: 2px;
+}
+.region .mark:is(:focus-visible, :hover, [data-target='true']),
+.region .mark[data-near='true'] {
+  z-index: 2;
+}
+.region .mark:is(:focus-visible, :hover, [data-target='true'], [data-near='true']) span,
+.region[data-labels='true'] .mark span {
+  display: block;
+}
+.region .mark[data-near='true'] span {
+  background: #862e1e;
+  color: #fff2c7;
+}
+.region .mark[data-ready='true'] span::after {
+  content: 'E';
+  font:
+    600 0.75em Georgia,
+    serif;
+  color: #ffe5a9;
+  margin-left: 0.48em;
+}
+.region .mark:is(:hover, :focus-visible, [data-target='true'], [data-near='true'])::before {
+  opacity: 1;
+}
+.region .mark[data-over='true']::before {
+  visibility: hidden;
+}
+.region .mark[data-over='true'] span {
+  bottom: calc(50% + 3.9cqw);
+}
+.region[data-district='inner'] .mark[data-testid='region-place-inner-stele'] span {
+  left: calc(50% + 3.7cqw);
+  bottom: 0;
+  pointer-events: none;
+}
+.region .mark[data-testid='region-place-ferry-deck'] span {
+  right: 50%;
+}
+.region .mark[data-testid='region-place-west-lamps'] span {
+  left: calc(50% + 1.2cqw);
+  bottom: auto;
+}
+.region[data-clean='true'] > :not(.view-edge, .restore) {
+  display: none !important;
+}
+.region .restore {
+  display: none;
+}
+.region[data-clean='true'] .restore {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.region .veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: #13242a;
+  opacity: 0;
+}
+.region[data-busy='true'] .veil {
+  opacity: 0.85;
+}
+@media (max-width: 840px) {
+  .region .options button {
+    padding: 0.35em 0.5em;
+  }
+  .region .options kbd {
+    display: none;
+  }
+  .region .stamp {
+    padding: 0.62em;
+  }
+  .region .action {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 94%;
+    width: max-content;
+  }
+  .region .action small {
+    order: 3;
+    flex: 0 0 100%;
+    text-align: center;
+    white-space: normal;
+  }
+}
+.region:focus {
+  outline: none;
+}
+.region[data-local='false'] :is(.stamp, .options) {
+  top: auto;
+  bottom: 2%;
+}
+.region
+  .mark:is([data-testid='region-place-hidden-grotto'], [data-testid='region-place-cliff-pavilion'])
+  span {
+  right: 0;
+}
+.region .passage::before {
+  width: clamp(14px, 1.42cqw, 24px);
+  background: #533525;
+  box-shadow:
+    inset 0 0 0 2px #503023,
+    inset 0 0 0 4px #cc9f4b,
+    0 0 5px #31140a;
+  border-color: #ffeab2;
+  opacity: 1;
+}
+.region .passage::after {
+  position: absolute;
+  content: '';
+  width: clamp(4px, 0.4cqw, 7px);
+  aspect-ratio: 1;
+  margin-left: 9%;
+  border-left: 2px solid #ffeca2;
+  border-bottom: 2px solid #ffeca2;
+  transform: rotate(45deg);
+}
+.region[data-district='west'] .passage::after {
+  transform: rotate(225deg);
+  margin-left: -9%;
+}
+.region .passage[data-over='true']::after {
+  visibility: hidden;
+}
+.region[data-district='west'] .passage span {
+  display: block;
+  right: 42%;
+}
+.region[data-district='city'] .passage span {
+  display: block;
+  left: 45%;
+  top: 90%;
+  bottom: auto;
+}
+.region[data-district='city'] .passage[data-over='true'] span {
+  left: 95%;
+  top: 10%;
+}
+/* The market, western quay and ship need separate lines even at 640 px. */
+.region[data-district='city'] .passage[data-testid='region-place-west-quay'] span {
+  left: calc(50% + 4.25cqw + 12px);
+  bottom: calc(50% + 0.91cqw);
+  top: auto;
+}
+.region[data-district='city'] .passage[data-testid='region-place-west-quay'] span::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  right: 100%;
+  bottom: -1px;
+  width: 3.1cqw;
+  background: #ffdf96;
+  box-shadow: 0 1px 2px #3b1e0e;
+  transform-origin: right;
+  transform: rotate(-17deg);
+  pointer-events: none;
+}
+.region[data-district='west'] .passage[data-over='true'] span {
+  right: 110%;
+  bottom: 10%;
+}
+.region[data-view='true'] .stamp {
+  display: none;
+}
+.region[data-local='false']:has(.action:not([hidden])) > .stamp {
+  display: none;
+}
+.region[data-local='false'] .action {
+  left: 1.4%;
+  bottom: 2%;
+  transform: none;
+  max-width: 65%;
+  width: max-content;
+}
+@media (max-width: 1000px) {
+  .region[data-local='false']:has(.notice:not([hidden])) > .stamp {
+    display: none;
+  }
+  .region[data-local='false'] .notice {
+    left: 1.4%;
+    bottom: 2%;
+    transform: none;
+  }
+  .region[data-local='false'] .action {
+    max-width: 59%;
+    flex-wrap: wrap;
+    justify-content: start;
+  }
+  .region .action small {
+    white-space: normal;
+    flex-basis: 100%;
+    order: 3;
+    text-align: left;
+  }
+}
+@media (max-width: 1050px) {
+  .region[data-local='false'] .action {
+    max-width: 66%;
+    padding: 0.22em 0.35em 0.22em 0.6em;
+    gap: 0.4em;
+    bottom: 0.8%;
+  }
+  .region[data-local='false'] .action small {
+    flex-basis: auto;
+    order: 0;
+  }
+  .region[data-local='false'] .action:has(small:not([hidden])) strong {
+    display: none;
+  }
+  .region[data-local='false'] :is(.options, .stamp, .notice) {
+    bottom: 0.8%;
+  }
+  .region[data-local='false'] .options {
+    padding: 0.12em 0.18em;
+  }
+  .region[data-local='false'] .options button {
+    min-height: 28px;
+    padding: 0.3em 0.45em;
+  }
+  .region .options kbd {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .region[data-local='false'] .action {
+    max-width: 60%;
+    font-size: 13px;
+  }
+  .region .mark span {
+    font-size: 13px;
+  }
+  .region .mark[data-testid='region-place-ferry-deck'] span {
+    right: 15%;
+  }
+  .region .mark[data-testid='region-place-cliff-pavilion'] span {
+    bottom: 65%;
+  }
+  .region .action button {
+    flex-shrink: 0;
+  }
+  .region[data-local='false'] .options button {
+    padding: 0.3em 0.35em;
+  }
+}
+
+/* The two streets run east and west across the whole inner city. */
+.region[data-district='inner'] .passage[data-side='right']::after {
+  transform: rotate(225deg);
+  margin-left: -9%;
+}
+.region[data-district='inner'] .passage span {
+  display: block;
+  left: 50%;
+  bottom: 96%;
+}
+.region[data-district='inner'] .passage[data-side='right'] span {
+  left: auto;
+  right: 50%;
+}
+.region[data-district='inner'] .passage[data-over='true'] span {
+  left: 110%;
+  bottom: 10%;
+}
+.region[data-district='inner'] .passage[data-over='true'][data-side='right'] span {
+  left: auto;
+  right: 110%;
+}
+.region[data-overview='false'] .mark[data-edge='left']:not(.passage) span {
+  left: 10%;
+  right: auto;
+}
+.region[data-overview='false'] .mark[data-edge='right']:not(.passage) span {
+  left: auto;
+  right: 10%;
+}
+.region[data-overview='false'] .mark[data-edge='top'] span {
+  top: 90%;
+  bottom: auto;
+}
+.region[data-district='inner'] .mark[data-testid='region-place-inner-ferry'] span {
+  right: 15%;
+}
+.region[data-local='false']:has(.notice:not([hidden])) > .stamp {
+  display: none;
+}
+.region[data-local='false'] .notice {
+  left: 1.4%;
+  transform: none;
+}
+.region[data-local='false'] .action {
+  max-width: 54%;
+}
+.region[data-local='false'] .action:has(small:not([hidden])) strong {
+  display: none;
+}
+@media (max-width: 1150px) {
+  .region .options kbd {
+    display: none;
+  }
+  .region[data-local='false'] .action {
+    max-width: 59%;
+  }
+}
+@media (max-width: 700px) {
+  .region .options button {
+    padding: 0.27em 0.32em;
+  }
+  .region[data-local='false'] .action {
+    max-width: 53%;
+  }
+  .region[data-local='false'] .notice {
+    max-width: 51%;
+    white-space: normal;
+  }
+}
+
+.region .town-atlas {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+}
+.region .town-atlas canvas { width: 100%; height: 100%; display: block; }
+.region[data-atlas='true'] > :not(.town-atlas) { display:none; }
+.region[data-atlas='true'] .town-atlas .stamp { display:flex; }
+.region button.atlas-pin {
+  position:absolute;
+  transform: translate(-50%,-50%);
+  min-height:34px;
+  padding: .36em .92em;
+  font-weight: 700;
+  font-size: clamp(15px,1.78cqw,34px);
+  letter-spacing: .14em;
+  color: #ffeec4;
+  background: var(--lacquer);
+  border: 1px solid #f1cc83;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px #1b151299, inset 0 0 0 2px #1c2828, inset 0 0 0 3px #cfac6980;
+}
+.region button.atlas-pin:is(:hover,:focus-visible) { color:#fff; border-color:#fff9dc; background:#5d4628; }
+.region button.atlas-pin[aria-current] { background: #973827; }
+.region button.atlas-pin[aria-current]::after {
+  content:'';position:absolute;bottom:-.63em;left:calc(50% - .31em);
+  width:.62em;height:.62em;transform:rotate(45deg);
+  background:#ffde8e;outline:2px solid #923623;
+}
+.region .mark.passage[data-heading]:not([data-heading=""]) span {
+  display:block;
+  left:auto;right:auto;top:auto;bottom:88%;
+  pointer-events:auto;
+}
+.region .mark.passage[data-heading='north']::after { transform:rotate(135deg); margin:8% 0 0; }
+.region .mark.passage[data-heading='south']::after { transform:rotate(-45deg); margin:0 0 8%; }
+.region .mark.passage[data-heading='west']::after { transform:rotate(45deg); margin:0 0 0 8%; }
+.region .mark.passage[data-heading='east']::after { transform:rotate(225deg); margin:0 8% 0 0; }
+.region .mark.passage[data-heading][data-edge='right'] span { left:auto;right:28%; }
+.region .mark.passage[data-heading][data-edge='left'] span { right:auto;left:28%; }
+.region .mark.passage[data-heading][data-edge='top'] span { top:92%;bottom:auto; }
+.region .mark.passage[data-heading][data-testid='region-place-city-north-school'] span {
+  top:calc(50% + 10px); bottom:auto; left:28%; right:auto;
+}
+.region[data-overview='false'] .mark.passage[data-testid='region-place-city-north-school'][data-edge='top'] span { top:calc(50% + 40px); }
+.region[data-overview='false']:has([data-testid='region-place-city-north-school']:not([hidden])) .mark[data-testid='region-place-west-tea'] span { bottom:90%;top:auto; }
+.region[data-overview='false']:has([data-testid='region-place-city-north-school']:not([hidden])) .action { left:10%;max-width:40%; }
+.region .mark.passage[data-testid='region-place-west-port-road'] span { right:24%; }
+.region .mark.passage[data-heading][data-testid='region-place-inner-north-herb'] span { right:60%; }
+.region .mark.passage[data-testid='region-place-inner-north-tower'] span { left:35%; }
+.region[data-overview='true'] .mark.passage[data-testid='region-place-west-quay'] span { left:calc(50% + 4.25cqw + 12px);right:auto; }
+.region[data-overview='true'] .mark.passage[data-testid='region-place-port-west-dock'] span { top:90%;bottom:auto; }
+.region[data-overview='true'] .mark.passage[data-testid='region-place-west-port-road'] span { right:48%; }
+@media(max-width:760px){
+  .region[data-overview='true'] .mark[data-testid='region-place-ferry-deck'] { margin-top:-2px; }
+  .region[data-overview='true'] .mark.passage[data-testid='region-place-inner-west-quay'] span { top:90%;bottom:auto; }
+  .region[data-overview='true'] .mark[data-testid='region-place-heights-side'] span { transform:translateX(9px); }
+}
+.region .options button { padding-inline:.47em; }
+@media(max-width:1150px) {
+  .region[data-local='false'] .action { max-width:48%; }
+}
+@media(max-width:760px) {
+  .region .options button { padding-inline:.28em; }
+  .region[data-local='false'] .action { max-width:47%; }
+  .region[data-local='false'] .notice { max-width:48%; }
+}
+@media(max-width:600px) {
+  .region[data-local='false'] .options {top:1.7%;bottom:auto}
+  .region[data-local='false'] .notice,.region[data-local='false'] .action {max-width:90%}
+  .region[data-overview='true'] .passage[data-heading='north'] span { top:90%;bottom:auto }
+}

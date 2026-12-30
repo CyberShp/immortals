@@ -1,0 +1,16 @@
+live-start courtyard 0 340 520
+held key guard passed
+live-locked courtyard 0 340 520
+live-fog courtyard 0 340 520
+live-enter courtyard 0 340 520
+live-family family-hall 0 640 508
+live-back courtyard 0 262 458
+live-map courtyard 0 262 458
+live-map-arrival family-hall 0 640 508
+live-gate-warn south-street 0 640 224
+live-gate south-street 0 626 365
+live-pier river-pier 0 652 548
+live-fast river-pier 0 652 548
+cost-guard river-pier 0 652 548
+live-fast-end courtyard 1 360 520
+PASSED

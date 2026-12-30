@@ -1,0 +1,14 @@
+验收摘录
+package c0f539f569c640a513ad9f2681740644a9fed97119e14066c7980cc4e2a8e1c8
+renderer webgl2
+PASS {"case":"newgame","west":[],"turns":0,"originalPins":2,"trips":[],"storage":"identical"}
+PASS {"case":"unvisited","west":[],"turns":0,"originalPins":7,"trips":[],"storage":"identical"}
+PASS {"case":"onlyTea","west":["west-tea"],"turns":0,"originalPins":5,"trips":[{"suffix":"tea","returnMode":"escape","east":["east-tea"]}],"storage":"identical"}
+PASS {"case":"teaStreet","west":["west-tea"],"turns":0,"originalPins":7,"trips":[{"suffix":"tea","returnMode":"tea","east":["east-tea"]}],"storage":"identical"}
+PASS {"case":"both","west":["west-quay","west-tea"],"turns":0,"originalPins":4,"trips":[{"suffix":"quay","returnMode":"tea","east":["east-quay","east-tea"]}],"storage":"identical"}
+PASS {"case":"bothStreet","west":["west-quay","west-tea"],"turns":0,"originalPins":7,"trips":[{"suffix":"tea","returnMode":"quay","east":["east-quay","east-tea"]}],"storage":"identical"}
+PASS {"case":"onlyQuay","west":["west-quay"],"turns":0,"originalPins":4,"trips":[{"suffix":"quay","returnMode":"escape","east":["east-quay"]}],"storage":"identical"}
+PASS {"case":"quayStreet","west":["west-quay"],"turns":0,"originalPins":7,"trips":[{"suffix":"quay","returnMode":"quay","east":["east-quay"]}],"storage":"identical"}
+PASS {"case":"checkpoint","turns":0,"gate":"alley"}
+PASS {"case":"preview","trips":[{"suffix":"tea","returnMode":"escape","east":["east-quay","east-tea"]},{"suffix":"quay","returnMode":"tea","east":["east-quay","east-tea"]}],"storage":"identical"}
+complete, no page errors or network

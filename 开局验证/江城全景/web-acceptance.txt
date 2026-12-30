@@ -1,0 +1,17 @@
+PASS south-street
+PASS courtyard
+PASS family-hall
+PASS academy-hall
+PASS tea-house
+PASS craft-lane
+PASS river-pier
+PASS ferry-deck
+PASS moon-bridge
+PASS mist-cave
+PASS hidden-grotto
+PASS old-shrine
+PASS bamboo-woods
+PASS cliff-pavilion
+PASS medicinal-valley
+PASS herb-slope
+PASS webgl2 tour and return

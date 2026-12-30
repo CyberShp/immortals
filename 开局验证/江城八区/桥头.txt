@@ -1,0 +1,11 @@
+✔ both bridges cross at their own level and both banks continue past the junctions (1849.089125ms)
+✔ the new mountain roads connect opposite ends without entering the old city or a private villa (1008.110125ms)
+✔ day, night and fog keep hill and waterway residents on land (2360.741542ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6772.197

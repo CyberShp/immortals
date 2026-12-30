@@ -1,0 +1,13 @@
+验收摘录
+package de7706c9d48c998a4b0126d44a3ca2cc71eed1590430f38ff0b3fe9e29f68922
+renderer webgl2
+PASS {"case":"preview","sites":["west-gate","west-sword","west-ward","west-lamps"],"storage":"identical"}
+PASS {"case":"newgame","open":[],"turns":0,"refused":["west-tea","west-quay"],"storage":"identical"}
+PASS {"case":"unvisited","open":[],"turns":0,"refused":["west-tea","west-quay"],"storage":"identical"}
+PASS {"case":"onlyTea","open":["west-tea"],"turns":0,"refused":["west-quay","east-quay"],"storage":"identical"}
+PASS {"case":"teaStreet","open":["west-tea"],"turns":0,"refused":["west-quay"],"storage":"identical"}
+PASS {"case":"both","open":["west-quay","west-tea"],"turns":0,"refused":[],"storage":"identical"}
+PASS {"case":"bothStreet","open":["west-quay","west-tea"],"turns":0,"refused":[],"storage":"identical"}
+PASS {"case":"onlyQuay","open":["west-quay"],"turns":0,"refused":["west-tea","east-tea"],"storage":"identical"}
+PASS {"case":"quayStreet","open":["west-quay"],"turns":0,"refused":["west-tea"],"storage":"identical"}
+complete, no page errors or network

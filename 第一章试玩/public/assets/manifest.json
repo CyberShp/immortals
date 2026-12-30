@@ -1,0 +1,1616 @@
+{
+  "version": 8,
+  "region": "assets/scenes/jiangcheng-east.png",
+  "regionWest": "assets/scenes/jiangcheng-zhenjiang.png",
+  "regionInner": "assets/scenes/jiangcheng-shoujian.png",
+  "regionNorth": "assets/scenes/jiangcheng-north.png",
+  "regionHeights": "assets/scenes/jiangcheng-heights.png",
+  "regionPort": "assets/scenes/jiangcheng-port.png",
+  "regionSluice": "assets/scenes/jiangcheng-sluice.png",
+  "regionRidge": "assets/scenes/jiangcheng-ridge.png",
+  "regionAtlas": "assets/scenes/jiangcheng-eight.png",
+  "regionAudience": "assets/actors/jiangcheng-seats.png",
+  "regionPorter": "assets/actors/jiangcheng-porter.webp",
+  "baseSize": [
+    1280,
+    720
+  ],
+  "menu": {
+    "sky": "assets/menu/sky.webp",
+    "sail": "assets/menu/sail.svg",
+    "departure": "assets/menu/departure.webp",
+    "quay": "assets/menu/quay.png",
+    "ferry": "assets/menu/ferry.png"
+  },
+  "scenes": {
+    "courtyard": {
+      "src": "assets/scenes/courtyard-reed-night.png",
+      "daySrc": "assets/scenes/courtyard-reed.png",
+      "width": 1280,
+      "height": 720,
+      "ambient": "courtyard"
+    },
+    "courtyard-day": {
+      "src": "assets/scenes/courtyard-reed.png",
+      "width": 1280,
+      "height": 720,
+      "ambient": "courtyard"
+    },
+    "family-hall": {
+      "src": "assets/scenes/family-hall.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "hall"
+    },
+    "south-street": {
+      "src": "assets/scenes/street-reed.png",
+      "width": 1280,
+      "height": 720,
+      "ambient": "street"
+    },
+    "craft-lane": {
+      "src": "assets/scenes/craft-lane.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "market"
+    },
+    "herb-slope": {
+      "src": "assets/scenes/herb-slope.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "slope"
+    },
+    "bamboo-woods": {
+      "src": "assets/scenes/bamboo-woods.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "bamboo"
+    },
+    "old-shrine": {
+      "src": "assets/scenes/old-shrine.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "shrine"
+    },
+    "mist-cave": {
+      "src": "assets/scenes/mist-cave.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "cave"
+    },
+    "river-pier": {
+      "src": "assets/scenes/river-pier.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "pier"
+    },
+    "ferry-deck": {
+      "src": "assets/scenes/ferry-deck.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "deck"
+    },
+    "tea-house": {
+      "src": "assets/scenes/tea-house.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "teahouse"
+    },
+    "cliff-pavilion": {
+      "src": "assets/scenes/cliff-pavilion.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "cliff"
+    },
+    "academy-hall": {
+      "src": "assets/scenes/academy-hall.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "academy"
+    },
+    "hidden-grotto": {
+      "src": "assets/scenes/hidden-grotto.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "grotto"
+    },
+    "medicinal-valley": {
+      "src": "assets/scenes/medicinal-valley.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "valley"
+    },
+    "moon-bridge": {
+      "src": "assets/scenes/moon-bridge.webp",
+      "width": 1280,
+      "height": 720,
+      "ambient": "bridge"
+    }
+  },
+  "actors": {
+    "hero": {
+      "reed": { "male": "assets/actors/reed-male.webp", "female": "assets/actors/reed-female.webp" },
+      "strideMeta": {
+        "cell": [
+          192,
+          192
+        ],
+        "anchor": [
+          90,
+          184
+        ],
+        "scale": 0.402985,
+        "frames": 20,
+        "cols": 21,
+        "rows": 4,
+        "step": 60,
+        "contactFrames": [3, 6],
+        "fastenings": [
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          null,
+          null,
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          null,
+          null,
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            82
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            92
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            92
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            107,
+            81
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            92
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            92
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            96,
+            83
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            92
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            95
+          ],
+          [
+            99,
+            94
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            99,
+            92
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            91
+          ],
+          [
+            99,
+            93
+          ],
+          [
+            100,
+            84
+          ]
+        ]
+      },
+      "castMeta": {
+        "cell": [
+          300,
+          340
+        ],
+        "anchor": [
+          140,
+          329
+        ],
+        "frameAnchorsX": [
+          105,
+          113,
+          117,
+          117,
+          115,
+          128,
+          148,
+          157,
+          162,
+          155,
+          155,
+          155,
+          155,
+          158,
+          159,
+          159,
+          154,
+          140,
+          121,
+          112
+        ],
+        "scale": 0.241791,
+        "frames": 20,
+        "cols": 5,
+        "rows": 4,
+        "fastenings": [
+          [
+            117,
+            157
+          ],
+          [
+            120,
+            157
+          ],
+          [
+            121,
+            157
+          ],
+          [
+            121,
+            157
+          ],
+          [
+            117,
+            158
+          ],
+          [
+            139,
+            161
+          ],
+          [
+            148,
+            163
+          ],
+          [
+            160,
+            164
+          ],
+          [
+            160,
+            164
+          ],
+          [
+            159,
+            164
+          ],
+          [
+            158,
+            164
+          ],
+          [
+            159,
+            164
+          ],
+          [
+            159,
+            164
+          ],
+          [
+            162,
+            167
+          ],
+          [
+            162,
+            172
+          ],
+          [
+            163,
+            173
+          ],
+          [
+            155,
+            166
+          ],
+          [
+            145,
+            166
+          ],
+          [
+            128,
+            161
+          ],
+          [
+            123,
+            159
+          ]
+        ]
+      },
+      "variants": {
+        "male": {
+          "bamboo": {
+            "stride": "assets/actors/male-bamboo-stride.webp",
+            "cast": "assets/actors/male-bamboo-cast.webp",
+            "belt": {"idle": [10,100], "run": [10,107], "hold": [16,189], "release": [26,194]}
+          },
+          "snowrobe": {
+            "stride": "assets/actors/male-snowrobe-stride.webp",
+            "cast": "assets/actors/male-snowrobe-cast.webp",
+            "castPivotX": 160,
+            "belt": {"idle": [35,114], "run": [35,114], "hold": [58,213], "release": [56,202]}
+          }
+        },
+        "female": {
+          "bamboo": {
+            "stride": "assets/actors/female-bamboo-stride.webp",
+            "cast": "assets/actors/female-bamboo-cast.webp",
+            "belt": {"idle": [10,102], "run": [0,103], "hold": [17,191], "release": [24,181]}
+          },
+          "snowrobe": {
+            "stride": "assets/actors/female-snowrobe-stride.webp",
+            "cast": "assets/actors/female-snowrobe-cast.webp",
+            "castPivotX": 150,
+            "belt": {"idle": [13,105], "run": [13,105], "hold": [22,194], "release": [22,192]}
+          }
+        }
+      }
+    },
+    "master": {
+      "src": "assets/actors/master.webp",
+      "castSrc": "assets/actors/master.webp",
+      "cell": [
+        256,
+        336
+      ],
+      "anchor": [
+        120,
+        324
+      ],
+      "scale": 0.263,
+      "cols": 6,
+      "rows": 2,
+      "frames": 12
+    },
+    "enemyWolf": {
+      "src": "assets/actors/enemy-wolf.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "scale": 0.48,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    },
+    "npcs": {
+      "noodleVendor": {
+        "src": "assets/actors/npcs.webp",
+        "rect": [
+          0,
+          0,
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.46,
+        "frames": 5,
+        "fps": 5,
+        "row": 0,
+        "cell": [
+          224,
+          192
+        ]
+      },
+      "herbalist": {
+        "src": "assets/actors/npcs.webp",
+        "rect": [
+          0,
+          192,
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.46,
+        "frames": 5,
+        "fps": 6,
+        "row": 1,
+        "cell": [
+          224,
+          192
+        ]
+      },
+      "pierScout": {
+        "src": "assets/actors/npcs.webp",
+        "rect": [
+          0,
+          384,
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.46,
+        "frames": 5,
+        "fps": 6,
+        "row": 2,
+        "cell": [
+          224,
+          192
+        ]
+      },
+      "gatherer": {
+        "src": "assets/actors/npcs.webp",
+        "rect": [
+          0,
+          576,
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.45,
+        "frames": 5,
+        "fps": 6,
+        "row": 3,
+        "cell": [
+          224,
+          192
+        ]
+      },
+      "boatman": {
+        "src": "assets/actors/npcs.webp",
+        "rect": [
+          0,
+          768,
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.46,
+        "frames": 5,
+        "fps": 6,
+        "row": 4,
+        "cell": [
+          224,
+          192
+        ]
+      },
+      "farewellGuest": {
+        "src": "assets/actors/npcs.webp",
+        "rect": [
+          0,
+          960,
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.46,
+        "frames": 5,
+        "fps": 5,
+        "row": 5,
+        "cell": [
+          224,
+          192
+        ]
+      },
+      "steward": {
+        "src": "assets/actors/npcs-ext.webp",
+        "rect": [
+          0,
+          0,
+          224,
+          192
+        ],
+        "row": 0,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "alchemist": {
+        "src": "assets/actors/npcs-ext.webp",
+        "rect": [
+          0,
+          192,
+          224,
+          192
+        ],
+        "row": 1,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "talismanMaster": {
+        "src": "assets/actors/npcs-ext.webp",
+        "rect": [
+          0,
+          384,
+          224,
+          192
+        ],
+        "row": 2,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "nightMerchant": {
+        "src": "assets/actors/npcs-ext.webp",
+        "rect": [
+          0,
+          576,
+          224,
+          192
+        ],
+        "row": 3,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "woodScout": {
+        "src": "assets/actors/npcs-ext.webp",
+        "rect": [
+          0,
+          768,
+          224,
+          192
+        ],
+        "row": 4,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 6
+      },
+      "shrineGuard": {
+        "src": "assets/actors/npcs-ext.webp",
+        "rect": [
+          0,
+          960,
+          224,
+          192
+        ],
+        "row": 5,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "storyteller": {
+        "src": "assets/actors/npcs-wave3.webp",
+        "rect": [
+          0,
+          0,
+          224,
+          192
+        ],
+        "row": 0,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "rivalNpc": {
+        "src": "assets/actors/npcs-wave3.webp",
+        "rect": [
+          0,
+          192,
+          224,
+          192
+        ],
+        "row": 1,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "blacksmith": {
+        "src": "assets/actors/npcs-wave3.webp",
+        "rect": [
+          0,
+          384,
+          224,
+          192
+        ],
+        "row": 2,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "librarian": {
+        "src": "assets/actors/npcs-wave4.webp",
+        "rect": [
+          0,
+          0,
+          224,
+          192
+        ],
+        "row": 0,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "arenaMaster": {
+        "src": "assets/actors/npcs-wave4.webp",
+        "rect": [
+          0,
+          192,
+          224,
+          192
+        ],
+        "row": 1,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "valleyHermit": {
+        "src": "assets/actors/npcs-wave5.webp",
+        "rect": [
+          0,
+          0,
+          224,
+          192
+        ],
+        "row": 0,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      },
+      "zitherCultivator": {
+        "src": "assets/actors/npcs-wave5.webp",
+        "rect": [
+          0,
+          192,
+          224,
+          192
+        ],
+        "row": 1,
+        "cell": [
+          224,
+          192
+        ],
+        "anchor": [
+          112,
+          166
+        ],
+        "scale": 0.44,
+        "frames": 5,
+        "fps": 5
+      }
+    },
+    "enemyRogue": {
+      "src": "assets/actors/enemy-rogue.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "scale": 0.46,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    },
+    "enemyGolem": {
+      "src": "assets/actors/enemy-golem.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        228
+      ],
+      "scale": 0.54,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    },
+    "enemySerpent": {
+      "src": "assets/actors/enemy-serpent.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "scale": 0.5,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    },
+    "bossTide": {
+      "src": "assets/actors/boss-tide.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        232
+      ],
+      "scale": 0.62,
+      "cols": 5,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "phase2": 3,
+        "hit": 4,
+        "defeat": 4
+      }
+    },
+    "enemyRival": {
+      "src": "assets/actors/enemy-rival.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "scale": 0.46,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    },
+    "enemyGuardian": {
+      "src": "assets/actors/enemy-guardian.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        228
+      ],
+      "scale": 0.56,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    },
+    "enemyToad": {
+      "src": "assets/actors/enemy-toad.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "scale": 0.5,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    },
+    "enemyAssassin": {
+      "src": "assets/actors/enemy-assassin.webp",
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "scale": 0.46,
+      "cols": 4,
+      "rows": 1,
+      "defaultFacing": 1,
+      "states": {
+        "idle": 0,
+        "lunge": 1,
+        "cast": 2,
+        "hit": 3,
+        "defeat": 3
+      }
+    }
+  },
+  "portraits": {
+    "male": {
+      "bamboo": "assets/portraits/blue-reed.png",
+      "snowrobe": "assets/portraits/male-snowrobe.webp"
+    },
+    "female": {
+      "bamboo": "assets/portraits/jade-reed.png",
+      "snowrobe": "assets/portraits/female-snowrobe.webp"
+    },
+    "master": "assets/portraits/master.webp",
+    "rival": "assets/portraits/rival.webp",
+    "zither": "assets/portraits/zither.webp",
+    "hermit": "assets/portraits/hermit.webp",
+    "steward": "assets/portraits/steward.webp",
+    "storyteller": "assets/portraits/storyteller.webp",
+    "gatherer": "assets/portraits/gatherer.webp",
+    "shrineGuard": "assets/portraits/shrine-guard.webp"
+  },
+  "items": {
+    "sheets": {
+      "icons": {
+        "src": "assets/items/icons.webp",
+        "cols": 4,
+        "rows": 3,
+        "width": 1024,
+        "height": 768
+      },
+      "relics": {
+        "src": "assets/items/relics.webp",
+        "cols": 4,
+        "rows": 2,
+        "width": 1024,
+        "height": 512
+      },
+      "materials": {
+        "src": "assets/items/materials.webp",
+        "cols": 4,
+        "rows": 2,
+        "width": 1024,
+        "height": 512
+      },
+      "ext": {
+        "src": "assets/items/items-ext.webp",
+        "cols": 4,
+        "rows": 3,
+        "width": 1024,
+        "height": 768
+      }
+    },
+    "map": {
+      "stone": {
+        "sheet": "materials",
+        "index": 0
+      },
+      "shell": {
+        "sheet": "materials",
+        "index": 1
+      },
+      "elixir": {
+        "sheet": "materials",
+        "index": 2
+      },
+      "herb": {
+        "sheet": "materials",
+        "index": 3
+      },
+      "remedy": {
+        "sheet": "materials",
+        "index": 4
+      },
+      "book": {
+        "sheet": "materials",
+        "index": 5
+      },
+      "charm": {
+        "sheet": "relics",
+        "index": 0
+      },
+      "snow": {
+        "sheet": "relics",
+        "index": 1
+      },
+      "bamboo": {
+        "sheet": "relics",
+        "index": 2
+      },
+      "snowrobe": {
+        "sheet": "relics",
+        "index": 3
+      },
+      "token": {
+        "sheet": "relics",
+        "index": 4
+      },
+      "pier_pass": {
+        "sheet": "relics",
+        "index": 5
+      },
+      "gatherer_gift": {
+        "sheet": "relics",
+        "index": 6
+      },
+      "bamboo_dew": {
+        "sheet": "ext",
+        "index": 0
+      },
+      "flame_sand": {
+        "sheet": "ext",
+        "index": 1
+      },
+      "cold_stone": {
+        "sheet": "ext",
+        "index": 2
+      },
+      "talisman_paper": {
+        "sheet": "ext",
+        "index": 3
+      },
+      "peiyuan_pill": {
+        "sheet": "ext",
+        "index": 4
+      },
+      "qingxin_powder": {
+        "sheet": "ext",
+        "index": 5
+      },
+      "ward_talisman": {
+        "sheet": "ext",
+        "index": 6
+      },
+      "thunder_talisman": {
+        "sheet": "ext",
+        "index": 7
+      },
+      "dark_robe": {
+        "sheet": "ext",
+        "index": 8
+      },
+      "cloud_robe": {
+        "sheet": "ext",
+        "index": 9
+      },
+      "lotus_seal": {
+        "sheet": "ext",
+        "index": 10
+      },
+      "water_charm": {
+        "sheet": "ext",
+        "index": 11
+      },
+      "xuanling_dew": {
+        "sheet": "ext",
+        "index": 0
+      },
+      "tea_letter": {
+        "sheet": "materials",
+        "index": 7
+      },
+      "taixu_jade": {
+        "sheet": "ext",
+        "index": 11
+      },
+      "gauntlet_medal": {
+        "sheet": "relics",
+        "index": 6
+      },
+      "scroll_frag": {
+        "sheet": "materials",
+        "index": 5
+      },
+      "red_lotus": {
+        "sheet": "ext",
+        "index": 1
+      },
+      "jiuzhuan_pill": {
+        "sheet": "ext",
+        "index": 4
+      },
+      "star_pendant": {
+        "sheet": "relics",
+        "index": 1
+      }
+    },
+    "arts": {
+      "sword": {
+        "sheet": "icons",
+        "index": 0
+      },
+      "spear": {
+        "sheet": "icons",
+        "index": 1
+      },
+      "saber": {
+        "sheet": "icons",
+        "index": 2
+      },
+      "metal": {
+        "sheet": "icons",
+        "index": 3
+      },
+      "wood": {
+        "sheet": "icons",
+        "index": 4
+      },
+      "water": {
+        "sheet": "icons",
+        "index": 5
+      },
+      "fire": {
+        "sheet": "icons",
+        "index": 6
+      },
+      "earth": {
+        "sheet": "icons",
+        "index": 7
+      }
+    }
+  },
+  "ui": {
+    "folio": "assets/ui/folio.webp",
+    "lacquer": "assets/ui/lacquer.webp",
+    "blade": "assets/ui/blade.webp",
+    "book": "assets/ui/book.webp"
+  },
+  "props": {
+    "sheet": {
+      "src": "assets/actors/props-ext.webp",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "width": 1024,
+      "height": 256
+    },
+    "sheetWave4": {
+      "src": "assets/actors/props-wave4.webp",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "width": 1024,
+      "height": 256
+    },
+    "sheetWave5": {
+      "src": "assets/actors/props-wave5.webp",
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        256,
+        256
+      ],
+      "anchor": [
+        128,
+        224
+      ],
+      "width": 1024,
+      "height": 256
+    },
+    "map": {
+      "alchemy_stove": {
+        "index": 0,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.42
+      },
+      "meditation_mat": {
+        "index": 1,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.42
+      },
+      "notice_board": {
+        "index": 2,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.48
+      },
+      "cliff_chest": {
+        "index": 3,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.36
+      },
+      "bronze_dummy": {
+        "sheet": "sheetWave4",
+        "index": 0,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.46
+      },
+      "lore_desk": {
+        "sheet": "sheetWave4",
+        "index": 1,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.46
+      },
+      "spirit_altar": {
+        "sheet": "sheetWave4",
+        "index": 2,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.48
+      },
+      "jade_reliquary": {
+        "sheet": "sheetWave4",
+        "index": 3,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.36
+      },
+      "rare_herb": {
+        "sheet": "sheetWave5",
+        "index": 0,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.42
+      },
+      "zither_stone": {
+        "sheet": "sheetWave5",
+        "index": 1,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.48
+      },
+      "herb_pool": {
+        "sheet": "sheetWave5",
+        "index": 2,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.48
+      },
+      "zither_rack": {
+        "sheet": "sheetWave5",
+        "index": 3,
+        "anchor": [
+          128,
+          224
+        ],
+        "scale": 0.46
+      }
+    }
+  }
+}

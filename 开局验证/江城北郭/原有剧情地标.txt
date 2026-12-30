@@ -1,0 +1,31 @@
+PASS canvas2d direct
+PASS inner-sword Escape 388.90 396.56
+PASS inner-herb KeyE 2142.01 306.22
+PASS inner-stele Escape 1286.12 869.67
+PASS inner-tower KeyE 1286.12 404.21
+PASS inner-forge KeyE 194.45 911.00
+PASS inner-ferry Escape 1892.44 1241.72
+PASS west-gate Escape 506.79 297.03
+PASS west-sword KeyE 349.86 406.51
+PASS west-ward Escape 826.79 440.96
+PASS west-lamps KeyE 883.44 588.71
+PASS west-tea ↔ inner-east-tea and inner-west-tea ↔ east-tea with both returns
+PASS west-quay ↔ inner-east-quay and inner-west-quay ↔ east-quay with both returns
+PASS south-street Escape 396.56 469.28
+PASS courtyard Escape 401.15 249.57
+PASS family-hall Escape 401.15 119.43
+PASS academy-hall Escape 117.13 168.42
+PASS tea-house Escape 137.80 319.23
+PASS craft-lane Escape 84.21 565.74
+PASS river-pier Escape 360.57 600.96
+PASS ferry-deck Escape 262.58 635.41
+PASS moon-bridge Escape 738.76 593.30
+PASS mist-cave Escape 1066.41 537.42
+PASS hidden-grotto Escape 1232.54 464.69
+PASS old-shrine Escape 1122.30 342.20
+PASS bamboo-woods Escape 1052.63 244.98
+PASS cliff-pavilion Escape 1156.75 111.77
+PASS medicinal-valley Escape 785.45 176.84
+PASS herb-slope Escape 834.45 388.13
+PASS canvas2d #tour
+PASS free tour, 3 districts, 4 crossings, both cameras, 10 lookouts, 16 interiors, menu and return

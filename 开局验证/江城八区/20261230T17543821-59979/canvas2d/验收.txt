@@ -1,0 +1,49 @@
+canvas2d PASS boot tour 9998f0cf4fbb7a4db88b9581675e10551de3f16a23013fcc4b81166de101d95e
+canvas2d PASS survey city 21
+canvas2d PASS city-sluice ↔ sluice-city
+canvas2d PASS view sluice-gate
+canvas2d PASS view sluice-family
+canvas2d PASS view sluice-tokens
+canvas2d PASS view sluice-lodge
+canvas2d PASS view sluice-market
+canvas2d PASS view sluice-plots
+canvas2d PASS view sluice-south
+canvas2d PASS survey sluice 10
+canvas2d PASS sluice-north ↔ north-sluice
+canvas2d PASS sluice-heights ↔ heights-sluice
+canvas2d PASS survey heights 9
+canvas2d PASS heights-north-west ↔ north-heights-west
+canvas2d PASS heights-north-east ↔ north-heights-east
+canvas2d PASS heights-ridge ↔ ridge-heights
+canvas2d PASS view ridge-camp
+canvas2d PASS view ridge-watch
+canvas2d PASS view ridge-pack
+canvas2d PASS view ridge-villa
+canvas2d PASS view ridge-inn
+canvas2d PASS view ridge-slope
+canvas2d PASS survey ridge 9
+canvas2d PASS ridge-port ↔ port-ridge
+canvas2d PASS survey port 9
+canvas2d PASS port-west-road ↔ west-port-road
+canvas2d PASS port-west-dock ↔ west-port-dock
+canvas2d PASS survey west 9
+canvas2d PASS west-ridge ↔ ridge-west
+canvas2d PASS east-tea ↔ inner-west-tea
+canvas2d PASS east-quay ↔ inner-west-quay
+canvas2d PASS survey inner 12
+canvas2d PASS inner-east-quay ↔ west-quay
+canvas2d PASS inner-east-tea ↔ west-tea
+canvas2d PASS inner-north-herb ↔ north-inner-herb
+canvas2d PASS inner-north-tower ↔ north-inner-tower
+canvas2d PASS survey north 12
+canvas2d PASS north-city-school ↔ city-north-school
+canvas2d PASS north-city-home ↔ city-north-home
+canvas2d PASS boot story f495bdfdbdaf2276e0c45137871e927c1c0f2c6b15f9d86dafaa6587a0a20b77
+canvas2d PASS story city-north-home → north-city-home
+canvas2d PASS story north-sluice → sluice-north
+canvas2d PASS view sluice-gate
+canvas2d PASS story sluice-heights → heights-sluice
+canvas2d PASS story heights-ridge → ridge-heights
+canvas2d PASS view ridge-camp
+canvas2d PASS old save intact
+canvas2d PASS 18 pairs 15 visits 33 shots

@@ -1,0 +1,49 @@
+webgl2 PASS boot tour 9998f0cf4fbb7a4db88b9581675e10551de3f16a23013fcc4b81166de101d95e
+webgl2 PASS survey city 21
+webgl2 PASS city-sluice ↔ sluice-city
+webgl2 PASS view sluice-gate
+webgl2 PASS view sluice-family
+webgl2 PASS view sluice-tokens
+webgl2 PASS view sluice-lodge
+webgl2 PASS view sluice-market
+webgl2 PASS view sluice-plots
+webgl2 PASS view sluice-south
+webgl2 PASS survey sluice 10
+webgl2 PASS sluice-north ↔ north-sluice
+webgl2 PASS sluice-heights ↔ heights-sluice
+webgl2 PASS survey heights 9
+webgl2 PASS heights-north-west ↔ north-heights-west
+webgl2 PASS heights-north-east ↔ north-heights-east
+webgl2 PASS heights-ridge ↔ ridge-heights
+webgl2 PASS view ridge-camp
+webgl2 PASS view ridge-watch
+webgl2 PASS view ridge-pack
+webgl2 PASS view ridge-villa
+webgl2 PASS view ridge-inn
+webgl2 PASS view ridge-slope
+webgl2 PASS survey ridge 9
+webgl2 PASS ridge-port ↔ port-ridge
+webgl2 PASS survey port 9
+webgl2 PASS port-west-road ↔ west-port-road
+webgl2 PASS port-west-dock ↔ west-port-dock
+webgl2 PASS survey west 9
+webgl2 PASS west-ridge ↔ ridge-west
+webgl2 PASS east-tea ↔ inner-west-tea
+webgl2 PASS east-quay ↔ inner-west-quay
+webgl2 PASS survey inner 12
+webgl2 PASS inner-east-quay ↔ west-quay
+webgl2 PASS inner-east-tea ↔ west-tea
+webgl2 PASS inner-north-herb ↔ north-inner-herb
+webgl2 PASS inner-north-tower ↔ north-inner-tower
+webgl2 PASS survey north 12
+webgl2 PASS north-city-school ↔ city-north-school
+webgl2 PASS north-city-home ↔ city-north-home
+webgl2 PASS boot story f495bdfdbdaf2276e0c45137871e927c1c0f2c6b15f9d86dafaa6587a0a20b77
+webgl2 PASS story city-north-home → north-city-home
+webgl2 PASS story north-sluice → sluice-north
+webgl2 PASS view sluice-gate
+webgl2 PASS story sluice-heights → heights-sluice
+webgl2 PASS story heights-ridge → ridge-heights
+webgl2 PASS view ridge-camp
+webgl2 PASS old save intact
+webgl2 PASS 18 pairs 15 visits 33 shots

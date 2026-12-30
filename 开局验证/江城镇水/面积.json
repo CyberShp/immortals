@@ -1,0 +1,13 @@
+{
+  "baseline": 95139,
+  "city": {
+    "reachable": 97249,
+    "isolated": 0
+  },
+  "west": {
+    "reachable": 151311,
+    "isolated": 0
+  },
+  "combined": 248560,
+  "ratio": 2.6125984086441942
+}
